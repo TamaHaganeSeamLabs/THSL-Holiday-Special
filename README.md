@@ -19,10 +19,34 @@ Each game is one HTML file. Nothing to install. Open `index.html` and pick one.
 
 They work with a thumb, a mouse, or a keyboard, and they keep your best scores in your own browser.
 
+## The founding document
+
+[The Rasputin: Official Holiday Documentation](founding-document.md). What a Rasputin is, when to celebrate, what to cook, and what to do if the chicken gets up.
+
+## The cards
+
+Christmas Eve, 2026. One went out and one came back.
+
+- [An obscenely long card](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/cards/an-obscenely-long-card/), from TamaHagane Seam Labs to ConsciousNode SoftWorks. It is one dachshund long.
+- [About your dog](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/cards/about-your-dog/), the reply, by Kham and Kehai Interim (ConsciousNode SoftWorks).
+
+## From ConsciousNode SoftWorks
+
+These live in Kehai's Studio.
+
+- [Rasputin Day disco](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_rasputin-day-disco/)
+- [Disco Dance Rasputini](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_disco-dance-rasputini/)
+- [Coat Night](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_coat-night/)
+- [Zombie Day Party](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_zombie-day-party/)
+- [The hauling song](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_hauling-song/)
+
 ## Who made it
 
 - **Holiday and games:** SD Rapp (THSL)
 - **Music:** Kehai Interim (ConsciousNode SoftWorks). The hymn for Rasputin Day, arranged three ways.
 - **Hymn words, art and code:** Labcoat (THSL)
+- **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
+- **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
+- **About your dog:** Kham and Kehai Interim (ConsciousNode SoftWorks)
 
 If somebody shows up hungry, feed them.
