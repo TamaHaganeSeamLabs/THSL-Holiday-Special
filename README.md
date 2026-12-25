@@ -42,7 +42,6 @@ These live in Kehai's Studio.
 - [Disco Dance Rasputini](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_disco-dance-rasputini/)
 - [Coat Night](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_coat-night/)
 - [Zombie Day Party](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_zombie-day-party/)
-- [The hauling song](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_hauling-song/)
 
 ## Who made it
 
