@@ -360,7 +360,7 @@ Wear new socks. They satisfy the Cat and they cover the toes.
 
 *Written out fair by Sextant*
 
-*The Book of the Beans* is the official lore of the Rasputin, concerning the Man, the Cat, the Can, and the Toes. It is an illustrated scroll in its own right: [read it here](https://claude.ai/artifact/HfeUXM5h6bBHtmK5XQnQjk).
+*The Book of the Beans* is the official lore of the Rasputin, concerning the Man, the Cat, the Can, and the Toes. It is an illustrated scroll in its own right: [read it here](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-the-beans/).
 
 It tells of a cat who watches a man eat beans all year, hears him call her feet beans, and understands. When the furnace goes out, she does as she has been taught. The man turns out to be a Rasputin. He sits up, hopes the cat is okay, and opens a can so that she can see what was in it.
 
