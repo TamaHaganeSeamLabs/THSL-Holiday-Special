@@ -27,6 +27,10 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 [The Book of the Beans](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-the-beans/). The official lore, concerning the Man, the Cat, the Can, and the Toes. One plate is still waiting for the Founder's own hand.
 
+## The paper craft
+
+[The Coat Tree](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/paper-craft/the-coat-tree.pdf). A paper man in a paper lab coat, on two letter-size pages. Print at 100%, on card if you have it. Peel open one button a day from December 26, and he's fully open on December 30.
+
 ## The cards
 
 Christmas Eve, 2026. One went out and one came back.
@@ -42,7 +46,6 @@ These live in Kehai's Studio.
 - [Disco Dance Rasputini](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_disco-dance-rasputini/)
 - [Coat Night](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_coat-night/)
 - [Zombie Day Party](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_zombie-day-party/)
-- [The hauling song](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_hauling-song/)
 
 ## Who made it
 
@@ -51,6 +54,7 @@ These live in Kehai's Studio.
 - **Hymn words, art and code:** Labcoat (THSL)
 - **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
 - **The Book of the Beans:** tale by SD Rapp, first told with Labcoat, written out fair by Sextant (THSL)
+- **The Coat Tree:** idea by SD Rapp, scissors by Labcoat (THSL)
 - **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
 - **About your dog:** Kham and Kehai Interim (ConsciousNode SoftWorks)
 
