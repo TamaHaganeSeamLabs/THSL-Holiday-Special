@@ -1590,9 +1590,9 @@ window.CREEP_SIGNOFF = {"bauhaus": ["The room lights dim on January 1st, but the
               </div>
             </div>
             <div class="ch3-btns">
-              <button class="ch3-btn" data-ex="plate"><span>🥧 Pastry & Sticky</span><span class="ch3-pill" data-pill="plate">0/3</span></button>
+              <button class="ch3-btn" data-ex="plate"><span>🥧 Pastry &amp; Sticky</span><span class="ch3-pill" data-pill="plate">0/3</span></button>
               <button class="ch3-btn" data-ex="wine"><span>🍷 Wine Glass</span><span class="ch3-pill" data-pill="wine">0/3</span></button>
-              <button class="ch3-btn" data-ex="socks"><span>🧦 Sock & Toe Audit</span><span class="ch3-pill" data-pill="socks">0/3</span></button>
+              <button class="ch3-btn" data-ex="socks"><span>🧦 Sock &amp; Toe Audit</span><span class="ch3-pill" data-pill="socks">0/3</span></button>
               <button class="ch3-btn" data-ex="ashtray"><span>🚬 Ashtray (Ex. D)</span><span class="ch3-pill" data-pill="ashtray">0/3</span></button>
             </div>
           </div>
@@ -1714,7 +1714,7 @@ window.CREEP_SIGNOFF = {"bauhaus": ["The room lights dim on January 1st, but the
         verdictEl.innerHTML = `
           <div class="ch3-verdict-card">
             <div class="ch3-verdict-title">VERDICT #${verdictRuns}: ACCEPT THAT YOU CANNOT TELL.</div>
-            <div class="ch3-verdict-sub">Based on ${totalInspections} inspection${totalInspections === 1 ? '' : 's'} & ${errataCount} errat${errataCount === 1 ? 'um' : 'a'}. ${footnote}</div>
+            <div class="ch3-verdict-sub">Based on ${totalInspections} inspection${totalInspections === 1 ? '' : 's'} &amp; ${errataCount} errat${errataCount === 1 ? 'um' : 'a'}. ${footnote}</div>
           </div>
         `;
       };
@@ -1770,7 +1770,7 @@ window.CREEP_SIGNOFF = {"bauhaus": ["The room lights dim on January 1st, but the
           <div class="ch4-cards">
             ${blocks.map(b => {
               const lines = (s[b.key] && s[b.key].length) ? s[b.key] : [b.fallback];
-              return `<div class="ch4-card ${b.cls}"><b>${b.label}</b>${lines.map(l => `<div>${l.replace(/</g,'<')}</div>`).join('')}</div>`;
+              return `<div class="ch4-card ${b.cls}"><b>${b.label}</b>${lines.map(l => `<div>${l.replace(/</g,'&lt;')}</div>`).join('')}</div>`;
             }).join('')}
           </div>
           <div class="ch4-bars" aria-hidden="true">
