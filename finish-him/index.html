@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<!-- Rasputin’s Mystery Meat Barbecue. Holiday by SD Rapp. Music by Kehai Interim (CNSW). Hymn and code by Labcoat (THSL). -->
+<html lang="en"><head><meta charset="utf-8">
+<title>Finish Him (A Plate)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--cream:#fff3dc;--red:#b3202c;--ink:#1c1530;--corn:#ffc93c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#3b2a4a;color:var(--cream);font:700 16px/1.4 Overpass,"Trebuchet MS",sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:800 16px/1 Overpass,"Trebuchet MS",sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--cream);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #0006}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #0006}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--corn);outline-offset:-3px}
+button:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#sign{position:absolute;left:16px;right:16px;top:78px;max-width:420px;margin:0 auto;background:var(--cream);color:var(--ink);border-radius:10px;padding:10px 16px;font-size:18px;line-height:1.3;text-align:center;text-wrap:balance;pointer-events:none;box-shadow:0 4px 0 #0006}#sign:empty{display:none}
+#win{position:absolute;inset:26% 12px auto;text-align:center;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .15s,transform .35s cubic-bezier(.2,1.8,.4,1);text-shadow:0 3px 0 #0009,0 0 18px #000a}#win.on{opacity:1;transform:none}#win b{display:block;font:400 50px/1 "Bowlby One",Impact,sans-serif;text-wrap:balance}#win span{display:block;margin-top:8px;font:400 52px/1 "Bowlby One",Impact,sans-serif;color:var(--corn)}
+#card details{margin:0 0 16px}#card summary{cursor:pointer;min-height:44px;line-height:44px}#card details ul{margin:0;padding-left:20px;font-weight:400}#card details li{display:list-item;padding:4px 0;border:0}#card li{padding:6px 8px}#say{top:94px!important}#home{display:block;min-height:44px;line-height:44px;margin-top:8px;text-align:center;color:inherit}
+</style></head><body>
+
+<style>
+#yard{position:relative;flex:1}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#top{position:absolute;inset:0 0 auto;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;pointer-events:none;text-shadow:0 1px 3px #0008}
+h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
+#top p{margin:4px 0 0;font-size:15px}
+#score{font:400 34px/1 "Bowlby One",Impact,sans-serif;text-align:right}
+#right{flex:none;text-align:right}
+#say{position:absolute;left:16px;right:16px;top:84px;text-align:center;font-size:18px;min-height:26px;pointer-events:none;text-shadow:0 1px 4px #000a}
+#low{position:absolute;inset:auto 0 0;padding:0 16px 14px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#low button{pointer-events:auto}
+#end{position:absolute;inset:0;display:none;place-items:center;padding:16px;background:#1c1530b8;overflow:auto}
+#end.on{display:grid}
+#card{width:min(400px,100%);background:var(--cream);color:var(--ink);border-radius:16px;padding:22px 20px}
+#card h2{font:400 28px/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 6px}
+#card p{margin:0 0 12px;font-weight:400}
+#card ol{list-style:none;margin:0 0 16px;padding:0}
+#card li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:8px;padding:7px 8px;border-top:1px solid #1c153022}
+#card li.you{background:var(--corn);border-radius:8px;border-color:transparent}
+#again{background:var(--red);color:#fff;width:100%}
+#mari{position:absolute;left:16px;right:16px;top:86px;max-width:430px;margin:0 auto;background:var(--cream);color:var(--ink);border-radius:14px;padding:14px 18px;font-size:19px;line-height:1.35;text-align:center;text-wrap:balance;pointer-events:none;box-shadow:0 4px 0 #0005}
+#mari:empty{display:none}
+#num.lit{animation:lit 2.4s}@keyframes lit{0%,100%{background:#fffaf5;box-shadow:none}15%,60%{background:#ffc93c;box-shadow:0 0 0 5px #ffc93c88}}
+#yard.out #mari{top:20px}#yard.out #say{top:34px}#yard.out #pad,#yard.out #top,#yard:not(.out) #back{display:none}
+#card small{font-weight:400;font-size:14px}
+#bag{position:absolute;left:16px;bottom:70px;width:220px;background:var(--cream);color:var(--ink);border-radius:12px;padding:6px 14px}
+#bag ul{list-style:none;margin:0;padding:0}
+#bag li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #1c153022}
+#bag li:first-child{border:0}
+#knit{position:relative;flex:none;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg transform='matrix(0 -1 1 0 0 100)'%3E%3Cpath fill='%23fffaf5' d='M0 0h100v240H0z'/%3E%3Cpath fill='%23a3142c' d='M0 18h100v12H0zM0 128h100v12H0zM50 48l24 31-24 31-24-31zM0 60l15 19L0 98zM100 60L85 79l15 19z'/%3E%3Cpath fill='%23fffaf5' d='M50 64l12 15-12 15-12-15z'/%3E%3Cpath fill='none' stroke='%230f3d31' stroke-width='9' d='M0 170l12.500 14L25 170l12.500 14L50 170l12.500 14L75 170l12.500 14L100 170'/%3E%3Cpath fill='%230f3d31' d='M8 206h12v12H8zM32 206h12v12H32zM56 206h12v12H56zM80 206h12v12H80z'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100%}
+#num{position:absolute;right:10px;top:10px;background:#fffaf5;color:#2a1512;font-size:13px;line-height:24px;padding:0 9px;border-radius:99px}
+</style>
+<div id="yard">
+<canvas id="c" tabindex="0" aria-label="A round table with four people playing cards and one empty chair. Your cards are at the bottom. Use the arrow keys to move between cards and Enter to choose."></canvas>
+<div id="top"><div><h1>Finish Him</h1><p>(A Plate)</p></div><div id="right"><div id="score" aria-label="Pairs on the plate">0</div><p>On the plate</p></div></div>
+<div id="sign" role="status"></div>
+<div id="win" role="status"><b id="w1"></b><span id="w2"></span></div>
+<div id="low"><span></span><button id="snd" aria-pressed="true">Sound on</button></div>
+<div id="end"><div id="card"><h2 id="eh"></h2><p id="ep"></p><ol id="board"></ol><button id="again">Deal again</button><a id="home" href="../">Back to the barbecue</a></div></div>
+</div>
+<div id="knit" aria-hidden="true"><span id="num">26</span></div>
+
+<script>
+{
+ const $ = i => document.getElementById(i), cv = $('c'), g = cv.getContext('2d'), TAU = Math.PI * 2, R = Math.random;
+ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+ const FOOD = {
+  stew: 'Salmon stew',
+  beans: 'Beans',
+  bread: 'Bread',
+  pickle: 'Pickle',
+  tea: 'Tea',
+  fish: 'Herring',
+  puff: 'Man puff',
+  wiener: 'Wiener',
+  potato: 'Potato',
+  corn: 'Corn'
+ };
+ const CAKE = {
+  sus: 'Suspicious Cake',
+  alm: 'Almond Cake?',
+  hol: 'Holiday Fruit Cake?',
+  poi: 'Poison Cake'
+ }, RANK = [ 'sus', 'poi', 'hol', 'alm' ];
+ const NAME = [ 'You', 'Grýla', 'Rasputin', 'Grigbear' ], name = k => FOOD[k] || CAKE[k], full = k => name(k) + (k === 'poi' ? ' (fruit cake?)' : ''), dot = k => full(k) + (/\?$/.test(full(k)) ? '' : '.');
+ const LINES = {
+  sus: [ 'It was just almond cake. It’s delicious.', 'She ate it. She’s still suspicious.', 'He doesn’t eat sweets.', 'One bite.' ],
+  alm: [ 'THAT was the poison.', 'She ate the poison. She wants the recipe.', 'He doesn’t eat sweets. Lucky.', 'He ate the poison. He’s licking the plate.' ],
+  hol: [ 'It doesn’t open. See you next year.', 'She can’t get it open, either.', 'He put it in his coat.', 'He sat on it. It still didn’t open.' ],
+  poi: [ 'It’s fruit cake. It’s homemade. It’s actually good.', 'She got her own cake back. She knows.', 'He doesn’t eat sweets. He told her it looked nice.', 'He ate it. Grýla teared up.' ]
+ };
+ let W = 400, H = 680, K = 1, cx = 200, ty = 330, now = 0, hands = [ [], [], [], [] ], plate = [], mode = '', run = 0, flies = [], up = -1, offer = null, cur = -1, key = false, want = null, mood = [ 0, 0, 0, 0 ], shake = 0, eaten = 0, look = 0, basket = 0, shown = null, speak = -1, spark = [];
+ const load = (k, d) => {
+  try {
+   return Object.assign(d, JSON.parse(localStorage.getItem(k) || '{}'));
+  } catch (e) {
+   return d;
+  }
+ };
+ const save = load('rmmb-finishhim', {
+  plates: 0,
+  good: 0,
+  found: {},
+  hol: -1,
+  years: 0,
+  sick: 0
+ }), keep = () => {
+  try {
+   localStorage.setItem('rmmb-finishhim', JSON.stringify(save));
+  } catch (e) {}
+ };
+ const count = () => {
+  $('num').textContent = 26 + Object.keys(save.found).length;
+ }, find = k => {
+  if (!save.found[k]) {
+   save.found[k] = 1;
+   keep();
+   count();
+  }
+ };
+ const mix = a => {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+   const j = R() * (i + 1) | 0;
+   [a[i], a[j]] = [ a[j], a[i] ];
+  }
+  return a;
+ };
+ let ac, loud = true, band;
+ const tone = (f, d, v = .2, type = 'sine', to, at = 0) => {
+  if (!loud || !ac) return;
+  const o = ac.createOscillator(), a = ac.createGain(), t = ac.currentTime + at;
+  o.type = type;
+  o.frequency.setValueAtTime(f, t);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+  a.gain.setValueAtTime(v, t);
+  a.gain.exponentialRampToValueAtTime(.001, t + d);
+  o.connect(a).connect(ac.destination);
+  o.start(t);
+  o.stop(t + d);
+ };
+ const wake = () => {
+  if (!ac) {
+   try {
+    ac = new (window.AudioContext || webkitAudioContext);
+   } catch (e) {}
+  } else if (ac.state === 'suspended') ac.resume();
+ };
+ const Hymn = (ac, opt = {}) => {
+  const V = [ [ 69, 1, 71, 1, 72, 1, 72, 1 ], [ 74, 1, 72, 1, 71, 1, 69, 1 ], [ 71, 3, 0, 1 ], [ 69, 2, 72, 1, 76, 1 ], [ 77, 1, 76, 1, 74, 1, 74, 1 ], [ 72, 1, 71, 1, 69, 1, 68, 1 ], [ 69, 4 ], [ 0, 4 ] ], B = [ [ 77, 1.5, 74, .5, 77, 2 ], [ 76, 1.5, 72, .5, 76, 2 ], [ 74, 1.5, 71, .5, 76, 2 ], [ 72, 1, 71, 1, 69, 2 ], [ 77, 1.5, 74, .5, 77, 2 ], [ 79, 1.5, 74, .5, 79, 2 ], [ 76, 1, 74, 1, 71, 1, 68, 1 ], [ 69, 4 ] ], CV = [ 'a', 'd', 'e', 'a', 'd', 'e', 'a', 'a' ], CB = [ 'd', 'a', 'e', 'a', 'd', 'g', 'e', 'a' ], CH = {
+   a: [ 45, 57, 60, 64 ],
+   d: [ 50, 57, 62, 65 ],
+   e: [ 40, 56, 59, 64 ],
+   g: [ 43, 55, 59, 62 ]
+  }, hz = n => 440 * 2 ** ((n - 69) / 12), R = Math.random;
+  const out = ac.createGain(), lp = ac.createBiquadFilter(), bus = ac.createGain(), dl = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain();
+  lp.type = 'lowpass';
+  lp.frequency.value = 5e3;
+  dl.delayTime.value = .31;
+  fb.gain.value = .3;
+  wet.gain.value = .22;
+  out.gain.value = 0;
+  bus.connect(lp);
+  lp.connect(out);
+  lp.connect(dl);
+  dl.connect(fb).connect(dl);
+  dl.connect(wet).connect(out);
+  out.connect(ac.destination);
+  const sr = ac.sampleRate, buf = (s, f) => {
+   const L = sr * s | 0, b = ac.createBuffer(1, L, sr);
+   f(b.getChannelData(0), L);
+   return b;
+  }, cache = {};
+  const noise = buf(.3, (q, L) => {
+   for (let i = 0; i < L; i++) q[i] = R() * 2 - 1;
+  });
+  const string = (n, k) => cache[n + k] || (cache[n + k] = (() => {
+   const f = hz(n), N = Math.floor(sr / f - .5), ring = k === 'banjo' ? 1.1 : n < 60 ? 3.6 : 2.6, dk = Math.pow(.001, 1 / (f * ring)), sm = k === 'banjo' ? .7 : .42;
+   return {
+    k: f * (N + .5) / sr,
+    b: buf(k === 'banjo' ? 1.1 : 3.2, (q, L) => {
+     let z = 0, p = 0;
+     for (let i = 0; i < N; i++) {
+      z += (R() * 2 - 1 - z) * sm;
+      q[i] = z;
+     }
+     if (k === 'banjo') for (let i = N - 1; i >= N / 7 | 0; i--) q[i] -= q[i - (N / 7 | 0)] * .8;
+     for (let i = N; i < L; i++) q[i] = dk * .5 * (q[i - N] + (i > N ? q[i - N - 1] : 0));
+     for (let i = 0; i < L; i++) {
+      q[i] *= Math.min(1, (L - i) / 2e3, i / 40);
+      p = Math.max(p, Math.abs(q[i]));
+     }
+     for (let i = 0; i < L; i++) q[i] /= p;
+    })
+   };
+  })());
+  const pluck = (n, t, v, k = 'gut') => {
+   const s = ac.createBufferSource(), a = ac.createGain(), o = string(n, k);
+   s.buffer = o.b;
+   s.playbackRate.value = o.k;
+   a.gain.value = v;
+   s.connect(a).connect(bus);
+   s.start(t);
+  };
+  const osc = (n, t, d, v, type, cut = 0, to = 0) => {
+   const o = ac.createOscillator(), a = ac.createGain();
+   o.type = type;
+   o.frequency.setValueAtTime(to ? n : hz(n), t);
+   if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+   a.gain.setValueAtTime(1e-4, t);
+   a.gain.linearRampToValueAtTime(v, t + .008);
+   a.gain.setValueAtTime(v * .8, t + d * .6);
+   a.gain.exponentialRampToValueAtTime(5e-4, t + d);
+   let e = o;
+   if (cut) {
+    const f = ac.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.value = cut;
+    o.connect(f);
+    e = f;
+   }
+   e.connect(a).connect(bus);
+   o.start(t);
+   o.stop(t + d + .02);
+  };
+  const hiss = (t, d, v, f, type = 'highpass') => {
+   const s = ac.createBufferSource(), a = ac.createGain(), q = ac.createBiquadFilter();
+   s.buffer = noise;
+   q.type = type;
+   q.frequency.value = f;
+   a.gain.setValueAtTime(v, t);
+   a.gain.exponentialRampToValueAtTime(.001, t + d);
+   s.connect(q).connect(a).connect(bus);
+   s.start(t, R() * .1);
+   s.stop(t + d);
+  };
+  const each = (bar, f) => {
+   let b = 0;
+   for (let i = 0; i < bar.length; i += 2) {
+    if (bar[i]) f(bar[i], b, bar[i + 1]);
+    b += bar[i + 1];
+   }
+  };
+  const FORM = {
+   pool: [ 'V', 'B', 'V', '-' ],
+   porch: [ 'V', 'V', 'B', 'V' ],
+   party: [ 'V', 'V', 'B', 'V', 'U' ]
+  }, SPB = {
+   pool: .66,
+   porch: 60 / 112,
+   party: 60 / 124
+  };
+  const score = style => {
+   const ev = [], s = SPB[style], add = (b, f) => ev.push([ b * s, f ]);
+   let at = 0;
+   FORM[style].forEach((part, pi) => {
+    const up = part === 'U' ? 2 : 0, mel = part === 'B' ? B : V, ch = part === 'B' ? CB : CV;
+    for (let i = 0; i < 8; i++) {
+     const c = CH[ch[i]].map(n => n + up), nx = CH[ch[(i + 1) % 8]][0] + up, o = at + i * 4;
+     if (style === 'pool') {
+      const w = x => {
+       const p = Math.floor(x / 2) * 2, r = x - p;
+       return p + (r < 1 ? r * 4 / 3 : 4 / 3 + (r - 1) * 2 / 3);
+      };
+      [ 0, 3, 2, 1, 3, 2 ].forEach((k, j) => {
+       if (part !== '-' || j % 3 === 0 || R() < .35) add(o + j * 2 / 3, t => pluck(j ? c[k] : c[0] < 45 ? c[0] + 12 : c[0], t + R() * .015, j ? .1 : .2));
+      });
+      if (part !== '-') each(mel[i], (n, b, d) => {
+       add(o + w(b), t => pluck(n, t, .34));
+       if (part === 'V' && opt.hum) add(o + w(b), t => opt.hum(n - 24, Math.min(d * s, 1.6), t));
+      });
+     }
+     if (style === 'porch') {
+      add(o, t => pluck(c[0] < 45 ? c[0] + 12 : c[0], t, .2));
+      add(o + 2, t => pluck((c[0] < 45 ? c[0] + 12 : c[0]) + (ch[i] === 'd' ? -5 : 7), t, .16));
+      for (const b of [ 1, 3 ]) add(o + b, t => {
+       pluck(c[2], t, .07, 'banjo');
+       pluck(c[3], t + .012, .07, 'banjo');
+       hiss(t, .05, .05, 2600, 'bandpass');
+      });
+      add(o, t => osc(105, t, .12, .2, 'sine', 0, 52));
+      add(o + 2, t => osc(105, t, .12, .16, 'sine', 0, 52));
+      [ 3, 1, 2, 3, 1, 2, 3, 1 ].forEach((k, j) => {
+       if (j % 2) add(o + j / 2 + .06, t => pluck(c[k] + 12, t, .05, 'banjo'));
+      });
+      each(mel[i], (n, b, d) => {
+       add(o + b, t => {
+        pluck(n, t, .4, 'banjo');
+        pluck(n, t, .26);
+       });
+       if (d >= 2) add(o + b + 1.56, t => pluck(n, t, .2, 'banjo'));
+       if (d >= 1 && R() < .3) add(o + b + .56, t => pluck(n, t, .14, 'banjo'));
+      });
+     }
+     if (style === 'party') {
+      const lo = c[0] < 45 ? c[0] : c[0] - 12 + (c[0] >= 52 ? 0 : 0), nl = nx < 45 ? nx : nx - 12;
+      for (let j = 0; j < 8; j++) {
+       const last = j >= 7 && nx !== c[0];
+       add(o + j / 2, t => osc(last ? nl - 1 + 12 : j % 2 ? lo + 12 : lo, t, .2, .2, 'square', 620));
+      }
+      for (let b = 0; b < 4; b++) {
+       add(o + b, t => osc(150, t, .17, .42, 'sine', 0, 44));
+       add(o + b + .5, t => hiss(t, .07, .09, 7e3));
+       if (b % 2) add(o + b, t => hiss(t, .13, .2, 1500, 'bandpass'));
+      }
+      for (const b of [ .5, 1.5, 2.5, 3.5 ]) add(o + b, t => c.slice(1).forEach(n => osc(n + 12, t, .13, .035, 'sawtooth', 2600)));
+      each(mel[i], (n, b, d) => add(o + b, t => {
+       osc(n + up, t, d * s * .92, .105, 'square', 3200);
+       osc(n + up + 12.06, t, d * s * .92, .03, 'sawtooth', 4200);
+      }));
+     }
+    }
+    at += 32;
+   });
+   return {
+    ev: ev.sort((a, b) => a[0] - b[0]),
+    len: at * s
+   };
+  };
+  let style = '', sc = null, i = 0, t0 = 0;
+  return {
+   out: out,
+   lp: lp,
+   score: score,
+   get style() {
+    return style;
+   },
+   play(st) {
+    if (st !== style) {
+     style = st;
+     sc = score(st);
+     i = 0;
+     t0 = ac.currentTime + .15;
+    }
+   },
+   tick(ahead = .6) {
+    if (!sc) return;
+    if (t0 + sc.ev[Math.min(i, sc.ev.length - 1)][0] < ac.currentTime - 1) {
+     t0 = ac.currentTime + .1;
+     i = 0;
+    }
+    for (;;) {
+     if (i >= sc.ev.length) {
+      t0 += sc.len;
+      sc = score(style);
+      i = 0;
+     }
+     const [t, f] = sc.ev[i];
+     if (t0 + t > ac.currentTime + ahead) break;
+     f(Math.max(ac.currentTime, t0 + t));
+     i++;
+    }
+   },
+   all() {
+    for (const [t, f] of sc.ev) f(t + .05);
+   }
+  };
+ };
+ setInterval(() => {
+  if (!ac || ac.state !== 'running') return;
+  if (!band) {
+   band = Hymn(ac);
+   band.play('party');
+   band.lp.frequency.value = 3200;
+  }
+  band.out.gain.setTargetAtTime(!loud || document.hidden ? 0 : mode === 'slam' ? .03 : .34, ac.currentTime, mode === 'slam' ? .03 : .3);
+  if (!document.hidden) band.tick();
+ }, 120);
+ const fit = () => {
+  const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+  cv.width = r.width * d;
+  cv.height = r.height * d;
+  const s = Math.min(r.height / 680, r.width / 360);
+  K = s * d;
+  W = r.width / s;
+  H = r.height / s;
+  cx = W / 2;
+  ty = H * .527;
+ };
+ new ResizeObserver(fit).observe(cv);
+ const box = (x, y, w, h, r, f) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.roundRect(x, y, w, h, r);
+  g.fill();
+ };
+ const oval = (x, y, a, b, f, r = 0) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.ellipse(x, y, a, b, r, 0, TAU);
+  g.fill();
+ };
+ const line = (w, c, ...p) => {
+  g.strokeStyle = c;
+  g.lineWidth = w;
+  g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]));
+  g.stroke();
+ };
+ const poly = (f, ...p) => {
+  g.fillStyle = f;
+  g.beginPath();
+  p.forEach((q, i) => i ? q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q) : g.moveTo(...q));
+  g.closePath();
+  g.fill();
+ };
+ const food = (k, x, y, s = 1, r = 0) => {
+  g.save();
+  g.translate(x, y);
+  g.rotate(r);
+  g.scale(s, s);
+  if (k === 'stew') {
+   poly('#4f7fa8', [ -22, -4 ], [ -18, 18, 0, 18 ], [ 18, 18, 22, -4 ]);
+   oval(0, -4, 22, 7, '#3a6488');
+   oval(0, -4, 19, 5, '#e98a55');
+   oval(-6, -5, 5, 2, '#f7b58d');
+   oval(7, -3, 4, 1.8, '#f7b58d');
+   oval(2, -6, 2, 1, '#5f8a3a');
+  }
+  if (k === 'beans') {
+   box(-14, -18, 28, 36, 3, '#d8323c');
+   oval(0, -18, 14, 4, '#dfe4ec');
+   oval(0, -18, 11, 3, '#5d2f22');
+   box(-14, -6, 28, 14, 0, '#fff3dc');
+   for (const q of [ -7, 0, 7 ]) oval(q, 1, 3, 2.3, '#9c3b2a');
+  }
+  if (k === 'bread') {
+   poly('#c98a45', [ -23, 12 ], [ -28, -14, -10, -13 ], [ 0, -17, 10, -13 ], [ 28, -14, 23, 12 ]);
+   poly('#e2ae6a', [ -18, 8 ], [ -21, -8, -9, -8 ], [ 0, -12, 9, -8 ], [ 21, -8, 18, 8 ]);
+   for (const q of [ -9, 0, 9 ]) line(2.5, '#a86c30', [ q - 3, -7 ], [ q + 3, 1 ]);
+  }
+  if (k === 'pickle') {
+   g.rotate(-.5);
+   oval(0, 0, 24, 9, '#6c8f3a');
+   oval(-3, -3, 17, 3.5, '#8fb04f');
+   for (const q of [ [ -12, 2 ], [ -3, 4 ], [ 7, 3 ], [ 14, 0 ], [ 2, -1 ] ]) oval(q[0], q[1], 1.6, 1.6, '#a9c46a');
+  }
+  if (k === 'tea') {
+   poly('#c9743a', [ -11, -8 ], [ 11, -8 ], [ 8, 16 ], [ -8, 16 ]);
+   g.fillStyle = '#ffffff44';
+   g.fillRect(-8, -6, 4, 20);
+   box(-13, 2, 26, 16, 3, '#b9c0cc');
+   line(3, '#b9c0cc', [ 13, 5 ], [ 20, 8 ], [ 13, 14 ]);
+   oval(0, -9, 11, 3, '#e39a5a');
+  }
+  if (k === 'fish') {
+   oval(-3, 0, 18, 8, '#4f7f8f');
+   oval(-3, 3, 15, 4, '#d3e2de');
+   poly('#4f7f8f', [ 12, 0 ], [ 24, -9 ], [ 20, 0 ], [ 24, 9 ]);
+   oval(-13, -2, 2.4, 2.4, '#fff');
+   oval(-13, -2, 1.2, 1.2, '#111');
+  }
+  if (k === 'puff') {
+   oval(0, 9, 19, 8, '#d99a4e');
+   oval(0, 3, 17, 7, '#fff6ea');
+   oval(0, -3, 17, 9, '#e8b46a');
+   oval(-5, -7, 6, 3, '#f6d79a');
+   for (const q of [ -5, 5 ]) oval(q, -3, 1.6, 1.8, '#3a2418');
+   line(1.5, '#3a2418', [ -3, 2 ], [ 3, 2 ]);
+  }
+  if (k === 'wiener') {
+   box(-24, -2, 48, 16, 8, '#e2ae6a');
+   box(-27, -9, 54, 13, 7, '#b3452f');
+   box(-22, 2, 44, 10, 6, '#f0c98a');
+   g.strokeStyle = '#ffc93c';
+   g.lineWidth = 3;
+   g.beginPath();
+   for (let i = -4; i < 5; i++) g.lineTo(i * 5, -3 + (i % 2 ? 3 : -3));
+   g.stroke();
+  }
+  if (k === 'potato') {
+   oval(0, 2, 21, 14, '#b98a56', .15);
+   oval(-4, -3, 14, 7, '#cfa36c', .15);
+   for (const q of [ [ -9, 5 ], [ 6, -3 ], [ 11, 6 ] ]) oval(q[0], q[1], 2, 1.3, '#8a6236');
+  }
+  if (k === 'corn') {
+   poly('#4c8a45', [ -10, 20 ], [ -20, 0, -6, -8 ], [ 0, 18 ]);
+   g.save();
+   g.rotate(.15);
+   oval(0, -2, 9, 20, '#ffc93c');
+   for (let i = -3; i < 4; i++) for (const q of [ -4, 0, 4 ]) oval(q, i * 5 - 2, 1.7, 1.9, '#e0a22a');
+   g.restore();
+   poly('#5c9f50', [ 10, 20 ], [ 20, 2, 7, -4 ], [ 0, 18 ]);
+  }
+  if (k === 'sus') {
+   oval(0, 14, 24, 6, '#dfe6ee');
+   poly('#e9c988', [ -19, 12 ], [ -19, -6 ], [ 19, -6 ], [ 19, 12 ]);
+   oval(0, -6, 19, 6, '#f4deb0');
+   for (const q of [ [ -10, -7 ], [ -2, -9 ], [ 7, -6 ], [ 12, -8 ], [ 1, -4 ] ]) oval(q[0], q[1], 3.2, 1.7, '#c08a4a', q[0]);
+   for (const s of [ -1, 1 ]) {
+    oval(s * 7, 3, 4.5, 4.5, '#fff');
+    oval(s * 7 + 2.5, 3, 2, 2.3, '#1c1530');
+   }
+   line(2, '#6b4724', [ -12, -3 ], [ -3, -1 ]);
+   line(2, '#6b4724', [ 12, -3 ], [ 3, -1 ]);
+  }
+  if (k === 'alm') {
+   oval(0, 14, 24, 6, '#dfe6ee');
+   poly('#f6d79a', [ -19, 12 ], [ -19, -6 ], [ 19, -6 ], [ 19, 12 ]);
+   poly('#fff', [ -21, -4 ], [ -21, -13, 0, -13 ], [ 21, -13, 21, -4 ], [ 17, 5, 12, -2 ], [ 7, 7, 2, -2 ], [ -4, 5, -9, -2 ], [ -15, 6, -21, -4 ]);
+   for (const q of [ -10, 0, 10 ]) oval(q, -10, 3.4, 2, '#c08a4a', .5);
+   g.fillStyle = '#7fd06a';
+   g.globalAlpha = .75;
+   for (let i = 0; i < 3; i++) {
+    const t = (now / 1900 + i / 3) % 1;
+    g.globalAlpha = (1 - t) * .6;
+    oval(-9 + i * 9 + Math.sin(t * 6) * 2, -15 - t * 13, 2 + t * 3, 2 + t * 3, '#7fd06a');
+   }
+   g.globalAlpha = 1;
+  }
+  if (k === 'hol') {
+   box(-23, -9, 46, 24, 3, '#7a3b1c');
+   for (const q of [ [ -14, -1 ], [ -4, 6 ], [ 6, 0 ], [ 15, 7 ], [ 0, -4 ] ]) oval(q[0], q[1], 2.8, 2.8, [ '#d8323c', '#4c9a55', '#ffc93c' ][Math.abs(q[0]) % 3]);
+   box(-26, -12, 52, 30, 4, '#cfe4f255');
+   line(1.5, '#fff9', [ -22, -8 ], [ -8, 14 ]);
+   line(1.5, '#fff9', [ -4, -10 ], [ 10, 14 ]);
+   g.fillStyle = '#a3142c';
+   g.fillRect(-3, -12, 6, 30);
+   poly('#d8323c', [ 0, -12 ], [ -13, -23 ], [ -11, -9 ]);
+   poly('#d8323c', [ 0, -12 ], [ 13, -23 ], [ 11, -9 ]);
+   box(12, 8, 12, 8, 0, '#fff');
+   for (let i = 0; i < 4; i++) g.fillStyle = '#111', g.fillRect(13.5 + i * 2.5, 9, 1.2, 6);
+  }
+  if (k === 'poi') {
+   oval(0, 13, 27, 7, '#dfe6ee');
+   oval(0, 12, 21, 4.5, '#c2ccd8');
+   poly('#4a2616', [ -18, 10 ], [ -20, -10, 0, -11 ], [ 20, -10, 18, 10 ]);
+   for (const q of [ [ -11, -2, '#d8323c' ], [ -3, 4, '#4c9a55' ], [ 5, -4, '#ffc93c' ], [ 12, 3, '#d8323c' ], [ -7, -7, '#4c9a55' ], [ 2, -1, '#d8323c' ] ]) oval(q[0], q[1], 2.8, 2.6, q[2]);
+   line(1.5, '#c9a24a', [ 14, -10 ], [ 18, -24 ]);
+   poly('#fffaf5', [ 17, -32 ], [ 34, -29 ], [ 33, -18 ], [ 16, -21 ]);
+   line(1.3, '#a3142c', [ 20, -28 ], [ 30, -26 ]);
+   line(1.3, '#a3142c', [ 20, -24 ], [ 28, -23 ]);
+  }
+  g.restore();
+ };
+ const CWD = 74, CHT = 104;
+ const face = (k, x, y, s, r, lift) => {
+  g.save();
+  g.translate(x, y);
+  g.rotate(r);
+  g.scale(s, s);
+  box(-CWD / 2 + 2, -CHT / 2 + 3, CWD, CHT, 9, '#0006');
+  const c = CAKE[k];
+  box(-CWD / 2, -CHT / 2, CWD, CHT, 9, c ? '#f7e3ea' : '#fff8ea');
+  g.strokeStyle = lift ? '#ffc93c' : c ? '#a3142c' : '#d9c7a4';
+  g.lineWidth = lift ? 4 : 2;
+  g.beginPath();
+  g.roundRect(-CWD / 2 + 1, -CHT / 2 + 1, CWD - 2, CHT - 2, 8);
+  g.stroke();
+  food(k, 0, c ? -20 : -14, c ? 1.08 : 1.18);
+  g.fillStyle = c ? '#7a1020' : '#3a2a22';
+  g.textAlign = 'center';
+  const w = {
+   sus: [ 'Suspicious', 'Cake' ],
+   alm: [ 'Almond', 'Cake?' ],
+   hol: [ 'Holiday', 'Fruit Cake?' ],
+   poi: [ 'Poison Cake' ],
+   stew: [ 'Salmon', 'stew' ],
+   puff: [ 'Man puff' ]
+  }[k] || [ name(k) ];
+  g.font = `800 ${k === 'sus' || k === 'poi' || k === 'hol' ? 11.5 : 13}px Overpass,sans-serif`;
+  w.forEach((t, i) => g.fillText(t, 0, (w.length > 1 ? 27 : 34) + i * 14 - (c && w.length > 1 ? 4 : 0)));
+  if (k === 'poi') {
+   g.font = '700 9.500px Overpass,sans-serif';
+   g.fillText('(fruit cake?)', 0, 46);
+  }
+  g.restore();
+ };
+ const back = (x, y, s, r, lit) => {
+  g.save();
+  g.translate(x, y);
+  g.rotate(r);
+  g.scale(s, s);
+  box(-CWD / 2 + 2, -CHT / 2 + 3, CWD, CHT, 9, '#0006');
+  box(-CWD / 2, -CHT / 2, CWD, CHT, 9, '#fffaf5');
+  box(-CWD / 2 + 5, -CHT / 2 + 5, CWD - 10, CHT - 10, 6, '#a3142c');
+  g.save();
+  g.beginPath();
+  g.roundRect(-CWD / 2 + 5, -CHT / 2 + 5, CWD - 10, CHT - 10, 6);
+  g.clip();
+  for (let j = -2; j < 3; j++) for (let i = -1; i < 2; i++) {
+   const a = i * 26 + (j % 2 ? 13 : 0), b = j * 23;
+   poly('#fffaf5', [ a, b - 11 ], [ a + 9, b ], [ a, b + 11 ], [ a - 9, b ]);
+   poly(j % 2 ? '#0f3d31' : '#a3142c', [ a, b - 5 ], [ a + 4, b ], [ a, b + 5 ], [ a - 4, b ]);
+  }
+  g.restore();
+  if (lit) {
+   g.strokeStyle = '#ffc93c';
+   g.lineWidth = 5;
+   g.beginPath();
+   g.roundRect(-CWD / 2, -CHT / 2, CWD, CHT, 9);
+   g.stroke();
+  }
+  g.restore();
+ };
+ const prop = () => {};
+ const hair = (c, dy = 0) => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -104 + dy);
+  g.bezierCurveTo(-46, -108, -44, -58, -40, -22);
+  g.lineTo(-27, -30);
+  g.lineTo(-22, -20);
+  g.lineTo(22, -20);
+  g.lineTo(27, -30);
+  g.lineTo(40, -22);
+  g.bezierCurveTo(44, -58, 46, -108, 0, -104 + dy);
+  g.fill();
+ };
+ const part = c => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -105);
+  g.bezierCurveTo(-24, -108, -37, -92, -33, -62);
+  g.quadraticCurveTo(-26, -90, 0, -97);
+  g.quadraticCurveTo(26, -90, 33, -62);
+  g.bezierCurveTo(37, -92, 24, -108, 0, -105);
+  g.fill();
+ };
+ const krot = (got, k, t, look = 0, arm = 0) => {
+  const skin = '#efd3bd', hr = '#241a1e';
+  poly('#1a1722', [ -42, 20 ], [ -44, -22, -20, -28 ], [ 20, -28 ], [ 44, -22, 42, 20 ]);
+  line(3, '#c9a24a', [ -12, -26 ], [ 0, -12 ], [ 12, -26 ]);
+  oval(0, 4, 5, 6, '#c9a24a');
+  oval(0, 4, 2.5, 3.5, '#1a1722');
+  hair(hr);
+  oval(0, -68, 27, 32, skin);
+  const wide = got ? 1 : 0;
+  for (const s of [ -1, 1 ]) {
+   const x = s * 10.5;
+   if (got && k === 'cork') {
+    line(2.6, hr, [ x - 5, -76 ], [ x + 4, -72 ], [ x - 5, -68 ]);
+    continue;
+   }
+   oval(x, -73, 8, wide ? 9 : 7.2, '#fff');
+   oval(x + look * 2, -73, 4, 4, '#8cc4d8');
+   oval(x + look * 2, -73, 1.9, 1.9, '#10121c');
+   line(4, hr, [ s * 4, -84 + (wide ? -3 : 3) ], [ s * 18, -85 - (wide ? 4 : 0) ]);
+  }
+  poly('#dfb79d', [ -3, -72 ], [ -6, -57 ], [ 0, -54, 6, -57 ], [ 3, -72 ]);
+  poly(hr, [ -26, -62 ], [ -24, -40, -13, -14 ], [ -8, -24 ], [ -3, -4 ], [ 2, -22 ], [ 7, -6 ], [ 12, -16 ], [ 24, -40, 26, -62 ], [ 12, -54, 0, -55 ], [ -12, -54, -26, -62 ]);
+  const m = got && k === 'wine' ? 6 : got ? 4 : 1.5;
+  oval(0, -47, got ? 6 : 8, m, '#5e1620');
+  if (got && k === 'cake') oval(3, -42, 4, 5, '#e58a94');
+  part(hr);
+  if (got) {
+   if (k === 'cake') {
+    poly('#fff6ea', [ -30, -82 ], [ -20, -104, 2, -98 ], [ 26, -102, 28, -80 ], [ 24, -70 ], [ 20, -82 ], [ 10, -76 ], [ 4, -86 ], [ -6, -78 ], [ -14, -86 ], [ -20, -72 ]);
+    oval(8, -98, 5, 5, '#c4202f');
+    oval(-16, -56, 7, 5, '#fff6ea');
+    oval(-14, -90, 4, 3, '#e58aa4');
+   }
+   if (k === 'dart') {
+    g.save();
+    g.translate(0, -91);
+    g.rotate(Math.sin(t * 30) * .18 * Math.max(0, 1 - t * 1.4));
+    prop('dart', 0, -28, .8, Math.PI);
+    g.restore();
+   }
+   if (k === 'wine') {
+    prop('wine', 22, -52, .75, -1.95 + Math.sin(t * 12) * .05);
+    poly('#1a1722', [ 30, 10 ], [ 48, -20 ], [ 38, -44 ], [ 28, -40 ], [ 34, -20 ], [ 14, 6 ]);
+    oval(33, -43, 7, 7, skin);
+   }
+   if (k === 'clip') {
+    prop('clip', 0, -20, .92, .05);
+    oval(-21, -14, 6, 8, skin);
+    oval(21, -14, 6, 8, skin);
+   }
+  }
+ };
+ const jesus = got => {
+  g.globalAlpha = .5 + .2 * Math.sin(now / 300);
+  g.strokeStyle = '#ffd96a';
+  g.lineWidth = 4;
+  g.beginPath();
+  g.ellipse(0, -76, 42, 42, 0, 0, TAU);
+  g.stroke();
+  g.globalAlpha = 1;
+  const hr = '#6b4226', skin = '#c99a75';
+  poly('#f7f1e3', [ -42, 20 ], [ -44, -22, -20, -28 ], [ 20, -28 ], [ 44, -22, 42, 20 ]);
+  poly('#3f6fae', [ 14, -28 ], [ 34, -24 ], [ 40, 20 ], [ 22, 20 ]);
+  hair(hr);
+  oval(0, -68, 27, 32, skin);
+  for (const s of [ -1, 1 ]) {
+   const x = s * 10.5;
+   if (got) line(2.4, '#4a2c18', [ x - 6, -73 ], [ x, -70 ], [ x + 6, -73 ]); else {
+    oval(x, -73, 6.5, 5.5, '#fff');
+    oval(x, -73, 3.4, 3.8, '#5a3a1e');
+   }
+   line(3, '#4a2c18', [ s * 5, -84 ], [ s * 17, -82 ]);
+  }
+  poly('#b0825e', [ -3, -72 ], [ -5, -58 ], [ 0, -55, 5, -58 ], [ 3, -72 ]);
+  poly(hr, [ -25, -60 ], [ -22, -34, 0, -24 ], [ 22, -34, 25, -60 ], [ 12, -54, 0, -55 ], [ -12, -54, -25, -60 ]);
+  line(2.6, '#7a2f2a', [ -7, -48 ], [ 0, -45 ], [ 7, -48 ]);
+  part(hr);
+  if (got) {
+   oval(-30, -18, 8, 10, skin);
+   line(5, skin, [ -32, -24 ], [ -34, -40 ]);
+   line(5, skin, [ -27, -24 ], [ -26, -41 ]);
+  }
+ };
+ const bearhead = got => {
+  const hr = '#2b1b17', f = '#8a5634';
+  for (const s of [ -1, 1 ]) oval(s * 33, -96, 12, 12, s < 0 ? '#7d4d2e' : '#7f8f5a');
+  poly('#7d4d2e', [ -46, 20 ], [ -48, -22, -20, -28 ], [ 20, -28 ], [ 48, -22, 46, 20 ]);
+  poly('#fffaf5', [ -22, -26 ], [ 22, -26 ], [ 17, 14 ], [ 0, 20 ], [ -17, 14 ]);
+  hair(hr);
+  oval(0, -68, 30, 30, f);
+  poly(hr, [ -26, -58 ], [ -22, -34, -8, -14 ], [ 0, -24 ], [ 8, -14 ], [ 22, -34, 26, -58 ]);
+  oval(0, -44 + (got ? 4 : 0), got ? 11 : 8, got ? 10 : 2, '#4a0f16');
+  oval(0, -56, 15, 9, '#c99a72');
+  oval(0, -60, 6, 4.5, '#1f1416');
+  for (const s of [ -1, 1 ]) {
+   oval(s * 12, -75, 7, 7, '#e9f4f2');
+   oval(s * 12, -74, 3.4, 3.4, '#7fb2c4');
+   oval(s * 12, -74, 1.5, 1.5, '#10121c');
+   line(3.5, hr, [ s * 6, -85 ], [ s * 19, -85 ]);
+  }
+  part(hr);
+ };
+ const gryla = (t, lk, happy) => {
+  const sk = '#b7c39a', dk = '#94a378';
+  poly('#5b3a4a', [ -52, 24 ], [ -54, -20, -22, -30 ], [ 22, -30 ], [ 54, -20, 52, 24 ]);
+  poly('#7a4f63', [ -34, -24 ], [ 0, -2 ], [ 34, -24 ], [ 20, -32 ], [ -20, -32 ]);
+  for (let i = 0; i < 9; i++) {
+   const a = Math.PI * (.86 + i * .16);
+   oval(Math.cos(a) * 42, -66 + Math.sin(a) * 44, 14, 14, '#efe7da');
+  }
+  oval(0, -70, 43, 42, '#f7f1e6');
+  oval(0, -60, 30, 33, sk);
+  for (const s of [ -1, 1 ]) {
+   line(4, '#8c8a80', [ s * 22, -84 ], [ s * 27, -66 ], [ s * 24, -50 ]);
+   oval(s * 11.5, -69, 8, 7.5, '#fffbe0');
+   oval(s * 11.5 + lk * 2.5, -69, 3, 3.5, '#3a2a12');
+   line(3.5, '#6b7357', [ s * 4, -79 ], [ s * 19, -81 ]);
+  }
+  poly(dk, [ -5, -68 ], [ -8, -52, -15, -42 ], [ -2, -32, 12, -42 ], [ 7, -52, 5, -68 ]);
+  oval(8, -43, 3.2, 3.2, '#6b7354');
+  line(1, '#4a4f3a', [ 9, -45 ], [ 12, -50 ]);
+  line(3, '#5a2f2a', happy ? [ -12, -31 ] : [ -12, -28 ], [ 0, -28 ], happy ? [ 12, -31 ] : [ 12, -29 ]);
+  poly('#f7f1e6', [ -3, -28 ], [ -1, -22 ], [ 2, -28 ]);
+  oval(17, -34, 2.5, 2.5, '#6b7354');
+  g.save();
+  g.translate(-34, 14);
+  if (basket > 0) {
+   const u = Math.sin(cl(basket / 2.6, 0, 1) * Math.PI);
+   g.save();
+   g.translate(0, -u * 30);
+   poly('#17141c', [ -15, 14 ], [ -16, -8 ], [ -13, -22 ], [ -5, -13 ], [ 5, -13 ], [ 13, -22 ], [ 16, -8 ], [ 15, 14 ]);
+   for (const s of [ -1, 1 ]) {
+    oval(s * 6.5, -4, 4.5, 5, '#ffd84a');
+    oval(s * 6.5, -4, 1.7, 3.8, '#120e16');
+   }
+   g.restore();
+  }
+  poly('#9a6a38', [ -22, -4 ], [ 22, -4 ], [ 17, 20 ], [ -17, 20 ]);
+  for (let i = 0; i < 3; i++) line(2, '#7a5028', [ -20 + i, 1 + i * 6 ], [ 20 - i, 1 + i * 6 ]);
+  box(-24, -8, 48, 6, 3, '#b98a4a');
+  g.restore();
+ };
+ const seat = i => [ [ cx, H - 150 ], [ Math.max(56, cx - 190), ty - 6 ], [ cx, ty - 92 ], [ Math.min(W - 56, cx + 190), ty - 6 ] ][i];
+ const handAt = i => i === 0 ? [ cx, H - 140 ] : i === 1 ? [ Math.max(66, cx - 170), ty + 26 ] : i === 2 ? [ cx, ty - 68 ] : [ Math.min(W - 66, cx + 170), ty + 26 ];
+ const chairAt = () => [ Math.min(W - 62, cx + 112), ty - 142 ];
+ const plateAt = () => [ cx, ty + 14 ];
+ const mine = i => {
+  const n = hands[0].length, sp = Math.min(CWD - 6, (W - CWD - 24) / Math.max(1, n - 1)), m = (n - 1) / 2;
+  return [ cx + (i - m) * sp, H - 128 + Math.abs(i - m) ** 2 * 1.1 - (i === up ? 20 : 0), (i - m) * .03 ];
+ };
+ const theirs = i => {
+  const n = offer.n, sp = Math.min(58, (W - 70) / Math.max(1, n - 1)), m = (n - 1) / 2;
+  return [ cx + (i - m) * sp, ty + 18 - (i === offer.up ? 16 : 0), (i - m) * .04 ];
+ };
+ const room = () => {
+  g.fillStyle = '#3b2a4a';
+  g.fillRect(0, 0, W, H);
+  g.fillStyle = '#46335a';
+  for (let x = cx % 48 - 48; x < W + 48; x += 48) {
+   g.fillRect(x, 0, 24, ty);
+  }
+  g.fillStyle = '#ffffff0c';
+  for (let j = 0; j < 9; j++) for (let i = 0; i < W / 48 + 1; i++) oval(cx % 48 + i * 48 - 12, j * 40 + 20 + i % 2 * 20, 4, 6, '#c9a2d933');
+  const lg = g.createRadialGradient(cx, ty - 70, 20, cx, ty - 10, 260);
+  lg.addColorStop(0, '#ffd99a55');
+  lg.addColorStop(1, '#ffd99a00');
+  g.fillStyle = lg;
+  g.fillRect(0, 0, W, H);
+  g.fillStyle = '#5a3626';
+  g.fillRect(0, ty - 20, W, H);
+  g.fillStyle = '#4d2d20';
+  for (let i = 0; i < 9; i++) g.fillRect(0, ty - 20 + i * i * 5, W, 2.5);
+  const [a, b] = chairAt();
+  g.save();
+  g.translate(a, b);
+  box(-30, -38, 60, 96, 10, '#7a4a2a');
+  box(-22, -30, 44, 56, 6, '#a3142c');
+  for (const q of [ -30, 30 ]) oval(q, -40, 6, 6, '#c9a24a');
+  poly('#c9a24a', [ -14, -40 ], [ -14, -54 ], [ -7, -46 ], [ 0, -57 ], [ 7, -46 ], [ 14, -54 ], [ 14, -40 ]);
+  line(1.5, '#fff3dc', [ -14, -28 ], [ -18, -10 ]);
+  line(1.5, '#fff3dc', [ 14, -28 ], [ 18, -10 ]);
+  box(-32, -14, 64, 34, 3, '#fff8ea');
+  g.fillStyle = '#3a2a22';
+  g.textAlign = 'center';
+  g.font = '800 9.500px Overpass,sans-serif';
+  g.fillText('RESERVED', 0, -3);
+  g.font = '800 7px Overpass,sans-serif';
+  g.fillText('Once and Future', 0, 6);
+  g.fillText('Reservation', 0, 14);
+  g.restore();
+ };
+ const table = () => {
+  const rx = Math.min(W * .44, 230), ry = 88;
+  oval(cx, ty + 30, rx + 6, ry + 6, '#0005');
+  oval(cx, ty + 24, rx, ry, '#6f3f25');
+  oval(cx, ty + 14, rx, ry, '#a8683f');
+  g.strokeStyle = '#8f5531';
+  g.lineWidth = 2;
+  for (const q of [ .82, .6 ]) {
+   g.beginPath();
+   g.ellipse(cx, ty + 14, rx * q, ry * q, 0, 0, TAU);
+   g.stroke();
+  }
+  const [x, y] = plateAt();
+  oval(x, y + 5, 66, 36, '#0004');
+  oval(x, y, 66, 36, '#eef2f6');
+  oval(x, y, 66, 36, '#ffffff');
+  oval(x, y + 1, 52, 27, '#dfe6ee');
+  for (let i = 0; i < 14; i++) {
+   const a = i / 14 * TAU;
+   oval(x + Math.cos(a) * 59, y + Math.sin(a) * 31.5, 2.3, 2.3, '#a3142c');
+  }
+  plate.forEach((k, i) => {
+   if (i < eaten) return;
+   const a = i * 2.4, r = i ? 14 + i % 3 * 9 : 0;
+   food(k, x + Math.cos(a) * r * 1.5, y - 4 + Math.sin(a) * r * .62 - (i > 5 ? 9 : 0), .72, Math.sin(i * 3) * .25);
+  });
+ };
+ const draw = () => {
+  g.setTransform(K, 0, 0, K, 0, 0);
+  g.save();
+  if (shake > 0) g.translate(Math.sin(now / 21) * shake * 7, Math.cos(now / 17) * shake * 5);
+  room();
+  const br = i => Math.sin(now / 900 + i * 2) * 1.3;
+  const at = (i, s, f) => {
+   const [x, y] = seat(i);
+   g.save();
+   g.translate(x, y + br(i) - Math.max(0, Math.sin(mood[i] * 9)) * mood[i] * 5);
+   g.scale(s, s);
+   f();
+   g.restore();
+  };
+  at(2, .86, () => krot(mode === 'eat' ? 1 : 0, '', 0, look));
+  table();
+  at(1, .8, () => gryla(0, look, mood[1] > 0));
+  at(3, .82, () => bearhead(mood[3] > 0 || speak === 3));
+  for (const i of [ 2, 1, 3 ]) {
+   const h = hands[i], [x, y] = handAt(i), m = (h.length - 1) / 2;
+   if (mode === 'show' || mode === 'end') {
+    if (h[0] && shown && shown.includes(i)) face(h[0], x, i === 2 ? y + 34 : y + 10, .8, 0, speak === i); else if (h[0]) back(x, i === 2 ? y + 34 : y + 10, .6, 0);
+   } else if (!(offer && offer.i === i)) h.forEach((_, j) => back(x + (j - m) * 11, y + (i === 2 ? 8 : 0) + Math.abs(j - m) * 1.5, .36, (j - m) * .1));
+  }
+  hands[0].forEach((k, i) => {
+   if (i !== up) {
+    const [x, y, r] = mine(i);
+    face(k, x, y, 1, r, key && cur === i && want === 'give' || mode === 'show' && speak === 0);
+   }
+  });
+  if (up >= 0 && hands[0][up]) {
+   const [x, y, r] = mine(up);
+   face(hands[0][up], x, y, 1, r, 1);
+  }
+  if (offer) {
+   g.fillStyle = '#1c153099';
+   g.beginPath();
+   g.roundRect(cx - Math.min(W / 2 - 6, (offer.n + .6) * 32 + 22), ty - 52, Math.min(W - 12, (offer.n + .6) * 64 + 44), 134, 16);
+   g.fill();
+   for (let i = 0; i < offer.n; i++) {
+    const [x, y, r] = theirs(i);
+    back(x, y, .86, r, key && cur === i || offer.pick === i);
+   }
+  }
+  for (const f of flies) {
+   const e = cl(f.t, 0, 1), q = e * e * (3 - 2 * e), x = f.a[0] + (f.b[0] - f.a[0]) * q, y = f.a[1] + (f.b[1] - f.a[1]) * q - Math.sin(e * Math.PI) * 24, s = f.s0 + (f.s1 - f.s0) * q;
+   f.open ? face(f.k, x, y, s, 0) : back(x, y, s, 0);
+  }
+  for (const p of spark) {
+   g.globalAlpha = cl(p.l, 0, 1);
+   oval(p.x, p.y, 3, 3, p.f);
+  }
+  g.globalAlpha = 1;
+  g.restore();
+ };
+ const sign = t => {
+  $('sign').textContent = t;
+ }, hud = () => {
+  $('score').textContent = plate.length;
+ };
+ const sleep = (ms, id) => new Promise((ok, no) => setTimeout(() => id === run ? ok() : no('stop'), ms * SPEED));
+ let SPEED = 1;
+ const fly = (k, a, b, s0, s1, open, id, ms = 420) => {
+  flies.push({
+   k: k,
+   a: a,
+   b: b,
+   s0: s0,
+   s1: s1,
+   open: open,
+   t: 0,
+   ms: ms * SPEED
+  });
+  tone(520, .05, .05, 'triangle', 760);
+  return sleep(ms, id);
+ };
+ const burst = (x, y, n = 12) => {
+  for (let i = 0; i < n; i++) spark.push({
+   x: x,
+   y: y,
+   vx: (R() - .5) * 170,
+   vy: -50 - R() * 120,
+   l: 1,
+   f: [ '#ffc93c', '#fff3dc', '#e8505b' ][i % 3]
+  });
+ };
+ const settle = async (i, id, quiet) => {
+  for (;;) {
+   const h = hands[i], a = h.findIndex((k, j) => FOOD[k] && h.indexOf(k) !== j);
+   if (a < 0) return;
+   const k = h[a], b = h.indexOf(k), from = i ? handAt(i) : mine(a);
+   hands[i] = h.filter((_, j) => j !== a && j !== b);
+   up = -1;
+   if (!quiet) sign(i ? `${NAME[i]} put ${name(k).toLowerCase()} on his plate.` : `${name(k)}. That goes on his plate.`);
+   flies.push({
+    k: k,
+    a: [ from[0] - 22, from[1] ],
+    b: plateAt(),
+    s0: i ? .5 : 1,
+    s1: .4,
+    open: 1,
+    t: 0,
+    ms: 460 * SPEED
+   });
+   await fly(k, [ from[0] + 22, from[1] ], plateAt(), i ? .5 : 1, .4, 1, id, 460);
+   plate.push(k);
+   mood[i] = 1;
+   hud();
+   const [x, y] = plateAt();
+   burst(x, y - 10, 7);
+   tone(392 + plate.length * 33, .25, .12);
+   tone((392 + plate.length * 33) * 1.5, .3, .07, 'sine', null, .07);
+   await sleep(quiet ? 110 : 260, id);
+  }
+ };
+ const ask = (kind, n) => new Promise(ok => {
+  want = kind;
+  cur = key ? 0 : -1;
+  ask.n = n;
+  ask.ok = ok;
+ });
+ const answer = i => {
+  const f = ask.ok;
+  if (!f) return;
+  want = null;
+  ask.ok = null;
+  f(i);
+ };
+ const src = i => {
+  for (let j = 1; j < 4; j++) {
+   const k = (i + j) % 4;
+   if (hands[k].length) return k;
+  }
+  return -1;
+ };
+ const take = async (i, from, id) => {
+  const h = hands[from];
+  let n;
+  if (i === 0) {
+   const cakes = h.map((k, j) => CAKE[k] ? j : -1).filter(j => j >= 0), nudge = h.length > 1 && R() < .72 ? cakes.length && R() < .65 ? cakes[R() * cakes.length | 0] : R() * h.length | 0 : -1;
+   offer = {
+    i: from,
+    n: h.length,
+    up: nudge
+   };
+   sign(h.length === 1 ? `Take ${NAME[from]}’s last card.` : nudge >= 0 && R() < .4 ? `Take one from ${NAME[from]}. That one’s sticking up a little.` : `Take one from ${NAME[from]}.`);
+   n = await ask('take', h.length);
+   if (id !== run) throw 'stop';
+   const p = theirs(n);
+   offer = null;
+   const k = h[n];
+   hands[from] = h.filter((_, j) => j !== n);
+   await fly(k, p, [ cx, H - 140 ], .86, 1, 1, id, 460);
+   hands[0].push(k);
+   sign(CAKE[k] ? `${dot(k)} Uh-oh.` : `${name(k)}.`);
+   if (CAKE[k]) tone(196, .4, .12, 'triangle', 150);
+   await sleep(CAKE[k] ? 900 : 450, id);
+  } else if (from === 0) {
+   up = -1;
+   sign(h.length === 1 ? `${NAME[i]} takes your last card.` : `${NAME[i]} is taking one of yours. Tap one to slide it up, if you want.`);
+   n = h.length === 1 ? 0 : await Promise.race([ ask('give', h.length), sleep(5200, id).then(() => -1) ]);
+   want = null;
+   ask.ok = null;
+   if (id !== run) throw 'stop';
+   up = n;
+   if (n >= 0) await sleep(620, id);
+   if (n < 0 || h.length > 1 && R() > .72) n = R() * h.length | 0;
+   const p = mine(n), k = h[n];
+   if (up >= 0 && up !== n) sign(`${NAME[i]} didn’t fall for it.`);
+   up = -1;
+   hands[0] = h.filter((_, j) => j !== n);
+   await fly(k, p, handAt(i), 1, .36, 0, id, 460);
+   hands[i].push(k);
+   await sleep(260, id);
+  } else {
+   sign(`${NAME[i]} takes one from ${NAME[from]}.`);
+   n = R() * h.length | 0;
+   const k = h[n];
+   hands[from] = h.filter((_, j) => j !== n);
+   await fly(k, handAt(from), handAt(i), .36, .36, 0, id, 430);
+   hands[i].splice(R() * (hands[i].length + 1) | 0, 0, k);
+   await sleep(200, id);
+  }
+  mood[from] = 0;
+  await settle(i, id);
+ };
+ const left = () => hands.some(h => h.some(k => FOOD[k]));
+ const play = async id => {
+  const deck = mix([ ...Object.keys(FOOD), ...Object.keys(FOOD), ...Object.keys(CAKE).filter(k => save.hol < 0 || k !== 'hol') ]);
+  hands = [ [], [], [], [] ];
+  plate = [];
+  eaten = 0;
+  up = -1;
+  offer = null;
+  flies = [];
+  shown = null;
+  speak = -1;
+  mode = 'deal';
+  hud();
+  if (save.sick) {
+   sign('You look fine.');
+   save.sick = 0;
+   keep();
+   find('rasputin');
+   await sleep(1700, id);
+  }
+  if (save.hol >= 0) {
+   hands[save.hol].push('hol');
+   sign(save.hol ? `${NAME[save.hol]} still has the Holiday Fruit Cake? from last time.` : 'You still have the Holiday Fruit Cake? from last time.');
+   await sleep(2e3, id);
+  } else {
+   sign('Pairs go on his plate. Everybody leaves with cake.');
+   await sleep(900, id);
+  }
+  for (let i = 0; deck.length; i = (i + 1) % 4) {
+   if (hands[i].length >= 6) continue;
+   hands[i].push(deck.pop());
+   tone(700 + R() * 200, .03, .05, 'triangle');
+   await sleep(55, id);
+  }
+  await sleep(500, id);
+  for (let i = 0; i < 4; i++) await settle(i, id, 1);
+  mode = 'play';
+  let i = 0, n = 0;
+  while (left()) {
+   if (hands[i].length) {
+    const f = src(i);
+    if (f >= 0) await take(i, f, id);
+   }
+   i = (i + 1) % 4;
+   if (++n > 24) SPEED = Math.max(.5, SPEED * .97);
+  }
+  SPEED = 1;
+  await sleep(500, id);
+  mode = 'slam';
+  sign('');
+  shake = 1;
+  tone(60, 1.2, .5, 'sawtooth', 34);
+  tone(130, .5, .3, 'square', 60);
+  $('w1').textContent = 'FINISH HIM';
+  $('w2').textContent = '';
+  $('win').className = 'on';
+  await sleep(1900, id);
+  $('w2').textContent = 'a plate.';
+  tone(784, .5, .12);
+  tone(1047, .7, .1, 'sine', null, .12);
+  await sleep(1700, id);
+  $('win').className = '';
+  mode = 'eat';
+  for (eaten = 0; eaten < plate.length; eaten++) {
+   mood[2] = .6;
+   tone(150 + R() * 60, .09, .2, 'triangle', 90);
+   await sleep(170, id);
+  }
+  save.plates++;
+  keep();
+  mode = 'play';
+  sign('He finished it. He says thank you.');
+  await sleep(1900, id);
+  while (hands.some(h => !h.length)) {
+   const e = hands.findIndex(h => !h.length), f = hands.map((h, j) => [ h.length, j ]).sort((a, b) => b[0] - a[0])[0][1];
+   sign(e ? `${NAME[e]} doesn’t have any cake. Nobody leaves without cake.` : 'You don’t have any cake. Nobody leaves without cake.');
+   await sleep(1800, id);
+   await take(e, f, id);
+  }
+  mode = 'show';
+  shown = [];
+  sign('Everybody eat your cake.');
+  await sleep(1300, id);
+  for (const p of [ 1, 3, 2, 0 ]) {
+   const k = hands[p][0];
+   speak = p;
+   shown.push(p);
+   mood[p] = 1;
+   sign((p ? NAME[p] + ' got the ' : 'You got the ') + dot(k) + ' ' + LINES[k][p]);
+   tone(k === 'alm' ? 160 : p ? 330 : 523, .4, .13, 'triangle', k === 'alm' ? 90 : null);
+   await sleep(p ? 2700 : 3e3, id);
+  }
+  const k = hands[0][0], h = hands.findIndex(q => q[0] === 'hol');
+  save.hol = h;
+  save.years++;
+  if (save.years === 3) find('years');
+  if (k === 'sus') save.good++;
+  if (k === 'alm') save.sick = 1;
+  keep();
+  finish(k, h);
+ };
+ const ord = n => n + ([ 'th', 'st', 'nd', 'rd' ][n] || 'th');
+ const finish = (k, h) => {
+  mode = 'end';
+  speak = -1;
+  const y = save.years;
+  $('eh').textContent = {
+   sus: 'You got the good one',
+   poi: 'You got the homemade one',
+   hol: 'It’s yours until next year',
+   alm: 'You’ve been poisoned'
+  }[k];
+  $('ep').textContent = {
+   sus: 'The only thing wrong with it was the name.',
+   poi: 'Grýla made it. It’s only called that.',
+   hol: 'It’s never been opened. It won’t be now.',
+   alm: 'The other cakes were trying to tell you. You should be fine by the next game.'
+  }[k] + ` That fruit cake is ${y === 1 ? 'one year' : y + ' years'} old.`;
+  const rows = RANK.map((c, i) => {
+   const p = hands.findIndex(q => q[0] === c);
+   return [ ord(i + 1), NAME[p], name(c) ];
+  });
+  rows.push([ ord(4), 'Melchizedek', 'did bread and wine first' ], [ '5th', 'Jesus', 'did bread and wine' ]);
+  $('board').innerHTML = rows.map(([p, m, x]) => `<li${m === 'You' ? ' class="you"' : ''}><span>${p}</span><span>${m} <small>${x}</small></span><span></span></li>`).join('');
+  $('end').classList.add('on');
+  $('again').focus();
+ };
+ const step = dt => {
+  shake = Math.max(0, shake - dt * 1.2);
+  basket = Math.max(0, basket - dt);
+  mood = mood.map(m => Math.max(0, m - dt));
+  look += ((offer ? -.8 : want === 'give' ? 0 : Math.sin(now / 1500)) - look) * dt * 4;
+  for (const f of flies) f.t += dt * 1e3 / f.ms;
+  flies = flies.filter(f => f.t < 1.05);
+  for (const p of spark) {
+   p.vy += 320 * dt;
+   p.x += p.vx * dt;
+   p.y += p.vy * dt;
+   p.l -= dt * 1.5;
+  }
+  spark = spark.filter(p => p.l > 0);
+ };
+ cv.addEventListener('pointerdown', e => {
+  wake();
+  key = false;
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+  if (want === 'take' && offer) {
+   let b = -1, d = 1e9;
+   for (let i = 0; i < offer.n; i++) {
+    const [a, c] = theirs(i), q = Math.abs(x - a);
+    if (q < 34 && Math.abs(y - c) < 56 && q < d) {
+     d = q;
+     b = i;
+    }
+   }
+   if (b >= 0) {
+    answer(b);
+    return;
+   }
+  }
+  let b = -1;
+  for (let i = hands[0].length - 1; i >= 0; i--) {
+   const [a, c] = mine(i);
+   if (Math.abs(x - a) < CWD / 2 && Math.abs(y - c) < CHT / 2) {
+    b = i;
+    break;
+   }
+  }
+  if (b >= 0) {
+   if (want === 'give') answer(b);
+   return;
+  }
+  const [a, c] = chairAt();
+  if (Math.abs(x - a) < 34 && Math.abs(y - c) < 46) {
+   tone(262, .5, .08);
+   tone(392, .6, .06, 'sine', null, .1);
+   sign('He said he’d be back.');
+   find('chair');
+   return;
+  }
+  const [p, q] = seat(1);
+  if (Math.hypot(x - p + 27, y - q - 10) < 26) {
+   basket = 2.6;
+   tone(150, .6, .1, 'triangle', 90);
+   sign('That’s where she keeps the cat.');
+   find('basket');
+  }
+ });
+ cv.addEventListener('pointerup', wake);
+ cv.addEventListener('keydown', e => {
+  const n = want === 'take' ? offer.n : want === 'give' ? hands[0].length : 0;
+  if (!n) return;
+  const m = {
+   ArrowLeft: -1,
+   ArrowRight: 1
+  }[e.key];
+  if (m) {
+   e.preventDefault();
+   key = true;
+   cur = cl(cur < 0 ? 0 : cur + m, 0, n - 1);
+  } else if (e.key === 'Enter' || e.key === ' ') {
+   e.preventDefault();
+   wake();
+   key = true;
+   answer(cur < 0 ? 0 : cur);
+  }
+ });
+ $('snd').onclick = () => {
+  loud = !loud;
+  $('snd').textContent = loud ? 'Sound on' : 'Sound off';
+  $('snd').setAttribute('aria-pressed', loud);
+  wake();
+ };
+ const begin = () => {
+  const id = ++run;
+  SPEED = 1;
+  want = null;
+  ask.ok = null;
+  $('win').className = '';
+  $('end').classList.remove('on');
+  play(id).catch(e => {
+   if (e !== 'stop') throw e;
+  });
+ };
+ $('again').onclick = () => {
+  begin();
+  cv.focus();
+ };
+ let last = performance.now();
+ const loop = t => {
+  const dt = cl((t - last) / 1e3, .001, .05);
+  last = t;
+  now = t;
+  requestAnimationFrame(loop);
+  step(dt);
+  draw();
+ };
+ fit();
+ count();
+ begin();
+ requestAnimationFrame(loop);
+}
+</script>
+</body></html>
