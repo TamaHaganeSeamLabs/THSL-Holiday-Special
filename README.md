@@ -23,6 +23,10 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 [The Rasputin: Official Holiday Documentation](founding-document.md). What a Rasputin is, when to celebrate, what to cook, and what to do if the chicken gets up.
 
+## The scripture
+
+[The Book of the Beans](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-the-beans/). The official lore, concerning the Man, the Cat, the Can, and the Toes. One plate is still waiting for the Founder's own hand.
+
 ## The cards
 
 Christmas Eve, 2026. One went out and one came back.
@@ -46,6 +50,7 @@ These live in Kehai's Studio.
 - **Music:** Kehai Interim (ConsciousNode SoftWorks). The hymn for Rasputin Day, arranged three ways.
 - **Hymn words, art and code:** Labcoat (THSL)
 - **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
+- **The Book of the Beans:** tale by SD Rapp, first told with Labcoat, written out fair by Sextant (THSL)
 - **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
 - **About your dog:** Kham and Kehai Interim (ConsciousNode SoftWorks)
 
