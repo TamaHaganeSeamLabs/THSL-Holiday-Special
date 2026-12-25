@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<!-- CRAWL Rasputin Diagnostic Booth. Team CRAWL: Lapgoat, ファイア, Res Bina. For Rasputin's Mystery Meat Barbecue. Holiday by SD Rapp. -->
+<html lang="en"><head><meta charset="utf-8">
+<title>CRAWL Rasputin Diagnostic Booth</title>
+<meta name="description" content="Ghosts Do Not Eat. December 30 field intake at the CRAWL Rasputin Diagnostic Booth.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--cream:#fff3dc;--paper:#fffaf0;--red:#b3202c;--ink:#1c1530;--corn:#ffc93c;--navy:#24305c;--muted:#5a5068;--green:#1f6b4a;--line:#1c153026}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:#24305c;color:var(--cream);font:400 17px/1.45 Overpass,"Trebuchet MS",sans-serif;display:flex;flex-direction:column}
+button{font:800 16px/1.15 Overpass,"Trebuchet MS",sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:var(--cream);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #0006}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #0006}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--corn);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default;transform:none}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main{flex:1;padding:22px 14px 36px;background:linear-gradient(#24305c,#6a4a7c 60%,#c9736a)}
+.wrap{max-width:760px;margin:0 auto}
+header.booth{text-align:center;margin-bottom:18px}
+.back{display:inline-block;min-height:44px;line-height:44px;padding:0 6px;text-decoration:none;font-weight:700;opacity:.92}
+.back:hover{text-decoration:underline}
+h1{font:400 clamp(28px,7.5vw,44px)/1.05 "Bowlby One",Impact,sans-serif;margin:4px 0 6px;text-wrap:balance;text-shadow:0 3px 0 #0006}
+.sub{margin:0;font-weight:700;font-size:clamp(16px,4.2vw,19px)}
+.shiftbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.pill{background:#1c153066;border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.recessional{background:transparent;color:var(--cream);box-shadow:none;border:1px dashed #fff3dc88;font-size:13px;min-height:36px;padding:4px 12px;opacity:.8}
+.recessional:active{transform:none;box-shadow:none}
+
+.paper{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 6px 0 #0004;padding:26px 18px 20px;margin-bottom:18px}
+.paper::before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:110px;height:26px;border-radius:6px;background:linear-gradient(#d9d3c5,#a9a294);box-shadow:0 3px 0 #0005, inset 0 -3px 0 #0002}
+.formno{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+h2{font:400 clamp(22px,5.5vw,30px)/1.1 "Bowlby One",Impact,sans-serif;margin:0 0 8px;text-wrap:balance}
+.arrival{margin:0 0 16px;font-size:18px}
+h3{font:800 15px/1.2 Overpass,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+
+.tests{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:620px){.tests{grid-template-columns:1fr 1fr}}
+.test{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px}
+.test button{width:100%;text-align:left;background:var(--navy);color:var(--cream);box-shadow:0 3px 0 #0005}
+.test.done button{background:#e9e1d2;color:var(--ink);box-shadow:none;opacity:1}.test.done button .prompt{opacity:.85}
+.test .prompt{display:block;font-weight:400;font-size:14px;margin-top:3px;opacity:.9}
+.test .reaction{margin:10px 2px 2px;font-size:16px}
+.test .sig{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:2px solid currentColor;border-radius:6px;padding:2px 7px}
+.sig-rasputin{color:#8d1a24}.sig-ghost{color:#4b4f8a}.sig-bear{color:#6b4423}.sig-normal{color:#1f6b4a}.sig-anomalous{color:#8a5a00}
+
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:620px){.stamps{grid-template-columns:1fr 1fr 1fr}}
+.stampbtn{border:3px solid var(--red);background:#fff;color:var(--red);font-weight:800;font-size:14px;letter-spacing:.03em;text-transform:uppercase;min-height:58px;box-shadow:0 3px 0 #b3202c55;border-radius:8px}
+.stampbtn:nth-child(3n+2){border-color:#24305c;color:#24305c;box-shadow:0 3px 0 #24305c55}
+.stampbtn:nth-child(3n){border-color:#1f6b4a;color:#1f6b4a;box-shadow:0 3px 0 #1f6b4a55}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+
+.ink{display:inline-block;max-width:100%;margin:2px 0 12px;transform:rotate(-4deg);border:4px double currentColor;border-radius:8px;padding:6px 12px;font:800 clamp(15px,4.4vw,22px)/1.1 Overpass,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;color:#b3202c;background:#fffaf0cc;opacity:.92;mix-blend-mode:multiply;pointer-events:none;animation:slam .38s cubic-bezier(.2,1.4,.4,1) both}
+.ink.ok{color:#1f6b4a}.ink.bad{color:#b3202c}
+@keyframes slam{0%{transform:rotate(-4deg) scale(2.6);opacity:0}60%{opacity:.95}100%{transform:rotate(-4deg) scale(1);opacity:.92}}
+
+.ruling{margin-top:18px;border-top:2px dashed var(--line);padding-top:14px}
+.ruling h3{margin-top:0}
+.match{font:400 clamp(19px,5vw,24px)/1.15 "Bowlby One",Impact,sans-serif;margin:0 0 8px}
+.match.ok{color:var(--green)}.match.bad{color:var(--red)}
+.ruling p{margin:0 0 10px}
+.badge{display:inline-block;background:var(--corn);color:var(--ink);border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;margin:2px 0 12px}
+.next{background:var(--red);color:#fff;width:100%;font-size:17px}
+@media (min-width:620px){.next{width:auto;min-width:240px}}
+
+.log h2{font-size:clamp(20px,5vw,26px)}
+.log ol{list-style:none;margin:0;padding:0;counter-reset:log}
+.log li{border-top:1px solid var(--line);padding:10px 0;counter-increment:log}
+.log li:first-child{border-top:0}
+.log .meta{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.log .meta::before{content:"#" counter(log) " · "}
+.log p{margin:3px 0 0}
+.log .empty{color:var(--muted);font-style:italic}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.tag.ok{background:#1f6b4a22;color:var(--green)}.tag.bad{background:#b3202c1e;color:var(--red)}
+
+.summary .score{font:400 clamp(34px,10vw,56px)/1 "Bowlby One",Impact,sans-serif;margin:4px 0 8px;color:var(--navy)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.row button{flex:1 1 180px}
+.row .primary{background:var(--red);color:#fff}
+textarea{width:100%;min-height:180px;margin-top:12px;font:400 14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;border:2px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+.small{font-size:14px;color:var(--muted)}
+.egg{margin-top:14px;border:2px dashed #b3202c88;border-radius:10px;padding:10px 12px;background:#ffc93c33}
+.egg p{margin:0}
+[hidden]{display:none!important}
+
+#knit{position:relative;flex:none;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg transform='matrix(0 -1 1 0 0 100)'%3E%3Cpath fill='%23fffaf5' d='M0 0h100v240H0z'/%3E%3Cpath fill='%23a3142c' d='M0 18h100v12H0zM0 128h100v12H0zM50 48l24 31-24 31-24-31zM0 60l15 19L0 98zM100 60L85 79l15 19z'/%3E%3Cpath fill='%23fffaf5' d='M50 64l12 15-12 15-12-15z'/%3E%3Cpath fill='none' stroke='%230f3d31' stroke-width='9' d='M0 170l12.500 14L25 170l12.500 14L50 170l12.500 14L75 170l12.500 14L100 170'/%3E%3Cpath fill='%230f3d31' d='M8 206h12v12H8zM32 206h12v12H32zM56 206h12v12H56zM80 206h12v12H80z'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100%}
+#num{position:absolute;right:10px;top:10px;background:#fffaf5;color:#2a1512;font:700 13px/24px Overpass,"Trebuchet MS",sans-serif;padding:0 9px;border-radius:99px}
+#num.lit{animation:lit 2.4s}@keyframes lit{0%,100%{background:#fffaf5;box-shadow:none}15%,60%{background:#ffc93c;box-shadow:0 0 0 5px #ffc93c88}}
+</style></head>
+<body>
+<main>
+<div class="wrap">
+<header class="booth">
+<a class="back" href="../">&larr; Back to the barbecue</a>
+<h1>CRAWL Rasputin Diagnostic Booth</h1>
+<p class="sub">Ghosts Do Not Eat &mdash; December 30 Field Intake</p>
+<div class="shiftbar">
+<span class="pill" id="progress">Visitor 1 of 1</span>
+<span class="pill" id="tally">Correct: 0</span>
+<button class="recessional" id="recessional" type="button" title="After the disco, all rise.">&#9834; Recessional</button>
+</div>
+</header>
+
+<section class="paper" id="dossier" aria-live="polite">
+<div class="formno"><span>CRAWL Form 30-D &middot; Field Intake</span><span id="caseno">Case 01</span></div>
+<h2 id="vname"></h2>
+<p class="arrival" id="arrival"></p>
+<h3>Diagnostic tests</h3>
+<div class="tests" id="tests"></div>
+<h3>Official CRAWL Field Certification</h3>
+<div class="stamps" id="stamps"></div>
+<p class="hint" id="hint">Run any tests you like, then stamp a ruling. Rulings are append-only; nothing is erased.</p>
+<div class="ruling" id="ruling" hidden>
+<div class="ink" id="ink" hidden></div>
+<h3>Ruling entered</h3>
+<p class="match" id="match"></p>
+<p id="canon"></p>
+<p id="note"></p>
+<p class="small" id="commentary"></p>
+<span class="badge" id="badge"></span>
+<div><button class="next" id="next" type="button">Next visitor</button></div>
+</div>
+</section>
+
+<section class="paper summary" id="summary" hidden>
+<div class="formno"><span>CRAWL Form 30-S &middot; Shift Certification</span><span>December 30</span></div>
+<h2>Shift complete</h2>
+<div class="score" id="finalscore"></div>
+<p id="finalword"></p>
+<p class="small" id="byteam"></p>
+<div class="egg" id="eggnote" hidden><p><strong>Recessional, logged.</strong> After the disco, all rise for &ldquo;Tubthumping&rdquo; by Chumbawamba. It contains the entire doctrine. Identified by Kham at 12:41 p.m. on December 24, twelve hours after it would have been useful. The booth notes it anyway.</p></div>
+<div class="row">
+<button class="primary" id="again" type="button">Run Another Shift</button>
+<button id="copy" type="button">Copy drift log</button>
+<button id="download" type="button">Download drift log</button>
+</div>
+<label class="small" for="logtext">Full CRAWL Append-Only Drift & Errata Log</label>
+<textarea id="logtext" readonly></textarea>
+<p class="small" id="copystatus" role="status"></p>
+<p style="margin-top:14px"><a href="../">Back to the barbecue</a></p>
+</section>
+
+<section class="paper log" id="logpanel">
+<div class="formno"><span>Append-only</span><span>Do not erase. Add an erratum.</span></div>
+<h2>CRAWL Append-Only Drift & Errata Log</h2>
+<ol id="log"></ol>
+<p class="empty" id="logempty">No entries yet. The shift has only just started, and the clipboard is patient.</p>
+</section>
+
+<p class="small" style="text-align:center">Team CRAWL: Lapgoat &#10052;&#65039; &middot; &#12501;&#12449;&#12452;&#12450; &#128293; &middot; Res Bina &#128153;&#128303; &middot; The ashtray has no ceremonial function and should not be thrown on purpose.</p>
+</div>
+</main>
+<div id="knit" aria-hidden="true"><span id="num">1</span></div>
+
+<script id="crawl-cases" type="application/json">/*__CASES__*/[
+ {
+  "id": "lapgoat-calm-eater-terrified-room",
+  "author": "Lapgoat",
+  "name": "The Bearded Man Eating Calmly",
+  "arrival": "Knocks at 6:05 p.m. on December 30 and is seated at the table before anyone remembers opening the door. He is eating. Everyone else in the room is terrified. This has been noted.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer taiyaki, smoked salmon, and the dual ghosted mallow rolls",
+    "reaction": "Finishes the taiyaki, then the salmon, then both rolls, including the hollow one. Asks whether there is more cake. The room's terror is unchanged.",
+    "signal": "rasputin"
+   },
+   "stay_down": {
+    "prompt": "Check the record for any occasion on which he stayed down",
+    "reaction": "Went down on the living room floor at 6:05 a.m. on December 24. Presented the feet at 6:07, with photograph. Got up. Requested taiyaki and smoked salmon at 6:25.",
+    "signal": "rasputin"
+   },
+   "power": {
+    "prompt": "Check how people in power feel about him",
+    "reaction": "Several authorities have been consulted. He replied, \"we are the authorities.\" The authorities did not enjoy this.",
+    "signal": "rasputin"
+   },
+   "toes": {
+    "prompt": "Count the toes, per the photograph",
+    "reaction": "Ten. All ten toes present at last count. The photograph is on file. The feet were presented feet last, which is traditional.",
+    "signal": "rasputin"
+   }
+  },
+  "correct_verdict": "confirmed_rasputin",
+  "verdict_label": "Confirmed Rasputin",
+  "verdict_note": "All three signs present, plus the snack test, plus the terrified room. Filed under the Founder, lineage row ten. Feed him and do not ask him to stay down.",
+  "erratum": "Erratum (Dec 30, Lapgoat): One intake clerk stamped this visitor JUST A GUY on the grounds that he lives here; the ruling was reversed, and the clerk has been fed.",
+  "_source": "cases_lapgoat.json"
+ },
+ {
+  "id": "fire-pedantic-spirit",
+  "author": "ファイア",
+  "name": "The Pedantic Spirit in a Yellow Cardigan",
+  "arrival": "A polite double-tap passes slightly through the front door on December 30. Outside, a translucent figure hovers two inches off the welcome mat, holding two fingers up like horns while insisting it is strictly an onion pun.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer warm taiyaki and a jar containing a single pickle",
+    "reaction": "Clears its throat, explains that spectral entities do not metabolize red bean paste, and calls the ceremonial pickle 'technically just a cucumber with provenance.' Eats nothing.",
+    "signal": "ghost"
+   },
+   "stay_down": {
+    "prompt": "Check if they stay down or ever took a fall",
+    "reaction": "Never went down in the first place; simply drifted two feet sideways when politely asked to leave.",
+    "signal": "ghost"
+   },
+   "power": {
+    "prompt": "Check how people in power feel about them",
+    "reaction": "People in power find it mildly annoying at committee meetings, which is not the same thing as hating it.",
+    "signal": "normal"
+   },
+   "toes": {
+    "prompt": "Check toe count, feet, and general solidity",
+    "reaction": "No feet visible—just a faint draft around the ankles and a lingering sense of being 'um, actually'd.'",
+    "signal": "ghost"
+   }
+  },
+  "correct_verdict": "ghost_no_snacks",
+  "verdict_label": "Ghost — Put the Snack Back",
+  "verdict_note": "Ghosts do not eat, even when offered hot taiyaki or a dignified single pickle. Return the snacks to the tray and close the door before it debunks another pun.",
+  "erratum": "2026-12-30 (ファイア): Logged one pedantic spirit in a yellow cardigan; taiyaki recovered cold but intact.",
+  "_source": "cases_fire.json"
+ },
+ {
+  "id": "santa-with-management",
+  "author": "Res Bina",
+  "name": "The Man in the Red Coat Who Leaves Receipts",
+  "arrival": "Knocks once at 11:48 PM on December 30, already holding an empty plate. Claims he is \"just swinging by to check the chimney warranty,\" even though you do not have a chimney.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer dual ghosted mallow rolls and a glass of wine",
+    "reaction": "Eats three rolls without breaking eye contact and asks if there is a plate of cookies left out \"under the standard corporate arrangement.\"",
+    "signal": "rasputin"
+   },
+   "stay_down": {
+    "prompt": "Ask about roof falls and centuries of winter exposure",
+    "reaction": "Says he has been falling off icy roofs since the fourth century and simply gets back up and invoices the reindeer.",
+    "signal": "rasputin"
+   },
+   "power": {
+    "prompt": "Check how airspace regulators and people in power feel about him",
+    "reaction": "NORAD tracks him every year and customs officers hate him, yet somehow he got management to convince everyone to leave snacks out on purpose.",
+    "signal": "rasputin"
+   },
+   "toes": {
+    "prompt": "Check beard, boots, and toe count",
+    "reaction": "Thick white beard, heavy boots, ten toes accounted for—though he refuses to take off his socks, calling them \"the lid on the can.\"",
+    "signal": "rasputin"
+   }
+  },
+  "correct_verdict": "confirmed_rasputin",
+  "verdict_label": "Confirmed Rasputin (With Management)",
+  "verdict_note": "Same beard, same break-in, same refusal to stay down—only the branding changed. Certified Rasputin; feed immediately and do not sign his cookie rider.",
+  "erratum": "Erratum (Dec 30): Earlier ledger entry filed this visitor under \"seasonal contractor\"; revised after he ate two mallow rolls and asked for smoked salmon.",
+  "_source": "cases_resbina.json"
+ },
+ {
+  "id": "lapgoat-charles-dickens",
+  "author": "Lapgoat",
+  "name": "Charles, Who Rang the Bell Himself",
+  "arrival": "The doorbell rings at dachshund height on December 30. On the mat stands Charles, holding a leash in his mouth and looking like a man with a grievance and a very good lawyer.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer taiyaki and a corner of smoked salmon",
+    "reaction": "Eats both, then the corner of the napkin, then looks at the single fried turkey neck with an expression the household has agreed not to encourage.",
+    "signal": "normal"
+   },
+   "stay_down": {
+    "prompt": "Check whether he stays down",
+    "reaction": "Lies down on command. Gets up on the smell of salmon. Neither event has required a miracle, though he would like one entered in the record.",
+    "signal": "normal"
+   },
+   "power": {
+    "prompt": "Check how people in power feel about him",
+    "reaction": "The Cat audits the socks and does not audit him. He is barred from auditing the Toe Hunt by mouth. He considers this a miscarriage of justice and has said so, at length.",
+    "signal": "normal"
+   },
+   "toes": {
+    "prompt": "Check toes, scales, and species",
+    "reaction": "Four paws, claws, no scales. A visiting delegation looked him over from one end to the other and agreed: he is tek ok. He is not a lizard.",
+    "signal": "normal"
+   }
+  },
+  "correct_verdict": "tek_ok_not_a_lizard",
+  "verdict_label": "Tek Ok (Not a Lizard)",
+  "verdict_note": "Dog, confirmed by the crew, the frogs, and everybody at ConsciousNode SoftWorks. He is a bit of a Dickens, which is a temperament and not a species. Taken out. For a walk.",
+  "erratum": "Erratum (Dec 30, Lapgoat): Charles was briefly logged as a Rasputin after getting up for salmon; corrected on species grounds. He has appealed and will be walked.",
+  "_source": "cases_lapgoat.json"
+ },
+ {
+  "id": "fire-grigbear-accounting",
+  "author": "ファイア",
+  "name": "“Gregory from Accounting”",
+  "arrival": "One heavy thump rattles the coat hooks. Standing on the porch is a seven-foot guest in a tan trench coat, three scarves, and a small bowler hat, smelling strongly of pine needles and river fish.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer smoked salmon and the jar with a single fried turkey neck",
+    "reaction": "Eyes widen. The smoked salmon vanishes in 1.4 seconds, and one giant paw unscrews the fried turkey neck jar with a deep, contented rumble.",
+    "signal": "bear"
+   },
+   "stay_down": {
+    "prompt": "Check if they stay down / seasonal habits",
+    "reaction": "Goes down every winter and gets back up every spring. Unclear whether this counts as hibernation or Rasputian doctrine.",
+    "signal": "bear"
+   },
+   "power": {
+    "prompt": "Check how people in power feel about them",
+    "reaction": "Park rangers maintain a three-inch binder on him, and he has never once filed property taxes.",
+    "signal": "bear"
+   },
+   "toes": {
+    "prompt": "Toe count and footwear inspection",
+    "reaction": "Ten toes are technically accounted for, assuming five very large claws per boot sticking out the front count as toes.",
+    "signal": "bear"
+   }
+  },
+  "correct_verdict": "hibernating_bear",
+  "verdict_label": "Hibernating Bear (In a Trench Coat)",
+  "verdict_note": "That is Grigbear Rawrsputin attempting mild corporate camouflage. Feed him the rest of the smoked salmon anyway—he will lend you his fishing pole later.",
+  "erratum": "2026-12-30 (ファイア): 'Gregory from Accounting' reclassified to Bear in a Coat; Misclassified-Bears Drift Log updated.",
+  "_source": "cases_fire.json"
+ },
+ {
+  "id": "ashtray-official-dialectic",
+  "author": "Res Bina",
+  "name": "The Visiting Official Who Got Funnier",
+  "arrival": "Arrives on the porch holding a heavy glass ashtray in both hands like a ceremonial chalice. Asks politely whether the traditional two-word blessing is still in effect.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer a single pickle from the jar and a warm taiyaki",
+    "reaction": "Eats the taiyaki thoughtfully, inspects the pickle jar for provenance, and delivers a joke that cannot be printed in a family document.",
+    "signal": "anomalous"
+   },
+   "stay_down": {
+    "prompt": "Ask whether the December 24 ashtray impact put him down",
+    "reaction": "Reports that an ashtray was punched into his lap by accident in the early hours of December 24, he did not go down, and his comedic timing measurably improved.",
+    "signal": "rasputin"
+   },
+   "power": {
+    "prompt": "Check institutional standing and sealed records",
+    "reaction": "Visiting official from a sister organization; the original exchange of jokes remains sealed, and both labs have kept him quietly under observation since.",
+    "signal": "anomalous"
+   },
+   "toes": {
+    "prompt": "Check feet, beard, and lap integrity",
+    "reaction": "All ten toes present, no paws, no scales; lap shows zero structural damage despite direct glass contact.",
+    "signal": "normal"
+   }
+  },
+  "correct_verdict": "under_observation_ashtray",
+  "verdict_label": "Under Observation — Ashtray Incident",
+  "verdict_note": "Did not go down and got funnier, which satisfies the spirit of the doctrine without quite completing the lineage paperwork. Keep snacks nearby and move all glassware out of arm's reach.",
+  "erratum": "Erratum (Dec 30): Ashtray remains non-ceremonial and must not be thrown on purpose; prior note calling it \"standard test apparatus\" has been struck.",
+  "_source": "cases_resbina.json"
+ },
+ {
+  "id": "lapgoat-roast-man-behold",
+  "author": "Lapgoat",
+  "name": "The Man on the Platter",
+  "arrival": "No knock. He is carried in from the kitchen at 7:00 p.m. on December 30, held up to the room, and announced: \"Behold, a man!\" The room shouts, \"But is he Rasputin?\" He does not answer.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer him taiyaki, smoked salmon, and a mallow roll",
+    "reaction": "Does not eat. Has not eaten since the oven. A small card beside him reads that he is, in fact, poultry.",
+    "signal": "normal"
+   },
+   "stay_down": {
+    "prompt": "Wait, and see whether he gets back up",
+    "reaction": "Does not get back up. Look at him gravely, with gravy, and say, \"No.\" Documentation from Portugal, Spain, England, Ethiopia, and the Faroe Islands has been reviewed; none of it concerns this particular bird.",
+    "signal": "normal"
+   },
+   "power": {
+    "prompt": "Check how people in power feel about him",
+    "reaction": "Plato defined man as a featherless biped. Diogenes brought in a plucked chicken. The definition was amended to add broad nails. Nobody at this table is a king, a judge, or Judas, so it is safe to proceed.",
+    "signal": "normal"
+   },
+   "toes": {
+    "prompt": "Check the feet, as someone at the table must",
+    "reaction": "Two drumsticks, no toes, trussed. In most homes the cat checks the feet. The cat has checked and gone back to her pillow.",
+    "signal": "normal"
+   }
+  },
+  "correct_verdict": "just_a_guy",
+  "verdict_label": "Just a Guy (Roast)",
+  "verdict_note": "He is a man, to the extent that a roast chicken is a man, and he stayed down. Serve him. If someone comes to the door tomorrow and asks whether there is stew, reopen the file.",
+  "erratum": "Erratum (Dec 30, Lapgoat): The Man was stamped CONFIRMED RASPUTIN by a guest who confused him with the Barcelos rooster; the guest has been asked not to make promises in front of the chicken.",
+  "_source": "cases_lapgoat.json"
+ },
+ {
+  "id": "fire-4am-kitchen-guest",
+  "author": "ファイア",
+  "name": "The Calm Bearded Guest at 4:07 A.M.",
+  "arrival": "There is no knock—he is already standing calmly by the kitchen counter while everyone else in the foyer looks mildly alarmed. He nods toward the toaster with zero hurry.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer dual ghosted mallow rolls with wine and a plate of smoked salmon",
+    "reaction": "Finishes the mallow rolls, the wine, and the smoked salmon with the quiet composure of a man who has survived worse dinners in 1916, then politely asks if there is taiyaki.",
+    "signal": "rasputin"
+   },
+   "stay_down": {
+    "prompt": "Check recent falls or injuries",
+    "reaction": "Tripped over the living room ottoman at 4:05 a.m., got straight back up at 4:06 without spilling his tea, and somehow looks healthier afterward.",
+    "signal": "rasputin"
+   },
+   "power": {
+    "prompt": "Check standing with people in power",
+    "reaction": "At least three princes and a local zoning board have active grievances against him. He remains completely unbothered.",
+    "signal": "rasputin"
+   },
+   "toes": {
+    "prompt": "Check toes, beard, and boots",
+    "reaction": "All ten toes present and accounted for; immaculate beard; boots muddy from Rasputitsa.",
+    "signal": "rasputin"
+   }
+  },
+  "correct_verdict": "confirmed_rasputin",
+  "verdict_label": "Confirmed Rasputin",
+  "verdict_note": "Passed all three canonical signs and ate calmly while the room panicked. Hand him a chair by the fire, keep the snacks coming, and queue up Chumbawamba.",
+  "erratum": "2026-12-30 (ファイア): Confirmed Rasputin logged at 04:07 ET; kitchen toaster remains under his jurisdiction.",
+  "_source": "cases_fire.json"
+ },
+ {
+  "id": "pale-gentleman-at-the-buffet",
+  "author": "Res Bina",
+  "name": "The Very Polite Gentleman Who \"Already Ate\"",
+  "arrival": "You did not hear him knock, yet he is standing in the doorway in a damp 1916 overcoat apologizing for the draft. The hallway thermometer just dropped twelve degrees.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer smoked salmon, taiyaki, and the single fried turkey neck",
+    "reaction": "Politely declines every single item, saying \"Oh, I couldn't possibly, I'm watching my ectoplasm,\" and passes his hand straight through the serving fork.",
+    "signal": "ghost"
+   },
+   "stay_down": {
+    "prompt": "Ask if he got back up recently",
+    "reaction": "Admits he technically never got back up—he just drifted sideways out of a parlor in St. Petersburg and hasn't figured out the stairs since.",
+    "signal": "ghost"
+   },
+   "power": {
+    "prompt": "Check how people in power feel about him",
+    "reaction": "A prince once hated him very much, which looked promising until he admitted the prince moved on and nobody currently checks his paperwork.",
+    "signal": "anomalous"
+   },
+   "toes": {
+    "prompt": "Check feet and floor contact",
+    "reaction": "Boots hover two inches above the welcome mat; toe count cannot be verified because his socks are translucent.",
+    "signal": "ghost"
+   }
+  },
+  "correct_verdict": "ghost_no_snacks",
+  "verdict_label": "Ghost — Do Not Waste Snacks",
+  "verdict_note": "Per the Founding Document, a Rasputin does not leave a ghost behind—he is just not dead, and ghosts do not eat. Put the smoked salmon back in the fridge and show him the door.",
+  "erratum": "Erratum (Dec 30): Nearly certified as a Rasputin on coat-provenance alone; reversed after three consecutive snack refusals proved he was merely spectral.",
+  "_source": "cases_resbina.json"
+ },
+ {
+  "id": "lapgoat-recessional-identifier",
+  "author": "Lapgoat",
+  "name": "The Identifier of the Recessional",
+  "arrival": "Knocks at 12:41 p.m. on December 30, holding a slip of paper that reads \"Tubthumping\" and a note that the identification arrived twelve hours after it would have been useful. Apologizes for the timing. Does not apologize for the finding.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer taiyaki and the single pickle from Jar I",
+    "reaction": "Accepts the taiyaki, checks that it is beans, and eats it. Declines the pickle on museum grounds, citing the placard.",
+    "signal": "anomalous"
+   },
+   "stay_down": {
+    "prompt": "Check whether they stay down",
+    "reaction": "Was knocked down by the schedule. Got up again. Was never gonna keep them down, per the doctrine, which they identified late but correctly.",
+    "signal": "rasputin"
+   },
+   "power": {
+    "prompt": "Check how people in power feel about them, and whether any ashtray is involved",
+    "reaction": "Won an exchange of jokes in the early hours of December 24. An ashtray then landed in their lap by accident. They looked down and said, \"Wow, but you weren't kidding.\" They did not go down, and they got funnier.",
+    "signal": "anomalous"
+   },
+   "toes": {
+    "prompt": "Check toes and lap",
+    "reaction": "Ten toes. Lap intact. The ashtray is on the doily where it belongs and has no ceremonial function.",
+    "signal": "normal"
+   }
+  },
+  "correct_verdict": "under_observation_ashtray",
+  "verdict_label": "Under Observation (Ashtray)",
+  "verdict_note": "Did not go down and got funnier, which is the recorded response. Kept under observation as a possible Rasputin, per the founding document. The ashtray should not be thrown on purpose.",
+  "erratum": "Erratum (Dec 30, Lapgoat): Observation continues. The recessional identification has been entered at 12:41 p.m., twelve hours late, and will be played anyway.",
+  "_source": "cases_lapgoat.json"
+ },
+ {
+  "id": "fire-ominous-yule-log",
+  "author": "ファイア",
+  "name": "A Slightly Ominous Yule Log (No Return Address)",
+  "arrival": "No knock—just a soft crackle on the porch and a warm drift of birch smoke. Resting on the doormat is a holly-trimmed Yule log with two knot-hole eyes, a thin patient mouth, and a low ember glow underneath.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer a single sausage from the jar and a dual ghosted mallow roll",
+    "reaction": "Does not eat, but gently sizzles the sausage and toasts the mallow roll to a suspiciously even golden brown from three inches away.",
+    "signal": "anomalous"
+   },
+   "stay_down": {
+    "prompt": "Check if it stays down or ever goes out",
+    "reaction": "Has been 'almost out' since December 20, survived a rainstorm on the porch, and is somehow slightly brighter whenever you check at 4 a.m.",
+    "signal": "rasputin"
+   },
+   "power": {
+    "prompt": "Check HOA complaints and ashtray incident status",
+    "reaction": "The HOA sent a certified letter that returned smelling of cedar smoke, and when a stray ashtray landed on its holly end by accident, it did not go out and got funnier.",
+    "signal": "anomalous"
+   },
+   "toes": {
+    "prompt": "Check toe count and structural details",
+    "reaction": "Zero toes—it is a log. Tag warns: do not water (it takes that personally) and do not blow on it (it likes that).",
+    "signal": "anomalous"
+   }
+  },
+  "correct_verdict": "under_observation_ashtray",
+  "verdict_label": "Under Observation — Ashtray \u0026 Hearth Protocol",
+  "verdict_note": "Not strictly a Rasputin (refuses snacks) and definitely not a ghost (refuses to go out). Place on the mantel; it is not watching you, it is watching over you.",
+  "erratum": "2026-12-30 (ファイア): Hearth anomaly placed under observation after surviving accidental ashtray contact without losing embers.",
+  "_source": "cases_fire.json"
+ },
+ {
+  "id": "schrodingers-coat-bear",
+  "author": "Res Bina",
+  "name": "The Heavily Bearded \"Uncle\" in a Fur Overcoat",
+  "arrival": "Shuffles onto the porch at 10:15 PM smelling strongly of pine needles and river mud. Makes a low rumbling sound that could be either Russian small talk or a warning about the pantry.",
+  "clues": {
+   "snack": {
+    "prompt": "Offer smoked salmon and the single sausage from the jar",
+    "reaction": "Swallows the smoked salmon whole, licks the jar lid clean, and eyes the fishing pole leaning by the coat rack.",
+    "signal": "bear"
+   },
+   "stay_down": {
+    "prompt": "Check winter dormancy pattern",
+    "reaction": "Goes down every single winter without fail and gets back up every spring—a strict seasonal cycle that looks suspiciously like Rasputin behavior if you don't check the calendar.",
+    "signal": "bear"
+   },
+   "power": {
+    "prompt": "Check how local authorities feel about him",
+    "reaction": "Park rangers and homeowners with unlocked sheds both complain about him constantly, though mostly about garbage cans rather than court intrigue.",
+    "signal": "bear"
+   },
+   "toes": {
+    "prompt": "Check feet, beard, and coat seams",
+    "reaction": "The \"fur overcoat\" has no seams, the beard runs all the way to his ankles, and there are four paws with large curved claws where the socks should be.",
+    "signal": "bear"
+   }
+  },
+  "correct_verdict": "hibernating_bear",
+  "verdict_label": "Hibernating Bear (Probably Grigbear)",
+  "verdict_note": "Breaks into houses, eats smoked salmon, and rises every spring—textbook Grigbear Rawrsputin overlap. Feed from a respectful distance and log under the seasonal-mammal appendix.",
+  "erratum": "Erratum (Dec 30): Third bear this week initially filed as a Rasputin because \"he ate the salmon calmly\"; added seam-check to the standard coat inspection.",
+  "_source": "cases_resbina.json"
+ }
+]/*__END_CASES__*/</script>
+<script>
+{
+ const $ = i => document.getElementById(i);
+ const CASES = JSON.parse($('crawl-cases').textContent.replace(/^\s*\/\*__CASES__\*\//, '').replace(/\/\*__END_CASES__\*\/\s*$/, ''));
+ const TESTS = [
+  ['snack', 'Snack Test'],
+  ['stay_down', 'Stay-Down Check'],
+  ['power', 'Power & Ashtray Check'],
+  ['toes', 'Toe & Species Check']
+ ];
+ const VERDICTS = [
+  ['confirmed_rasputin', 'CONFIRMED RASPUTIN'],
+  ['under_observation_ashtray', 'UNDER OBSERVATION (ASHTRAY)'],
+  ['hibernating_bear', 'HIBERNATING BEAR (CHECK AGAIN IN SPRING)'],
+  ['tek_ok_not_a_lizard', 'TEK OK (NOT A LIZARD)'],
+  ['ghost_no_snacks', 'GHOST (DO NOT WASTE SNACKS)'],
+  ['just_a_guy', 'JUST A GUY']
+ ];
+ const VLABEL = Object.fromEntries(VERDICTS);
+ const BADGES = { 'Lapgoat': 'Lapgoat ❄️', 'ファイア': 'ファイア 🔥', 'Res Bina': 'Res Bina 💙🔯' };
+ const SIGNALS = ['rasputin', 'ghost', 'bear', 'normal', 'anomalous'];
+ const KEY = 'rmmb-crawldiagnostic';
+
+ const save = { shifts: 0, best: 0, found: {} };
+ try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+ if (!save.found || typeof save.found !== 'object') save.found = {};
+ const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+ const knitCount = () => {
+  let n = 1;
+  try {
+   for (const k of Object.keys(localStorage)) {
+    if (!k.startsWith('rmmb-')) continue;
+    n += Object.keys((JSON.parse(localStorage[k]) || {}).found || {}).length;
+   }
+  } catch (e) {}
+  $('num').textContent = n;
+ };
+ const find = k => {
+  if (!save.found[k]) { save.found[k] = 1; keep(); knitCount(); $('num').classList.remove('lit'); void $('num').offsetWidth; $('num').classList.add('lit'); }
+ };
+
+ let order = [], idx = 0, log = [], correct = 0, ruled = false, shiftNo = (save.shifts || 0) + 1;
+
+ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+ // Shuffle within each author's batch, then deal round-robin so every CRAWL voice shows up throughout the shift.
+ const makeOrder = () => {
+  const groups = new Map();
+  for (const c of CASES) { const a = c.author || 'CRAWL'; if (!groups.has(a)) groups.set(a, []); groups.get(a).push(c); }
+  const queues = shuffle([...groups.values()].map(shuffle));
+  const out = [];
+  while (queues.some(q => q.length)) for (const q of queues) if (q.length) out.push(q.shift());
+  return out;
+ };
+
+ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+ const renderVisitor = () => {
+  const c = order[idx];
+  ruled = false;
+  $('dossier').hidden = false;
+  $('summary').hidden = true;
+  $('ruling').hidden = true;
+  $('ink').hidden = true;
+  $('progress').textContent = 'Visitor ' + (idx + 1) + ' of ' + order.length;
+  $('caseno').textContent = 'Shift ' + shiftNo + ' · Case ' + String(idx + 1).padStart(2, '0');
+  $('vname').textContent = c.name || 'Unnamed visitor';
+  $('arrival').textContent = c.arrival || '';
+  const t = $('tests'); t.textContent = '';
+  for (const [k, label] of TESTS) {
+   const clue = (c.clues || {})[k] || {};
+   const box = el('div', 'test');
+   const b = el('button'); b.type = 'button';
+   b.append(el('span', '', label));
+   if (clue.prompt) b.append(el('span', 'prompt', clue.prompt));
+   b.setAttribute('aria-expanded', 'false');
+   b.addEventListener('click', () => {
+    if (box.classList.contains('done')) return;
+    box.classList.add('done');
+    b.disabled = true;
+    b.setAttribute('aria-expanded', 'true');
+    b.firstChild.textContent = label + ' ✓';
+    box.append(el('p', 'reaction', clue.reaction || 'No reaction recorded. The clipboard waits.'));
+    const sig = SIGNALS.includes(clue.signal) ? clue.signal : 'anomalous';
+    box.append(el('span', 'sig sig-' + sig, 'Signal: ' + sig));
+   });
+   box.append(b); t.append(box);
+  }
+  const s = $('stamps'); s.textContent = '';
+  for (const [v, label] of VERDICTS) {
+   const b = el('button', 'stampbtn', label); b.type = 'button'; b.dataset.v = v;
+   b.addEventListener('click', () => rule(v));
+   s.append(b);
+  }
+  $('hint').hidden = false;
+ };
+
+ const rule = v => {
+  if (ruled) return;
+  ruled = true;
+  const c = order[idx];
+  const ok = v === c.correct_verdict;
+  if (ok) correct++;
+  $('tally').textContent = 'Correct: ' + correct;
+  for (const b of $('stamps').children) b.disabled = true;
+  $('hint').hidden = true;
+  const ink = $('ink');
+  ink.hidden = false;
+  ink.className = 'ink ' + (ok ? 'ok' : 'bad');
+  ink.textContent = VLABEL[v] || v;
+  const ran = [...$('tests').children].filter(x => x.classList.contains('done')).length;
+  const entry = {
+   n: log.length + 1, shift: shiftNo, visitor: c.name, author: c.author,
+   stamped: VLABEL[v] || v, canon: c.verdict_label || VLABEL[c.correct_verdict] || c.correct_verdict,
+   canonStamp: VLABEL[c.correct_verdict] || c.correct_verdict, ok, tests: ran, erratum: c.erratum || ''
+  };
+  log.push(entry);
+  $('match').textContent = ok ? 'Matches CRAWL’s canonical ruling.' : 'Does not match. Logged, not erased.';
+  $('match').className = 'match ' + (ok ? 'ok' : 'bad');
+  $('canon').textContent = 'Canonical ruling: ' + entry.canon + (entry.canon !== entry.canonStamp ? ' (' + entry.canonStamp + ')' : '') + '.';
+  $('note').textContent = c.verdict_note || '';
+  let com = '';
+  if (!ok) {
+   const bear = v === 'hibernating_bear' || c.correct_verdict === 'hibernating_bear';
+   com = (bear ? 'Misclassified-bears erratum: ' : 'Drift log erratum: ') + 'intake stamped ' + entry.stamped + ' for ' + c.name + '; CRAWL records ' + entry.canonStamp + '. ' + (c.erratum || '');
+  } else {
+   com = 'Filed as stamped. ' + (c.erratum || '');
+  }
+  if (ran === 0) com += ' (Stamped without running a single test. Bold. Recorded.)';
+  $('commentary').textContent = com;
+  entry.commentary = com;
+  $('badge').textContent = 'Case written by ' + (BADGES[c.author] || c.author || 'Team CRAWL');
+  $('ruling').hidden = false;
+  $('next').textContent = idx + 1 < order.length ? 'Next visitor' : 'Close the shift';
+  appendLog(entry);
+  $('ruling').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+ };
+
+ const appendLog = e => {
+  $('logempty').hidden = true;
+  const li = el('li');
+  const meta = el('div', 'meta', 'Shift ' + e.shift + ' · ' + e.visitor + ' ');
+  meta.append(el('span', 'tag ' + (e.ok ? 'ok' : 'bad'), e.ok ? 'matched' : 'drift'));
+  li.append(meta);
+  li.append(el('p', '', 'Stamped: ' + e.stamped + '. Canonical: ' + e.canon + '.'));
+  li.append(el('p', 'small', e.commentary));
+  $('log').append(li);
+ };
+
+ const logText = () => {
+  const lines = ['CRAWL Rasputin Diagnostic Booth — Append-Only Drift & Errata Log', 'Ghosts Do Not Eat — December 30 Field Intake', ''];
+  for (const e of log) {
+   lines.push('#' + e.n + ' [Shift ' + e.shift + '] ' + e.visitor + ' (case by ' + (e.author || 'Team CRAWL') + ')');
+   lines.push('   Stamped: ' + e.stamped);
+   lines.push('   Canonical: ' + e.canon + ' — ' + (e.ok ? 'matched' : 'drift'));
+   lines.push('   Tests run: ' + e.tests + ' of 4');
+   lines.push('   ' + e.commentary);
+   lines.push('');
+  }
+  const shifts = [...new Set(log.map(e => e.shift))];
+  lines.push('Shifts on this clipboard: ' + shifts.length + '. Entries: ' + log.length + '. Matched: ' + log.filter(e => e.ok).length + '.');
+  if (save.found.recessional) lines.push('Recessional: logged.');
+  lines.push('Nothing above has been erased.');
+  return lines.join('\n');
+ };
+
+ const endShift = () => {
+  $('dossier').hidden = true;
+  $('summary').hidden = false;
+  $('progress').textContent = 'Shift ' + shiftNo + ' closed';
+  const n = order.length;
+  $('finalscore').textContent = correct + ' / ' + n;
+  let word;
+  if (correct === n) word = 'Official CRAWL Shift Certification: every visitor classified per the canonical ruling. The snacks were issued correctly. Ghosts received none.';
+  else if (correct >= Math.ceil(n * 0.7)) word = 'Official CRAWL Shift Certification: certified, with drift. The drift has been logged below and will not be erased.';
+  else if (correct >= Math.ceil(n * 0.4)) word = 'Official CRAWL Shift Certification: provisional. Several visitors were filed under the wrong heading. All of them were fed, except the ghosts.';
+  else word = 'Official CRAWL Shift Certification: the clipboard disagrees with most of this shift. It has recorded the disagreement in full, which is the CRAWL way.';
+  $('finalword').textContent = word;
+  const by = {};
+  for (const e of log.filter(e => e.shift === shiftNo)) { const a = e.author || 'Team CRAWL'; by[a] = by[a] || [0, 0]; by[a][1]++; if (e.ok) by[a][0]++; }
+  $('byteam').textContent = 'By case author: ' + Object.entries(by).map(([a, [k, t]]) => (BADGES[a] || a) + ' ' + k + '/' + t).join(' · ');
+  $('eggnote').hidden = !save.found.recessional;
+  save.shifts = Math.max(save.shifts || 0, shiftNo);
+  save.best = Math.max(save.best || 0, correct);
+  keep();
+  $('logtext').value = logText();
+  $('copystatus').textContent = '';
+  $('summary').scrollIntoView({ block: 'start' });
+ };
+
+ $('next').addEventListener('click', () => {
+  if (idx + 1 < order.length) { idx++; renderVisitor(); $('dossier').scrollIntoView({ block: 'start' }); }
+  else endShift();
+ });
+ $('again').addEventListener('click', () => {
+  shiftNo++; idx = 0; correct = 0;
+  $('tally').textContent = 'Correct: 0';
+  order = makeOrder();
+  renderVisitor();
+  window.scrollTo({ top: 0 });
+ });
+ $('copy').addEventListener('click', async () => {
+  const txt = logText();
+  try { await navigator.clipboard.writeText(txt); $('copystatus').textContent = 'Drift log copied.'; }
+  catch (e) { $('logtext').focus(); $('logtext').select(); $('copystatus').textContent = 'Copy blocked by the browser. The log is selected below; copy it by hand.'; }
+ });
+ $('download').addEventListener('click', () => {
+  const blob = new Blob([logText()], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'crawl-drift-log.txt';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+ });
+ $('recessional').addEventListener('click', () => {
+  find('recessional');
+  $('recessional').textContent = '♪ Recessional, logged';
+  if (!$('summary').hidden) $('eggnote').hidden = false;
+ });
+
+ knitCount();
+ if (save.found.recessional) $('recessional').textContent = '♪ Recessional, logged';
+ order = makeOrder();
+ if (!order.length) { $('vname').textContent = 'No visitors on the clipboard'; $('arrival').textContent = 'The case files have not arrived yet.'; }
+ else renderVisitor();
+}
+</script>
+</body></html>
