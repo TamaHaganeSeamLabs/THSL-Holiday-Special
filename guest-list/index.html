@@ -740,7 +740,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   if (full > 0) glow(W / 2, fy() - 90, 60 + 190 * full);
   else if (lit > 0) { g.save(); g.globalAlpha = lit; walls(LIT); pane(1, '#6b3f22'); for (const s of [ 0, 1 ]) oval(fx(s), fy(), 56 * fs(), 9, '#0004'); g.restore(); pair('full', lit); }
   if (match && match.t > 0) {
-   const u = cl(match.t / .7, 0, 1) * cl((match.max - match.t) / .12, 0, 1), f = calm ? 1 : 1 + Math.sin(now / 61) * .04 + Math.sin(now / 23) * .025; if (!lit) glow(match.x, match.y - 12, Math.max(2, 58 * u * f));
+   const u = cl(match.t / .7, 0, 1) * cl(match.age / .12, 0, 1), f = calm ? 1 : 1 + Math.sin(now / 61) * .04 + Math.sin(now / 23) * .025; if (!lit) glow(match.x, match.y - 12, Math.max(2, 58 * u * f));
    line(3.4, '#d9b27a', [ match.x + 2, match.y + 4 ], [ match.x + 12, match.y + 38 ]); line(3.6, '#2a1c18', [ match.x + 2, match.y + 4 ], [ match.x + 5, match.y + 14 ]); poly('#ff9a2a', [ match.x - 6, match.y + 2 ], [ match.x - 9, match.y - 12, match.x + 1, match.y - 26 * f * u ], [ match.x + 11, match.y - 12, match.x + 8, match.y + 2 ]); poly('#fff0b0', [ match.x - 2, match.y + 2 ], [ match.x - 4, match.y - 6, match.x + 1, match.y - 14 * f * u ], [ match.x + 6, match.y - 6, match.x + 4, match.y + 2 ]);
   }
  };
@@ -784,7 +784,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   if (best && bd < 46) { if (P[best.i].id === 'camel' && !best.k) { if (!step) return next(); zoom = best; return say('The camel. Nobody’s behind him.'); } zoom = best; const q = P[best.i].n[best.k]; say(q + (/[.?]$/.test(q) ? '' : '.')); tone(500 + best.k * 80, .07, .1, 'square'); }
  };
  const at = e => { const r = cv.getBoundingClientRect(); return [ (e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height ]; };
- const strike = (x, y, fresh) => { if (mode !== 'dark') return; if (fresh || !match || match.t <= 0) { match = { x, y, t: 5, max: 5 }; scratch(); } else { match.x = x; match.y = y; if (hold) match.t = Math.max(match.t, 2.5); } };
+ const strike = (x, y, fresh) => { if (mode !== 'dark') return; if (fresh || !match || match.t <= 0) { match = { x, y, t: 5, age: 0 }; scratch(); } else { match.x = x; match.y = y; if (hold) match.t = Math.max(match.t, 2.5); } };
  cv.addEventListener('pointerdown', e => {
   wake(); const [x, y] = at(e); if (scene) return tapEnd(x, y);
   const [wx, wy, ww, wh] = win(); if (n > 3 && x > wx && x < wx + ww && y > wy && y < wy + wh) { find('goats'); say('Two goats. They came with somebody’s chariot. ' + (mode === 'dark' ? P[i].q : '')); return; }
@@ -813,7 +813,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   const mid = P.map((_, q) => q).slice(1, -1); for (let q = mid.length - 1; q > 0; q--) { const j = R() * (q + 1) | 0; [mid[q], mid[j]] = [ mid[j], mid[q] ]; } order = [ 0, ...mid, P.length - 1 ]; turn();
  };
  let last = 0;
- const loop = t => { const dt = Math.min(.05, (t - last) / 1e3 || 0); last = t; now = t; if (match && !hold) match.t -= dt; if (mode === 'lit' || scene) lit = Math.min(1, lit + dt * (calm ? 9 : scene ? 1.1 : 2.6)); if (cv.width) draw(); requestAnimationFrame(loop); };
+ const loop = t => { const dt = Math.min(.05, (t - last) / 1e3 || 0); last = t; now = t; if (match) { match.age += dt; if (!hold) match.t -= dt; } if (mode === 'lit' || scene) lit = Math.min(1, lit + dt * (calm ? 9 : scene ? 1.1 : 2.6)); if (cv.width) draw(); requestAnimationFrame(loop); };
  new ResizeObserver(fit).observe(cv); fit(); count(); begin();
  if (!(OPEN || save.let || GAMES.every(has) || blocked)) { mode = 'shut'; list(0); }
  if (location.hash === '#test') window.T = { P, go: q => { order[n] = q; turn(); }, flip: f => { flip = f; }, right, next, choose, strike, finale, find: () => save, set: q => { n = q; }, get lit() { return lit; }, get flipv() { return flip; }, get i() { return i; } };
