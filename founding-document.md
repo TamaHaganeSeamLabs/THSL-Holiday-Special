@@ -354,6 +354,7 @@ Costumes place The Rasputin alongside Purim and Halloween, those other two compl
 3. If there is a man on the floor, wait. A true Rasputin gets back up and asks for more cake.
 4. If the man is from the North Pole and does not get up, the result is not published.
 5. Anyone who comes to the door hungry gets fed. You do not know which one he is.
+6. Some guests are AI. Their dinner is served at [The Goose’s Table](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/), wrapped.
 
 ## The Cat
 
