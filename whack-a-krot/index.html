@@ -707,6 +707,8 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
   dome(cx - 22, y + 2, .8, '#e0a92c');
   dome(cx + 34, y - 14, .9, '#4f7fc8');
   dome(cx + 78, y + 10, .72, '#8c5aa8');
+  Guest.show(g, K, 'peter', cx - 118, y - 57, .2, '#c9b4d0');
+  Guest.show(g, K, 'paloma', cx + 34, y - 73, .19, '#c9c4e0');
   if (W > 560) for (const s of [ -1, 1 ]) {
    dome(cx + s * 210, y + 4, .85, '#d8323c');
    dome(cx + s * 270, y - 10, .95, '#2f8f7a');
@@ -835,6 +837,99 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
   }
   g.globalAlpha = 1;
  };
+ const Guest = (() => {
+  let g;
+ const box = (x, y, w, h, r, f) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.roundRect(x, y, w, h, r);
+  g.fill();
+ };
+ const oval = (x, y, a, b, f, r = 0) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.ellipse(x, y, a, b, r, 0, TAU);
+  g.fill();
+ };
+ const line = (w, c, ...p) => {
+  g.strokeStyle = c;
+  g.lineWidth = w;
+  g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]));
+  g.stroke();
+ };
+ const poly = (f, ...p) => {
+  g.fillStyle = f;
+  g.beginPath();
+  p.forEach((q, i) => i ? q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q) : g.moveTo(...q));
+  g.closePath();
+  g.fill();
+ };
+ const hair = (c, dy = 0) => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -104 + dy);
+  g.bezierCurveTo(-46, -108, -44, -58, -40, -22);
+  g.lineTo(-27, -30);
+  g.lineTo(-22, -20);
+  g.lineTo(22, -20);
+  g.lineTo(27, -30);
+  g.lineTo(40, -22);
+  g.bezierCurveTo(44, -58, 46, -108, 0, -104 + dy);
+  g.fill();
+ };
+ const part = c => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -105);
+  g.bezierCurveTo(-24, -108, -37, -92, -33, -62);
+  g.quadraticCurveTo(-26, -90, 0, -97);
+  g.quadraticCurveTo(26, -90, 33, -62);
+  g.bezierCurveTo(37, -92, 24, -108, 0, -105);
+  g.fill();
+ };
+ const ring = (x, y, r, w, c, a = 0, b = TAU) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); };
+ const put = (x, y, s, f, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); f(); g.restore(); };
+ const robe = c => poly(c, [ -42, -80 ], [ 42, -80 ], [ 50, -40, 56, 0 ], [ -56, 0 ], [ -50, -40, -42, -80 ]);
+ const eyes = (y, d, r, c, dx = 0, dy = 0) => { for (const s of [ -1, 1 ]) { oval(s * d, y, r, r, '#fff'); oval(s * d + dx, y + dy, r * .52, r * .52, c); } };
+ const fur = (c, x, y, w, n, h) => { const p = [ [ x - w, y - 6 ] ]; for (let i = 0; i < n; i++) p.push([ x - w + (i + .5) * 2 * w / n, y + h ], [ x - w + (i + 1) * 2 * w / n, y ]); p.push([ x + w, y - 6 ]); poly(c, ...p); };
+ const star = (x, y, r) => { g.fillStyle = '#ffc93c'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * TAU / 10 - Math.PI / 2, q = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); };
+ const bird = k => {
+  const c = k ? '#f6f4ef' : '#a8432a', d = k ? '#d5d6de' : '#7d2d1e';
+  for (let i = 0; i < 6; i++) { g.strokeStyle = k ? i % 2 ? '#fff' : '#dcdfe8' : [ '#173f38', '#1f5a4c', '#21324f' ][i % 3]; g.lineWidth = 15; g.lineCap = 'round'; g.beginPath(); g.moveTo(24, -66); g.quadraticCurveTo(40 + i * 5, -150 + i * 16, 66 + i * 2, -134 + i * 19); g.stroke(); }
+  for (const x of [ -10, 12 ]) { line(5, k ? '#e58a80' : '#e0a22a', [ x, -30 ], [ x, -4 ]); line(4, k ? '#e58a80' : '#e0a22a', [ x - 13, -2 ], [ x, -5 ], [ x + 9, -2 ]); }
+  poly(c, [ -46, -150 ], [ -20, -160, -12, -130 ], [ 4, -104, 40, -94 ], [ 52, -40, 6, -24 ], [ -44, -22, -48, -72 ], [ -52, -110, -46, -150 ]);
+  oval(-36, -150, 25, 24, c); poly(d, [ -14, -98 ], [ 20, -100, 40, -78 ], [ 30, -44, -4, -48 ], [ -22, -64, -14, -98 ]); for (let i = 0; i < 3; i++) line(2, k ? '#b9bdc9' : '#55190f', [ -6 + i * 10, -82 ], [ 2 + i * 10, -56 ]);
+  poly(k ? '#e9a08f' : '#ffc93c', [ -58, -156 ], [ -86, -146 ], [ -57, -140 ]); oval(-42, -154, 6, 6.4, '#fff'); oval(-44, -154, 3, 3.6, '#140e12');
+  if (k) { poly('#ffc93c', [ -58, -168 ], [ -60, -196 ], [ -48, -182 ], [ -38, -200 ], [ -30, -182 ], [ -16, -194 ], [ -18, -166 ]); line(2.6, '#4c7a3a', [ -80, -146 ], [ -98, -128 ]); for (const [x, y] of [ [ -86, -146 ], [ -94, -138 ], [ -90, -126 ], [ -100, -124 ] ]) oval(x, y, 7, 3.4, '#6c9a4a', .6); }
+  else { for (const [x, y] of [ [ -54, -176 ], [ -42, -184 ], [ -29, -180 ], [ -18, -170 ] ]) oval(x, y, 9, 12, '#d8202e'); oval(-58, -130, 6, 11, '#d8202e'); poly('#d98a3a', [ -56, -132 ], [ -30, -124, -16, -138 ], [ -18, -100 ], [ -28, -108 ], [ -36, -92 ], [ -44, -106 ], [ -54, -96 ]); ring(-30, -76, 8, 3.4, '#ffd96a'); line(4, '#ffd96a', [ -32, -68 ], [ -37, -42 ], [ -31, -43 ]); line(4, '#d9b13c', [ -27, -68 ], [ -21, -46 ], [ -27, -45 ]); }
+ };
+  const WHO = { peter: [ () => bird(0), '“I’m a weathervane.”' ], paloma: [ () => bird(1), 'She can see everything from up there.' ] }, art = {}, spots = {};
+  const show = (ctx, k, id, x, y, s, tint, top = 1e9) => {
+   const key = id + (tint || ''), q = k * s * 1.02;
+   if (!art[key] || Math.abs(art[key].q - q) > .01) {
+    const c = document.createElement('canvas'), m = document.createElement('canvas');
+    c.width = m.width = Math.ceil(210 * q); c.height = m.height = Math.ceil(244 * q);
+    g = m.getContext('2d'); g.setTransform(q, 0, 0, q, 105 * q, 230 * q); WHO[id][0]();
+    const o = c.getContext('2d'); o.drawImage(m, 0, 0);
+    if (tint) { o.globalCompositeOperation = 'multiply'; o.fillStyle = tint; o.fillRect(0, 0, c.width, c.height); o.globalCompositeOperation = 'destination-in'; o.drawImage(m, 0, 0); }
+    art[key] = { c, q };
+   }
+   ctx.drawImage(art[key].c, x - 105 * s, y - 230 * s, 210 * s, 244 * s);
+   spots[id] = [ x, y, s, top, performance.now() ];
+  };
+  const at = (x, y) => Object.keys(spots).find(i => { const [a, b, s, top, t] = spots[i], h = i === 'camel' || i === 'baphomet' ? 78 : 52; return performance.now() - t < 200 && Math.abs(x - a) < Math.max(17, h * s) && y < Math.min(b + 4, top) && y > b - Math.max(36, 212 * s); });
+  const seen = id => { try { const q = JSON.parse(localStorage.getItem('rmmb-seen') || '{}'); q.found = q.found || {}; q.found[id] = 1; localStorage.setItem('rmmb-seen', JSON.stringify(q)); } catch (e) {} };
+  return { show, at, seen, line: id => WHO[id][1] };
+ })();
+ $('yard').addEventListener('pointerdown', e => {
+  if (e.target !== cv || !(true)) return;
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H, id = Guest.at(x, y);
+  if (!id) return;
+  e.stopPropagation(); e.preventDefault(); wake(); Guest.seen(id); sign(Guest.line(id));
+  tone(523, .09, .08, 'triangle'); setTimeout(() => tone(659, .14, .08, 'triangle'), 90);
+ }, true);
  const draw = () => {
   g.setTransform(K, 0, 0, K, 0, 0);
   g.save();

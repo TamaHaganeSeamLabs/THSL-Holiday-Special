@@ -643,7 +643,10 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
    const x = i * 54 + i * 37 % 19, h = 56 + (i * i * 13 + 7) % 44;
    oval(x, my - 18, 40, h, i % 2 ? '#3a3560' : '#443a68');
   }
+  Guest.show(g, K, 'yeti', W * .93, my + 22, .66, '#8478b4', my - 52);
+  Guest.show(g, K, 'puffs', W * .75, my + 8, .52, '#9c86a8', my - 52);
   const [px, py] = porch();
+  Guest.show(g, K, 'santa', px + 20, py - 52, .24, '#a08cb8');
   g.save();
   g.translate(px, py);
   g.fillStyle = '#2b2648';
@@ -1147,6 +1150,111 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
   }
   g.restore();
  };
+ const Guest = (() => {
+  let g;
+ const box = (x, y, w, h, r, f) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.roundRect(x, y, w, h, r);
+  g.fill();
+ };
+ const oval = (x, y, a, b, f, r = 0) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.ellipse(x, y, a, b, r, 0, TAU);
+  g.fill();
+ };
+ const line = (w, c, ...p) => {
+  g.strokeStyle = c;
+  g.lineWidth = w;
+  g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]));
+  g.stroke();
+ };
+ const poly = (f, ...p) => {
+  g.fillStyle = f;
+  g.beginPath();
+  p.forEach((q, i) => i ? q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q) : g.moveTo(...q));
+  g.closePath();
+  g.fill();
+ };
+ const hair = (c, dy = 0) => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -104 + dy);
+  g.bezierCurveTo(-46, -108, -44, -58, -40, -22);
+  g.lineTo(-27, -30);
+  g.lineTo(-22, -20);
+  g.lineTo(22, -20);
+  g.lineTo(27, -30);
+  g.lineTo(40, -22);
+  g.bezierCurveTo(44, -58, 46, -108, 0, -104 + dy);
+  g.fill();
+ };
+ const part = c => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -105);
+  g.bezierCurveTo(-24, -108, -37, -92, -33, -62);
+  g.quadraticCurveTo(-26, -90, 0, -97);
+  g.quadraticCurveTo(26, -90, 33, -62);
+  g.bezierCurveTo(37, -92, 24, -108, 0, -105);
+  g.fill();
+ };
+ const ring = (x, y, r, w, c, a = 0, b = TAU) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); };
+ const put = (x, y, s, f, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); f(); g.restore(); };
+ const robe = c => poly(c, [ -42, -80 ], [ 42, -80 ], [ 50, -40, 56, 0 ], [ -56, 0 ], [ -50, -40, -42, -80 ]);
+ const eyes = (y, d, r, c, dx = 0, dy = 0) => { for (const s of [ -1, 1 ]) { oval(s * d, y, r, r, '#fff'); oval(s * d + dx, y + dy, r * .52, r * .52, c); } };
+ const fur = (c, x, y, w, n, h) => { const p = [ [ x - w, y - 6 ] ]; for (let i = 0; i < n; i++) p.push([ x - w + (i + .5) * 2 * w / n, y + h ], [ x - w + (i + 1) * 2 * w / n, y ]); p.push([ x + w, y - 6 ]); poly(c, ...p); };
+ const star = (x, y, r) => { g.fillStyle = '#ffc93c'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * TAU / 10 - Math.PI / 2, q = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); };
+ const jolly = k => {
+  const c = k ? '#cfe2ee' : '#c4202f', w = k ? '#eaf4fa' : '#fffaf5', sk = k ? '#7ea2ba' : '#f0c3a6';
+  for (const s of [ -1, 1 ]) { oval(s * 50, -78, 16, 34, c, s * -.2); if (k) oval(s * 54, -48, 12, 12, sk); else { box(s * 54 - 13, -62, 26, 10, 5, w); oval(s * 54, -48, 12, 11, '#1f6b4c'); } oval(s * 24, -8, 24, 12, k ? sk : '#231a20'); }
+  oval(0, -62, 56, 54, c);
+  if (k) { fur(w, 0, -84, 46, 7, 12); fur(w, 0, -56, 52, 8, 12); fur(w, 0, -28, 48, 7, 12); } else { box(-9, -112, 18, 98, 4, w); box(-55, -58, 110, 14, 2, '#231a20'); box(-13, -61, 26, 20, 3, '#c9a24a'); box(-7, -56, 14, 10, 1, '#231a20'); }
+  oval(0, -138, 34, 34, k ? w : sk);
+  if (k) oval(0, -134, 24, 24, sk);
+  poly(w, [ -36, -140 ], [ -40, -96, 0, -82 ], [ 40, -96, 36, -140 ], [ 24, -122, 0, -126 ], [ -24, -122, -36, -140 ]);
+  if (k) for (const s of [ -1, 1 ]) line(2.6, '#2a3f50', [ s * 6, -142 ], [ s * 11, -139 ], [ s * 16, -142 ]); else { for (const s of [ -1, 1 ]) { oval(s * 11, -143, 4, 4.4, '#2a1a1a'); oval(s * 20, -133, 6, 4, '#e58a80'); line(3.4, w, [ s * 6, -152 ], [ s * 17, -153 ]); } }
+  oval(0, -134, 6, 5, k ? '#5d8199' : '#e08a72'); if (k) oval(0, -118, 7, 6, '#34505f'); else { poly(w, [ 0, -128 ], [ -22, -128, -26, -116 ], [ -10, -116, 0, -124 ], [ 10, -116, 26, -116 ], [ 22, -128, 0, -128 ]); oval(0, -116, 5, 2.4, '#8a2a2a'); }
+  const hc = k ? '#5a4a8a' : '#c4202f'; poly(hc, [ -34, -156 ], [ -26, -204, 14, -206 ], [ 52, -200, 54, -168 ], [ 40, -184, 34, -156 ]);
+  if (k) for (const [x, y] of [ [ -14, -176 ], [ 6, -190 ], [ 14, -170 ], [ 34, -190 ] ]) star(x, y, 5);
+  box(-38, -166, 76, 14, 7, w); oval(54, -164, 9, 9, w);
+ };
+ const puffs = k => {
+  const rows = [ 5, 5, 4, 4, 3, 2, 1 ];
+  if (k) { oval(0, -5, 64, 9, '#cfd6e0'); oval(0, -8, 62, 8, '#fff'); }
+  rows.forEach((n, r) => { for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 23, y = -20 - r * 25; oval(x, y, 14, 13, '#c98a3e'); oval(x - 1, y - 2, 12, 10, '#e8b46a'); oval(x - 4, y - 6, 5, 3, '#f8dfa8'); if (!k) { for (const s of [ -4, 4 ]) oval(x + s, y - 1, 1.8, 2, '#2a1810'); line(1.6, '#2a1810', [ x - 3, y + 5 ], [ x + 3, y + 5 ]); } } });
+  if (k) { g.strokeStyle = '#ffd98a'; g.lineWidth = 1.6; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-56 + i * 5, -24 - i * 26); g.quadraticCurveTo(0, -2 - i * 34, 56 - i * 6, -36 - i * 28); g.stroke(); } for (const q of [ [ -30, -60 ], [ 22, -92 ], [ -8, -128 ], [ 34, -34 ] ]) oval(q[0], q[1], 5, 5, '#e58aa4'); }
+  else { for (const s of [ -1, 1 ]) for (let i = 0; i < 6; i++) { oval(s * (56 - i * 6.5), -8 - i * 19, 13, 11, '#fffaf0'); oval(s * (54 - i * 6.5) - 3, -11 - i * 19, 6, 4, '#fff'); oval(s * (56 - i * 6.5), -3 - i * 19, 9, 3, '#eadfce'); } }
+  oval(0, -190, 8, 8, k ? '#e58aa4' : '#fffaf0');
+ };
+  const WHO = { yeti: [ () => jolly(1), 'That’s not a hill.' ], santa: [ () => jolly(0), 'He’s just checking the roof.' ], puffs: [ () => puffs(0), 'That’s not a hedge.' ] }, art = {}, spots = {};
+  const show = (ctx, k, id, x, y, s, tint, top = 1e9) => {
+   const key = id + (tint || ''), q = k * s * 1.02;
+   if (!art[key] || Math.abs(art[key].q - q) > .01) {
+    const c = document.createElement('canvas'), m = document.createElement('canvas');
+    c.width = m.width = Math.ceil(210 * q); c.height = m.height = Math.ceil(244 * q);
+    g = m.getContext('2d'); g.setTransform(q, 0, 0, q, 105 * q, 230 * q); WHO[id][0]();
+    const o = c.getContext('2d'); o.drawImage(m, 0, 0);
+    if (tint) { o.globalCompositeOperation = 'multiply'; o.fillStyle = tint; o.fillRect(0, 0, c.width, c.height); o.globalCompositeOperation = 'destination-in'; o.drawImage(m, 0, 0); }
+    art[key] = { c, q };
+   }
+   ctx.drawImage(art[key].c, x - 105 * s, y - 230 * s, 210 * s, 244 * s);
+   spots[id] = [ x, y, s, top, performance.now() ];
+  };
+  const at = (x, y) => Object.keys(spots).find(i => { const [a, b, s, top, t] = spots[i], h = i === 'camel' || i === 'baphomet' ? 78 : 52; return performance.now() - t < 200 && Math.abs(x - a) < Math.max(17, h * s) && y < Math.min(b + 4, top) && y > b - Math.max(36, 212 * s); });
+  const seen = id => { try { const q = JSON.parse(localStorage.getItem('rmmb-seen') || '{}'); q.found = q.found || {}; q.found[id] = 1; localStorage.setItem('rmmb-seen', JSON.stringify(q)); } catch (e) {} };
+  return { show, at, seen, line: id => WHO[id][1] };
+ })();
+ $('yard').addEventListener('pointerdown', e => {
+  if (e.target !== cv || !(cut === null && vis === null && mode !== 'end')) return;
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H, id = Guest.at(x, y);
+  if (!id) return;
+  e.stopPropagation(); e.preventDefault(); wake(); Guest.seen(id); say(Guest.line(id));
+  tone(523, .09, .08, 'triangle'); setTimeout(() => tone(659, .14, .08, 'triangle'), 90);
+ }, true);
  const draw = () => {
   g.setTransform(K, 0, 0, K, 0, 0);
   if (cut !== null) return pantry(cut);
@@ -1231,14 +1339,14 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
   say('');
   hud();
  };
- const sink = (dead, how) => {
+ const sink = (dead, how, roll) => {
   const f = fly, pts = f.k + 1;
   f.inCan = 1;
   f.fall = 0;
   S.inCan++;
   S.score += dead ? pts * 2 : pts;
   shake = 1;
-  if (dead && !S.pantry) {
+  if (roll && !S.pantry) {
    S.pantry = 1;
    save.toes++;
    f.cut = 1;
@@ -1273,7 +1381,7 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
  const land = () => {
   const f = fly, nx = (f.x - cx) / 44, ny = (f.y - my) / 24, d = Math.hypot(nx, ny);
   if (d < 1) {
-   sink(d < .42);
+   sink(d < .42, '', d < .42 || !save.found.pantry && d < .5 + S.n * .08);
   } else {
    f.fall = 1;
    f.vx = (f.x - cx) * .5 + (Math.random() - .5) * 30;

@@ -1172,9 +1172,109 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
    corn(ex, ey + 19, .95);
   }
  };
+ const Guest = (() => {
+  let g;
+ const box = (x, y, w, h, r, f) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.roundRect(x, y, w, h, r);
+  g.fill();
+ };
+ const oval = (x, y, a, b, f, r = 0) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.ellipse(x, y, a, b, r, 0, TAU);
+  g.fill();
+ };
+ const line = (w, c, ...p) => {
+  g.strokeStyle = c;
+  g.lineWidth = w;
+  g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]));
+  g.stroke();
+ };
+ const poly = (f, ...p) => {
+  g.fillStyle = f;
+  g.beginPath();
+  p.forEach((q, i) => i ? q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q) : g.moveTo(...q));
+  g.closePath();
+  g.fill();
+ };
+ const hair = (c, dy = 0) => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -104 + dy);
+  g.bezierCurveTo(-46, -108, -44, -58, -40, -22);
+  g.lineTo(-27, -30);
+  g.lineTo(-22, -20);
+  g.lineTo(22, -20);
+  g.lineTo(27, -30);
+  g.lineTo(40, -22);
+  g.bezierCurveTo(44, -58, 46, -108, 0, -104 + dy);
+  g.fill();
+ };
+ const part = c => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -105);
+  g.bezierCurveTo(-24, -108, -37, -92, -33, -62);
+  g.quadraticCurveTo(-26, -90, 0, -97);
+  g.quadraticCurveTo(26, -90, 33, -62);
+  g.bezierCurveTo(37, -92, 24, -108, 0, -105);
+  g.fill();
+ };
+ const ring = (x, y, r, w, c, a = 0, b = TAU) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); };
+ const put = (x, y, s, f, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); f(); g.restore(); };
+ const robe = c => poly(c, [ -42, -80 ], [ 42, -80 ], [ 50, -40, 56, 0 ], [ -56, 0 ], [ -50, -40, -42, -80 ]);
+ const eyes = (y, d, r, c, dx = 0, dy = 0) => { for (const s of [ -1, 1 ]) { oval(s * d, y, r, r, '#fff'); oval(s * d + dx, y + dy, r * .52, r * .52, c); } };
+ const fur = (c, x, y, w, n, h) => { const p = [ [ x - w, y - 6 ] ]; for (let i = 0; i < n; i++) p.push([ x - w + (i + .5) * 2 * w / n, y + h ], [ x - w + (i + 1) * 2 * w / n, y ]); p.push([ x + w, y - 6 ]); poly(c, ...p); };
+ const star = (x, y, r) => { g.fillStyle = '#ffc93c'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * TAU / 10 - Math.PI / 2, q = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); };
+ const bear = k => {
+  const c = k ? '#e9eef2' : '#7d4d2e', d = k ? '#c9d5de' : '#8a5634', i = k ? '#f7fafc' : '#a9764c';
+  for (const s of [ -1, 1 ]) { oval(s * 48, -66, 18, 32, c, s * -.25); oval(s * 30, -14, 24, 16, d); oval(s * 31, -10, 12, 8, k ? '#8b98a5' : '#5a3520'); }
+  oval(0, -58, 52, 52, c); oval(0, -50, 34, 38, i);
+  if (k) {
+   for (const s of [ -1, 1 ]) oval(s * 32, -186, 11, 11, c);
+   box(-31, -136, 62, 44, 10, c);
+   oval(0, -152, 40, 38, c);
+   poly('#3b5f8a', [ -40, -152 ], [ -44, -206, 0, -208 ], [ 44, -206, 40, -152 ], [ 30, -170, 0, -172 ], [ -30, -170, -40, -152 ]);
+   for (const s of [ -1, 1 ]) poly('#3b5f8a', [ s * 40, -158 ], [ s * 48, -116 ], [ s * 28, -112 ], [ s * 29, -160 ]);
+   poly('#f7f1e6', [ -36, -164 ], [ 0, -186, 36, -164 ], [ 36, -176 ], [ 0, -198, -36, -176 ]);
+   oval(0, -134, 17, 12, '#fff'); oval(0, -141, 7, 5, '#1f1416'); line(2, '#1f1416', [ -6, -129 ], [ 0, -131 ], [ 6, -129 ]);
+   for (const s of [ -1, 1 ]) oval(s * 14, -153, 4, 4.6, '#1f1416');
+   poly('#b3202c', [ -34, -118 ], [ 0, -104, 34, -118 ], [ 34, -106 ], [ 0, -92, -34, -106 ]); box(10, -104, 14, 38, 3, '#b3202c');
+  } else put(0, -90, 1.12, () => bearhead(0));
+ };
+  const WHO = { polar: [ () => bear(1), 'He’s waiting his turn.' ] }, art = {}, spots = {};
+  const show = (ctx, k, id, x, y, s, tint, top = 1e9) => {
+   const key = id + (tint || ''), q = k * s * 1.02;
+   if (!art[key] || Math.abs(art[key].q - q) > .01) {
+    const c = document.createElement('canvas'), m = document.createElement('canvas');
+    c.width = m.width = Math.ceil(210 * q); c.height = m.height = Math.ceil(244 * q);
+    g = m.getContext('2d'); g.setTransform(q, 0, 0, q, 105 * q, 230 * q); WHO[id][0]();
+    const o = c.getContext('2d'); o.drawImage(m, 0, 0);
+    if (tint) { o.globalCompositeOperation = 'multiply'; o.fillStyle = tint; o.fillRect(0, 0, c.width, c.height); o.globalCompositeOperation = 'destination-in'; o.drawImage(m, 0, 0); }
+    art[key] = { c, q };
+   }
+   ctx.drawImage(art[key].c, x - 105 * s, y - 230 * s, 210 * s, 244 * s);
+   spots[id] = [ x, y, s, top, performance.now() ];
+  };
+  const at = (x, y) => Object.keys(spots).find(i => { const [a, b, s, top, t] = spots[i], h = i === 'camel' || i === 'baphomet' ? 78 : 52; return performance.now() - t < 200 && Math.abs(x - a) < Math.max(17, h * s) && y < Math.min(b + 4, top) && y > b - Math.max(36, 212 * s); });
+  const seen = id => { try { const q = JSON.parse(localStorage.getItem('rmmb-seen') || '{}'); q.found = q.found || {}; q.found[id] = 1; localStorage.setItem('rmmb-seen', JSON.stringify(q)); } catch (e) {} };
+  return { show, at, seen, line: id => WHO[id][1] };
+ })();
+ $('yard').addEventListener('pointerdown', e => {
+  if (e.target !== cv || !($('bag').hidden)) return;
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H, id = Guest.at(x, y);
+  if (!id) return;
+  e.stopPropagation(); e.preventDefault(); wake(); Guest.seen(id); say(Guest.line(id));
+  tone(523, .09, .08, 'triangle'); setTimeout(() => tone(659, .14, .08, 'triangle'), 90);
+ }, true);
  const draw = () => {
   g.setTransform(K, 0, 0, K, 0, 0);
   yard();
+  Guest.show(g, K, 'polar', Math.max(27, bx() - 104), fy + 66, .44, dusk > .5 ? '#a99cc8' : '');
   if (flyer && flyer.k === 'toe' && flyer.y < fy - 20) toe(flyer.x, flyer.y, .45, flyer.t * 9);
   const [qx, qy] = catAt();
   franklin(qx, qy, .9, cat.look, cat.bat);

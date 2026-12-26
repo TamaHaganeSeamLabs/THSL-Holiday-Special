@@ -841,6 +841,7 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
    const x = i * 54 + i * 37 % 19, h = 48 + (i * i * 7 + 11) % 38;
    oval(x, fence - 16, 40, h, i % 2 ? '#171a40' : '#1b1f49');
   }
+  Guest.show(g, K, 'camel', W * .76 + (calm ? 0 : Math.sin(now / 7000) * 16), fence + 30, .66, '#8a8cc0', fence - 26);
   for (let x = cx % 34 - 34; x < W + 34; x += 34) {
    g.fillStyle = '#4c3a4e';
    g.beginPath();
@@ -927,6 +928,117 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
   oval(x - 25 * s, y - 48 * s, 19 * s, 4.5 * s, '#e98a55');
   oval(x - 30 * s, y - 48.5 * s, 4 * s, 1.8 * s, '#f7b58d');
  };
+ const Guest = (() => {
+  let g;
+ const box = (x, y, w, h, r, f) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.roundRect(x, y, w, h, r);
+  g.fill();
+ };
+ const oval = (x, y, a, b, f, r = 0) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.ellipse(x, y, a, b, r, 0, TAU);
+  g.fill();
+ };
+ const line = (w, c, ...p) => {
+  g.strokeStyle = c;
+  g.lineWidth = w;
+  g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]));
+  g.stroke();
+ };
+ const poly = (f, ...p) => {
+  g.fillStyle = f;
+  g.beginPath();
+  p.forEach((q, i) => i ? q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q) : g.moveTo(...q));
+  g.closePath();
+  g.fill();
+ };
+ const hair = (c, dy = 0) => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -104 + dy);
+  g.bezierCurveTo(-46, -108, -44, -58, -40, -22);
+  g.lineTo(-27, -30);
+  g.lineTo(-22, -20);
+  g.lineTo(22, -20);
+  g.lineTo(27, -30);
+  g.lineTo(40, -22);
+  g.bezierCurveTo(44, -58, 46, -108, 0, -104 + dy);
+  g.fill();
+ };
+ const part = c => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -105);
+  g.bezierCurveTo(-24, -108, -37, -92, -33, -62);
+  g.quadraticCurveTo(-26, -90, 0, -97);
+  g.quadraticCurveTo(26, -90, 33, -62);
+  g.bezierCurveTo(37, -92, 24, -108, 0, -105);
+  g.fill();
+ };
+ const ring = (x, y, r, w, c, a = 0, b = TAU) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); };
+ const put = (x, y, s, f, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); f(); g.restore(); };
+ const robe = c => poly(c, [ -42, -80 ], [ 42, -80 ], [ 50, -40, 56, 0 ], [ -56, 0 ], [ -50, -40, -42, -80 ]);
+ const eyes = (y, d, r, c, dx = 0, dy = 0) => { for (const s of [ -1, 1 ]) { oval(s * d, y, r, r, '#fff'); oval(s * d + dx, y + dy, r * .52, r * .52, c); } };
+ const fur = (c, x, y, w, n, h) => { const p = [ [ x - w, y - 6 ] ]; for (let i = 0; i < n; i++) p.push([ x - w + (i + .5) * 2 * w / n, y + h ], [ x - w + (i + 1) * 2 * w / n, y ]); p.push([ x + w, y - 6 ]); poly(c, ...p); };
+ const star = (x, y, r) => { g.fillStyle = '#ffc93c'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * TAU / 10 - Math.PI / 2, q = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); };
+ const zed = (s = 1, still = 0) => {
+  const sk = '#7fb35a', dk = '#5f9142', hr = '#23422c';
+  poly('#3c5a34', [ -42, 20 ], [ -44, -22, -20, -28 ], [ 20, -28 ], [ 44, -22, 42, 20 ]); poly('#c9a24a', [ -20, -28 ], [ 0, -8 ], [ 20, -28 ], [ 14, -28 ], [ 0, -14 ], [ -14, -28 ]);
+  hair(hr); oval(0, -68, 27, 32, sk);
+  for (const q of [ -1, 1 ]) { oval(q * 10.5, -73, 9, 8, dk); oval(q * 10.5, -73, 7, still ? 6.4 : 4.6, '#fdf6d8'); oval(q * 10.5, -72, 2.4, 2.6, '#2a1a10'); if (!still) box(q * 10.5 - 8, -81, 16, 6, 2, dk); line(3.4, hr, [ q * 4, still ? -84 : -82 ], [ q * 18, still ? -87 : -83 ]); }
+  poly(dk, [ -3, -72 ], [ -6, -57 ], [ 0, -54, 6, -57 ], [ 3, -72 ]);
+  poly(hr, [ -26, -62 ], [ -24, -40, -13, -14 ], [ -8, -24 ], [ -3, -6 ], [ 2, -22 ], [ 7, -8 ], [ 12, -16 ], [ 24, -40, 26, -62 ], [ 12, -54, 0, -55 ], [ -12, -54, -26, -62 ]);
+  line(2.6, '#2a120f', still ? [ -8, -49 ] : [ -8, -45 ], [ 0, -46 ], still ? [ 8, -49 ] : [ 8, -45 ]); part(hr);
+  line(1.6, '#35552a', [ 12, -94 ], [ 20, -86 ]); line(1.6, '#35552a', [ 13, -87 ], [ 19, -93 ]);
+ };
+ const beast = k => {
+  const c = k ? '#f4f0e6' : '#c89a5c', d = k ? '#d9d2c2' : '#a97c43';
+  put(62, -66, .74, () => { if (k) { poly('#5a4632', [ -42, 20 ], [ -40, -28 ], [ 40, -28 ], [ 42, 20 ]); hair('#5b3a22'); oval(0, -68, 27, 32, '#e9bf9f'); part('#5b3a22'); eyes(-72, 10, 5, '#2a1a1a'); oval(0, -60, 5, 5, '#d79a80'); line(3, '#7a2f2a', [ -9, -49 ], [ 0, -44 ], [ 9, -49 ]); poly('#7a5a3a', [ -34, -84 ], [ -30, -112, 0, -112 ], [ 30, -112, 34, -84 ]); box(-36, -90, 72, 8, 4, '#5a4632'); } else zed(); });
+  for (const x of [ 48, 72 ]) { line(11, k ? '#4a3a52' : '#3c5a34', [ x, -54 ], [ x, -6 ]); oval(x - 3, -4, 11, 5, k ? '#2a1c18' : '#7fb35a'); }
+  if (k) {
+   for (const x of [ -40, -22 ]) { line(3, '#8a6438', [ x, -40 ], [ x, -6 ]); }
+   poly(c, [ -80, -146 ], [ -60, -168, -44, -146 ], [ -34, -118, -20, -112 ], [ 14, -132, 40, -104 ], [ 52, -60, 46, -16 ], [ 34, -26, 22, -14 ], [ 8, -26, -6, -14 ], [ -20, -26, -32, -14 ], [ -46, -26, -58, -16 ], [ -62, -80, -80, -146 ]);
+   for (const x of [ -30, -4, 22 ]) line(2, d, [ x, -100 ], [ x + 4, -28 ]);
+   poly('#fffdf6', [ -60, -178 ], [ -38, -172, -44, -150 ], [ -66, -138, -88, -136 ], [ -98, -140, -94, -150 ], [ -82, -168, -60, -178 ]);
+   oval(-60, -162, 7, 6, '#1b1420'); oval(-60, -162, 3, 3, '#d8323c'); oval(-88, -146, 3, 2.2, '#1b1420'); for (let i = 0; i < 5; i++) line(1.6, '#1b1420', [ -92 + i * 7, -139 ], [ -91 + i * 7, -143 - i * .5 ]);
+   for (const [x, q] of [ [ -46, '#d8323c' ], [ -40, '#4f9fd1' ], [ -34, '#ffc93c' ], [ -52, '#4c9a55' ] ]) line(4, q, [ -48, -176 ], [ x + 6, -150 ], [ x, -118 ]); for (const s of [ -52, -44 ]) poly('#fffdf6', [ s, -174 ], [ s + 1, -192 ], [ s + 9, -172 ]);
+  } else {
+   for (const x of [ -44, -26, 18, 34 ]) { line(10, x === -26 || x === 18 ? d : c, [ x, -70 ], [ x + 1, -8 ]); oval(x - 1, -4, 9, 5, '#7a5528'); }
+   oval(-4, -88, 50, 27, c); poly(c, [ -34, -100 ], [ -22, -136, -8, -106 ], [ 8, -142, 26, -100 ]); line(20, c, [ -44, -92 ], [ -60, -112 ], [ -58, -150 ]);
+   oval(-66, -160, 20, 13, c, -.15); oval(-82, -154, 11, 9, d, -.1); oval(-52, -174, 5, 8, d, .5); oval(-66, -165, 3.4, 3.6, '#2a1a10'); line(2, '#2a1a10', [ -71, -170 ], [ -61, -170 ]); line(2, '#6b4724', [ -91, -150 ], [ -76, -149 ]); oval(-88, -157, 1.8, 1.4, '#2a1a10');
+   poly('#b3202c', [ -28, -112 ], [ 20, -114 ], [ 24, -76 ], [ -30, -76 ]); for (let i = 0; i < 7; i++) line(2.4, '#ffc93c', [ -28 + i * 8.4, -76 ], [ -28 + i * 8.4, -68 ]); line(3, '#ffc93c', [ -29, -86 ], [ 23, -86 ]);
+  }
+ };
+  const WHO = { camel: [ () => beast(0), 'Somebody’s stuck back there.' ] }, art = {}, spots = {};
+  const show = (ctx, k, id, x, y, s, tint, top = 1e9) => {
+   const key = id + (tint || ''), q = k * s * 1.02;
+   if (!art[key] || Math.abs(art[key].q - q) > .01) {
+    const c = document.createElement('canvas'), m = document.createElement('canvas');
+    c.width = m.width = Math.ceil(210 * q); c.height = m.height = Math.ceil(244 * q);
+    g = m.getContext('2d'); g.setTransform(q, 0, 0, q, 105 * q, 230 * q); WHO[id][0]();
+    const o = c.getContext('2d'); o.drawImage(m, 0, 0);
+    if (tint) { o.globalCompositeOperation = 'multiply'; o.fillStyle = tint; o.fillRect(0, 0, c.width, c.height); o.globalCompositeOperation = 'destination-in'; o.drawImage(m, 0, 0); }
+    art[key] = { c, q };
+   }
+   ctx.drawImage(art[key].c, x - 105 * s, y - 230 * s, 210 * s, 244 * s);
+   spots[id] = [ x, y, s, top, performance.now() ];
+  };
+  const at = (x, y) => Object.keys(spots).find(i => { const [a, b, s, top, t] = spots[i], h = i === 'camel' || i === 'baphomet' ? 78 : 52; return performance.now() - t < 200 && Math.abs(x - a) < Math.max(17, h * s) && y < Math.min(b + 4, top) && y > b - Math.max(36, 212 * s); });
+  const seen = id => { try { const q = JSON.parse(localStorage.getItem('rmmb-seen') || '{}'); q.found = q.found || {}; q.found[id] = 1; localStorage.setItem('rmmb-seen', JSON.stringify(q)); } catch (e) {} };
+  return { show, at, seen, line: id => WHO[id][1] };
+ })();
+ $('yard').addEventListener('pointerdown', e => {
+  if (e.target !== cv || !(true)) return;
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H, id = Guest.at(x, y);
+  if (!id) return;
+  e.stopPropagation(); e.preventDefault(); wake(); Guest.seen(id); say(Guest.line(id));
+  tone(523, .09, .08, 'triangle'); setTimeout(() => tone(659, .14, .08, 'triangle'), 90);
+ }, true);
  const draw = () => {
   g.setTransform(K, 0, 0, K, 0, 0);
   yard();
