@@ -791,6 +791,8 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
   g.fillRect(0, ty - 20, W, H);
   g.fillStyle = '#4d2d20';
   for (let i = 0; i < 9; i++) g.fillRect(0, ty - 20 + i * i * 5, W, 2.5);
+  Guest.show(g, K, 'perchta', cx - 88, ty - 4, .66, '#a394bd', ty - 60);
+  Guest.show(g, K, 'man', 42, H - 12, .32, '#d9c0b8');
   const [a, b] = chairAt();
   g.save();
   g.translate(a, b);
@@ -837,6 +839,115 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
    food(k, x + Math.cos(a) * r * 1.5, y - 4 + Math.sin(a) * r * .62 - (i > 5 ? 9 : 0), .72, Math.sin(i * 3) * .25);
   });
  };
+ const Guest = (() => {
+  let g;
+ const box = (x, y, w, h, r, f) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.roundRect(x, y, w, h, r);
+  g.fill();
+ };
+ const oval = (x, y, a, b, f, r = 0) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.ellipse(x, y, a, b, r, 0, TAU);
+  g.fill();
+ };
+ const line = (w, c, ...p) => {
+  g.strokeStyle = c;
+  g.lineWidth = w;
+  g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]));
+  g.stroke();
+ };
+ const poly = (f, ...p) => {
+  g.fillStyle = f;
+  g.beginPath();
+  p.forEach((q, i) => i ? q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q) : g.moveTo(...q));
+  g.closePath();
+  g.fill();
+ };
+ const hair = (c, dy = 0) => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -104 + dy);
+  g.bezierCurveTo(-46, -108, -44, -58, -40, -22);
+  g.lineTo(-27, -30);
+  g.lineTo(-22, -20);
+  g.lineTo(22, -20);
+  g.lineTo(27, -30);
+  g.lineTo(40, -22);
+  g.bezierCurveTo(44, -58, 46, -108, 0, -104 + dy);
+  g.fill();
+ };
+ const part = c => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -105);
+  g.bezierCurveTo(-24, -108, -37, -92, -33, -62);
+  g.quadraticCurveTo(-26, -90, 0, -97);
+  g.quadraticCurveTo(26, -90, 33, -62);
+  g.bezierCurveTo(37, -92, 24, -108, 0, -105);
+  g.fill();
+ };
+ const ring = (x, y, r, w, c, a = 0, b = TAU) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); };
+ const put = (x, y, s, f, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); f(); g.restore(); };
+ const robe = c => poly(c, [ -42, -80 ], [ 42, -80 ], [ 50, -40, 56, 0 ], [ -56, 0 ], [ -50, -40, -42, -80 ]);
+ const eyes = (y, d, r, c, dx = 0, dy = 0) => { for (const s of [ -1, 1 ]) { oval(s * d, y, r, r, '#fff'); oval(s * d + dx, y + dy, r * .52, r * .52, c); } };
+ const fur = (c, x, y, w, n, h) => { const p = [ [ x - w, y - 6 ] ]; for (let i = 0; i < n; i++) p.push([ x - w + (i + .5) * 2 * w / n, y + h ], [ x - w + (i + 1) * 2 * w / n, y ]); p.push([ x + w, y - 6 ]); poly(c, ...p); };
+ const star = (x, y, r) => { g.fillStyle = '#ffc93c'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * TAU / 10 - Math.PI / 2, q = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); };
+ const crone = k => {
+  robe(k ? '#5b3a4a' : '#e4e8ef');
+  if (k) { poly('#e9dcc6', [ -26, -66 ], [ 26, -66 ], [ 34, -8 ], [ -34, -8 ]); oval(-18, -3, 15, 7, '#2c1d18'); oval(18, -3, 15, 7, '#2c1d18'); }
+  else { for (const x of [ -24, 0, 24 ]) line(2, '#c3cad6', [ x * .6, -78 ], [ x, -6 ]); oval(-18, -3, 14, 6, '#4a5a72'); poly('#f0932a', [ 12, -12 ], [ 22, -12 ], [ 46, 2 ], [ 32, -1 ], [ 24, 4 ], [ 15, -1 ], [ 2, 2 ]); }
+  put(0, -92, 1, () => {
+   if (k) { gryla(0, 0, 0); poly('#d9b8c6', [ -40, -52 ], [ -62, -128, 0, -126 ], [ 62, -128, 40, -52 ], [ 40, -98, 0, -100 ], [ -40, -98, -40, -52 ]); for (let i = 0; i < 10; i++) { const a = Math.PI * (1.02 + i * .107); oval(Math.cos(a) * 40, -64 + Math.sin(a) * 38, 6, 6, '#f7e6ee'); } poly('#b3202c', [ 0, -24 ], [ -20, -34 ], [ -18, -14 ]); poly('#b3202c', [ 0, -24 ], [ 20, -34 ], [ 18, -14 ]); }
+   else {
+    poly('#cfd6e2', [ -52, 24 ], [ -54, -20, -22, -30 ], [ 22, -30 ], [ 54, -20, 52, 24 ]); poly('#dfe5ee', [ -42, -30 ], [ -60, -126, 0, -124 ], [ 60, -126, 42, -30 ], [ 20, -18, 0, -20 ], [ -20, -18, -42, -30 ]);
+    oval(0, -66, 34, 42, '#3a4660'); oval(0, -62, 25, 33, '#d9cfc6'); for (const s of [ -1, 1 ]) { poly('#f3f1ea', [ s * 6, -96 ], [ s * 30, -84, s * 27, -44 ], [ s * 22, -60, s * 18, -80 ]); oval(s * 10, -70, 6, 5.4, '#fff'); oval(s * 10, -69, 2.8, 3.2, '#4f7fa8'); line(2.6, '#8f8880', [ s * 4, -79 ], [ s * 16, -80 ]); }
+    poly('#8b93a0', [ -4, -70 ], [ -7, -54, 0, -36 ], [ 8, -54, 4, -70 ]); line(1.4, '#c9d0da', [ -1, -66 ], [ -2, -48 ]); line(2.4, '#7a4a44', [ -8, -35 ], [ 0, -33 ], [ 8, -35 ]);
+   }
+  });
+ };
+ const roast = k => {
+  const c = k ? '#c8742c' : '#f2c1a8', d = k ? '#9c5218' : '#dd9d84', h = k ? '#eaa455' : '#fbdccb';
+  if (k) { oval(0, -9, 76, 13, '#aab4c0'); oval(0, -13, 76, 12, '#eef2f6'); for (const x of [ -56, -42, 44, 58 ]) { oval(x, -18, 11, 7, '#4c9a55'); oval(x + 4, -22, 7, 5, '#6cba6a'); } oval(-50, -24, 5, 5, '#d8323c'); oval(52, -25, 5, 5, '#d8323c'); }
+  else { box(-62, -14, 124, 14, 2, '#cfc8bd'); box(-52, -24, 104, 12, 2, '#e4ded4'); }
+  g.save(); g.translate(0, k ? -6 : -10);
+  oval(0, -76, 46, 62, c); oval(-12, -92, 24, 36, h, .15); oval(0, -76, 46, 62, c + '66');
+  for (const s of [ -1, 1 ]) { oval(s * 45, -88, 13, 30, d, s * -.35); oval(s * 44, -90, 9, 24, c, s * -.35); oval(s * 30, -34, 21, 25, d, s * .4); oval(s * 29, -36, 17, 21, c, s * .4); }
+  poly(d, [ -11, -128 ], [ -10, -158, -4, -160 ], [ 6, -162, 11, -128 ]); oval(0, -156, 8, 6, k ? '#7a3f12' : '#f7d2bf');
+  if (k) { for (const s of [ -1, 1 ]) { line(6, '#f4e6cf', [ s * 26, -56 ], [ s * 20, -64 ]); for (const q of [ -4, 0, 4 ]) oval(s * 18 + q, -67, 4, 5, '#fffaf0'); } line(2, d, [ -20, -110 ], [ 18, -96 ]); line(2, d, [ -24, -92 ], [ 22, -76 ]); }
+  else { for (let i = 0; i < 26; i++) oval(Math.cos(i * 2.4) * (8 + i * 1.2), -80 + Math.sin(i * 2.4) * (8 + i * 1.7), 1.4, 1.4, '#d48f76'); for (const s of [ -1, 1 ]) { box(s * 28 - 9, -22, 18, 12, 5, c); } }
+  g.restore();
+  if (!k) { box(-34, -23, 68, 10, 1, '#cbb98c'); g.fillStyle = '#4a3a20'; g.font = '800 8px Overpass,sans-serif'; g.textAlign = 'center'; g.fillText('BEHOLD', 0, -15); }
+ };
+  const WHO = { perchta: [ () => crone(0), 'She ran a finger along the shelf.' ], man: [ () => roast(0), 'Behold.' ] }, art = {}, spots = {};
+  const show = (ctx, k, id, x, y, s, tint, top = 1e9) => {
+   const key = id + (tint || ''), q = k * s * 1.02;
+   if (!art[key] || Math.abs(art[key].q - q) > .01) {
+    const c = document.createElement('canvas'), m = document.createElement('canvas');
+    c.width = m.width = Math.ceil(210 * q); c.height = m.height = Math.ceil(244 * q);
+    g = m.getContext('2d'); g.setTransform(q, 0, 0, q, 105 * q, 230 * q); WHO[id][0]();
+    const o = c.getContext('2d'); o.drawImage(m, 0, 0);
+    if (tint) { o.globalCompositeOperation = 'multiply'; o.fillStyle = tint; o.fillRect(0, 0, c.width, c.height); o.globalCompositeOperation = 'destination-in'; o.drawImage(m, 0, 0); }
+    art[key] = { c, q };
+   }
+   ctx.drawImage(art[key].c, x - 105 * s, y - 230 * s, 210 * s, 244 * s);
+   spots[id] = [ x, y, s, top, performance.now() ];
+  };
+  const at = (x, y) => Object.keys(spots).find(i => { const [a, b, s, top, t] = spots[i], h = i === 'camel' || i === 'baphomet' ? 78 : 52; return performance.now() - t < 200 && Math.abs(x - a) < Math.max(17, h * s) && y < Math.min(b + 4, top) && y > b - Math.max(36, 212 * s); });
+  const seen = id => { try { const q = JSON.parse(localStorage.getItem('rmmb-seen') || '{}'); q.found = q.found || {}; q.found[id] = 1; localStorage.setItem('rmmb-seen', JSON.stringify(q)); } catch (e) {} };
+  return { show, at, seen, line: id => WHO[id][1] };
+ })();
+ $('yard').addEventListener('pointerdown', e => {
+  if (e.target !== cv || !(true)) return;
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H, id = Guest.at(x, y);
+  if (!id) return;
+  e.stopPropagation(); e.preventDefault(); wake(); Guest.seen(id); sign(Guest.line(id));
+  tone(523, .09, .08, 'triangle'); setTimeout(() => tone(659, .14, .08, 'triangle'), 90);
+ }, true);
  const draw = () => {
   g.setTransform(K, 0, 0, K, 0, 0);
   g.save();
