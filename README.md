@@ -3,7 +3,7 @@ THSL presents: festivities.
 
 ## Rasputin's Mystery Meat Barbecue
 
-Yard games for December 30. Thirteen in all, seven so far.
+Yard games for December 30. Some are still on the grill.
 
 | Game | Folder |
 |---|---|
@@ -14,6 +14,7 @@ Yard games for December 30. Thirteen in all, seven so far.
 | Whack-a-Krot | `whack-a-krot/` |
 | Finish Him (A Plate) | `finish-him/` |
 | Still Up | `still-up/` |
+| Legitimate Birds | `legitimate-birds/` |
 
 Each game is one HTML file. Nothing to install. Open `index.html` and pick one.
 
@@ -29,7 +30,7 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 [The Prophecy of the Good Rasputin Wenceslas](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/good-rasputin-wenceslas/). For the Feast of Stephen. A prophecy, a bylaw about candy, and a hymn.
 
-[The Book of Justin](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). For Justin Uff's Day, the second Saturday in May. Scripture, three dishes, and an octopus with a beard.
+[The Book of Justin](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). For Justin Uff's Day, the second Saturday in May. Scripture, some dishes, and an octopus with a beard.
 
 [The Goose's Table](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/). The AI side of the dinner. Every dish comes wrapped, and there's a button that explains it to a person.
 
