@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<!-- Rasputin’s Mystery Meat Barbecue. Holiday and game by SD Rapp. Music by Kehai Interim (CNSW). Hymn and code by Labcoat (THSL). -->
+<html lang="en"><head><meta charset="utf-8">
+<title>The Cook-Off</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--cream:#fff3dc;--red:#b3202c;--ink:#1c1530;--corn:#ffc93c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#2f5233;color:var(--cream);font:700 16px/1.4 Overpass,"Trebuchet MS",sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:800 16px/1.1 Overpass,"Trebuchet MS",sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--cream);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #0006}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #0006}
+button:focus-visible,canvas:focus-visible,a:focus-visible{outline:3px solid var(--corn);outline-offset:-3px}
+[hidden]{display:none!important}
+#room{position:relative;flex:1}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#top{position:absolute;inset:0 0 auto;padding:12px 16px;pointer-events:none;text-shadow:0 1px 3px #0008}
+h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
+#top p{margin:4px 0 0;font-size:15px}
+#say{position:absolute;left:24px;right:24px;top:74px;text-align:center;text-wrap:balance;font-size:19px;line-height:1.3;pointer-events:none;text-shadow:0 1px 4px #000,0 0 10px #000a}
+#snd{position:absolute;right:16px;top:12px;font-size:14px;padding:0 12px}
+#say{top:62px}
+@media(max-height:640px){#say{font-size:16px;left:8px;right:8px}}
+#cast{position:absolute;inset:92px 0 0;overflow:auto;padding:0 12px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin:0 auto;align-content:start}
+#cast button{padding:4px 2px 6px;min-height:0;display:grid;justify-items:center;gap:2px;font-size:12px;line-height:1.1;border-radius:10px;overflow:hidden}
+#cast canvas{position:static;width:100%;height:auto;max-width:92px;pointer-events:none}
+#cast .dark canvas{filter:brightness(0) opacity(.75)}
+#cast b{font-weight:800;min-height:26px;display:grid;place-items:center;text-wrap:balance}
+#tools{position:absolute;inset:auto 0 0;max-width:420px;margin:0 auto;padding:0 12px 10px;display:grid;gap:8px}
+#pan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#pan button{padding:2px;min-height:58px;font-size:12px;line-height:1.05;display:grid;grid-template-rows:32px auto;justify-items:center;align-items:center;border-radius:9px;overflow:hidden}
+#pan canvas{position:static;width:64px;height:32px;pointer-events:none}
+#pan .mine{background:var(--corn)}#pan button:disabled{opacity:.4}
+#row{display:flex;gap:8px}#row button{flex:1}#row .red{background:var(--red);color:#fff;flex:1.6}
+#low{position:absolute;inset:auto 0 0;padding:0 16px 8px;max-width:420px;margin:0 auto;text-align:center}
+#low p{margin:0 0 8px;font-size:17px;line-height:1.3;text-wrap:balance;text-shadow:0 1px 4px #000}
+#two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#two .red{background:var(--red);color:#fff}
+#home{display:inline-block;min-height:44px;line-height:44px;color:inherit;padding:0 12px}
+#knit{position:relative;flex:none;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg transform='matrix(0 -1 1 0 0 100)'%3E%3Cpath fill='%23fffaf5' d='M0 0h100v240H0z'/%3E%3Cpath fill='%23a3142c' d='M0 18h100v12H0zM0 128h100v12H0zM50 48l24 31-24 31-24-31zM0 60l15 19L0 98zM100 60L85 79l15 19z'/%3E%3Cpath fill='%23fffaf5' d='M50 64l12 15-12 15-12-15z'/%3E%3Cpath fill='none' stroke='%230f3d31' stroke-width='9' d='M0 170l12.500 14L25 170l12.500 14L50 170l12.500 14L75 170l12.500 14L100 170'/%3E%3Cpath fill='%230f3d31' d='M8 206h12v12H8zM32 206h12v12H32zM56 206h12v12H56zM80 206h12v12H80z'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100%}
+#num{position:absolute;right:10px;top:10px;background:#fffaf5;color:#2a1512;font-size:13px;line-height:24px;padding:0 9px;border-radius:99px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div id="room">
+<canvas id="c" tabindex="0" aria-label="A backyard at sunrise with a grill in it."></canvas>
+<div id="top"><h1>The Cook-Off</h1></div>
+<button id="snd" aria-pressed="true">Sound on</button>
+<div id="say" role="status"></div>
+<div id="cast"></div>
+<div id="tools" hidden><div id="pan"></div><div id="row"></div></div>
+<div id="low" hidden><p id="lp"></p><div id="two"><button id="other">Different cook</button><button id="again" class="red">Make another</button></div><a id="home" href="../">Back to the barbecue</a></div>
+</div>
+<div id="knit" aria-hidden="true"><span id="num">11</span></div>
+<script>
+{
+ const $ = i => document.getElementById(i), cv = $('c'), TAU = Math.PI * 2, R = Math.random;
+ let g = cv.getContext('2d');
+ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, cl = (v, a, b) => Math.max(a, Math.min(b, v)), mixn = (a, b, t) => a + (b - a) * t;
+ const get0 = k => { try { return JSON.parse(localStorage.getItem('rmmb-' + k) || '{}') || {}; } catch (e) { return {}; } }, got = (k, f) => !!(get0(k).found || {})[f];
+ const save = Object.assign({ found: {} }, get0('cookoff'));
+ const keep = () => { try { localStorage.setItem('rmmb-cookoff', JSON.stringify(save)); } catch (e) {} };
+ const count = () => { $('num').textContent = 11 + Object.keys(save.found).length; }, find = k => { if (!save.found[k]) { save.found[k] = 1; keep(); count(); } };
+ let said = ''; const say = t => { if (t !== said) $('say').textContent = said = t; };
+ const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = R() * (i + 1) | 0; [ a[i], a[j] ] = [ a[j], a[i] ]; } return a; };
+ let ac, loud = true, band;
+ const tone = (f, d, v = .2, type = 'sine', to, at = 0) => {
+  if (!loud || !ac) return;
+  const o = ac.createOscillator(), a = ac.createGain(), t = ac.currentTime + at;
+  o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+  a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.001, t + d);
+  o.connect(a).connect(ac.destination); o.start(t); o.stop(t + d);
+ };
+ const wake = () => {
+  if (!ac) { try { ac = new (window.AudioContext || webkitAudioContext); } catch (e) {} } else if (ac.state === 'suspended') ac.resume();
+ };
+
+ let nz; const hiss = (d, v, f, at = 0) => { if (!loud || !ac) return; if (!nz) { nz = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const q = nz.getChannelData(0); for (let i = 0; i < q.length; i++) q[i] = R() * 2 - 1; } const s = ac.createBufferSource(), b = ac.createBiquadFilter(), a = ac.createGain(), t = ac.currentTime + at; s.buffer = nz; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = .8; a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(b).connect(a).connect(ac.destination); s.start(t, R() * .5, d); };
+ const plop = i => tone(180 + i * 22, .09, .14, 'triangle', 90);
+ const Hymn = (ac, opt = {}) => {
+  const V = [ [ 69, 1, 71, 1, 72, 1, 72, 1 ], [ 74, 1, 72, 1, 71, 1, 69, 1 ], [ 71, 3, 0, 1 ], [ 69, 2, 72, 1, 76, 1 ], [ 77, 1, 76, 1, 74, 1, 74, 1 ], [ 72, 1, 71, 1, 69, 1, 68, 1 ], [ 69, 4 ], [ 0, 4 ] ], B = [ [ 77, 1.5, 74, .5, 77, 2 ], [ 76, 1.5, 72, .5, 76, 2 ], [ 74, 1.5, 71, .5, 76, 2 ], [ 72, 1, 71, 1, 69, 2 ], [ 77, 1.5, 74, .5, 77, 2 ], [ 79, 1.5, 74, .5, 79, 2 ], [ 76, 1, 74, 1, 71, 1, 68, 1 ], [ 69, 4 ] ], CV = [ 'a', 'd', 'e', 'a', 'd', 'e', 'a', 'a' ], CB = [ 'd', 'a', 'e', 'a', 'd', 'g', 'e', 'a' ], CH = {
+   a: [ 45, 57, 60, 64 ],
+   d: [ 50, 57, 62, 65 ],
+   e: [ 40, 56, 59, 64 ],
+   g: [ 43, 55, 59, 62 ]
+  }, hz = n => 440 * 2 ** ((n - 69) / 12), R = Math.random;
+  const out = ac.createGain(), lp = ac.createBiquadFilter(), bus = ac.createGain(), dl = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain();
+  lp.type = 'lowpass';
+  lp.frequency.value = 5e3;
+  dl.delayTime.value = .31;
+  fb.gain.value = .3;
+  wet.gain.value = .22;
+  out.gain.value = 0;
+  bus.connect(lp);
+  lp.connect(out);
+  lp.connect(dl);
+  dl.connect(fb).connect(dl);
+  dl.connect(wet).connect(out);
+  out.connect(ac.destination);
+  const sr = ac.sampleRate, buf = (s, f) => {
+   const L = sr * s | 0, b = ac.createBuffer(1, L, sr);
+   f(b.getChannelData(0), L);
+   return b;
+  }, cache = {};
+  const noise = buf(.3, (q, L) => {
+   for (let i = 0; i < L; i++) q[i] = R() * 2 - 1;
+  });
+  const string = (n, k) => cache[n + k] || (cache[n + k] = (() => {
+   const f = hz(n), N = Math.floor(sr / f - .5), ring = k === 'banjo' ? 1.1 : n < 60 ? 3.6 : 2.6, dk = Math.pow(.001, 1 / (f * ring)), sm = k === 'banjo' ? .7 : .42;
+   return {
+    k: f * (N + .5) / sr,
+    b: buf(k === 'banjo' ? 1.1 : 3.2, (q, L) => {
+     let z = 0, p = 0;
+     for (let i = 0; i < N; i++) {
+      z += (R() * 2 - 1 - z) * sm;
+      q[i] = z;
+     }
+     if (k === 'banjo') for (let i = N - 1; i >= N / 7 | 0; i--) q[i] -= q[i - (N / 7 | 0)] * .8;
+     for (let i = N; i < L; i++) q[i] = dk * .5 * (q[i - N] + (i > N ? q[i - N - 1] : 0));
+     for (let i = 0; i < L; i++) {
+      q[i] *= Math.min(1, (L - i) / 2e3, i / 40);
+      p = Math.max(p, Math.abs(q[i]));
+     }
+     for (let i = 0; i < L; i++) q[i] /= p;
+    })
+   };
+  })());
+  const pluck = (n, t, v, k = 'gut') => {
+   const s = ac.createBufferSource(), a = ac.createGain(), o = string(n, k);
+   s.buffer = o.b;
+   s.playbackRate.value = o.k;
+   a.gain.value = v;
+   s.connect(a).connect(bus);
+   s.start(t);
+  };
+  const osc = (n, t, d, v, type, cut = 0, to = 0) => {
+   const o = ac.createOscillator(), a = ac.createGain();
+   o.type = type;
+   o.frequency.setValueAtTime(to ? n : hz(n), t);
+   if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+   a.gain.setValueAtTime(1e-4, t);
+   a.gain.linearRampToValueAtTime(v, t + .008);
+   a.gain.setValueAtTime(v * .8, t + d * .6);
+   a.gain.exponentialRampToValueAtTime(5e-4, t + d);
+   let e = o;
+   if (cut) {
+    const f = ac.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.value = cut;
+    o.connect(f);
+    e = f;
+   }
+   e.connect(a).connect(bus);
+   o.start(t);
+   o.stop(t + d + .02);
+  };
+  const hiss = (t, d, v, f, type = 'highpass') => {
+   const s = ac.createBufferSource(), a = ac.createGain(), q = ac.createBiquadFilter();
+   s.buffer = noise;
+   q.type = type;
+   q.frequency.value = f;
+   a.gain.setValueAtTime(v, t);
+   a.gain.exponentialRampToValueAtTime(.001, t + d);
+   s.connect(q).connect(a).connect(bus);
+   s.start(t, R() * .1);
+   s.stop(t + d);
+  };
+  const each = (bar, f) => {
+   let b = 0;
+   for (let i = 0; i < bar.length; i += 2) {
+    if (bar[i]) f(bar[i], b, bar[i + 1]);
+    b += bar[i + 1];
+   }
+  };
+  const FORM = {
+   pool: [ 'V', 'B', 'V', '-' ],
+   porch: [ 'V', 'V', 'B', 'V' ],
+   party: [ 'V', 'V', 'B', 'V', 'U' ]
+  }, SPB = {
+   pool: .66,
+   porch: 60 / 112,
+   party: 60 / 124
+  };
+  const score = style => {
+   const ev = [], s = SPB[style], add = (b, f) => ev.push([ b * s, f ]);
+   let at = 0;
+   FORM[style].forEach((part, pi) => {
+    const up = part === 'U' ? 2 : 0, mel = part === 'B' ? B : V, ch = part === 'B' ? CB : CV;
+    for (let i = 0; i < 8; i++) {
+     const c = CH[ch[i]].map(n => n + up), nx = CH[ch[(i + 1) % 8]][0] + up, o = at + i * 4;
+     if (style === 'pool') {
+      const w = x => {
+       const p = Math.floor(x / 2) * 2, r = x - p;
+       return p + (r < 1 ? r * 4 / 3 : 4 / 3 + (r - 1) * 2 / 3);
+      };
+      [ 0, 3, 2, 1, 3, 2 ].forEach((k, j) => {
+       if (part !== '-' || j % 3 === 0 || R() < .35) add(o + j * 2 / 3, t => pluck(j ? c[k] : c[0] < 45 ? c[0] + 12 : c[0], t + R() * .015, j ? .1 : .2));
+      });
+      if (part !== '-') each(mel[i], (n, b, d) => {
+       add(o + w(b), t => pluck(n, t, .34));
+       if (part === 'V' && opt.hum) add(o + w(b), t => opt.hum(n - 24, Math.min(d * s, 1.6), t));
+      });
+     }
+     if (style === 'porch') {
+      add(o, t => pluck(c[0] < 45 ? c[0] + 12 : c[0], t, .2));
+      add(o + 2, t => pluck((c[0] < 45 ? c[0] + 12 : c[0]) + (ch[i] === 'd' ? -5 : 7), t, .16));
+      for (const b of [ 1, 3 ]) add(o + b, t => {
+       pluck(c[2], t, .07, 'banjo');
+       pluck(c[3], t + .012, .07, 'banjo');
+       hiss(t, .05, .05, 2600, 'bandpass');
+      });
+      add(o, t => osc(105, t, .12, .2, 'sine', 0, 52));
+      add(o + 2, t => osc(105, t, .12, .16, 'sine', 0, 52));
+      [ 3, 1, 2, 3, 1, 2, 3, 1 ].forEach((k, j) => {
+       if (j % 2) add(o + j / 2 + .06, t => pluck(c[k] + 12, t, .05, 'banjo'));
+      });
+      each(mel[i], (n, b, d) => {
+       add(o + b, t => {
+        pluck(n, t, .4, 'banjo');
+        pluck(n, t, .26);
+       });
+       if (d >= 2) add(o + b + 1.56, t => pluck(n, t, .2, 'banjo'));
+       if (d >= 1 && R() < .3) add(o + b + .56, t => pluck(n, t, .14, 'banjo'));
+      });
+     }
+     if (style === 'party') {
+      const lo = c[0] < 45 ? c[0] : c[0] - 12 + (c[0] >= 52 ? 0 : 0), nl = nx < 45 ? nx : nx - 12;
+      for (let j = 0; j < 8; j++) {
+       const last = j >= 7 && nx !== c[0];
+       add(o + j / 2, t => osc(last ? nl - 1 + 12 : j % 2 ? lo + 12 : lo, t, .2, .2, 'square', 620));
+      }
+      for (let b = 0; b < 4; b++) {
+       add(o + b, t => osc(150, t, .17, .42, 'sine', 0, 44));
+       add(o + b + .5, t => hiss(t, .07, .09, 7e3));
+       if (b % 2) add(o + b, t => hiss(t, .13, .2, 1500, 'bandpass'));
+      }
+      for (const b of [ .5, 1.5, 2.5, 3.5 ]) add(o + b, t => c.slice(1).forEach(n => osc(n + 12, t, .13, .035, 'sawtooth', 2600)));
+      each(mel[i], (n, b, d) => add(o + b, t => {
+       osc(n + up, t, d * s * .92, .105, 'square', 3200);
+       osc(n + up + 12.06, t, d * s * .92, .03, 'sawtooth', 4200);
+      }));
+     }
+    }
+    at += 32;
+   });
+   return {
+    ev: ev.sort((a, b) => a[0] - b[0]),
+    len: at * s
+   };
+  };
+  let style = '', sc = null, i = 0, t0 = 0;
+  return {
+   out: out,
+   lp: lp,
+   score: score,
+   get style() {
+    return style;
+   },
+   play(st) {
+    if (st !== style) {
+     style = st;
+     sc = score(st);
+     i = 0;
+     t0 = ac.currentTime + .15;
+    }
+   },
+   tick(ahead = .6) {
+    if (!sc) return;
+    if (t0 + sc.ev[Math.min(i, sc.ev.length - 1)][0] < ac.currentTime - 1) {
+     t0 = ac.currentTime + .1;
+     i = 0;
+    }
+    for (;;) {
+     if (i >= sc.ev.length) {
+      t0 += sc.len;
+      sc = score(style);
+      i = 0;
+     }
+     const [t, f] = sc.ev[i];
+     if (t0 + t > ac.currentTime + ahead) break;
+     f(Math.max(ac.currentTime, t0 + t));
+     i++;
+    }
+   },
+   all() {
+    for (const [t, f] of sc.ev) f(t + .05);
+   }
+  };
+ };
+ setInterval(() => {
+  if (!ac || ac.state !== 'running') return;
+  if (!band) { band = Hymn(ac); band.play('porch'); }
+  band.out.gain.setTargetAtTime(!loud || document.hidden ? 0 : .42, ac.currentTime, .3);
+  if (!document.hidden) band.tick();
+  if (S.ph === 'grill' && loud && !document.hidden) hiss(.16, .018 + Math.max(S.done[0], S.done[1]) * .012, 5200);
+ }, 120);
+ const box = (x, y, w, h, r, f) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.roundRect(x, y, w, h, r);
+  g.fill();
+ };
+ const oval = (x, y, a, b, f, r = 0) => {
+  g.fillStyle = f;
+  g.beginPath();
+  g.ellipse(x, y, a, b, r, 0, TAU);
+  g.fill();
+ };
+ const line = (w, c, ...p) => {
+  g.strokeStyle = c;
+  g.lineWidth = w;
+  g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]));
+  g.stroke();
+ };
+ const poly = (f, ...p) => {
+  g.fillStyle = f;
+  g.beginPath();
+  p.forEach((q, i) => i ? q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q) : g.moveTo(...q));
+  g.closePath();
+  g.fill();
+ };
+ const hair = (c, dy = 0) => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -104 + dy);
+  g.bezierCurveTo(-46, -108, -44, -58, -40, -22);
+  g.lineTo(-27, -30);
+  g.lineTo(-22, -20);
+  g.lineTo(22, -20);
+  g.lineTo(27, -30);
+  g.lineTo(40, -22);
+  g.bezierCurveTo(44, -58, 46, -108, 0, -104 + dy);
+  g.fill();
+ };
+ const part = c => {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(0, -105);
+  g.bezierCurveTo(-24, -108, -37, -92, -33, -62);
+  g.quadraticCurveTo(-26, -90, 0, -97);
+  g.quadraticCurveTo(26, -90, 33, -62);
+  g.bezierCurveTo(37, -92, 24, -108, 0, -105);
+  g.fill();
+ };
+ const krot = (got, k, t, look = 0, arm = 0) => {
+  const skin = '#efd3bd', hr = '#241a1e';
+  poly('#1a1722', [ -42, 20 ], [ -44, -22, -20, -28 ], [ 20, -28 ], [ 44, -22, 42, 20 ]);
+  line(3, '#c9a24a', [ -12, -26 ], [ 0, -12 ], [ 12, -26 ]);
+  oval(0, 4, 5, 6, '#c9a24a');
+  oval(0, 4, 2.5, 3.5, '#1a1722');
+  hair(hr);
+  oval(0, -68, 27, 32, skin);
+  const wide = got ? 1 : 0;
+  for (const s of [ -1, 1 ]) {
+   const x = s * 10.5;
+   if (got && k === 'cork') {
+    line(2.6, hr, [ x - 5, -76 ], [ x + 4, -72 ], [ x - 5, -68 ]);
+    continue;
+   }
+   oval(x, -73, 8, wide ? 9 : 7.2, '#fff');
+   oval(x + look * 2, -73, 4, 4, '#8cc4d8');
+   oval(x + look * 2, -73, 1.9, 1.9, '#10121c');
+   line(4, hr, [ s * 4, -84 + (wide ? -3 : 3) ], [ s * 18, -85 - (wide ? 4 : 0) ]);
+  }
+  poly('#dfb79d', [ -3, -72 ], [ -6, -57 ], [ 0, -54, 6, -57 ], [ 3, -72 ]);
+  poly(hr, [ -26, -62 ], [ -24, -40, -13, -14 ], [ -8, -24 ], [ -3, -4 ], [ 2, -22 ], [ 7, -6 ], [ 12, -16 ], [ 24, -40, 26, -62 ], [ 12, -54, 0, -55 ], [ -12, -54, -26, -62 ]);
+  const m = got && k === 'wine' ? 6 : got ? 4 : 1.5;
+  oval(0, -47, got ? 6 : 8, m, '#5e1620');
+  if (got && k === 'cake') oval(3, -42, 4, 5, '#e58a94');
+  part(hr);
+
+ };
+ const jesus = got => {
+  g.globalAlpha = .5 + .2 * Math.sin(now / 300);
+  g.strokeStyle = '#ffd96a';
+  g.lineWidth = 4;
+  g.beginPath();
+  g.ellipse(0, -76, 42, 42, 0, 0, TAU);
+  g.stroke();
+  g.globalAlpha = 1;
+  const hr = '#6b4226', skin = '#c99a75';
+  poly('#f7f1e3', [ -42, 20 ], [ -44, -22, -20, -28 ], [ 20, -28 ], [ 44, -22, 42, 20 ]);
+  poly('#3f6fae', [ 14, -28 ], [ 34, -24 ], [ 40, 20 ], [ 22, 20 ]);
+  hair(hr);
+  oval(0, -68, 27, 32, skin);
+  for (const s of [ -1, 1 ]) {
+   const x = s * 10.5;
+   if (got) line(2.4, '#4a2c18', [ x - 6, -73 ], [ x, -70 ], [ x + 6, -73 ]); else {
+    oval(x, -73, 6.5, 5.5, '#fff');
+    oval(x, -73, 3.4, 3.8, '#5a3a1e');
+   }
+   line(3, '#4a2c18', [ s * 5, -84 ], [ s * 17, -82 ]);
+  }
+  poly('#b0825e', [ -3, -72 ], [ -5, -58 ], [ 0, -55, 5, -58 ], [ 3, -72 ]);
+  poly(hr, [ -25, -60 ], [ -22, -34, 0, -24 ], [ 22, -34, 25, -60 ], [ 12, -54, 0, -55 ], [ -12, -54, -25, -60 ]);
+  line(2.6, '#7a2f2a', [ -7, -48 ], [ 0, -45 ], [ 7, -48 ]);
+  part(hr);
+  if (got) {
+   oval(-30, -18, 8, 10, skin);
+   line(5, skin, [ -32, -24 ], [ -34, -40 ]);
+   line(5, skin, [ -27, -24 ], [ -26, -41 ]);
+  }
+ };
+ const bearhead = got => {
+  const hr = '#2b1b17', f = '#8a5634';
+  for (const s of [ -1, 1 ]) oval(s * 33, -96, 12, 12, s < 0 ? '#5a3520' : '#33401f'); oval(-33, -96, 9.6, 9.6, '#8f5a36'); oval(-33, -96, 5, 5, '#c98f77'); oval(33, -96, 9.6, 9.6, '#b4cc7c'); oval(33, -96, 5, 5, '#8fa85a');
+  poly('#7d4d2e', [ -46, 20 ], [ -48, -22, -20, -28 ], [ 20, -28 ], [ 48, -22, 46, 20 ]);
+  poly('#fffaf5', [ -22, -26 ], [ 22, -26 ], [ 17, 14 ], [ 0, 20 ], [ -17, 14 ]);
+  hair(hr);
+  for (const q of [ [ 22, -91 ], [ 25, -86 ], [ 30, -83 ] ]) line(1.8, '#fff3dc', [ q[0] - 2.5, q[1] - 3 ], [ q[0] + 3, q[1] + 2.5 ]);
+  oval(0, -68, 30, 30, f);
+  poly(hr, [ -26, -58 ], [ -22, -34, -8, -14 ], [ 0, -24 ], [ 8, -14 ], [ 22, -34, 26, -58 ]);
+  oval(0, -44 + (got ? 4 : 0), got ? 11 : 8, got ? 10 : 2, '#4a0f16');
+  oval(0, -56, 15, 9, '#c99a72');
+  oval(0, -60, 6, 4.5, '#1f1416');
+  for (const s of [ -1, 1 ]) {
+   oval(s * 12, -75, 7, 7, '#e9f4f2');
+   oval(s * 12, -74, 3.4, 3.4, '#7fb2c4');
+   oval(s * 12, -74, 1.5, 1.5, '#10121c');
+   line(3.5, hr, [ s * 6, -85 ], [ s * 19, -85 ]);
+  }
+  part(hr);
+ };
+ const ring = (x, y, r, w, c, a = 0, b = TAU) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); };
+ const put = (x, y, s, f, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); f(); g.restore(); };
+ const robe = c => poly(c, [ -42, -80 ], [ 42, -80 ], [ 50, -40, 56, 0 ], [ -56, 0 ], [ -50, -40, -42, -80 ]);
+ const eyes = (y, d, r, c, dx = 0, dy = 0) => { for (const s of [ -1, 1 ]) { oval(s * d, y, r, r, '#fff'); oval(s * d + dx, y + dy, r * .52, r * .52, c); } };
+ const fur = (c, x, y, w, n, h) => { const p = [ [ x - w, y - 6 ] ]; for (let i = 0; i < n; i++) p.push([ x - w + (i + .5) * 2 * w / n, y + h ], [ x - w + (i + 1) * 2 * w / n, y ]); p.push([ x + w, y - 6 ]); poly(c, ...p); };
+ const goat = k => {
+  const c = k ? '#8d8791' : '#4a2f26', d = k ? '#6d6875' : '#33201b', hn = k ? '#4d4653' : '#d9c39a';
+  if (!k) { box(20, -150, 40, 64, 6, '#9a6a38'); for (let i = 0; i < 4; i++) line(2, '#7a5028', [ 21, -138 + i * 14 ], [ 59, -138 + i * 14 ]); }
+  if (!k) for (let i = -3; i < 4; i++) line(3, i % 2 ? '#b08a56' : '#8a6438', [ 0 + i * 1.5, -140 ], [ i * 3.4, -206 + Math.abs(i) * 5 ]);
+  poly(c, [ -40, -112 ], [ 0, -126, 40, -112 ], [ 52, -60, 44, -14 ], [ -44, -14 ], [ -52, -60, -40, -112 ]);
+  fur(d, 0, -14, 44, 7, 12);
+  for (const s of [ -1, 1 ]) {
+   poly('#201820', [ s * 14, -8 ], [ s * 40, -8 ], [ s * 44, 0 ], [ s * 12, 0 ]);
+   poly(hn, [ s * 10, -168 ], [ s * 34, -176, s * 40, -208 ], [ s * 58, -176, s * 24, -154 ]);
+   for (let i = 0; i < 3; i++) line(1.6, '#00000044', [ s * (22 + i * 9), -170 - i * 9 ], [ s * (28 + i * 9), -162 - i * 11 ]);
+   poly(d, [ s * 20, -150 ], [ s * 48, -152, s * 50, -138 ], [ s * 34, -132, s * 20, -140 ]);
+  }
+  poly(c, [ -24, -160 ], [ 0, -174, 24, -160 ], [ 26, -128, 13, -106 ], [ 0, -98, -13, -106 ], [ -26, -128, -24, -160 ]);
+  oval(0, -112, 11, 9, k ? '#b5afba' : '#7a5344');
+  for (const s of [ -1, 1 ]) { oval(s * 11, -143, 6, 5.5, k ? '#ffe9a8' : '#ffd84a'); box(s * 11 - 4, -144.5, 8, 3, 1, '#181018'); oval(s * 4, -114, 1.6, 2, '#181018'); if (!k) line(3.5, '#20130f', [ s * 4, -148 ], [ s * 18, -154 ]); }
+  if (k) {
+   box(-6, -204, 12, 36, 3, '#fff3dc'); poly('#ffb03a', [ -5, -204 ], [ -7, -212, 0, -222 ], [ 7, -212, 5, -204 ]); oval(0, -207, 2.6, 4, '#fff6c9');
+   poly('#6d6875', [ -6, -100 ], [ 0, -80, 6, -100 ]);
+   line(11, c, [ -34, -98 ], [ -50, -78 ], [ -46, -118 ]); line(4, c, [ -48, -118 ], [ -50, -134 ]); line(4, c, [ -43, -118 ], [ -42, -134 ]);
+   poly('#2b2430', [ -30, -36 ], [ 0, -52, 30, -36 ], [ 40, -18, 32, -12 ], [ -32, -12 ], [ -40, -18, -30, -36 ]); line(9, c, [ -30, -20 ], [ 26, -30 ]); line(9, c, [ 30, -20 ], [ -26, -30 ]);
+   poly('#a3142c', [ -9, -104 ], [ 0, -100 ], [ 9, -104 ], [ 9, -94 ], [ 0, -98 ], [ -9, -94 ]);
+  } else {
+   poly('#e0303e', [ -5, -106 ], [ 5, -106 ], [ 8, -84, 13, -66 ], [ 6, -56, 0, -66 ], [ -3, -86, -5, -106 ]); line(1.4, '#a01826', [ 1, -102 ], [ 6, -68 ]);
+   line(11, c, [ 36, -98 ], [ 50, -74 ]); line(11, c, [ -36, -98 ], [ -50, -74 ]); for (let i = 0; i < 5; i++) ring(-52, -68 + i * 8, 4, 2.4, '#a9adb8');
+  }
+ };
+ const cat = k => {
+  const c = k ? '#17141c' : '#231d26', e = k ? '#ffd84a' : '#dfe06a', O = '#e07f30', U = '#a4501f';
+  g.strokeStyle = c; g.lineWidth = 15; g.lineCap = 'round'; g.beginPath(); g.moveTo(34, -14); g.bezierCurveTo(76, -8, 74, -60, 56, -66); g.stroke();
+  const sh = () => { g.beginPath(); g.moveTo(-46, 0); g.bezierCurveTo(-56, -50, -36, -92, -30, -104); g.lineTo(30, -104); g.bezierCurveTo(36, -92, 56, -50, 46, 0); g.closePath(); };
+  sh(); g.fillStyle = c; g.fill();
+  if (!k) { g.save(); sh(); g.clip(); oval(-26, -58, 20, 16, O); oval(24, -36, 22, 18, U); oval(30, -84, 14, 12, O); oval(-20, -14, 18, 13, U); g.restore(); oval(66, -48, 8, 10, O); }
+  const hd = () => { g.beginPath(); g.moveTo(-42, -128); g.lineTo(-38, -178); g.lineTo(-15, -158); g.lineTo(15, -158); g.lineTo(38, -178); g.lineTo(42, -128); g.bezierCurveTo(40, -88, -40, -88, -42, -128); g.closePath(); };
+  hd(); g.fillStyle = k ? '#201c28' : c; g.fill();
+  if (!k) { g.save(); hd(); g.clip(); poly(O, [ 2, -164 ], [ 40, -184 ], [ 48, -120 ], [ 20, -112, 2, -126 ]); oval(-30, -110, 16, 12, U); oval(-32, -164, 9, 10, O); oval(8, -100, 14, 8, O); g.restore(); }
+  for (const s of [ -1, 1 ]) { poly('#8a5560', [ s * 33, -168 ], [ s * 22, -156 ], [ s * 34, -150 ]); oval(s * 17, -132, 11, 11, e); oval(s * 17, -126, 3, 6, '#120e16'); for (let i = 0; i < 3; i++) line(1.2, '#cfc6d6', [ s * 18, -114 + i * 3 ], [ s * 52, -120 + i * 8 ]); }
+  poly('#c98a92', [ -4, -118 ], [ 4, -118 ], [ 0, -112 ]); line(1.6, '#c9b9c4', [ -7, -108 ], [ 0, -111 ], [ 7, -108 ]);
+  for (const s of [ -1, 1 ]) { box(s * 15 - 12, -22, 24, 22, 10, !k && s > 0 ? O : k ? '#201c28' : c); for (const q of [ -4, 4 ]) line(1.4, '#0009', [ s * 15 + q, -7 ], [ s * 15 + q, 0 ]); }
+  if (k) { box(-14, -30, 16, 30, 6, '#b3202c'); box(-24, -10, 26, 11, 5, '#b3202c'); box(-14, -30, 16, 7, 2, '#fff3dc'); line(1.5, '#fff', [ -14, -14 ], [ 2, -14 ]); }
+ };
+ const bear = k => {
+  const c = k ? '#e9eef2' : '#7d4d2e', d = k ? '#c9d5de' : '#8a5634', i = k ? '#f7fafc' : '#a9764c';
+  for (const s of [ -1, 1 ]) { oval(s * 48, -66, 18, 32, c, s * -.25); oval(s * 30, -14, 24, 16, d); oval(s * 31, -10, 12, 8, k ? '#8b98a5' : '#5a3520'); }
+  oval(0, -58, 52, 52, c); oval(0, -50, 34, 38, i);
+  if (k) {
+   for (const s of [ -1, 1 ]) oval(s * 32, -186, 11, 11, c);
+   box(-31, -136, 62, 44, 10, c);
+   oval(0, -152, 40, 38, c);
+   poly('#3b5f8a', [ -40, -152 ], [ -44, -206, 0, -208 ], [ 44, -206, 40, -152 ], [ 30, -170, 0, -172 ], [ -30, -170, -40, -152 ]);
+   for (const s of [ -1, 1 ]) poly('#3b5f8a', [ s * 40, -158 ], [ s * 48, -116 ], [ s * 28, -112 ], [ s * 29, -160 ]);
+   poly('#f7f1e6', [ -36, -164 ], [ 0, -186, 36, -164 ], [ 36, -176 ], [ 0, -198, -36, -176 ]);
+   oval(0, -134, 17, 12, '#fff'); oval(0, -141, 7, 5, '#1f1416'); line(2, '#1f1416', [ -6, -129 ], [ 0, -131 ], [ 6, -129 ]);
+   for (const s of [ -1, 1 ]) oval(s * 14, -153, 4, 4.6, '#1f1416');
+   poly('#b3202c', [ -34, -118 ], [ 0, -104, 34, -118 ], [ 34, -106 ], [ 0, -92, -34, -106 ]); box(10, -104, 14, 38, 3, '#b3202c');
+  } else put(0, -90, 1.12, () => bearhead(0));
+ };
+ const saint = k => { robe(k ? '#f7f1e3' : '#1a1722'); if (k) { poly('#3f6fae', [ 20, -80 ], [ 42, -80 ], [ 54, 0 ], [ 30, 0 ]); line(3, '#c9a24a', [ -45, -44 ], [ 45, -44 ]); } else { for (const s of [ -1, 1 ]) line(2, '#33304a', [ s * 8, -80 ], [ s * 16, 0 ]); }
+  for (const s of [ -1, 1 ]) { if (k) { oval(s * 20, -3, 14, 6, '#c99a75'); line(3, '#6b4226', [ s * 14, -7 ], [ s * 26, -3 ]); } else oval(s * 20, -4, 16, 8, '#2c1d18'); }
+  put(0, -92, 1, () => k ? jesus(0) : krot(0, '', 0)); };
+ const jolly = k => {
+  const c = k ? '#cfe2ee' : '#c4202f', w = k ? '#eaf4fa' : '#fffaf5', sk = k ? '#7ea2ba' : '#f0c3a6';
+  for (const s of [ -1, 1 ]) { oval(s * 50, -78, 16, 34, c, s * -.2); if (k) oval(s * 54, -48, 12, 12, sk); else { box(s * 54 - 13, -62, 26, 10, 5, w); oval(s * 54, -48, 12, 11, '#1f6b4c'); } oval(s * 24, -8, 24, 12, k ? sk : '#231a20'); }
+  oval(0, -62, 56, 54, c);
+  if (k) { fur(w, 0, -84, 46, 7, 12); fur(w, 0, -56, 52, 8, 12); fur(w, 0, -28, 48, 7, 12); } else { box(-9, -112, 18, 98, 4, w); box(-55, -58, 110, 14, 2, '#231a20'); box(-13, -61, 26, 20, 3, '#c9a24a'); box(-7, -56, 14, 10, 1, '#231a20'); }
+  oval(0, -138, 34, 34, k ? w : sk);
+  if (k) oval(0, -134, 24, 24, sk);
+  poly(w, [ -36, -140 ], [ -40, -96, 0, -82 ], [ 40, -96, 36, -140 ], [ 24, -122, 0, -126 ], [ -24, -122, -36, -140 ]);
+  if (k) for (const s of [ -1, 1 ]) line(2.6, '#2a3f50', [ s * 6, -142 ], [ s * 11, -139 ], [ s * 16, -142 ]); else { for (const s of [ -1, 1 ]) { oval(s * 11, -143, 4, 4.4, '#2a1a1a'); oval(s * 20, -133, 6, 4, '#e58a80'); line(3.4, w, [ s * 6, -152 ], [ s * 17, -153 ]); } }
+  oval(0, -134, 6, 5, k ? '#5d8199' : '#e08a72'); if (k) oval(0, -118, 7, 6, '#34505f'); else { poly(w, [ 0, -128 ], [ -22, -128, -26, -116 ], [ -10, -116, 0, -124 ], [ 10, -116, 26, -116 ], [ 22, -128, 0, -128 ]); oval(0, -116, 5, 2.4, '#8a2a2a'); }
+  const hc = k ? '#5a4a8a' : '#c4202f'; poly(hc, [ -34, -156 ], [ -26, -204, 14, -206 ], [ 52, -200, 54, -168 ], [ 40, -184, 34, -156 ]);
+  if (k) for (const [x, y] of [ [ -14, -176 ], [ 6, -190 ], [ 14, -170 ], [ 34, -190 ] ]) star(x, y, 5);
+  box(-38, -166, 76, 14, 7, w); oval(54, -164, 9, 9, w);
+ };
+ const beast = k => {
+  const c = k ? '#f4f0e6' : '#c89a5c', d = k ? '#d9d2c2' : '#a97c43';
+  put(62, -66, .74, () => { if (k) { poly('#5a4632', [ -42, 20 ], [ -40, -28 ], [ 40, -28 ], [ 42, 20 ]); hair('#5b3a22'); oval(0, -68, 27, 32, '#e9bf9f'); part('#5b3a22'); eyes(-72, 10, 5, '#2a1a1a'); oval(0, -60, 5, 5, '#d79a80'); line(3, '#7a2f2a', [ -9, -49 ], [ 0, -44 ], [ 9, -49 ]); poly('#7a5a3a', [ -34, -84 ], [ -30, -112, 0, -112 ], [ 30, -112, 34, -84 ]); box(-36, -90, 72, 8, 4, '#5a4632'); } else zed(); });
+  for (const x of [ 48, 72 ]) { line(11, k ? '#4a3a52' : '#3c5a34', [ x, -54 ], [ x, -6 ]); oval(x - 3, -4, 11, 5, k ? '#2a1c18' : '#7fb35a'); }
+  if (k) {
+   for (const x of [ -40, -22 ]) { line(3, '#8a6438', [ x, -40 ], [ x, -6 ]); }
+   poly(c, [ -80, -146 ], [ -60, -168, -44, -146 ], [ -34, -118, -20, -112 ], [ 14, -132, 40, -104 ], [ 52, -60, 46, -16 ], [ 34, -26, 22, -14 ], [ 8, -26, -6, -14 ], [ -20, -26, -32, -14 ], [ -46, -26, -58, -16 ], [ -62, -80, -80, -146 ]);
+   for (const x of [ -30, -4, 22 ]) line(2, d, [ x, -100 ], [ x + 4, -28 ]);
+   poly('#fffdf6', [ -60, -178 ], [ -38, -172, -44, -150 ], [ -66, -138, -88, -136 ], [ -98, -140, -94, -150 ], [ -82, -168, -60, -178 ]);
+   oval(-60, -162, 7, 6, '#1b1420'); oval(-60, -162, 3, 3, '#d8323c'); oval(-88, -146, 3, 2.2, '#1b1420'); for (let i = 0; i < 5; i++) line(1.6, '#1b1420', [ -92 + i * 7, -139 ], [ -91 + i * 7, -143 - i * .5 ]);
+   for (const [x, q] of [ [ -46, '#d8323c' ], [ -40, '#4f9fd1' ], [ -34, '#ffc93c' ], [ -52, '#4c9a55' ] ]) line(4, q, [ -48, -176 ], [ x + 6, -150 ], [ x, -118 ]); for (const s of [ -52, -44 ]) poly('#fffdf6', [ s, -174 ], [ s + 1, -192 ], [ s + 9, -172 ]);
+  } else {
+   for (const x of [ -44, -26, 18, 34 ]) { line(10, x === -26 || x === 18 ? d : c, [ x, -70 ], [ x + 1, -8 ]); oval(x - 1, -4, 9, 5, '#7a5528'); }
+   oval(-4, -88, 50, 27, c); poly(c, [ -34, -100 ], [ -22, -136, -8, -106 ], [ 8, -142, 26, -100 ]); line(20, c, [ -44, -92 ], [ -60, -112 ], [ -58, -150 ]);
+   oval(-66, -160, 20, 13, c, -.15); oval(-82, -154, 11, 9, d, -.1); oval(-52, -174, 5, 8, d, .5); oval(-66, -165, 3.4, 3.6, '#2a1a10'); line(2, '#2a1a10', [ -71, -170 ], [ -61, -170 ]); line(2, '#6b4724', [ -91, -150 ], [ -76, -149 ]); oval(-88, -157, 1.8, 1.4, '#2a1a10');
+   poly('#b3202c', [ -28, -112 ], [ 20, -114 ], [ 24, -76 ], [ -30, -76 ]); for (let i = 0; i < 7; i++) line(2.4, '#ffc93c', [ -28 + i * 8.4, -76 ], [ -28 + i * 8.4, -68 ]); line(3, '#ffc93c', [ -29, -86 ], [ 23, -86 ]);
+  }
+ };
+ const bird = k => {
+  const c = k ? '#f6f4ef' : '#a8432a', d = k ? '#d5d6de' : '#7d2d1e';
+  for (let i = 0; i < 6; i++) { g.strokeStyle = k ? i % 2 ? '#fff' : '#dcdfe8' : [ '#173f38', '#1f5a4c', '#21324f' ][i % 3]; g.lineWidth = 15; g.lineCap = 'round'; g.beginPath(); g.moveTo(24, -66); g.quadraticCurveTo(40 + i * 5, -150 + i * 16, 66 + i * 2, -134 + i * 19); g.stroke(); }
+  for (const x of [ -10, 12 ]) { line(5, k ? '#e58a80' : '#e0a22a', [ x, -30 ], [ x, -4 ]); line(4, k ? '#e58a80' : '#e0a22a', [ x - 13, -2 ], [ x, -5 ], [ x + 9, -2 ]); }
+  poly(c, [ -46, -150 ], [ -20, -160, -12, -130 ], [ 4, -104, 40, -94 ], [ 52, -40, 6, -24 ], [ -44, -22, -48, -72 ], [ -52, -110, -46, -150 ]);
+  oval(-36, -150, 25, 24, c); poly(d, [ -14, -98 ], [ 20, -100, 40, -78 ], [ 30, -44, -4, -48 ], [ -22, -64, -14, -98 ]); for (let i = 0; i < 3; i++) line(2, k ? '#b9bdc9' : '#55190f', [ -6 + i * 10, -82 ], [ 2 + i * 10, -56 ]);
+  poly(k ? '#e9a08f' : '#ffc93c', [ -58, -156 ], [ -86, -146 ], [ -57, -140 ]); oval(-42, -154, 6, 6.4, '#fff'); oval(-44, -154, 3, 3.6, '#140e12');
+  if (k) { poly('#ffc93c', [ -58, -168 ], [ -60, -196 ], [ -48, -182 ], [ -38, -200 ], [ -30, -182 ], [ -16, -194 ], [ -18, -166 ]); line(2.6, '#4c7a3a', [ -80, -146 ], [ -98, -128 ]); for (const [x, y] of [ [ -86, -146 ], [ -94, -138 ], [ -90, -126 ], [ -100, -124 ] ]) oval(x, y, 7, 3.4, '#6c9a4a', .6); }
+  else { for (const [x, y] of [ [ -54, -176 ], [ -42, -184 ], [ -29, -180 ], [ -18, -170 ] ]) oval(x, y, 9, 12, '#d8202e'); oval(-58, -130, 6, 11, '#d8202e'); poly('#d98a3a', [ -56, -132 ], [ -30, -124, -16, -138 ], [ -18, -100 ], [ -28, -108 ], [ -36, -92 ], [ -44, -106 ], [ -54, -96 ]); ring(-30, -76, 8, 3.4, '#ffd96a'); line(4, '#ffd96a', [ -32, -68 ], [ -37, -42 ], [ -31, -43 ]); line(4, '#d9b13c', [ -27, -68 ], [ -21, -46 ], [ -27, -45 ]); }
+ };
+ const gryla = (t, lk, happy) => {
+  const sk = '#b7c39a', dk = '#94a378';
+  poly('#5b3a4a', [ -52, 24 ], [ -54, -20, -22, -30 ], [ 22, -30 ], [ 54, -20, 52, 24 ]);
+  poly('#7a4f63', [ -34, -24 ], [ 0, -2 ], [ 34, -24 ], [ 20, -32 ], [ -20, -32 ]);
+  for (let i = 0; i < 9; i++) {
+   const a = Math.PI * (.86 + i * .16);
+   oval(Math.cos(a) * 42, -66 + Math.sin(a) * 44, 14, 14, '#efe7da');
+  }
+  oval(0, -70, 43, 42, '#f7f1e6');
+  oval(0, -60, 30, 33, sk);
+  for (const s of [ -1, 1 ]) {
+   line(4, '#8c8a80', [ s * 22, -84 ], [ s * 27, -66 ], [ s * 24, -50 ]);
+   oval(s * 11.5, -69, 8, 7.5, '#fffbe0');
+   oval(s * 11.5 + lk * 2.5, -69, 3, 3.5, '#3a2a12');
+   line(3.5, '#6b7357', [ s * 4, -79 ], [ s * 19, -81 ]);
+  }
+  poly(dk, [ -5, -68 ], [ -8, -52, -15, -42 ], [ -2, -32, 12, -42 ], [ 7, -52, 5, -68 ]);
+  oval(8, -43, 3.2, 3.2, '#6b7354');
+  line(1, '#4a4f3a', [ 9, -45 ], [ 12, -50 ]);
+  line(3, '#5a2f2a', happy ? [ -12, -31 ] : [ -12, -28 ], [ 0, -28 ], happy ? [ 12, -31 ] : [ 12, -29 ]);
+  poly('#f7f1e6', [ -3, -28 ], [ -1, -22 ], [ 2, -28 ]);
+  oval(17, -34, 2.5, 2.5, '#6b7354');
+ };
+ const crone = k => {
+  robe(k ? '#5b3a4a' : '#e4e8ef');
+  if (k) { poly('#e9dcc6', [ -26, -66 ], [ 26, -66 ], [ 34, -8 ], [ -34, -8 ]); oval(-18, -3, 15, 7, '#2c1d18'); oval(18, -3, 15, 7, '#2c1d18'); }
+  else { for (const x of [ -24, 0, 24 ]) line(2, '#c3cad6', [ x * .6, -78 ], [ x, -6 ]); oval(-18, -3, 14, 6, '#4a5a72'); poly('#f0932a', [ 12, -12 ], [ 22, -12 ], [ 46, 2 ], [ 32, -1 ], [ 24, 4 ], [ 15, -1 ], [ 2, 2 ]); }
+  put(0, -92, 1, () => {
+   if (k) { gryla(0, 0, 0); poly('#d9b8c6', [ -40, -52 ], [ -62, -128, 0, -126 ], [ 62, -128, 40, -52 ], [ 40, -98, 0, -100 ], [ -40, -98, -40, -52 ]); for (let i = 0; i < 10; i++) { const a = Math.PI * (1.02 + i * .107); oval(Math.cos(a) * 40, -64 + Math.sin(a) * 38, 6, 6, '#f7e6ee'); } poly('#b3202c', [ 0, -24 ], [ -20, -34 ], [ -18, -14 ]); poly('#b3202c', [ 0, -24 ], [ 20, -34 ], [ 18, -14 ]); }
+   else {
+    poly('#cfd6e2', [ -52, 24 ], [ -54, -20, -22, -30 ], [ 22, -30 ], [ 54, -20, 52, 24 ]); poly('#dfe5ee', [ -42, -30 ], [ -60, -126, 0, -124 ], [ 60, -126, 42, -30 ], [ 20, -18, 0, -20 ], [ -20, -18, -42, -30 ]);
+    oval(0, -66, 34, 42, '#3a4660'); oval(0, -62, 25, 33, '#d9cfc6'); for (const s of [ -1, 1 ]) { poly('#f3f1ea', [ s * 6, -96 ], [ s * 30, -84, s * 27, -44 ], [ s * 22, -60, s * 18, -80 ]); oval(s * 10, -70, 6, 5.4, '#fff'); oval(s * 10, -69, 2.8, 3.2, '#4f7fa8'); line(2.6, '#8f8880', [ s * 4, -79 ], [ s * 16, -80 ]); }
+    poly('#8b93a0', [ -4, -70 ], [ -7, -54, 0, -36 ], [ 8, -54, 4, -70 ]); line(1.4, '#c9d0da', [ -1, -66 ], [ -2, -48 ]); line(2.4, '#7a4a44', [ -8, -35 ], [ 0, -33 ], [ 8, -35 ]);
+   }
+  });
+ };
+ const fir = k => {
+  const G = '#1f6b4c', D = '#17543b';
+  box(-8, -16, 16, 16, 2, '#6b4226');
+  for (const [y, w, h] of [ [ -12, 58, 70 ], [ -58, 48, 62 ], [ -104, 36, 56 ], [ -146, 24, 46 ] ]) { poly(G, [ -w, y ], [ 0, y - h ], [ w, y ], [ w * .5, y + 9, 0, y + 4 ], [ -w * .5, y + 9, -w, y ]); poly(D, [ 0, y - h ], [ w, y ], [ w * .4, y + 7, w * .2, y + 4 ]); }
+  if (k) {
+   for (const [x, y, c] of [ [ -30, -26, '#d8323c' ], [ 6, -34, '#ffc93c' ], [ 34, -20, '#4f9fd1' ], [ -20, -70, '#ffc93c' ], [ 20, -76, '#d8323c' ], [ -10, -112, '#4f9fd1' ], [ 14, -120, '#e58aa4' ], [ 0, -154, '#d8323c' ] ]) { oval(x, y, 6, 6, c); oval(x - 2, y - 2, 1.8, 1.8, '#fff9'); }
+   line(2.4, '#ffe9b0', [ -42, -48 ], [ 0, -40 ], [ 36, -56 ]); line(2.4, '#ffe9b0', [ -30, -92 ], [ 0, -86 ], [ 26, -100 ]);
+   put(-2, -58, .55, () => { oval(0, 0, 9, 22, '#6c8f3a'); oval(-3, -3, 3, 15, '#8fb04f'); });
+   poly('#fff3dc', [ -40, 0 ], [ -30, -12, 0, -12 ], [ 30, -12, 40, 0 ]);
+  } else {
+   poly('#c39a62', [ -30, -112 ], [ -6, -104 ], [ -2, 0 ], [ -58, 0 ], [ -54, -60, -30, -112 ]); poly('#b38a54', [ 30, -112 ], [ 6, -104 ], [ 10, 0 ], [ 58, 0 ], [ 54, -60, 30, -112 ]);
+   poly('#d8b27c', [ -30, -114 ], [ -4, -104 ], [ -12, -72 ], [ -34, -98 ]); poly('#d8b27c', [ 30, -114 ], [ 4, -104 ], [ 12, -72 ], [ 34, -98 ]);
+   for (const y of [ -58, -34, -12 ]) oval(18, y, 3.4, 3.4, '#5a3626');
+   box(-56, -50, 112, 9, 2, '#a27a46'); box(-9, -53, 18, 15, 2, '#c9a24a'); box(-5, -49, 10, 7, 1, '#a27a46');
+   eyes(-136, 9, 8, '#10121c', 2, 0);
+  }
+  star(0, -196, 14);
+ };
+ const star = (x, y, r) => { g.fillStyle = '#ffc93c'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * TAU / 10 - Math.PI / 2, q = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); };
+ const onesie = k => {
+  const c = k ? '#4f9a5c' : '#6b4a34', b = k ? '#f0d98a' : '#fff6e6', d = k ? '#36743f' : '#4c3323';
+  if (k) { poly(d, [ 30, -30 ], [ 78, -34, 82, -70 ], [ 88, -12, 34, -4 ]); poly('#e8a03a', [ 76, -66 ], [ 84, -88 ], [ 92, -64 ]); } else for (const s of [ -1, 0, 1 ]) line(12, d, [ 0, -12 ], [ s * 14 + 48, -6 - s * 8 ]);
+  for (const s of [ -1, 1 ]) { poly(d, [ s * 30, -112 ], [ s * 66, -124, s * 76, -98 ], k ? [ s * 72, -84 ] : [ s * 80, -72, s * 70, -52 ], [ s * 60, k ? -86 : -62 ], [ s * 52, k ? -70 : -46 ], [ s * 40, -60 ]); box(s * 22 - 17, -30, 34, 30, 10, c); for (const q of [ -9, 0, 9 ]) oval(s * 22 + q, -3, 5, 5, k ? '#fff3dc' : '#ffc93c'); }
+  poly(c, [ -38, -112 ], [ 0, -124, 38, -112 ], [ 48, -50, 40, -18 ], [ -40, -18 ], [ -48, -50, -38, -112 ]); oval(0, -58, 24, 38, b); if (k) for (let i = 0; i < 4; i++) line(2, '#cfae56', [ -20, -82 + i * 15 ], [ 20, -82 + i * 15 ]); line(2, '#0005', [ 0, -106 ], [ 0, -24 ]);
+  oval(0, -146, 42, 38, k ? c : '#fffaf0'); oval(0, -138, 25, 25, '#efc4a4');
+  if (k) { for (const [x, y] of [ [ -16, -184 ], [ 0, -190 ], [ 16, -184 ] ]) poly('#e8a03a', [ x - 9, y + 6 ], [ x, y - 14 ], [ x + 9, y + 6 ]); poly(c, [ -32, -160 ], [ 0, -188, 32, -160 ], [ 26, -148, 0, -152 ], [ -26, -148, -32, -160 ]); for (const s of [ -1, 1 ]) { oval(s * 17, -176, 8, 8, '#fff'); oval(s * 17, -175, 4, 4.4, '#1a1a1a'); oval(s * 6, -159, 2, 2, d); } }
+  else { poly('#ffc93c', [ -20, -168 ], [ 0, -186, 20, -168 ], [ 14, -152, 0, -140 ], [ -14, -152, -20, -168 ]); line(1.6, '#c98f1e', [ -16, -164 ], [ 0, -158 ], [ 16, -164 ]); for (const s of [ -1, 1 ]) { oval(s * 24, -170, 7, 6, '#fff'); oval(s * 23, -169, 3.6, 3.8, '#1a1a1a'); line(4, '#6b4a34', [ s * 14, -180 ], [ s * 33, -174 ]); } }
+  for (const s of [ -1, 1 ]) line(2.4, '#3a241c', [ s * 7, -137 ], [ s * 11, -139 ], [ s * 15, -137 ]);
+  line(2.4, '#8a4a3a', [ -7, -125 ], [ 0, -122 ], [ 7, -125 ]); line(5, '#7a4a2a', [ 7, -124 ], [ 27, -120 ]); oval(28, -120, 3.4, 3.4, '#ff7a2a');
+ };
+ const puffs = k => {
+  const rows = [ 5, 5, 4, 4, 3, 2, 1 ];
+  if (k) { oval(0, -5, 64, 9, '#cfd6e0'); oval(0, -8, 62, 8, '#fff'); }
+  rows.forEach((n, r) => { for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 23, y = -20 - r * 25; oval(x, y, 14, 13, '#c98a3e'); oval(x - 1, y - 2, 12, 10, '#e8b46a'); oval(x - 4, y - 6, 5, 3, '#f8dfa8'); if (!k) { for (const s of [ -4, 4 ]) oval(x + s, y - 1, 1.8, 2, '#2a1810'); line(1.6, '#2a1810', [ x - 3, y + 5 ], [ x + 3, y + 5 ]); } } });
+  if (k) { g.strokeStyle = '#ffd98a'; g.lineWidth = 1.6; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-56 + i * 5, -24 - i * 26); g.quadraticCurveTo(0, -2 - i * 34, 56 - i * 6, -36 - i * 28); g.stroke(); } for (const q of [ [ -30, -60 ], [ 22, -92 ], [ -8, -128 ], [ 34, -34 ] ]) oval(q[0], q[1], 5, 5, '#e58aa4'); }
+  else { for (const s of [ -1, 1 ]) for (let i = 0; i < 6; i++) { oval(s * (56 - i * 6.5), -8 - i * 19, 13, 11, '#fffaf0'); oval(s * (54 - i * 6.5) - 3, -11 - i * 19, 6, 4, '#fff'); oval(s * (56 - i * 6.5), -3 - i * 19, 9, 3, '#eadfce'); } }
+  oval(0, -190, 8, 8, k ? '#e58aa4' : '#fffaf0');
+ };
+ const mel = () => { robe('#e9dcc0'); poly('#7a4a8a', [ -42, -80 ], [ -18, -80 ], [ -26, 0 ], [ -56, 0 ]); line(3, '#c9a24a', [ -46, -44 ], [ 46, -44 ]); for (const s of [ -1, 1 ]) oval(s * 20, -3, 14, 6, '#b07b52');
+  put(0, -92, 1, () => { poly('#e9dcc0', [ -46, 20 ], [ -50, -22, -20, -28 ], [ 20, -28 ], [ 50, -22, 46, 20 ]); oval(0, -68, 26, 31, '#b07b52'); poly('#2a1a14', [ -28, -72 ], [ -34, -106, 0, -106 ], [ 34, -106, 28, -72 ], [ 18, -90, 0, -90 ], [ -18, -90, -28, -72 ]); poly('#2a1a14', [ -26, -62 ], [ -22, -34, 0, -32 ], [ 22, -34, 26, -62 ], [ 14, -54, 0, -55 ], [ -14, -54, -26, -62 ]); eyes(-73, 10, 5.4, '#3a2010'); line(3, '#2a1a14', [ -16, -83 ], [ -5, -83 ]); line(3, '#2a1a14', [ 16, -83 ], [ 5, -83 ]); line(2.6, '#f7efe0', [ -7, -48 ], [ 0, -45 ], [ 7, -48 ]); poly('#c9a24a', [ -26, -92 ], [ -28, -116 ], [ -13, -103 ], [ 0, -120 ], [ 13, -103 ], [ 28, -116 ], [ 26, -92 ]); });
+  put(0, -66, .95, () => { poly('#c98a45', [ -23, 12 ], [ -28, -14, -10, -13 ], [ 0, -17, 10, -13 ], [ 28, -14, 23, 12 ]); for (const q of [ -9, 0, 9 ]) line(2.5, '#f0c98a', [ q - 3, -7 ], [ q + 3, 1 ]); }); for (const s of [ -1, 1 ]) oval(s * 24, -58, 7, 7, '#b07b52'); };
+ const hx = c => [ 1, 3, 5 ].map(i => parseInt(c.substr(i, 2), 16)), mc = (a, b, t) => { const p = hx(a), q = hx(b); return `rgb(${p.map((v, i) => Math.round(mixn(v, q[i], cl(t, 0, 1)))).join()})`; };
+ const at = (x, y, s, f, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); f(); g.restore(); };
+
+ // St. Nicholas. He finally sat for one.
+ const nick = () => {
+  robe('#f3ead2'); poly('#a3142c', [ -40, -82 ], [ -14, -84 ], [ -22, 0 ], [ -58, 0 ], [ -52, -44, -40, -82 ]); poly('#a3142c', [ 40, -82 ], [ 14, -84 ], [ 22, 0 ], [ 58, 0 ], [ 52, -44, 40, -82 ]);
+  for (const s of [ -1, 1 ]) { line(3.4, '#c9a24a', [ s * 14, -82 ], [ s * 22, -2 ]); oval(s * 20, -3, 14, 6, '#4a2a1c'); }
+  line(5, '#c9a24a', [ 54, 2 ], [ 54, -150 ]); g.strokeStyle = '#c9a24a'; g.lineWidth = 5; g.beginPath(); g.arc(44, -150, 10, 0, Math.PI * 1.5, true); g.stroke(); oval(52, -66, 8, 8, '#efc4a4');
+  put(0, -92, 1, () => {
+   oval(0, -66, 27, 30, '#efc4a4'); for (const s of [ -1, 1 ]) { oval(s * 10.5, -70, 6, 5.4, '#fff'); oval(s * 10.5, -69.5, 2.8, 3, '#3a2a1c'); poly('#f4f1ea', [ s * 3, -78 ], [ s * 11, -85, s * 20, -78 ], [ s * 11, -80, s * 3, -78 ]); }
+   poly('#d99e7c', [ -3, -68 ], [ -6, -55 ], [ 0, -52, 6, -55 ], [ 3, -68 ]);
+   poly('#f7f4ee', [ -28, -72 ], [ -34, -30, -14, -8 ], [ 0, 4, 14, -8 ], [ 34, -30, 28, -72 ], [ 20, -50, 0, -53 ], [ -20, -50, -28, -72 ]); line(2.6, '#8a4a3a', [ -7, -44 ], [ 0, -42 ], [ 7, -44 ]);
+   poly('#a3142c', [ -28, -84 ], [ -34, -118, 0, -148 ], [ 34, -118, 28, -84 ], [ 0, -92, -28, -84 ]); line(5, '#ffc93c', [ 0, -144 ], [ 0, -92 ]); poly('#ffc93c', [ -29, -80 ], [ 0, -90, 29, -80 ], [ 28, -92 ], [ 0, -102, -28, -92 ]); line(4, '#ffc93c', [ -13, -116 ], [ 13, -116 ]);
+  });
+ };
+
+ // what's in the pantry
+ const bean = (c, d) => { oval(0, 0, 8, 5.6, d); oval(-.6, -.8, 6.6, 4.2, c); oval(-2.6, -2, 2, 1.1, '#fff6'); }, blob = c => { oval(0, 0, 17, 9, c); oval(-6, -3, 6, 2.4, '#fff3'); };
+ const dill = s => { oval(0, 0, 25 * s, 9.5 * s, '#4f7228'); oval(-1, -1.5 * s, 23 * s, 7.4 * s, '#6c8f3a'); oval(-3, -4 * s, 15 * s, 2.2 * s, '#9dbb58'); for (const [x, y] of [ [ -14, 1 ], [ -4, 3 ], [ 6, 0 ], [ 15, 2 ] ]) oval(x * s, y * s, 1.6 * s, 1.6 * s, '#3f5c20'); };
+ const ING = {
+  brisket: { n: 'Brisket', c: 3, h: 9, w: 40, d: () => { box(-21, -7, 42, 14, 5, '#4a241a'); box(-19, -4, 38, 9, 4, '#8a4638'); line(1.6, '#c98a78', [ -13, 0 ], [ -4, 2 ], [ 6, -1 ], [ 14, 2 ]); } },
+  onion: { n: 'Onions', c: 6, h: 5, w: 18, d: () => { ring(0, 0, 9, 4, '#d9b6e0'); ring(0, 0, 9, 1.4, '#fff'); } },
+  kraut: { n: 'Sauerkraut', c: 9, h: 4, w: 24, d: i => { for (let q = 0; q < 3; q++) line(2.6, q % 2 ? '#efe6b0' : '#d9cf8e', [ -13, q * 3 - 3 ], [ -3, (i + q) % 2 ? -6 : 5 ], [ 6, q * 2 - 2 ], [ 14, (i + q) % 2 ? 5 : -5 ]); } },
+  cheese: { n: 'Cheese', c: 1, h: 4, w: 78, wide: 1, d: () => { poly('#ffc23c', [ -42, -4 ], [ 42, -5 ], [ 40, 5 ], [ 30, 6 ], [ 27, 22 ], [ 21, 8 ], [ -4, 6 ], [ -9, 28 ], [ -16, 8 ], [ -34, 6 ], [ -38, 15 ], [ -42, 5 ]); line(2, '#ffe08a', [ -36, -2 ], [ 34, -3 ]); } },
+  corn: { n: 'Corn', c: 12, h: 4, w: 12, d: () => { poly('#ffc93c', [ -4.5, -4 ], [ 4.5, -4 ], [ 3, 5 ], [ -3, 5 ]); oval(0, -4, 4.6, 2.6, '#ffe08a'); } },
+  sawdust: { n: 'Sawdust', c: 12, h: 2, w: 22, d: i => { for (let q = 0; q < 8; q++) box(Math.sin(q * 7 + i) * 11, Math.cos(q * 5 + i) * 3, 3.4, 1.6, .6, [ '#d9b27a', '#b98a4a', '#efd09a' ][q % 3]); } },
+  water: { n: 'River water', pour: '#5fa8c8', c: 1, h: 0, w: 14, say: 'It’s from the river.', d: () => { box(-9, -12, 18, 22, 3, '#bfe3f0aa'); box(-8, -4, 16, 13, 2, '#4f8fb0'); line(1.4, '#2c5a35', [ -4, 6 ], [ -2, 0 ], [ -5, -3 ]); } },
+  gristle: { n: 'Unspecified gristle', c: 1, h: 13, w: 34, d: () => { poly('#cfaaa2', [ -18, 4 ], [ -20, -10, -4, -9 ], [ 6, -16, 14, -6 ], [ 24, 0, 14, 8 ], [ 0, 12, -18, 4 ]); poly('#efd6cf', [ -12, 0 ], [ -8, -7, 2, -5 ], [ 0, 0, -12, 0 ]); line(1.8, '#fff8', [ 4, -6 ], [ 11, -3 ]); } },
+  toe: { n: got('corncan', 'pantry') ? 'Your toe' : 'One toe', mine: got('corncan', 'pantry'), c: 1, h: 15, w: 36, d: () => { box(-20, -10, 30, 20, 7, '#e8a888'); oval(9, 0, 12, 12, '#e8a888'); oval(13, -5, 6, 5.4, '#f7dccb'); oval(-20, 0, 4, 9, '#a8433a'); oval(-20, 0, 1.8, 3, '#f7efe0'); poly('#ffc93c', [ -4, -11 ], [ 3, -11 ], [ 1, -5 ], [ -3, -5 ]); } },
+  pickle: { n: got('coatcheck', 'pantry') ? 'Your pickle' : 'A completely ordinary pickle', mine: got('coatcheck', 'pantry'), c: 1, h: 11, w: 48, d: () => dill(1) },
+  // only one cook each
+  fava: { n: 'Fthfthfth-fava beans', c: 9, h: 6, w: 16, say: 'Fthfthfthfthfth.', d: () => { oval(0, 0, 10, 6.6, '#5f7f38'); oval(-.6, -.8, 8.4, 5, '#a3c06a'); line(2.4, '#2f3f1c', [ 6, -3 ], [ 9, 1 ]); oval(-3, -2.4, 2.6, 1.2, '#fff7'); } },
+  canbeans: { n: 'The can of beans', c: 12, h: 5, w: 14, say: 'It was beans.', d: () => bean('#a8452f', '#5a1f16') },
+  ohboy: { n: 'Oh Boy pickle', c: 1, h: 13, w: 54, say: 'Oh, boy.', d: () => { dill(1.18); for (const s of [ -1, 1 ]) { oval(-10 + s * 5, -2, 3.2, 3.4, '#fff'); oval(-10 + s * 5, -1.6, 1.4, 1.6, '#1c1530'); } line(1.8, '#1c1530', [ -14, 5 ], [ -10, 6.4 ], [ -6, 5 ]); } },
+  olives: { n: 'Olives', c: 7, h: 7, w: 14, d: () => { oval(0, 0, 8, 7, '#5f7a34'); oval(-1, -1, 6.6, 5.6, '#8fa84e'); oval(5, 0, 2.6, 2.6, '#c4202f'); } },
+  coal: { n: 'A lump of coal', c: 3, h: 12, w: 24, say: 'He says it’s seasoning.', d: () => { poly('#17141c', [ -12, 6 ], [ -13, -5 ], [ -4, -11 ], [ 9, -8 ], [ 13, 2 ], [ 6, 9 ]); poly('#3d3748', [ -8, -4 ], [ -3, -8 ], [ 5, -6 ], [ -1, -1 ]); } },
+  cake: { n: 'Almond cake', c: 1, h: 22, w: 40, say: 'It’s just almond cake.', d: () => { box(-20, -8, 40, 20, 3, '#e9c98a'); box(-20, 0, 40, 4, 0, '#fff3f6'); poly('#fff3f6', [ -22, -7 ], [ -14, -17, 0, -16 ], [ 14, -17, 22, -7 ], [ 14, -2 ], [ 7, -7 ], [ 0, -2 ], [ -7, -7 ], [ -14, -2 ]); for (const x of [ -10, 0, 10 ]) at(x, -13, 1, () => { oval(0, 0, 4.4, 2.6, '#b9804a'); }, .5); } },
+  beer: { n: 'Beer', pour: '#e0a22a', c: 8, h: 5, w: 18, say: 'She’d have brought more, but nobody let her in.', d: () => { oval(0, 0, 10, 7, '#fff3d6'); oval(-3, -2, 5, 3, '#fff'); }, i: () => { box(-9, -10, 18, 21, 3, '#e0a22a'); oval(0, -10, 11, 5, '#fff8e8'); g.strokeStyle = '#c9d0da'; g.lineWidth = 3; g.beginPath(); g.arc(11, 1, 6, -1.4, 1.4); g.stroke(); } },
+  stew: { n: 'Stew', c: 7, h: 6, w: 26, say: 'It’s homemade. She’d like to know what you think.', d: i => { blob('#8a4a24'); if (i % 2) box(-3, -5, 9, 6, 2, '#e8822a'); else oval(4, -3, 3.4, 3, '#6c9a4a'); } },
+  gruel: { n: 'Fish and gruel', c: 7, h: 6, w: 26, say: 'Eat it. She’s watching.', d: i => { if (i === 6) return at(0, -6, 1, () => fishy('#8fa3b8')); blob('#d9cdb0'); } },
+  wras: { n: 'Wine Sauce?', sauce: [ '#e3aebf', '#8c1024' ], say: 'It’s wine and mayonnaise.' }, wjes: { n: 'Wine Sauce?', sauce: [ '#d99a1e', '#8c1024' ], say: 'It’s wine and mustard. It was water a minute ago.' }, wmel: { n: 'Wine Sauce?', sauce: [ '#d1263a', '#6a0f2a' ], say: 'It’s wine and ketchup. He made his first.' }
+ };
+ const POOL = [ 'brisket', 'onion', 'kraut', 'cheese', 'corn', 'sawdust', 'water', 'gristle', 'toe', 'pickle' ];
+ const fishy = (c, L = 1) => { poly(c, [ 14 * L, 0 ], [ 27 * L, -9 ], [ 24 * L, 0 ], [ 27 * L, 9 ]); oval(-2, 0, 20 * L, 8.4, c); oval(-12 * L, -2, 2.8, 2.8, '#fff'); oval(-12.6 * L, -2, 1.3, 1.3, '#1c1530'); for (const x of [ -2, 5, 12 ]) line(1.4, '#0003', [ x * L, -5 ], [ x * L + 3, 0 ], [ x * L, 5 ]); };
+
+ // things that go on the grill. t is how done this side is.
+ const cook = (raw, ok, t) => t < 1 ? mc(raw, ok, t) : mc(ok, '#1d1210', (t - 1) * 1.6);
+ const marks = (t, w, y = 0) => { if (t > .35) for (let x = -w; x <= w; x += 17) line(3.4, `rgba(40,16,8,${cl((t - .3) * .8, 0, .85)})`, [ x - 4, y - 8 ], [ x + 4, y + 7 ]); };
+ const MEAT = {
+  wiener: { n: 'A wiener', d: t => { const c = cook('#eab0a0', '#b8502c', t); g.fillStyle = '#0003'; box(-112, -11, 224, 28, 14, mc('#c98a7a', '#4a1c10', t)); box(-112, -14, 224, 27, 13.5, c); box(-98, -10, 190, 5, 2.5, '#ffffff44'); marks(t, 90); for (const s of [ -1, 1 ]) oval(s * 112, -1, 3.4, 4, mc('#c98a7a', '#4a1c10', t)); } },
+  nougat: { n: 'Chocolate Nougat Sweet Wiener', d: t => { box(-112, -11, 224, 29, 12, '#2c1610'); box(-112, -15, 224, 28, 12, '#5a3020'); for (let x = -98; x < 100; x += 22) line(3.4, '#7a4630', [ x, -13 ], [ x + 9, -5 ], [ x + 2, 6 ]); box(104, -11, 9, 21, 4, '#f1dfc0'); for (const [x, y] of [ [ 108, -5 ], [ 109, 4 ] ]) oval(x, y, 2.4, 2, '#b9804a'); for (let i = 0; i < 6; i++) { const L = cl(t - .15 - i % 3 * .1, 0, 1.2) * 18; if (L > 0) { line(6, '#4a2418', [ -88 + i * 34, 12 ], [ -88 + i * 34, 12 + L ]); oval(-88 + i * 34, 13 + L, 3.8, 4.6, '#4a2418'); } } } },
+  salmon: { n: 'A borrowed salmon', d: t => { const c = cook('#ff9a7a', '#f0b48a', t); poly('#8fa3b0', [ -108, 8 ], [ -112, -12, -84, -16 ], [ 40, -22, 112, -6 ], [ 116, 8, 100, 14 ], [ 0, 20, -108, 8 ]); poly(c, [ -104, 4 ], [ -106, -10, -82, -13 ], [ 40, -18, 106, -4 ], [ 104, 6, 90, 8 ], [ 0, 13, -104, 4 ]); for (let x = -86; x < 92; x += 21) line(2.6, '#fff5', [ x, -10 ], [ x + 10, -2 ], [ x + 2, 7 ]); marks(t, 80); } },
+  coinfish: { n: 'The fish with the coin', d: t => { const c = cook('#9db4c4', '#b98a5a', t); poly(c, [ 78, 0 ], [ 118, -22 ], [ 108, 0 ], [ 118, 20 ]); poly(c, [ -112, 0 ], [ -86, -26, -20, -24 ], [ 50, -22, 90, -4 ], [ 92, 6 ], [ 40, 22, -20, 21 ], [ -86, 22, -112, 0 ]); poly(mc('#6f8a9c', '#7a5230', t), [ -30, -22 ], [ 0, -38, 30, -20 ]); oval(-82, -5, 6, 6, '#fff'); oval(-83, -5, 2.6, 2.8, '#1c1530'); for (let x = -46; x < 70; x += 19) line(2.4, '#0003', [ x, -13 ], [ x + 8, 0 ], [ x, 13 ]); oval(-111, 3, 7.5, 7.5, '#a8781a'); oval(-112, 2, 6, 6, '#ffd24a'); marks(t, 50); } },
+  manbird: { n: 'A man', d: t => { const c = cook('#f2c1a8', '#c8742c', t), k = mc('#dd9d84', '#8a4a1a', t); for (const s of [ -1, 1 ]) { line(13, k, [ 66, s * 6 ], [ 100, s * 10 - 3 ]); oval(103, s * 10 - 3, 6, 6, '#fff6e6'); } oval(0, -5, 78, 25, k); oval(-3, -8, 76, 22, c); poly(k, [ -30, -10 ], [ 0, -26, 34, -8 ], [ 16, 8, -14, 4 ]); line(12, k, [ -72, -6 ], [ -92, -14 ]); oval(-30, -19, 20, 4, '#fff4'); marks(t, 46, -4); } }
+ };
+ const BUN = {
+  bun: { n: 'a bun', a: '#e8b064', b: '#c98a40', c: '#f7dca0' }, barley: { n: 'a barley loaf', a: '#b98a50', b: '#8a6030', c: '#dcb880', seed: 1 }, loaf: { n: 'Melchizedek’s loaf', a: '#d9953f', b: '#a86a22', c: '#f3cf8a', slash: 1 }, taco: { n: 'a tortilla', a: '#f0d49a', b: '#d1a860', c: '#fbeccb', spot: 1 }, puff: { n: 'a man', a: '#e8b46a', b: '#c98a3e', c: '#f8dfa8', face: 1 }
+ };
+ const back = k => { const q = BUN[k]; g.save(); if (S.wet) g.translate(0, 3); box(-128, -27, 256, 44, 22, q.b); box(-124, -25, 248, 32, 16, q.c); g.restore(); };
+ const front = k => {
+  const q = BUN[k], s = S.wet ? 5 : 0; box(-130, -3 + s, 260, 43 - s, 21, q.b); box(-128, -5 + s, 256, 38 - s, 19, q.a); box(-108, 1 + s, 200, 6, 3, '#ffffff40');
+  if (q.seed) for (let i = 0; i < 16; i++) oval(-110 + i * 14.6, 13 + i * 7 % 13, 3, 1.7, '#f3dfae'); if (q.slash) for (let i = 0; i < 6; i++) line(5, '#f7dca0', [ -90 + i * 36, 3 ], [ -78 + i * 36, 22 ]); if (q.spot) for (let i = 0; i < 9; i++) oval(-104 + i * 26, 11 + i * 11 % 15, 6, 4, '#c98a4088');
+  if (q.face) for (const x of [ -84, -28, 28, 84 ]) { oval(x - 6, 12, 2.6, 3, '#2a1810'); oval(x + 6, 12, 2.6, 3, '#2a1810'); line(2, '#2a1810', [ x - 4, 21 ], [ x + 4, 21 ]); }
+  if (S.wet) for (let i = 0; i < 5; i++) { const t = (now * .5 + i * .23) % 1; g.globalAlpha = 1 - t; oval(-90 + i * 44, 38 + t * 20, 2.6, 3.6, '#7fc0dc'); g.globalAlpha = 1; }
+ };
+
+ const COOK = {
+  pixie: { n: 'The THSL PI', a: () => onesie(1), s: [ 'fava' ] }, kham: { n: 'The CNSW PI', a: () => onesie(0), m: 'nougat', s: [], hi: 'It’s candy. It was counted as meat.' }, ras: { n: 'Rasputin', a: () => saint(0), s: [ 'cake', 'wras' ] }, jesus: { n: 'Jesus', a: () => saint(1), b: 'barley', s: [ 'wjes' ], hi: 'He brought bread. There’s plenty.' },
+  nick: { n: 'St. Nicholas', a: nick, s: [ 'ohboy' ] }, santa: { n: 'Santa', a: () => jolly(0), m: 'coinless', b: 'taco', s: [], hi: 'He sells these out of the truck.' }, bear: { n: 'Grigbear', a: () => bear(0), m: 'salmon', s: [], hi: 'He says he’ll give it back.' }, cat: { n: 'Franklin', a: () => cat(0), s: [ 'canbeans' ] },
+  peter: { n: 'Peter', a: () => bird(0), m: 'coinfish', s: [], hi: 'There’s a coin in its mouth. It’s for the taxes.' }, paloma: { n: 'Paloma', a: () => bird(1), s: [ 'olives' ] }, mari: { n: 'The Mari Lwyd', a: () => beast(1), s: [ 'beer' ] }, gryla: { n: 'Grýla', a: () => crone(1), s: [ 'stew' ] },
+  perchta: { n: 'Frau Perchta', a: () => crone(0), s: [ 'gruel' ] }, krampus: { n: 'Krampus', a: () => goat(0), s: [ 'coal' ] }, tree: { n: 'A man', a: () => fir(0), m: 'manbird', s: [], hi: 'Behold.' }, puffs: { n: 'A man', a: () => puffs(0), b: 'puff', s: [], hi: 'He’s the bun.' }, mel: { n: 'Melchizedek', a: () => mel(), b: 'loaf', s: [ 'wmel' ], hi: 'He brought the bread.' }
+ };
+ MEAT.coinless = { n: 'A fish', d: t => { const c = cook('#f7efe0', '#d9953f', t); box(-104, -14, 208, 28, 13, mc('#d9cdb8', '#7a4a1a', t)); box(-104, -17, 208, 27, 13, c); for (let i = 0; i < 18; i++) oval(-94 + i * 11, -9 + i * 7 % 14, 2.4, 1.8, '#fff5'); marks(t, 80); } };
+ let W = 360, H = 640, K = 1, U = 1, cx = 180, now = 0, S, day = 0, bits = [], sky = 0;
+ // you never see the both of them
+ const truck = R() < .5, there = R() < .3;
+ const LIST = [ 'pixie', 'kham', 'ras', 'jesus', truck ? 'nick' : 'santa', 'bear', 'cat', 'peter', 'paloma', 'mari', 'gryla', 'perchta', 'krampus', 'tree', 'puffs', 'mel' ];
+ const fresh = id => ({ id, ph: id ? 'grill' : 'pick', t: 0, done: [ 0, 0 ], side: 0, flip: 0, pan: [], put: [], pieces: [], hs: new Array(27).fill(0), sauce: [], wet: 0, pour: null, dog: 0, tail: 0, card: 0, lift: 0, gone: 0 });
+ S = fresh('');
+ const PLAN = () => ({ m: COOK[S.id].m || 'wiener', b: COOK[S.id].b || 'bun' });
+
+ const dogY = () => S.ph === 'grill' ? H * .485 : H * .52, big = () => Math.min(1.25, (W - 24) / 272);
+ const mara = { x: null, wait: 11 };
+ const walker = () => {
+  if (mara.x === null) return; const y = H * .4 + 12, L = 1150, x = mara.x; // she's 46 feet long
+  g.save(); g.beginPath(); g.rect(0, y - 70, W, 100); g.clip(); const b = [ x + 20, x + L ];
+  for (const q of [ x + 34, x + 58, b[1] - 54, b[1] - 30 ]) box(q + (calm ? 0 : Math.sin(now * 8 + q) * 5), y - 10, 11, 24, 5, '#7a3f20');
+  g.save(); g.beginPath(); g.roundRect(b[0], y - 32, L - 20, 31, 15); g.clip(); g.fillStyle = '#fffaf5'; g.fillRect(b[0], y - 32, L, 31); for (let q = b[0] + 14; q < b[1]; q += 58) { if (q < -60 || q > W + 60) continue; g.fillStyle = '#a3142c'; g.fillRect(q, y - 32, 4, 31); g.fillRect(q + 30, y - 32, 4, 31); poly('#a3142c', [ q + 17, y - 28 ], [ q + 26, y - 16 ], [ q + 17, y - 4 ], [ q + 8, y - 16 ]); for (let i = 0; i < 4; i++) box(q + 43, y - 30 + i * 8, 4, 5, 0, '#0f3d31'); } g.restore();
+  g.save(); g.translate(x + 14, y - 34 + (calm ? 0 : Math.sin(now * 4) * 2)); g.scale(-1, 1); line(20, '#8f4d28', [ -8, 14 ], [ 0, 2 ]); oval(0, 0, 17, 14, '#8f4d28'); poly('#8f4d28', [ 4, -9 ], [ 32, -2, 42, 2 ], [ 45, 8, 38, 11 ], [ 16, 14, 0, 12 ]); oval(41, 3, 5, 4.4, '#1f1416'); oval(9, -4, 3.4, 3.8, '#1c120e'); oval(10, -5, 1.2, 1.2, '#fff'); oval(-9, 7, 8, 17, '#5f2f17', .18); g.restore();
+  g.restore();
+ };
+ const yard = () => {
+  const f = H * .4, t = sky, q = g.createLinearGradient(0, 0, 0, f); q.addColorStop(0, mc('#3b3f7a', '#6fa8d8', t)); q.addColorStop(.55, mc('#e07f7a', '#a9d3ea', t)); q.addColorStop(1, mc('#ffce7a', '#f3ecc8', t)); g.fillStyle = q; g.fillRect(0, 0, W, f + 6);
+  const sx = cx + Math.min(110, W * .3), sy = mixn(f - 8, f - 150, t); g.globalAlpha = .35; oval(sx, sy, 58, 58, '#ffe9a8'); g.globalAlpha = 1; oval(sx, sy, 30, 30, mc('#ffb45a', '#fff3c0', t));
+  for (let x = cx % 86 - 86; x < W + 86; x += 86) { oval(x + 22, f - 26, 52, 40, mc('#6a5a7a', '#6f9a78', t)); oval(x + 62, f - 18, 42, 30, mc('#5a5276', '#5f8c6c', t)); }
+  if (truck) { const x = cx - Math.min(150, W * .36); box(x - 58, f - 96, 116, 80, 6, '#f3efe6'); box(x - 50, f - 82, 72, 28, 3, '#2a3350'); poly('#c4202f', [ x - 54, f - 84 ], [ x + 26, f - 84 ], [ x + 32, f - 72 ], [ x - 60, f - 72 ]); box(x + 30, f - 80, 22, 24, 3, '#9fc4dc'); g.fillStyle = '#c4202f'; g.textAlign = 'center'; g.font = '400 11px "Bowlby One",Impact,sans-serif'; g.fillText('FISH TACOS', x - 12, f - 101); }
+  const c1 = mc('#8a5a5a', '#c48a5a', t), c2 = mc('#6a4450', '#a06a40', t); for (let x = cx % 30 - 30; x < W + 30; x += 30) poly(c1, [ x + 2, f + 6 ], [ x + 2, f - 42 ], [ x + 14, f - 54 ], [ x + 26, f - 42 ], [ x + 26, f + 6 ]); box(-9, f - 32, W + 18, 7, 0, c2); box(-9, f - 9, W + 18, 7, 0, c2);
+  if (!truck) at(cx - Math.min(138, W * .36), f - 50, .52, () => { poly('#a3142c', [ -28, 0 ], [ -34, -34, 0, -64 ], [ 34, -34, 28, 0 ]); line(6, '#ffc93c', [ 0, -58 ], [ 0, -2 ]); box(-30, -10, 60, 11, 2, '#ffc93c'); line(4, '#ffc93c', [ -13, -32 ], [ 13, -32 ]); });
+  g.fillStyle = mc('#3f5a52', '#62a058', t); g.fillRect(0, f + 4, W, H); for (let i = 0; i < 60; i++) { const x = i * 83.7 % W, y = f + 16 + i * 47.1 % (H - f); line(1.6, mc('#354c48', '#54904c', t), [ x - 3, y - 5 ], [ x, y ], [ x + 3, y - 5 ]); }
+  // everybody else's games, not open yet
+  const e = Math.min(W * .4, 210); at(cx - e, f + 32, .52, () => { box(-30, -74, 60, 76, 6, '#b3202c'); oval(0, -74, 30, 9, '#c9ced8'); oval(0, -74, 25, 6.5, '#3a1c16'); box(-30, -50, 60, 30, 0, '#fff3dc'); g.fillStyle = '#1c1530'; g.textAlign = 'center'; g.font = '400 14px "Bowlby One",Impact,sans-serif'; g.fillText('BEANS', 0, -30); });
+  at(cx + e, f + 30, .6, () => { oval(0, 0, 62, 22, '#c4202f'); oval(0, -5, 62, 21, '#fff3dc'); oval(0, -9, 60, 19, '#3f8fc4'); oval(-10, -11, 26, 6, '#7fc0e0'); });
+  walker();
+ };
+ const chef = () => { const y = H * .4 + (S.ph === 'grill' ? 62 : 58), z = Math.min(.92, H * .4 / 260); g.save(); g.translate(cx, y - (S.ph === 'done' && !calm ? Math.abs(Math.sin(now * 4)) * 4 : 0)); g.scale(z, z); COOK[S.id].a(); g.restore(); };
+ const grill = () => {
+  const y = dogY(), w = big() * 152, hot = .5 + Math.sin(now * 7) * .12; for (const s of [ -1, 1 ]) line(9, '#2a2830', [ cx + s * w * .7, y + 40 ], [ cx + s * w * .82, y + 118 ]);
+  poly('#2b2a33', [ cx - w, y + 8 ], [ cx + w, y + 8 ], [ cx + w * .86, y + 70 ], [ cx - w * .86, y + 70 ]); box(cx - w - 8, y + 2, w * 2 + 16, 13, 6, '#45434f'); box(cx - w + 10, y + 18, w * 2 - 20, 15, 6, '#5a1c12');
+  for (let i = 0; i < 12; i++) { const x = cx - w + 24 + i * (w * 2 - 48) / 11; g.globalAlpha = hot + Math.sin(now * 5 + i * 2) * .2; oval(x, y + 25, 11, 7, i % 2 ? '#ff7a2a' : '#ffb03a'); } g.globalAlpha = 1;
+  for (let i = 0; i < 9; i++) { const x = cx - w + 34 + i * (w * 2 - 68) / 8, h = (9 + Math.sin(now * 9 + i * 1.7) * 6) * (calm ? .6 : 1); poly(i % 2 ? '#ffb03aaa' : '#ff7a2aaa', [ x - 6, y + 20 ], [ x - 3, y + 8, x, y + 8 - h ], [ x + 5, y + 8, x + 6, y + 20 ]); }
+  for (let x = cx - w + 6; x < cx + w; x += 13) line(2.6, '#77747f', [ x, y + 4 ], [ x, y + 11 ]); line(3, '#8d8a96', [ cx - w, y + 10 ], [ cx + w, y + 10 ]);
+  const u = S.flip, j = Math.sin(u * Math.PI), top = u > .5 ? S.side : 1 - S.side; g.save(); g.translate(cx, y - 5 - j * 66); g.rotate(j * .16); g.scale(big(), big() * (Math.abs(Math.cos(u * Math.PI)) * .92 + .08)); MEAT[PLAN().m].d(S.done[top]); g.restore();
+  const smoke = cl(Math.max(...S.done) - .25, 0, 1.4); if (smoke) for (let i = 0; i < 7; i++) { const t = (now * .4 + i / 7) % 1; g.globalAlpha = (1 - t) * .28 * smoke; oval(cx - 80 + i * 27 + Math.sin(now + i) * 9, y - 18 - t * 110, 9 + t * 20, 8 + t * 18, smoke > .95 ? '#2f2a33' : '#f3efe8'); } g.globalAlpha = 1;
+ };
+ const colAt = x => cl(Math.round((x + 104) / 8), 0, 26);
+ const hotdog = (o = 0) => {
+  const p = PLAN(); if (!o) oval(0, 40, 146, 15, '#fffdf6'), oval(0, 37, 128, 11, '#dfe4ec');
+  back(p.b); at(0, -14, 1, () => MEAT[p.m].d((S.done[0] + S.done[1]) / 2));
+  if (S.tail > 0) { const u = Math.sin(cl(S.tail / 1.8, 0, 1) * Math.PI); g.save(); g.translate(-88, 2 - u * 40); g.scale(1.15, 1.15); oval(0, 0, 15, 13, '#6a3a26'); poly('#6a3a26', [ -4, -8 ], [ -26, -2, -30, 3 ], [ -30, 9, -20, 9 ], [ -4, 10 ]); oval(-29, 3, 4, 3.6, '#1c0f0a'); oval(-7, -3, 3, 3.4, '#1c0f0a'); oval(-8, -4, 1, 1, '#fff'); oval(9, 6, 6.5, 13, '#4a2418', -.2); g.restore(); line(5, '#6a3a26', [ 118, -16 ], [ 126, -32 - Math.sin(now * 22) * 7 * u ]); }
+  for (const q of S.pieces) if (q.y >= q.r - .5 && !q.off) at(q.x, q.y, 1, () => ING[q.k].d(q.i), q.a);
+  for (const s of S.sauce) { const n = s.n * 60; for (const [w, c, d] of [ [ 9, ING[s.k].sauce[0], 0 ], [ 3, ING[s.k].sauce[1], 1.6 ] ]) { const pts = []; for (let i = 0; i <= n; i++) { const x = -98 + i * 3.3; pts.push([ x, S.hs[colAt(x)] * -1 - 25 - s.up + Math.sin(i * .72 + d + s.up) * 7 ]); } if (pts.length > 1) line(w, c, ...pts); } }
+  front(p.b);
+  for (const q of S.pieces) if (q.y < q.r - .5 || q.off) at(q.x, q.y, 1, () => ING[q.k].d(q.i), q.a);
+ };
+ const bench = () => {
+  const y = dogY(), z = big(); box(-9, y + 46, W + 18, 17, 0, '#c08a4a'); box(-9, y + 60, W + 18, 8, 0, '#8f6230'); g.fillStyle = '#a8763c'; g.fillRect(-9, y + 68, W + 18, H);
+  for (let x = cx % 90 - 90; x < W + 90; x += 90) line(2, '#8f6230', [ x, y + 68 ], [ x - 6, H ]);
+  g.save(); g.translate(cx, y); g.scale(z, z); hotdog();
+  if (S.pour) { const u = S.pour; g.globalAlpha = .8; line(9, u.c, [ u.x, -190 ], [ u.x + Math.sin(now * 20) * 2, -24 ]); g.globalAlpha = 1; }
+  g.restore();
+  if (S.card) { const u = 1 - (1 - S.card) ** 3; g.save(); g.translate(cx, y + 92 + (1 - u) * 90); g.rotate(-.02); if (S.lift) { const L = list(); box(-140, -26, 280, 40 + L.length * 17, 4, '#fff8ea'); g.fillStyle = '#2a180d'; g.textAlign = 'center'; g.font = '800 13px Overpass,sans-serif'; L.forEach((t, i) => g.fillText(t, 0, 2 + i * 17, 262)); } else { box(-84, -22, 168, 44, 4, '#0003'); box(-86, -24, 172, 44, 4, '#fff8ea'); g.strokeStyle = '#2a180d'; g.lineWidth = 2; g.strokeRect(-81, -19, 162, 34); g.fillStyle = '#2a180d'; g.textAlign = 'center'; g.font = '800 17px Overpass,sans-serif'; g.fillText('Contents not known', 0, 4); } g.restore(); }
+ };
+ const list = () => { const p = PLAN(), d = (S.done[0] + S.done[1]) / 2; return [ `${MEAT[p.m].n}${p.m === 'nougat' ? '' : d < .5 ? ', pink' : d > 1.25 ? ', very done' : ''}, in ${BUN[p.b].n}`, ...S.put.map(k => ING[k].n), ...(p.m === 'nougat' ? [ '(tek ok)' ] : []) ]; };
+ const draw = () => {
+  g.setTransform(K, 0, 0, K, 0, 0); yard(); if (S.ph === 'pick') return;
+  chef(); S.ph === 'grill' ? grill() : bench();
+  for (const b of bits) { g.globalAlpha = cl(b.l * 2, 0, 1); at(b.x, b.y, b.s, () => ING[b.k].d(b.i), b.a); } g.globalAlpha = 1;
+ };
+
+ const btn = (t, f, c = '') => { const b = document.createElement('button'); b.textContent = t; b.className = c; b.onclick = () => { wake(); f(); }; $('row').append(b); return b; };
+ const pick = () => {
+  S = fresh(''); bits = []; $('tools').hidden = $('low').hidden = true; $('cast').hidden = false; $('cast').innerHTML = ''; say('It’s early. Who’s cooking?');
+  for (const id of LIST) { const b = document.createElement('button'), c = document.createElement('canvas'), lock = id === 'mel' && !there; c.width = 184; c.height = 150; const was = g; g = c.getContext('2d'); g.translate(92, 145); g.scale(.68, .68); COOK[id].a(); g = was; const n = document.createElement('b'); n.textContent = lock ? 'Not here yet' : COOK[id].n; b.append(c, n); if (lock) b.className = 'dark'; b.onclick = () => { wake(); if (lock) return say('He finished already. He’ll be back.'); light(id); }; $('cast').append(b); }
+ };
+ const light = id => {
+  S = fresh(id); bits = []; $('cast').hidden = $('low').hidden = true; const C = COOK[id];
+  const own = POOL.filter(k => ING[k].mine), rest = mix(POOL.filter(k => !ING[k].mine)).slice(0, 8 - C.s.length - own.length); S.pan = [ ...C.s, ...mix([ ...own, ...rest ]) ];
+  say(C.hi || 'The grill’s hot. Don’t walk off.'); $('pan').innerHTML = ''; $('row').innerHTML = ''; btn('Flip it', flip); btn('Take it off', off, 'red'); $('tools').hidden = false; tone(140, .3, .1, 'sawtooth', 60); hiss(.7, .12, 900);
+ };
+ const flip = () => { if (S.ph !== 'grill' || S.flip) return; S.flip = .001; hiss(.4, .1, 3800); tone(300, .16, .08, 'triangle', 620); };
+ const off = () => {
+  if (S.flip) return; const [a, b] = S.done, m = PLAN().m; S.ph = 'build'; S.t = 0; plop(0);
+  say(m === 'nougat' ? 'It’s melting. It’s supposed to do that.' : m === 'manbird' ? 'He did not get back up.' : Math.max(a, b) > 1.35 ? 'That’s a crust.' : Math.min(a, b) < .45 ? 'It’s a little pink. Rasputin says it’s fine.' : 'Oh, that’s perfect.');
+  $('row').innerHTML = ''; btn('Scrape it', () => { for (const q of S.pieces) toss(q); S.pieces = []; S.put = []; S.sauce = []; S.wet = 0; S.hs.fill(0); say(S.gone++ ? 'She got that one, too.' : 'Mara got that one.'); shelf(); }); btn('That’s a hot dog', serve, 'red'); shelf();
+ };
+ const toss = q => { const z = big(); bits.push({ k: q.k, i: q.i, x: cx + q.x * z, y: dogY() + q.y * z, vx: (R() - .5) * 260, vy: -180 - R() * 160, a: q.a, s: z, l: 1.3 }); };
+ const MAX = 5, used = () => S.put.filter(k => !(S.id === 'jesus' && k === 'wjes')).length;
+ const shelf = () => {
+  $('pan').innerHTML = ''; const full = used() >= MAX, own = COOK[S.id].s;
+  for (const k of S.pan) { const q = ING[k], b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span'); c.width = 128; c.height = 64; const was = g; g = c.getContext('2d'); g.translate(64, 33); g.scale(1.5, 1.5); q.i ? q.i() : q.sauce ? (line(8, q.sauce[0], [ -18, 4 ], [ -9, -5 ], [ 0, 4 ], [ 9, -5 ], [ 18, 4 ]), line(2.6, q.sauce[1], [ -18, 3 ], [ -9, -4 ], [ 0, 5 ], [ 9, -4 ], [ 18, 3 ])) : q.wide ? at(0, -3, .5, () => q.d(0)) : q.c > 3 ? [ -13, 0, 13 ].forEach((x, i) => at(x, i % 2 ? -3 : 3, .9, () => q.d(i))) : q.d(0); g = was;
+   s.textContent = q.n; b.append(c, s); if (own.includes(k)) b.className = 'mine'; const free = S.id === 'jesus' && k === 'wjes'; b.disabled = !free && (full || S.put.includes(k)); b.onclick = () => { wake(); add(k); }; $('pan').append(b); }
+ };
+ const add = k => {
+  const q = ING[k]; S.put.push(k); say(q.say || (k === 'toe' && q.mine ? 'You threw that one yourself.' : k === 'pickle' && q.mine ? 'You know what you did.' : k === 'toe' ? 'Whose is that?' : '')); if (q.mine) find('yours');
+  if (used() === MAX && !q.say) say('That’s plenty.');
+  if (k === 'fava') { find('fava'); for (let i = 0; i < 7; i++) hiss(.055, .22, 2600 + i * 240, i * .085); }
+  if (q.pour) { S.pour = { t: 0, c: q.pour, x: 0 }; if (k === 'water') S.wet = 1; hiss(.8, .1, 1300); }
+  if (q.sauce) { { const top = S.sauce.length; S.sauce.push({ k, n: 0, up: top * 9 }); } hiss(.7, .07, 700); }
+  else if (k !== 'water') for (let i = 0; i < q.c; i++) { const x = q.c === 1 ? (S.put.length % 2 ? -1 : 1) * R() * 46 * (q.wide ? .3 : 1) : -84 + (i + .5) * 168 / q.c + (R() - .5) * 16; S.pieces.push({ k, i, x, y: -230 - i * 24 - R() * 20, v: 0, a: (R() - .5) * (q.c === 1 ? .3 : .8), r: null, set: 0 }); }
+  shelf();
+ };
+ const serve = () => {
+  S.ph = 'done'; S.t = 0; $('tools').hidden = true; const n = S.put.length; say(n ? `${COOK[S.id].n === 'A man' ? 'A man' : COOK[S.id].n} made this.` : 'Just the one thing. Brave.'); save.last = { cook: S.id, done: S.done, put: S.put }; keep();
+  [ 392, 523, 659, 784 ].forEach((f, i) => tone(f, .3, .11, 'triangle', null, i * .09));
+  setTimeout(() => { if (S.ph !== 'done') return; $('lp').textContent = 'The judges aren’t up yet.'; $('lp').style.visibility = S.lift ? 'hidden' : ''; $('low').hidden = false; }, 900);
+ };
+ $('again').onclick = () => { wake(); light(S.id); }; $('other').onclick = () => { wake(); pick(); };
+
+ const turn = () => { S.lift = 1 - S.lift; $('lp').style.visibility = S.lift ? 'hidden' : ''; };
+ const step = dt => {
+  S.t += dt; sky += (({ pick: 0, grill: .28, build: .62, done: 1 })[S.ph] - sky) * Math.min(1, dt * .5);
+  if (mara.x === null) { mara.wait -= dt; if (mara.wait < 0) mara.x = W + 40; } else { mara.x -= dt * 62; if (mara.x < -1200) { mara.x = null; mara.wait = 26; } }
+  if (S.ph === 'grill') {
+   if (S.flip) { S.flip += dt / .55; if (S.flip >= 1) { S.flip = 0; S.side = 1 - S.side; plop(1); hiss(.5, .14, 4200); } } else S.done[S.side] = Math.min(2, S.done[S.side] + dt * .135);
+   if (Math.max(...S.done) > 1.3 && !S.warn) { S.warn = 1; say('Something’s burning.'); }
+  }
+  if (S.pour) { S.pour.t += dt; S.pour.x = Math.sin(S.pour.t * 3) * 92; if (S.pour.t > 1.1) S.pour = null; }
+  for (const s of S.sauce) s.n = Math.min(1, s.n + dt * 1.2);
+  for (const q of S.pieces) {
+   if (q.set) continue; const w = ING[q.k].w / 2, h = ING[q.k].h; q.v += 1500 * dt; q.y += q.v * dt; let top = 0; for (let c = colAt(q.x - w * .6); c <= colAt(q.x + w * .6); c++) top = Math.max(top, S.hs[c]); q.r = -26 - top - h * .4;
+   if (q.y >= q.r) { if (top > 74) { q.off = 1; q.set = 1; continue; } q.y = q.r; q.set = 1; for (let c = colAt(q.x - w * .7); c <= colAt(q.x + w * .7); c++) S.hs[c] = top + h; plop(q.i % 6); }
+  }
+  for (const q of S.pieces) if (q.off) toss(q); S.pieces = S.pieces.filter(q => !q.off);
+  for (const b of bits) { b.vy += 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += dt * 5; b.l -= dt; } bits = bits.filter(b => b.l > 0);
+  if ((S.ph === 'build' || S.ph === 'done') && PLAN().m === 'nougat') { S.dog += dt; if (S.dog > 3.4) { S.dog = -3; S.tail = 1.8; } S.tail = Math.max(0, S.tail - dt); }
+  if (S.ph === 'done') S.card = Math.min(1, S.card + dt * 2);
+ };
+ const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), s = Math.min(r.height / 640, r.width / 360); if (!r.width) return; cv.width = r.width * d; cv.height = r.height * d; K = s * d; W = r.width / s; H = r.height / s; cx = W / 2; U = s; };
+ new ResizeObserver(() => { fit(); draw(); }).observe(cv);
+ cv.addEventListener('pointerdown', e => {
+  wake(); const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H, z = big();
+  if (S.tail > .2 && x < cx - 48 * z && Math.abs(y - dogY() + 34) < 50) { say('Not a lizard.'); find('tekok'); tone(620, .08, .12, 'square', 420); tone(560, .1, .12, 'square', 340, .13); return; }
+  if (S.ph === 'done' && y > dogY() + 60) { turn(); tone(400, .07, .07, 'triangle', 560); return; }
+  if (S.ph === 'grill' && Math.abs(y - dogY()) < 60) return flip();
+  if (mara.x !== null && x > mara.x - 34 && Math.abs(y - H * .4 + 6) < 34) { say('That’s not an entry. That’s a citizen.'); find('citizen'); tone(500, .08, .1, 'square', 360); }
+ });
+ cv.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); wake(); if (S.ph === 'grill') flip(); if (S.ph === 'done') turn(); } });
+ $('snd').onclick = () => { loud = !loud; $('snd').textContent = loud ? 'Sound on' : 'Sound off'; $('snd').setAttribute('aria-pressed', loud); wake(); };
+ let last = 0;
+ const loop = t => { const dt = Math.min(.034, (t - last) / 1e3 || .016); last = t; now += dt; step(dt); draw(); requestAnimationFrame(loop); };
+ count(); fit(); pick();
+ requestAnimationFrame(loop);
+}
+</script></body></html>
