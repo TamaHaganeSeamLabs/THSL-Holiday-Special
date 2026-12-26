@@ -23,6 +23,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
 #court{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 #judge{flex:1 1 0;min-height:90px;max-height:270px;width:100%;display:block;margin-bottom:-6px}
 #bench{width:100%;background:#7a4a2c;border-top:8px solid #9b6238;padding:6px 16px 10px;display:flex;flex-direction:column;align-items:center;box-shadow:0 -4px 0 #0003}
+#tag{margin:-24px 0 4px;padding:5px 14px 3px;background:linear-gradient(#f3d27a,#c9973a);color:var(--ink);border:3px solid var(--ink);border-radius:5px;font:800 15px/1.2 Overpass,"Trebuchet MS",sans-serif;position:relative}
 #plate{height:min(23vh,176px);width:100%;display:grid;place-items:center}
 #plate svg{height:100%;max-width:100%}
 #plate.in svg{animation:in .45s cubic-bezier(.2,1.5,.4,1)}
@@ -37,7 +38,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
 @keyframes nod{40%{transform:translateY(17px) scaleY(.94)}}
 @keyframes shake{25%{transform:translateX(-17px) rotate(-3deg)}75%{transform:translateX(17px) rotate(3deg)}}
 @keyframes think{50%{transform:rotate(-5deg)}}
-#stamp{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-9deg);font:400 clamp(24px,8vw,36px)/1.05 "Bowlby One",Impact,sans-serif;text-align:center;padding:8px 14px;border:5px solid;border-radius:10px;background:var(--cream);color:var(--green);pointer-events:none;opacity:0;width:max-content;max-width:88%}
+#stamp{position:absolute;left:50%;top:37%;transform:translate(-50%,-50%) rotate(-9deg);font:400 clamp(24px,8vw,36px)/1.05 "Bowlby One",Impact,sans-serif;text-align:center;padding:8px 14px;border:5px solid;border-radius:10px;background:var(--cream);color:var(--green);pointer-events:none;opacity:0;width:max-content;max-width:88%}
 #stamp.no{color:var(--red)}
 #stamp.on{opacity:1;animation:st .25s cubic-bezier(.3,1.6,.5,1)}
 @keyframes st{from{transform:translate(-50%,-50%) rotate(-9deg) scale(2);opacity:0}}
@@ -66,7 +67,7 @@ dt b{color:var(--green)}dt b.n{color:var(--red)}dt b.h{color:#8a5a00}
 <div id="room">
 <header><div><h1>Legitimate Birds</h1><button id="mute" aria-pressed="false">Sound on</button></div><div id="score" role="status">0<small>ponies</small></div></header>
 <div id="court">
-<svg id="judge" viewBox="0 -14 300 264" role="img" aria-label="The judge, a large handsome man in a small crown, holding a loaf of bread">
+<svg id="judge" viewBox="0 -14 300 264" role="img" aria-label="Judge Melchizedek, a large handsome man in a small crown, holding a loaf of bread">
 <g stroke="#1c1530" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <path fill="#e9dcc0" d="M22 254c2-62 38-92 88-98h80c50 6 86 36 88 98z"/>
 <path fill="#b9764c" d="M118 154h64l-14 100h-36z"/>
@@ -87,7 +88,7 @@ dt b{color:var(--green)}dt b.n{color:var(--red)}dt b.h{color:#8a5a00}
 <g id="bread"><path fill="#d9963f" d="M206 214c-6-22 60-42 72-20 8 18-56 44-72 20z"/><path fill="none" d="M226 200l10 14M244 192l10 14M260 188l8 12"/></g>
 <path fill="#c98a5c" d="M232 226q22-14 34 2-4 16-30 14z"/>
 </g></svg>
-<div id="bench"><div id="plate"></div><div id="name"></div></div>
+<div id="bench"><div id="tag">Judge Melchizedek</div><div id="plate"></div><div id="name"></div></div>
 </div>
 <div id="say" aria-live="polite"></div>
 <div id="btns"></div>
@@ -167,7 +168,7 @@ const THINGS = [
  {k:'goose', n:'The goose', v:1, s:'The goose was consulted.', f:'HONK.'},
  {theory:3}
 ];
-const REAL = THINGS.filter(t => t.k), MAX = REAL.length - .5;
+const REAL = THINGS.filter(t => t.k), WIN = REAL.length - 1;
 const THEORY = {
  1: {h:'What is a legitimate bird?', o:[
    ['It lives in the sea.', 'The bass has never seen the sea.'],
@@ -298,24 +299,24 @@ const HALF = `<svg viewBox="0 0 320 250" height="210" role="img" aria-label="Hal
 <g transform="rotate(5 230 160)"><rect x="162" y="118" width="142" height="84" rx="6" fill="#fff"/></g></g>
 <g transform="rotate(5 230 160)" fill="${INK}" font-family="Overpass,sans-serif" font-weight="800" font-size="22" text-anchor="middle"><text x="236" y="156">This is not</text><text x="236" y="182">a fish.</text></g></svg>`;
 function end() {
-  const top = score === MAX;
+  const top = score >= WIN;
   store.best = Math.max(store.best || 0, score); save();
-  if (top) { find('perfect-ish'); }
+  if (top) { find('win'); }
   confetti();
   const file = REAL.map(t => `<dt>${t.n}: <b class="${t.v === .5 ? 'h' : t.v ? '' : 'n'}">${t.v === .5 ? 'sure, I guess' : t.v ? 'legitimate bird' : 'no'}</b></dt><dd>${t.f}</dd>`).join('');
   panel(`<h2>It has a spine.</h2><p>The court never said what kind.</p>
 <div class="big">${fmt(score)} ${score === 1 || score === .5 ? 'pony' : 'ponies'}</div>
-<p>A perfect score is ${REAL.length}. The highest possible score is ${fmt(MAX)}.</p>
-${top ? '<p><b>Congratulations. You have identified the legitimate birds.</b> If you are Hank Green, please contact the lab. The game will be made worse.</p>' : ''}
+<p>A winning score is ${WIN}, unless you’re Hank Green, who needs ${REAL.length}.*</p>
+<p>${top ? '<b>You win! You have identified the legitimate birds.</b> (If you’re Hank Green, no, you didn’t.)' : '<b>That’s not a winning score.</b> The birds remain unidentified.'}</p>
 ${HALF}<p>Your half pony is enclosed. It was cut straight down the spine, so nobody gets one.</p>
 <button id="copy">Copy my verdict</button><button id="again" class="go">Appeal</button>
 <details><summary>The case file</summary><dl>${file}</dl></details>
-<p class="fine">Design goal: unwinnable by Hank Green.<br>Status: untested. Hank Green was not consulted.</p>
+<p class="fine">*We told you this game was specifically designed to be unwinnable by Hank Green.</p>
 <p class="fine">Game by SD Pixie Rapp. Code and drawings by Labcoat. TamaHagane Seam Labs.</p>
 <a href="../">Back to the barbecue</a>`, {
     again: start,
     copy: async () => {
-      const t = `I got ${fmt(score)} out of ${REAL.length} ponies in Legitimate Birds. A perfect score is not possible. ${location.href.split(/[?#]/)[0]}`;
+      const t = `I got ${fmt(score)} out of ${REAL.length} ponies in Legitimate Birds. A winning score is ${WIN}, unless you’re Hank Green. ${location.href.split(/[?#]/)[0]}`;
       try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Copied'; }
       catch (e) { $('copy').textContent = 'Couldn’t copy it. Take a screenshot.'; }
     }
