@@ -1,0 +1,17 @@
+# Only here so the founding document has a plate, too.
+title: THSL Holiday Special
+description: Feed whoever's hungry.
+url: https://tamahaganeseamlabs.github.io
+baseurl: /THSL-Holiday-Special
+theme: jekyll-theme-primer
+defaults:
+  - scope:
+      path: founding-document.md
+    values:
+      image:
+        path: /plates/founding-document.jpg
+        width: 1200
+        height: 630
+      description: What he is and what to cook.
+twitter:
+  card: summary_large_image
