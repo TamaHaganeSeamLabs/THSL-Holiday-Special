@@ -15,6 +15,7 @@ Yard games for December 30. Some are still on the grill.
 | Finish Him (A Plate) | `finish-him/` |
 | Still Up | `still-up/` |
 | Legitimate Birds | `legitimate-birds/` |
+| Coat Check | `coat-check/` |
 
 Each game is one HTML file. Nothing to install. Open `index.html` and pick one.
 
