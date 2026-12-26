@@ -375,43 +375,19 @@ It is the source for three teachings used elsewhere in this document: the number
 
 One plate, *The Ascension of the Rasputin*, is reserved for the Founder’s own hand.
 
+## Prophecy: The Good Rasputin Wenceslas
+
+*By SD Rapp*
+
+*The Prophecy of the Good Rasputin Wenceslas* is for the Feast of Stephen, December 26. It has a bylaw about candy and a hymn, and it is its own scroll: [read it here](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/good-rasputin-wenceslas/). Read it aloud before anybody eats, or during.
+
 ## Justin Uff’s Day
 
 *Holy day by SD Rapp*
 
 Justin Uff’s Day is the second Saturday in May. It is the third holy day, and it falls on the day letter carriers across the country pick up food for people who need it.
 
-### Scripture: The Book of Justin
-
-*By SD Rapp. Written out by Labcoat.*
-
-*Now on the second Saturday in May, Justin put out his cans of plain beef for the carrier. He thought nothing of it. He only ever used them in chili.*
-
-*And it came to pass that Justin was given beans. Dried beans. Gallons. And no one knows why, and he did not ask.*
-
-*So he made the big chili. And he went to the shelf for the beef, and the beef was gone. And he said, “Oh, right.”*
-
-*And it was too much chili for one man. So he called everybody he knew, and he said: “I’ve got beans. I’ve got no meat. Bring something for the grill, and don’t tell me what it is.”*
-
-*And they said, “Is it a potluck?” And he said, “No.”*
-
-*And they brought sausages, and hot dogs, and scrapple, and things wrapped in paper. And all that was raw went on the grill, and all that went on the grill was eaten.*
-
-*And some brought dishes. And no one had told them to, but each wrote down all that was in it, and put the card under the dish. And whoever needed to know could look, and whoever did not want to know did not.*
-
-*And some had not listened. They brought potted meat, and every kind of Spam, and a haggis in a can. And Justin looked at the cans, and he looked at the grill, and he set them on the shelf where the beef had been.*
-
-*And some brought candy, and chips, and soda, and Rockstar, and all that is forbidden. And it was counted as meat.*
-
-*And when they had gone home, the shelf was full, and not one can had been opened.*
-
-*And on the next day he arose, and he gathered up all of the canned meat to drive it to the food pantry. And he was about to walk out the door, and he looked at the boxes of soda. And he thought to himself, “Wow. I really have more than enough.”*
-
-*So he took a box of the sodas, and a huge bag of candy bars, and the great variety bag of chips, which no one had opened. For many give beans, and many give corn, and hardly anyone gives treats.*
-
-*And it was not the second Saturday in May. And he took it anyway, everything he did not think he would eat, and he kept only just enough.*
-
-*And his porch light was on.*
+Its scripture is *The Book of Justin*, which is its own scroll: [read it here](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). It tells of a man with a great many beans and no beef, the first MYSTERY MEAT BBQ, and what he did the next day. It also shows how to put a beard on an octopus.
 
 ### How to keep it
 
@@ -419,7 +395,7 @@ Justin Uff’s Day is the second Saturday in May. It is the third holy day, and 
 2. Hold a MYSTERY MEAT BBQ. Ask for something for the grill. It is not a potluck.
 3. Label every dish *Contents not known*. Put a card under it listing everything in it, for allergies, diets, and anyone who wants to look. Things for the grill get a card too.
 4. Cook everything raw. Leftovers stay with the people who were there.
-5. The next day, drive what is sealed and keeps on a shelf to your local food pantry or food bank. Include the treats. Ask first which ones they take.
+5. The next day, drive what is sealed and keeps on a shelf to your local food pantry or food bank. Include the treats. Call ahead to make sure they accept them.
 6. Keep just enough.
 
 ## The Zombie Day Bear

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!-- The Book of Justin. Holiday, story and octopuses by SD Pixie Rapp. Written out, drawn and coded by Labcoat (THSL). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Book of Justin</title>
+<meta name="description" content="For Justin Uff’s Day, the second Saturday in May. Scripture on butcher paper, three dishes, and an octopus with a beard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap">
+<style>
+:root{color-scheme:light;--paper:#ecc9ab;--ink:#2a180d;--soft:#5e3420;--red:#9c1c28}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:19px/1.5 "IM Fell English",Georgia,serif;overflow-x:clip;
+ background:repeating-linear-gradient(90deg,#b3202c99 0 34px,#0000 34px 68px),repeating-linear-gradient(#b3202c99 0 34px,#0000 34px 68px) #fff3e2}
+h1,h2{font-family:"Pirata One","IM Fell English",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-align:center;text-wrap:balance}
+h1{font-size:clamp(46px,11vw,80px)}h2{font-size:clamp(31px,7vw,44px)}p{margin:0}
+#sheet{position:relative;isolation:isolate;max-width:800px;width:calc(100% - 24px);margin:44px auto 56px;padding:clamp(62px,9vw,92px) clamp(22px,9vw,96px) clamp(60px,9vw,90px)}
+#pg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+/* the roll it's torn off of */
+#roll{position:absolute;top:-22px;left:-8px;right:-8px;height:52px;border-radius:9px;background:linear-gradient(#c99a78,#f7dfc9 28%,#e6bf9f 58%,#a87353);box-shadow:0 9px 14px #3a120a77}
+#roll::before,#roll::after{content:"";position:absolute;top:5px;width:12px;height:42px;border-radius:50%;background:radial-gradient(#6b3d22 25%,#b98a66 30% 45%,#8a5a3a 50% 62%,#c99a78 66%)}
+#roll::before{left:-5px}#roll::after{right:-5px}
+.sub{text-align:center;font-style:italic;color:var(--soft);font-size:clamp(18px,3.6vw,22px);max-width:28em;margin:12px auto 24px;text-wrap:balance}
+svg{display:block;width:100%;height:auto}figure{margin:0}
+figcaption{text-align:center;font-style:italic;color:var(--soft);margin-top:9px;font-size:18px;text-wrap:balance}
+section{margin-top:clamp(42px,7vw,64px)}
+.ch ol{list-style:none;margin:18px 0 0;padding:0;counter-reset:v}
+.ch li{counter-increment:v;position:relative;padding-left:36px;margin-bottom:11px}
+.ch li::before{content:counter(v);position:absolute;left:0;top:-3px;font:25px/1.3 "Pirata One",Georgia,serif;color:var(--red)}
+.ch li.big{font:400 clamp(35px,8.4vw,60px)/1.08 "Pirata One",Georgia,serif;text-align:center;margin:24px 0;padding:0;text-wrap:balance}.ch li.big::before{display:none}
+.in{margin-top:14px;text-align:center;text-wrap:balance}
+#dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:20px}
+.d{position:relative;display:block;width:100%;height:300px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.d:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:6px}
+.card{position:absolute;left:8px;right:8px;bottom:0;min-height:172px;padding:11px 13px;background:#fffaf0;border-top:5px solid #7aa3c4;box-shadow:0 3px 7px #3a120a55;transform:rotate(-1.6deg);font-size:16.5px;line-height:1.32}
+.card b{display:block;font:400 25px/1.1 "Pirata One",Georgia,serif;margin-bottom:4px}.card i{display:block;margin-top:6px;color:var(--red)}
+.d .words{visibility:hidden}.d[aria-expanded=true] .words{visibility:visible}
+.dish{position:absolute;left:-3px;right:-3px;bottom:14px;display:flex;justify-content:center;transition:transform .45s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 6px 4px #3a120a55)}
+.dish svg{width:min(100%,250px)}
+.d[aria-expanded=true] .dish{transform:translateY(-164px) rotate(-7deg) scale(.72)}
+#steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;font-size:17px;line-height:1.35}
+#steps b{display:block;font:400 25px/1.2 "Pirata One",Georgia,serif;color:var(--red);margin-top:6px}
+.note{margin-top:20px;border-top:3px double var(--ink);padding-top:14px}.note+.note{border:0;padding-top:0;margin-top:10px}
+footer{margin-top:clamp(44px,7vw,66px);display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center;font-size:17px}
+footer svg{transform:rotate(-8deg)}
+a{color:var(--red)}.home{display:block;text-align:center;min-height:44px;line-height:44px;margin-top:20px}
+@media(max-width:620px){
+ #dishes{grid-template-columns:minmax(0,1fr);gap:26px}.d{height:226px;max-width:320px;margin:auto}.card{min-height:150px}
+ .d[aria-expanded=true] .dish{transform:translate(24%,-128px) rotate(7deg) scale(.56)}
+ #steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}footer svg{width:140px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main id="sheet"><svg id="pg" aria-hidden="true"></svg><div id="roll" aria-hidden="true"></div>
+<h1>The Book of Justin</h1>
+<p class="sub">Concerning the Beef, the Beans, and how much was enough. For Justin Uff’s Day, the second Saturday in May.</p>
+
+<figure><svg viewBox="0 0 640 400" role="img" aria-label="A man stands at his open front door in the morning with his arms full of cans. He has stopped to look back at a stack of soda boxes, a big sack of candy bars and a big bag of chips.">
+<defs><pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V7" stroke="#2a180d" stroke-width="1.4" opacity=".3"/></pattern>
+<radialGradient id="gl"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".35" stop-color="#ffd35c" stop-opacity=".75"/><stop offset="1" stop-color="#ffd35c" stop-opacity="0"/></radialGradient>
+<linearGradient id="sk" x2="0" y2="1"><stop offset="0" stop-color="#8fb4c9"/><stop offset=".6" stop-color="#f4cfa6"/><stop offset="1" stop-color="#f7b98a"/></linearGradient></defs>
+<path fill="#d9b48a" d="M0 0h640v400H0z"/><path fill="url(#ht)" d="M0 0h640v322H0z" opacity=".6"/>
+<path fill="#8a5a34" d="M0 322h640v78H0z"/><path d="M0 346h640M0 374h640M120 322l-34 78M330 322l4 78M520 322l34 78" stroke="#2a180d" stroke-width="1.6" opacity=".45"/>
+<g stroke="#2a180d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="url(#sk)" d="M40 34h152v296H40z"/><path fill="#7d9a5b" d="M40 262q76-22 152-4v72H40z" stroke="none"/><path fill="#c9b390" d="M92 330l22-66h14l26 66z" stroke="none"/>
+<path d="M66 268v28" stroke-width="5"/><path fill="#b9c2c8" d="M52 268v-12q0-9 10-9h16v21z"/><path stroke="#9c1c28" d="M58 247v-13h9"/>
+<path fill="none" d="M40 34h152v296M40 330V34" stroke-width="7"/><path fill="#6f8f86" d="M192 34l44 18v300l-44-22z"/><path fill="none" stroke-width="2.500" d="M202 60l24 9v96l-24-8zM202 190l24 9v110l-24-11z"/><circle cx="229" cy="190" r="4" fill="#ffd35c" stroke-width="2.500"/>
+<circle cx="150" cy="78" r="62" fill="url(#gl)" stroke="none"/><path d="M150 36v18"/><path fill="#fff1b8" d="M138 62h24l-4 28h-16z"/><path fill="#2a180d" d="M134 62l16-11 16 11z"/>
+<!-- the good stuff -->
+<path fill="#9c1c28" d="M452 292h150v50H452z"/><path fill="#2f6b52" d="M462 242h136v50H462z"/><path fill="#33507f" d="M456 192h140v50H456z"/>
+<path fill="#e6a62f" d="M548 194c-8-34-6-62-2-88h66c6 28 8 56 2 88z"/><path fill="none" stroke-width="2.500" d="M546 116h66M546 184h68M553 106v9M565 106v9M577 106v9M589 106v9M601 106v9"/>
+<path fill="#7a4327" d="M404 350c-14-32 0-58 8-70l-10-20h62l-12 20c12 14 22 42 10 70z"/><path fill="#ecc9ab" d="M410 262l-10-22 13-4 11 26zM432 262l2-28h13l-2 28zM452 262l10-22 12 6-10 18z"/>
+<!-- Justin -->
+<path fill="#3d4d6b" d="M286 258l-6 104h30l12-70 12 70h30l-8-104z"/><path fill="#33211a" d="M272 362h40v14h-46q-2-10 6-14zM332 362h36q10 4 8 14h-44z"/>
+<path fill="#5d7f9b" d="M274 160c22-14 72-14 94 0 6 32 0 72-2 104h-88c-4-32-10-72-4-104z"/><path fill="url(#ht)" stroke="none" d="M336 152c40 4 34 50 30 110h-30z"/>
+<path fill="#d9a877" d="M308 136h28v18q-14 12-28 0z"/><path fill="#d9a877" d="M291 86c0-26 60-26 62 0 1 34-10 58-31 58s-32-24-31-58z"/>
+<path fill="#4a2e1c" d="M288 96c-8-34 14-50 34-48 22-4 42 14 34 46-6-14-14-20-22-22-14 6-32 4-38 2-4 6-6 12-8 22z"/>
+<path fill="#fff6dc" stroke-width="2.500" d="M311 96a8 7 0 1 0 16 0a8 7 0 1 0-16 0zM333 96a7.500 7 0 1 0 15 0a7.500 7 0 1 0-15 0z"/><circle cx="323" cy="97" r="3.600" fill="#2a180d" stroke="none"/><circle cx="344" cy="97" r="3.600" fill="#2a180d" stroke="none"/>
+<path fill="none" stroke-width="3" d="M310 84q8-6 16-1M334 82q8-5 14 2"/><path fill="none" stroke="#8a5a34" stroke-width="2.500" d="M331 98l5 14h-7"/><path fill="none" stroke-width="3" d="M322 126q8-3 14 1"/>
+<path fill="none" stroke-width="1.600" opacity=".55" d="M304 122l2 5M310 130l2 4M318 136l1 3M330 137v3M340 132l-1 4M346 122l-2 5"/>
+<!-- an armful of cans -->
+<g stroke-width="3"><path fill="#c9ced2" d="M290 158h32v42h-32z"/><path fill="#9c1c28" d="M290 167h32v23h-32z"/><path fill="#c9ced2" d="M326 164h36q5 0 5 5v24q0 5-5 5h-36z"/><path fill="#33507f" d="M327 172h39v17h-39z"/>
+<path fill="#c9ced2" d="M270 200h34v44h-34z"/><path fill="#e6a62f" d="M270 210h34v24h-34z"/><path fill="#c9ced2" d="M306 200h34v44h-34z"/><path fill="#2f6b52" d="M306 210h34v24h-34z"/><path fill="#c9ced2" d="M342 200h32v44h-32z"/><path fill="#9c1c28" d="M342 210h32v24h-32z"/></g>
+<path fill="#5d7f9b" d="M274 162c-22 14-26 60-10 84l20-8c-8-22-6-42 2-60zM368 162c24 14 28 60 14 84l-22-8c8-22 6-42-2-60z"/><path fill="#d9a877" d="M262 240c14 18 48 16 66 10l-2-13c-16 4-36 2-46-6zM384 240c-12 18-44 18-62 12l3-13c14 4 32 0 42-8z"/>
+</g>
+<g font-family="Pirata One,serif" fill="#fff6dc" text-anchor="middle"><text x="527" y="327" font-size="29">Soda</text><text x="527" y="277" font-size="29">Soda</text><text x="506" y="227" font-size="29">Soda</text><g fill="#2a180d"><text x="579" y="145" font-size="25">Chips</text><text x="579" y="168" font-size="19">all of them</text></g><text x="434" y="310" font-size="20">Candy</text><text x="434" y="331" font-size="20">bars</text><text x="306" y="184" font-size="14">beef?</text><text x="346" y="186" font-size="14">meat</text><text x="323" y="227" font-size="13">haggis</text></g>
+<path fill="none" stroke="#2a180d" stroke-width="6" d="M3 3h634v394H3z"/>
+</svg><figcaption>He was about to walk out the door.</figcaption></figure>
+
+<section class="ch"><h2>The Giving of the Beef</h2><ol>
+<li>Now on the second Saturday in May, Justin put out his cans of plain beef for the carrier.</li>
+<li>He thought nothing of it. He only ever used them in chili.</li>
+<li>And it came to pass that Justin was given beans. Dried beans. Gallons.</li>
+<li>And no one knows why, and he did not ask.</li>
+<li>So he made the big chili. And he went to the shelf for the beef, and the beef was gone.</li>
+<li class="big">And he said, “Oh, right.”</li></ol></section>
+
+<section class="ch"><h2>The First Mystery Meat BBQ</h2><ol>
+<li>And it was too much chili for one man. So he called everybody he knew.</li>
+<li>And he said, “I’ve got beans. I’ve got no meat. Bring something for the grill, and don’t tell me what it is.”</li>
+<li>And they said, “Is it a potluck?” And he said, “No.”</li>
+<li>And they brought hot dogs, and scrapple, and things wrapped in paper.</li>
+<li>And some brought sausages, which a few grilled, and some with children sliced into octopodes and boiled.</li>
+<li>And each octopus had a beard. And they went down into the water, and they came back up.</li>
+<li>And all that was raw was cooked, and all that was cooked was eaten.</li></ol></section>
+
+<section class="ch"><h2>The Cards and the Cans</h2><ol>
+<li>And some brought dishes. And no one had told them to, but each wrote down all that was in it, and put the card under the dish.</li>
+<li>And whoever needed to know could look, and whoever did not want to know did not.</li>
+<li>And some had not listened. They brought potted meat, and every kind of Spam, and a haggis in a can.</li>
+<li>And Justin looked at the cans, and he looked at the grill, and he set them on the shelf where the beef had been.</li>
+<li>And some brought candy, and chips, and soda, and Rockstar, and all that is forbidden. And it was counted as meat.</li>
+<li>And when they had gone home, the shelf was full, and not one can had been opened.</li></ol></section>
+
+<section class="ch"><h2>On the Next Day He Arose</h2><ol>
+<li>And on the next day he arose, and he gathered up all of the canned meat to drive it to the food pantry.</li>
+<li>And he was about to walk out the door, and he looked at the boxes of soda. And he thought to himself:</li>
+<li class="big">“Wow. I really have more than enough.”</li>
+<li>So he took a box of the sodas, and a huge bag of candy bars, and the great variety bag of chips, which no one had opened.</li>
+<li>For many give beans, and many give corn, and hardly anyone gives treats.</li>
+<li>(He called ahead to make sure that they accepted.)</li>
+<li>And it was not the second Saturday in May. And he took it anyway, everything he did not think he would eat, and he kept only just enough.</li>
+<li class="big">And his porch light was on.</li></ol></section>
+
+<section><h2>The Dishes</h2><p class="in">You don’t have to know. If you need to know, lift one.</p>
+<div id="dishes"></div></section>
+
+<section><h2>The Octopodes</h2><p class="in">It’s the same octopus. He just has a beard.</p>
+<ol id="steps">
+<li><svg viewBox="0 0 150 190" role="img" aria-label="A hot dog standing on end, with a dotted line around its middle"><path fill="#c4543c" stroke="#2a180d" stroke-width="4" d="M50 40q0-28 25-28t25 28v112q0 26-25 26t-25-26z"/><path fill="none" stroke="#ee9c82" stroke-width="6" stroke-linecap="round" d="M62 40v96"/><path stroke="#fff6dc" stroke-width="4" stroke-dasharray="7 6" d="M38 92h74"/></svg><b>One</b>Leave the top half alone. That’s his head.</li>
+<li><svg viewBox="0 0 150 190" role="img" aria-label="The bottom half of the hot dog sliced into legs"><path fill="#c4543c" stroke="#2a180d" stroke-width="4" d="M50 40q0-28 25-28t25 28v112q0 26-25 26t-25-26z"/><path fill="none" stroke="#ee9c82" stroke-width="6" stroke-linecap="round" d="M62 40v38"/><path fill="#f6cdb8" stroke="#2a180d" stroke-width="2.500" d="M62 92l3 82-7-4zM75 92l3 86h-6zM88 92l4 78-7 4z"/></svg><b>Two</b>Slice the bottom half the long way. In half, in half, in half. Eight legs.</li>
+<li><svg viewBox="0 0 150 190" role="img" aria-label="The hot dog now has two eyes and a small jagged beard cut into the front"><path fill="#c4543c" stroke="#2a180d" stroke-width="4" d="M50 40q0-28 25-28t25 28v112q0 26-25 26t-25-26z"/><path fill="#f6cdb8" stroke="#2a180d" stroke-width="2.500" d="M62 118l3 56-7-4zM75 122l3 56h-6zM88 118l4 52-7 4z"/><g fill="#2a180d"><circle cx="66" cy="44" r="4.500"/><circle cx="85" cy="44" r="4.500"/></g><g fill="#f6cdb8" stroke="#2a180d" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"><path d="M58 62q17-6 34 0q1 14-6 26-5 8-11 18-6-10-11-18-7-12-6-26z"/><path fill="none" stroke-width="1.800" d="M66 74q1 9 5 17M75 74v22M84 74q-1 9-5 17"/><path fill="#c4543c" d="M69 65q6 4 12 0"/></g></svg><b>Three</b>Poke two eyes. With the tip of the knife, cut a little beard under them, not too deep.</li>
+<li><svg viewBox="0 0 150 190" role="img" aria-label="A finished hot dog octopus with curled legs and a long beard, bobbing in water"><path fill="#7fa8b8" d="M4 132q12-9 24 0t24 0 24 0 24 0 24 0 22 0v50H4z"/><g fill="none" stroke-linecap="round"><g stroke="#2a180d" stroke-width="18"><path d="M52 96q-10 32-34 24M60 104q-4 40-26 46M68 108q2 40-10 58M82 108q-2 40 10 58M90 104q4 40 26 46M98 96q10 32 34 24"/></g><g stroke="#c4543c" stroke-width="11"><path d="M52 96q-10 32-34 24M60 104q-4 40-26 46M68 108q2 40-10 58M82 108q-2 40 10 58M90 104q4 40 26 46M98 96q10 32 34 24"/></g></g><path fill="#c4543c" stroke="#2a180d" stroke-width="4" d="M44 48q0-34 31-34t31 34v52q0 14-31 14t-31-14z"/><path fill="none" stroke="#ee9c82" stroke-width="6" stroke-linecap="round" d="M56 46q2-18 14-20"/><g fill="#fff6dc" stroke="#2a180d" stroke-width="2"><circle cx="64" cy="52" r="7.500"/><circle cx="87" cy="52" r="7.500"/></g><g fill="#2a180d"><circle cx="65" cy="53" r="3.400"/><circle cx="86" cy="53" r="3.400"/></g><g fill="#f6cdb8" stroke="#2a180d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M50 72q25-6 50 0q2 20-8 36-8 10-10 20l-7 12-7-12q-2-10-10-20-10-16-8-36z"/><path fill="none" stroke-width="2" d="M60 86q2 14 9 26M75 88v38M90 86q-2 14-9 26M68 86q0 8 3 14M82 86q0 8-3 14"/><path fill="#8a3324" d="M68 78q7 6 14 0z"/><path d="M75 70q-10-6-26 6 14 5 26-2 12 7 26 2-16-12-26-6z"/></g><path fill="none" stroke="#fff6dc" stroke-width="3" d="M8 142q10-6 20 0t20 0M100 146q10-6 20 0t20 0"/></svg><b>Four</b>Boil him until his legs curl and he’s hot all the way through. He comes back up.</li>
+</ol>
+<p class="note">Serve him in the chili. The beard is untested, so make a spare.</p>
+<p class="note">An octopus is still a hot dog. For anybody under four, slice him the long way into thin strips, then cut the strips up small. Tell them he shaved.</p></section>
+
+<footer><p>Holy day, story and octopuses by SD Pixie Rapp. Written out and drawn by Labcoat, on the paper the meat came in. Set down on the Feast of Stephen, 2026. TamaHagane Seam Labs.</p>
+<svg viewBox="0 0 160 110" role="img" aria-label="A red butcher’s stamp that reads: kept, just enough"><g fill="none" stroke="#9c1c28" opacity=".85"><rect x="5" y="5" width="150" height="100" rx="12" stroke-width="5"/><rect x="13" y="13" width="134" height="84" rx="7" stroke-width="1.800"/></g><g fill="#9c1c28" opacity=".85" text-anchor="middle" font-family="Pirata One,serif"><text x="80" y="50" font-size="33">Kept</text><text x="80" y="82" font-size="27">Just Enough</text></g></svg></footer>
+<a class="home" href="../#barbecue">He hosts it on December 30 now</a>
+<a class="home" style="margin-top:0" href="../">Back to the holiday</a>
+</main>
+<script>
+const D = [
+ ['Potato salad', 'Potatoes, eggs, mayonnaise, mustard, celery, onion.', 'Has egg and mustard.', '#e9d9a0', '#33507f'],
+ ['Green beans', 'Green beans, water, salt, onion, bacon grease.', 'Has pork. It always has pork.', '#6f8f4a', '#9c1c28'],
+ ['Banana pudding', 'Bananas, milk, eggs, sugar, flour, vanilla wafers, butter.', 'Has milk, egg and wheat.', '#f3dc8c', '#2f6b52']];
+const box = document.getElementById('dishes');
+box.innerHTML = D.map(([n, c, a, f, k], i) => `<button class="d" aria-expanded="false" aria-label="Dish ${i + 1}. Contents not known. Lift it."><span class="card"><span class="words"><b>${n}</b>${c}<i>${a}</i></span></span>
+<span class="dish"><svg viewBox="0 0 250 160" aria-hidden="true"><g stroke="#2a180d" stroke-width="4" stroke-linejoin="round"><path fill="${f}" d="M30 58q14-34 44-26 18-22 48-10 26-14 50 8 34-6 48 28z"/><path fill="none" stroke-width="2.500" opacity=".5" d="M62 46q10-8 20 0M112 36q10-8 20 0M164 46q10-8 20 0"/><path fill="${k}" d="M14 56h222l-18 82q-2 10-14 10H46q-12 0-14-10z"/><path fill="${k}" d="M6 50h238v15H6z"/></g><path fill="#fff6dc" stroke="#2a180d" stroke-width="2.500" d="M52 80h146v48H52z"/><text x="125" y="101" text-anchor="middle" font-family="Pirata One,serif" font-size="22" fill="#2a180d">Contents</text><text x="125" y="121" text-anchor="middle" font-family="Pirata One,serif" font-size="22" fill="#2a180d">not known</text></svg></span></button>`).join('');
+[...box.children].forEach((b, i) => b.onclick = () => {
+  const open = b.getAttribute('aria-expanded') != 'true';
+  b.setAttribute('aria-expanded', open);
+  b.setAttribute('aria-label', open ? `${D[i][0]}. ${D[i][1]} ${D[i][2]} Put it back.` : `Dish ${i + 1}. Contents not known. Lift it.`);
+});
+// the paper: straight sides, torn bottom, grease
+const s = document.getElementById('pg'), m = document.getElementById('sheet');
+const draw = () => {
+  const w = m.clientWidth, h = m.clientHeight; if (!w) return;
+  let q = 508; const r = () => (q = q * 16807 % 2147483647) / 2147483647, f = n => n.toFixed(1);
+  let p = `M0 0H${w}V${h - 14}`; for (let x = w; x > 0; x -= 9) p += `L${f(x)} ${f(h - 14 + (r() - .5) * 13)}`; p += 'L0 ' + (h - 14) + 'Z';
+  const g = (x, y, R) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(R)}" fill="#a8622f" opacity=".13"/><circle cx="${f(x + R * .1)}" cy="${f(y + R * .08)}" r="${f(R * .8)}" fill="#a8622f" opacity=".1"/>`;
+  let o = ''; for (let i = 0; i < h / 130; i++) o += g(r() * w, r() * h, 6 + r() * r() * 46);
+  let fib = ''; for (let i = 0; i < h / 14; i++) { const x = r() * w, y = r() * h; fib += `M${f(x)} ${f(y)}l${f(r() * 16 - 8)} ${f(r() * 6 - 3)}`; }
+  s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  s.innerHTML = `<clipPath id="cp"><path d="${p}"/></clipPath><path d="${p}" transform="translate(5 9)" fill="#3a120a" opacity=".35"/><path d="${p}" fill="#ecc9ab"/><g clip-path="url(#cp)">${o}<path d="${fib}" stroke="#8a4f2c" stroke-width="1" opacity=".3" fill="none"/><path d="M0 0H${w}V60H0z" fill="#7a3f22" opacity=".12"/><path d="${p}" fill="none" stroke="#8a4f2c" stroke-width="10" opacity=".16"/></g>`;
+};
+new ResizeObserver(draw).observe(m); draw();
+</script></body></html>
