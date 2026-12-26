@@ -583,7 +583,7 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
    g.translate(x, y);
    g.rotate(Math.sin(elf.t * 1.7) * .08);
    g.scale(Math.cos(cl(elf.turn, 0, 1) * Math.PI) || .01, 1);
-   const c = '#1d2747', lamp = elf.turn < .5 ? '#ff4a3d' : '#7dff9a';
+   const c = '#1d2747', lamp = '#ff4a3d';
    oval(0, 0, 12, 5, c);
    oval(9, -8, 5.5, 5.5, c);
    poly(c, [ 4, -11 ], [ 14, -11 ], [ 3, -25 ]);
