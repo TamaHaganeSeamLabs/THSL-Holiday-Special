@@ -427,10 +427,21 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
   if (k) { box(-14, -30, 16, 30, 6, '#b3202c'); box(-24, -10, 26, 11, 5, '#b3202c'); box(-14, -30, 16, 7, 2, '#fff3dc'); line(1.5, '#fff', [ -14, -14 ], [ 2, -14 ]); }
  };
  const star = (x, y, r) => { g.fillStyle = '#ffc93c'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * TAU / 10 - Math.PI / 2, q = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); };
+ const onesie = k => {
+  const c = k ? '#4f9a5c' : '#6b4a34', b = k ? '#f0d98a' : '#fff6e6', d = k ? '#36743f' : '#4c3323';
+  if (k) { poly(d, [ 30, -30 ], [ 78, -34, 82, -70 ], [ 88, -12, 34, -4 ]); poly('#e8a03a', [ 76, -66 ], [ 84, -88 ], [ 92, -64 ]); } else for (const s of [ -1, 0, 1 ]) line(12, d, [ 0, -12 ], [ s * 14 + 48, -6 - s * 8 ]);
+  for (const s of [ -1, 1 ]) { poly(d, [ s * 30, -112 ], [ s * 66, -124, s * 76, -98 ], k ? [ s * 72, -84 ] : [ s * 80, -72, s * 70, -52 ], [ s * 60, k ? -86 : -62 ], [ s * 52, k ? -70 : -46 ], [ s * 40, -60 ]); box(s * 22 - 17, -30, 34, 30, 10, c); for (const q of [ -9, 0, 9 ]) oval(s * 22 + q, -3, 5, 5, k ? '#fff3dc' : '#ffc93c'); }
+  poly(c, [ -38, -112 ], [ 0, -124, 38, -112 ], [ 48, -50, 40, -18 ], [ -40, -18 ], [ -48, -50, -38, -112 ]); oval(0, -58, 24, 38, b); if (k) for (let i = 0; i < 4; i++) line(2, '#cfae56', [ -20, -82 + i * 15 ], [ 20, -82 + i * 15 ]); line(2, '#0005', [ 0, -106 ], [ 0, -24 ]);
+  oval(0, -146, 42, 38, k ? c : '#fffaf0'); oval(0, -138, 25, 25, '#efc4a4');
+  if (k) { for (const [x, y] of [ [ -16, -184 ], [ 0, -190 ], [ 16, -184 ] ]) poly('#e8a03a', [ x - 9, y + 6 ], [ x, y - 14 ], [ x + 9, y + 6 ]); poly(c, [ -32, -160 ], [ 0, -188, 32, -160 ], [ 26, -148, 0, -152 ], [ -26, -148, -32, -160 ]); for (const s of [ -1, 1 ]) { oval(s * 17, -176, 8, 8, '#fff'); oval(s * 17, -175, 4, 4.4, '#1a1a1a'); oval(s * 6, -159, 2, 2, d); } }
+  else { poly('#ffc93c', [ -20, -168 ], [ 0, -186, 20, -168 ], [ 14, -152, 0, -140 ], [ -14, -152, -20, -168 ]); line(1.6, '#c98f1e', [ -16, -164 ], [ 0, -158 ], [ 16, -164 ]); for (const s of [ -1, 1 ]) { oval(s * 24, -170, 7, 6, '#fff'); oval(s * 23, -169, 3.6, 3.8, '#1a1a1a'); line(4, '#6b4a34', [ s * 14, -180 ], [ s * 33, -174 ]); } }
+  for (const s of [ -1, 1 ]) line(2.4, '#3a241c', [ s * 7, -137 ], [ s * 11, -139 ], [ s * 15, -137 ]);
+  line(2.4, '#8a4a3a', [ -7, -125 ], [ 0, -122 ], [ 7, -125 ]); line(5, '#7a4a2a', [ 7, -124 ], [ 27, -120 ]); oval(28, -120, 3.4, 3.4, '#ff7a2a');
+ };
  const N = 5, SC = 1.75, LEN = 73, ROW = [ -100, -78, -56, -34, -13 ], GAP = [ 13, 15.5, 18, 20, 22 ], HUE = [ '#ff5a4d', '#ffd24a', '#5cc3ff', '#ff9ec2', '#8ff08a' ];
  let W = 360, H = 680, K = 1, cx = 180, now = 0;
  let stage = 'lights', S, drag = null, key = {}, kv = 0, bits = [], cut = null, fade = 0;
- const fresh = () => ({ u: 0, v: 0, heat: 0, warm: 0, began: 0, snags: [ .2 + R() * .12, 1.15 + R() * .2, 2.15 + R() * .2, 3.12 + R() * .2 ].slice(R() < .5 ? 1 : 0), snag: null, slip: 0, a: 0, w: 0, shake: 0, off: 0, wait: 0, lost: 0, fall: null, gone: 0, paid: 0, bat: null, next: 7, hit: 0, bx: 0, by: 0, inn: 0, bagged: 0, bump: 0, p: [ 0, 0 ], pv: 0, sub: 0, n: 0, breath: 0, gap: [ 1, 1, 1, 1, 1 ], collar: 0, feet: 0, walk: 0, tick: 0, flash: 0, cat: 0, face: 0, blink: 3 });
+ const fresh = () => ({ t: 0, u: 0, v: 0, heat: 0, warm: 0, began: 0, snags: [ .2 + R() * .12, 1.15 + R() * .2, 2.15 + R() * .2, 3.12 + R() * .2 ].slice(R() < .5 ? 1 : 0), snag: null, slip: 0, a: 0, w: 0, shake: 0, off: 0, wait: 0, lost: 0, fall: null, gone: 0, paid: 0, bat: null, next: 7, hit: 0, bx: 0, by: 0, inn: 0, bagged: 0, bump: 0, p: [ 0, 0 ], pv: 0, sub: 0, n: 0, breath: 0, gap: [ 1, 1, 1, 1, 1 ], collar: 0, feet: 0, walk: 0, tick: 0, flash: 0, cat: 0, face: 0, blink: 3 });
  S = fresh();
  const ty = () => stage === 'yard' ? H - 206 : H - 104, tx = () => stage === 'yard' ? cx + Math.min(62, W * .16) : cx + S.walk, sc = () => stage === 'yard' ? cl((ty() - 150) / 226, 1.15, 1.5) : SC;
  const hw = y => 4 + 52 * (1 - (-y - 14) / 178);
@@ -545,6 +556,16 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
  };
  const folded = (x, y) => { poly('#b8905a', [ x - 26, y - 6 ], [ x + 26, y - 6 ], [ x + 30, y + 52 ], [ x - 28, y + 50 ]); poly('#d8b27c', [ x - 26, y - 8 ], [ x, y + 4 ], [ x + 26, y - 8 ], [ x + 18, y + 16 ], [ x - 18, y + 16 ]); line(2, '#94703f', [ x, y + 8 ], [ x + 1, y + 50 ]); for (const q of [ 24, 38 ]) oval(x + 7, y + q, 3, 3, '#4a2c1c'); };
 
+ // the PIs, one at a time. She's the dragon, he's the eagle.
+ const who = () => { const t = S.t % 62; for (const [k, at] of [ [ 1, 7 ], [ 0, 19 ] ]) if (t > at && t < at + 9) return { k, t: t - at }; return null; };
+ const peek = () => { const p = who(); return !!p && p.t > 3.1 && p.t < 6; };
+ const passer = (wx, wy) => {
+  const p = who(); if (!p) return;
+  const t = p.t, x = t < 3 ? mixn(136, 40, t / 3) : t < 6 ? 40 : mixn(40, -58, (t - 6) / 3), near = cl(Math.min((t - 2.9) / .5, (6.1 - t) / .4), 0, 1), go = t < 3 || t > 6;
+  g.save(); g.translate(wx + x, wy + 142 + near * 9 - (go ? Math.abs(Math.sin(t * 6)) * 3 : 0)); g.rotate(go ? Math.sin(t * 6) * .035 : 0); const z = .54 + near * .09; g.scale(z, z); onesie(p.k);
+  if (near > .4) for (const s of [ -1, 1 ]) { oval(s * 11, -138, 7, 5.5, '#efc4a4'); const shut = t > 5 && t < 5.18; if (shut) line(2.2, '#3a241c', [ s * 11 - 5, -138 ], [ s * 11 + 5, -138 ]); else { oval(s * 11, -138, 5.6, 5.6, '#fff'); oval(s * 11 - 2.2, -137, 2.7, 2.9, '#2a1a14'); } }
+  g.globalAlpha = .3 + .2 * Math.sin(now * 2); oval(28, -120, 9, 9, '#ff7a2a'); g.restore();
+ };
  const room = () => {
   const f = ty() - 26, D = S.off ? Math.min(1, S.off) : 0;
   g.fillStyle = '#5d2f45'; g.fillRect(0, 0, W, f);
@@ -553,7 +574,7 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
   for (let i = 0; i < 5; i++) { g.fillStyle = '#7a4a30'; g.fillRect(0, f + 12 + i * i * 7, W, 2); }
   const wx = Math.min(W - 92, cx + 92), wy = H * .25;
   box(wx - 6, wy - 6, 92, 112, 3, '#e9d5b4'); box(wx, wy, 80, 100, 1, '#152448');
-  g.save(); g.beginPath(); g.rect(wx, wy, 80, 100); g.clip(); for (let i = 0; i < 16; i++) oval(wx + (i * 37 + Math.sin(now + i) * 5) % 80, wy + (i * 29 + (calm ? 0 : now * 13)) % 104, 1.6, 1.6, '#fff'); oval(wx + 40, wy + 106, 60, 16, '#e8f0fa'); g.restore();
+  g.save(); g.beginPath(); g.rect(wx, wy, 80, 100); g.clip(); passer(wx, wy); for (let i = 0; i < 16; i++) oval(wx + (i * 37 + Math.sin(now + i) * 5) % 80, wy + (i * 29 + (calm ? 0 : now * 13)) % 104, 1.6, 1.6, '#fff'); oval(wx + 40, wy + 106, 60, 16, '#e8f0fa'); g.restore();
   box(wx + 38, wy, 4, 100, 0, '#e9d5b4'); box(wx, wy + 48, 80, 4, 0, '#e9d5b4');
   uncle();
   const [jx, jy] = jarAt(); box(jx - 36, jy, 72, 7, 2, '#5a3422'); box(jx - 29, jy + 6, 6, 44, 0, '#4a2a1c'); box(jx + 23, jy + 6, 6, 44, 0, '#4a2a1c');
@@ -614,7 +635,7 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
    snow();
   } else {
    room(); heap();
-   const eye = stage === 'bag' ? [ -1, -3.4 ] : S.bat ? [ 3, 3 ] : stage === 'coat' && S.sub === 3 ? [ 0, .4 ] : [ Math.sin(now * .5) * 2, 1 ];
+   const eye = peek() && stage !== 'bag' && !(stage === 'coat' && S.sub === 3) ? [ 3.4, -1.6 ] : stage === 'bag' ? [ -1, -3.4 ] : S.bat ? [ 3, 3 ] : stage === 'coat' && S.sub === 3 ? [ 0, .4 ] : [ Math.sin(now * .5) * 2, 1 ];
    if (stage === 'lights') drawMan({ back: () => lights(false), mid: () => lights(true), look: eye });
    else drawMan({ coat: stage === 'coat' || stage === 'leave', look: eye, mid: null });
    if (stage === 'lights' || stage === 'bag') { branch(); pick(); }
@@ -661,6 +682,7 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
  };
 
  const step = dt => {
+  if (cut === null) S.t += dt;
   S.blink -= dt; if (S.blink < 0) S.blink = 2.5 + R() * 3;
   S.shake = Math.max(0, S.shake - dt * 2.4); S.tick = Math.max(0, S.tick - dt); S.breath = Math.max(0, S.breath - dt * 1.05); S.bump = Math.max(0, S.bump - dt);
   for (const b of bits) { b.vy += 620 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += dt * 11; b.l -= dt; } bits = bits.filter(b => b.l > 0);
@@ -804,6 +826,7 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
   if (Math.abs(x - ax) < 27 && y > ay - 92 && y < ay + 8 && !(stage === 'bag' && Math.abs(x - S.bx) < 34 && y > S.by - 8 && y < S.by + 84)) return bribe();
   if (stage === 'bag' && !S.bagged && Math.abs(x - S.bx) < 52 && y > S.by - 24 && y < S.by + 104) { drag = { id: e.pointerId, x, y }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} return; }
   if (stage !== 'leave' && Math.abs(x - kx) < 44 && y > ky - 190 && y < ky) { say(save.found.krampus ? (stage === 'coat' ? 'He’d like a tip.' : 'He’s got it. He’s holding it.') : 'Ticket?'); tone(110, .3, .12, 'sawtooth', 80); find('krampus'); seen('krampus'); return; }
+  if (Math.abs(x - Math.min(W - 92, cx + 92) - 40) < 44 && Math.abs(y - H * .25 - 50) < 54) { if (who()) { say('They saw nothing.'); tone(330, .12, .08, 'triangle', 250); find('pis'); } return; }
   const [px, py] = tip(); if (!S.gone && stage !== 'coat' && Math.hypot(x - px, y - py + 26) < 30) say('Don’t touch it.');
  });
  cv.addEventListener('pointermove', e => { if (drag && drag.id === e.pointerId) [ drag.x, drag.y ] = pos(e); });
