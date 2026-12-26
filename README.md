@@ -17,6 +17,7 @@ Yard games for December 30. Some are still on the grill.
 | Legitimate Birds | `legitimate-birds/` |
 | Coat Check | `coat-check/` |
 | Exquisite Corpse | `exquisite-corpse/` |
+| The Cook-Off | `cook-off/` |
 
 Each game is one HTML file. Nothing to install. Open `index.html` and pick one.
 
