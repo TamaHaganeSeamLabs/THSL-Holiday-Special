@@ -75,7 +75,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   { id: 'camel', by: 'corpseshoes', at: 'Somebody’s stuck behind something.', q: 'Which one’s the camel?', n: [ 'The camel, with a zombie', 'The Mari Lwyd, with a guy' ], f: [ 'The camel ate it. Somebody behind him sighed.', 'She ate it. It fell out the bottom.' ], no: 'That’s the Mari Lwyd. Dead horse, live guy.', yes: 'Live camel, dead guy. Dead horse, live guy. The bulb just went out, so take my word for it.' },
   { id: 'birds', by: 'stillup', at: 'He’ll say he wasn’t there.', q: 'Which one’s Peter the Rok?', n: [ 'Peter the Rok', 'Paloma' ], f: [ 'He says he’s never seen a fish.', 'She’s taking it to go.' ], no: 'That’s Paloma. She’s a dove.', yes: 'It was Peter. And Paloma, who saw the whole thing.' },
   { id: 'witches', by: 'finishhim', at: 'Somebody’s doing the dishes.', q: 'Which one’s Frau Perchta?', n: [ 'Frau Perchta', 'Grýla' ], f: [ 'Checked if your house was clean first.', 'Put it in the stew.' ], no: 'That’s Grýla. Nice bonnet, though.', yes: 'Frau Perchta and Grýla. One of them has a goose foot. Don’t stare.' },
-  { id: 'pis', by: 'corpseshoes', at: 'Two little orange lights on the porch.', q: 'Which one’s the griffin?', n: [ 'The CNSW PI', 'The THSL PI' ], f: [ 'He’ll eat it. He won’t testify.', 'She asked if you had taiyaki.' ], no: '', yes: 'Neither. It’s two people in pajamas. They’re on a cigar break.' }
+  { id: 'pis', by: 'corpseshoes', at: 'Two little orange lights on the porch.', q: 'Two more, out on the porch. Which one’s the griffin?', n: [ 'The CNSW PI', 'The THSL PI' ], f: [ 'He’ll eat it. He won’t testify.', 'She asked if you had taiyaki.' ], no: '', yes: 'Neither. It’s two grown adults in their holiday onesies, outside smoking. They’re the PIs.' }
  ];
  const GAMES = [ ...new Set(P.map(p => p.by)) ];
  let blocked = false;
@@ -698,7 +698,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   if (!r.width || !r.height) return;
   cv.width = r.width * d; cv.height = r.height * d; K = s * d; W = r.width / s; H = r.height / s; cache = {}; layer = sheet(cv.width, cv.height); warmth = sheet(cv.width, cv.height);
  };
+ const porch = c => {
+  const fl = fy() - 26, [sky, far, snow, wood, seam, rail] = c === LIT ? [ '#1d2c55', '#16213f', '#c9d6ea', '#a8683f', '#8f5531', '#f1e4cc' ] : c === WARM ? [ '#4a2c1c', '#38200f', '#8a5a34', '#6e3f1e', '#4a2811', '#c08a52' ] : [ '#1f2a50', '#131a33', '#33426c', '#16121f', '#110e19', '#131022' ];
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  for (let q = 0; q < 46; q++) oval(q * 71.3 % W, 8 + q * 43.7 % (fl * .62), q % 5 ? .8 : 1.5, q % 5 ? .8 : 1.5, '#eef3ff');
+  for (let q = -1; q < W / 34 + 1; q++) { const x = W / 2 % 34 + q * 34, h = 46 + (q * 37 % 29 + 29) % 29; poly(far, [ x - 21, fl - 34 ], [ x, fl - 40 - h ], [ x + 21, fl - 34 ]); }
+  oval(W / 2, fl + 22, W * .85, 66, snow); g.fillStyle = wood; g.fillRect(0, fl, W, H); g.fillStyle = seam; for (let q = 0; q < 8; q++) g.fillRect(0, fl + 8 + q * q * 4.6, W, 2);
+  for (let x = W / 2 % 26; x < W; x += 26) box(x - 2.5, fl - 52, 5, 54, 1, rail); box(-4, fl - 60, W + 8, 9, 2, rail);
+  box(W / 2 - 1.5, 0, 3, H * .235, 0, rail); poly(c === DARK ? '#0e0b16' : '#3a2a22', [ W / 2 - 17, H * .255 ], [ W / 2 - 7, H * .232 ], [ W / 2 + 7, H * .232 ], [ W / 2 + 17, H * .255 ]); oval(W / 2, H * .262, 6.5, 7, c === LIT ? '#fff0b8' : c === WARM ? '#d9a25a' : '#2a2540');
+  if (c === LIT) { const gr = g.createRadialGradient(W / 2, H * .262, 4, W / 2, H * .262, 230); gr.addColorStop(0, '#ffe2a0aa'); gr.addColorStop(1, '#ffe2a000'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+ };
  const walls = c => {
+  if (!scene && P[i].id === 'pis') return porch(c);
   const fl = fy() - 26;
   g.fillStyle = c[0]; g.fillRect(0, 0, W, H); g.fillStyle = c[1];
   for (let x = W / 2 % 40 - 40; x < W + 40; x += 40) g.fillRect(x, 0, 20, fl);
@@ -706,6 +717,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   g.fillStyle = c[3]; g.fillRect(0, fl - 12, W, H); g.fillStyle = c[4]; g.fillRect(0, fl, W, H); g.fillStyle = c[5]; for (let q = 0; q < 8; q++) g.fillRect(0, fl + 8 + q * q * 4.6, W, 2);
  };
  const pane = (day, fr) => {
+  if (!scene && P[i].id === 'pis') return;
   const [x, y, w, h] = win(); box(x - 7, y - 7, w + 14, h + 14, 3, fr); box(x, y, w, h, 0, day ? '#1d2c55' : '#1a2647');
   g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
   for (let q = 0; q < 12; q++) oval(x + (q * 37 % w), y + (q * 23 % (h * .7)), .9, .9, '#dfe8ff'); oval(x + w / 2, y + h + 10, w * .8, 24, day ? '#dfe8f5' : '#36456e');
@@ -723,7 +735,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
    walls(LIT); pane(1, '#6b3f22'); const u = calm ? 0 : 1;
    for (const x of [ W / 2 - 100, W / 2 + 100 ]) { const y = H * .25, gr = g.createRadialGradient(x, y, 4, x, y, 90); gr.addColorStop(0, '#ffe2a088'); gr.addColorStop(1, '#ffe2a000'); g.fillStyle = gr; g.fillRect(x - 90, y - 90, 180, 180); box(x - 4, y, 8, 18, 2, '#c9a24a'); poly('#fff0c8', [ x - 9, y ], [ x + 9, y ], [ x + 6, y - 18 ], [ x - 6, y - 18 ]); }
    for (const s of spots()) { const b = Math.max(0, Math.sin(now / 242 + s.i * 1.7 + s.k * 2)) * 4 * u, sel = zoom && zoom.i === s.i && zoom.k === s.k; oval(s.x, s.y, 26, 5, '#0003'); if (P[s.i].id === 'camel' && !s.k && step < 1) { const gr = g.createRadialGradient(s.x + 32, s.y - 48, 3, s.x + 32, s.y - 48, 34 + Math.sin(now / 260) * 5 * u); gr.addColorStop(0, '#d9ff9acc'); gr.addColorStop(1, '#d9ff9a00'); g.fillStyle = gr; g.fillRect(s.x - 20, s.y - 100, 104, 104); } if (P[s.i].id === 'camel' && !s.k && step >= 1) stamp(get('lone', () => { g.save(); g.beginPath(); g.rect(-105, -240, 137, 250); g.clip(); put(9, 0, .88, () => beast(0)); g.restore(); }).full, s.x, s.y - b, s.s); else stamp(fig(s.i, s.k).full, s.x, s.y - b - (sel ? 6 : 0), s.s); }
-   const q = Math.min(.62, W / 560, H / 1000), [ax, ay] = chairAt(), [mx, my] = melAt(), [zx, zy] = newAt(); oval(ax, ay, 32, 7, '#0004'); stamp(get('throne', throne).full, ax, ay, q); oval(mx, my, 32, 7, '#0004'); stamp(get('mel', mel).full, mx, my, q);
+   const q = Math.min(.62, W / 560, H / 1000), [ax, ay] = chairAt(), [mx, my] = melAt(), [zx, zy] = newAt(); oval(ax, ay, 32, 7, '#0004'); stamp(get('throne', throne).full, ax, ay, q); oval(mx, my, 32, 7, '#0004'); stamp(get('mel', mel).full, mx, my, q); box(mx - 43, my + 1, 86, 17, 3, '#8a6a24'); box(mx - 41, my + 2, 82, 14, 2, '#d9b45a'); g.fillStyle = '#3a2a10'; g.textAlign = 'center'; g.font = '800 11px Overpass,sans-serif'; g.fillText('Melchizedek', mx, my + 12.6);
    if (step >= 1) { oval(zx, zy, 34, 7, '#0004'); stamp(step >= 6 ? get('sat', () => guest(1, 1)).full : get('stand', () => guest(0, 0)).full, zx, zy - (step >= 6 ? Math.max(0, Math.sin(now / 242)) * 3 * u : 0), q * 1.12); }
    if (lit < 1) { g.fillStyle = `rgba(10,7,16,${1 - lit})`; g.fillRect(0, 0, W, H); }
    return;
@@ -777,17 +789,17 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
  const tapEnd = (x, y) => {
   const [wx, wy, ww, wh] = win(), near = (p, r) => Math.abs(x - p[0]) < r && y < p[1] + 8 && y > p[1] - r * 2.4;
   if (x > wx - 8 && x < wx + ww + 8 && y > wy - 8 && y < wy + wh + 12) { goatseen++; find('goats'); say(goatseen % 2 ? 'Those are Thor’s goats. They were dinner last night. They got back up.' : 'One of them limps. Somebody’s kid wanted the marrow.'); tone(330, .1, .12, 'sawtooth', 300); tone(320, .1, .12, 'sawtooth', 290, .13); tone(310, .2, .12, 'sawtooth', 270, .26); return; }
-  if (near(melAt(), 32)) { find('mel'); return say('Melchizedek. 1st (+1). He came with Arthur.'); }
+  if (near(melAt(), 32)) { find('mel'); return say('Melchizedek. 1st (+1). He came with Arthur. He brought the bread.'); }
   if (near(chairAt(), 32)) return say('Reserved. Arthur has not arrived.');
   if (step && near(newAt(), 34)) return say(step === 6 ? 'He’s eating.' : LINES[step]);
   let best = null, bd = 1e9; for (const s of spots()) { const d = Math.hypot((x - s.x) * 1.2, (y - (s.y - 38)) * .9); if (d < bd) bd = d, best = s; }
-  if (best && bd < 46) { if (P[best.i].id === 'camel' && !best.k) { if (!step) return next(); zoom = best; return say('The camel. Nobody’s behind him.'); } zoom = best; const q = P[best.i].n[best.k]; say(q + (/[.?]$/.test(q) ? '' : '.')); tone(500 + best.k * 80, .07, .1, 'square'); }
+  if (best && bd < 46) { if (P[best.i].id === 'camel' && !best.k) { if (!step) return next(); zoom = best; return say('The camel. Nobody’s behind him.'); } zoom = best; const q = P[best.i].id === 'birds' && best.k ? 'Paloma. She opened somebody else’s mail. The invitation was for Pamola' : P[best.i].n[best.k]; say(q + (/[.?]$/.test(q) ? '' : '.')); tone(500 + best.k * 80, .07, .1, 'square'); }
  };
  const at = e => { const r = cv.getBoundingClientRect(); return [ (e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height ]; };
  const strike = (x, y, fresh) => { if (mode !== 'dark') return; if (fresh || !match || match.t <= 0) { match = { x, y, t: 5, age: 0 }; scratch(); } else { match.x = x; match.y = y; if (hold) match.t = Math.max(match.t, 2.5); } };
  cv.addEventListener('pointerdown', e => {
   wake(); const [x, y] = at(e); if (scene) return tapEnd(x, y);
-  const [wx, wy, ww, wh] = win(); if (n > 3 && x > wx && x < wx + ww && y > wy && y < wy + wh) { find('goats'); say('Two goats. They came with somebody’s chariot. ' + (mode === 'dark' ? P[i].q : '')); return; }
+  const [wx, wy, ww, wh] = win(); if (n > 3 && P[i].id !== 'pis' && x > wx && x < wx + ww && y > wy && y < wy + wh) { find('goats'); say('Two goats. They came with somebody’s chariot. ' + (mode === 'dark' ? P[i].q : '')); return; }
   hold = true; try { cv.setPointerCapture(e.pointerId); } catch (_) {} strike(x, y, true);
  });
  cv.addEventListener('pointermove', e => { if (hold) strike(...at(e), false); });
@@ -801,8 +813,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
  const list = end => {
   $('sheet').hidden = false; const ol = $('ol'); ol.textContent = '';
   const row = (a, b, sm, blur) => { const li = document.createElement('li'); [ a, b ].forEach(t => { const s = document.createElement('span'); s.textContent = blur ? t.replace(/\p{L}/gu, 'n') : t; if (blur) { s.className = 'no'; s.setAttribute('aria-hidden', 'true'); } li.append(s); }); if (sm) { const s = document.createElement('small'); s.textContent = sm; li.append(s); } ol.append(li); return li; };
-  for (const p of P) row(p.n[0], '+1: ' + p.n[1], end ? '' : has(p.by) ? p.at : '', !end);
-  const li = row('Arthur', '', 'Arthur has not arrived.', false), b = document.createElement('button'); b.className = 'arthur'; b.textContent = '+1: has been here since before you were'; li.children[1].append(b);
+  for (const p of P) row(p.n[0], '+1: ' + p.n[1], end ? p.id === 'birds' ? 'The invitation was for Pamola, up on Katahdin. He’s busy with the weather.' : '' : has(p.by) ? p.at : '', !end);
+  const li = row('Arthur', '', end ? 'Arthur has not arrived. Melchizedek has been here since before you were.' : 'Arthur has not arrived.', false), b = document.createElement('button'); b.className = 'arthur'; b.textContent = end ? '+1: Melchizedek' : '+1: has been here since before you were'; li.children[1].append(b);
   b.onclick = () => { if (end) return; knocks++; if (knocks >= 3) { save.let = 1; keep(); find('let'); $('pp').textContent = 'He let you in. He does that.'; $('ok').hidden = false; $('ok').textContent = 'Go in'; $('ok').focus(); } };
   $('pp').textContent = end ? unfed ? 'Twelve guests, thirteen plus-ones, and one chair.' : 'Twelve guests, thirteen plus-ones, and one chair. You fed every one of them before you knew who they were.' : 'Somebody spilled something on it. Go see who’s in the yard.';
   if (end && !unfed) find('fedall'); if (end) { row('The zombie behind the camel', '', 'He got in.', false); }
