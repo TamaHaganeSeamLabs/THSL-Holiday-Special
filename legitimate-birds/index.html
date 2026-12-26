@@ -29,7 +29,12 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
 #plate.in svg{animation:in .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes in{from{transform:translateX(110%) rotate(12deg)}}
 #name{font:400 23px/1.1 "Bowlby One",Impact,sans-serif;text-align:center;text-wrap:balance}
-#say{min-height:50px;display:grid;place-items:center;text-align:center;padding:4px 16px;font-size:18px;line-height:1.3;text-wrap:balance}
+#say{min-height:78px;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;text-align:center;padding:4px 16px;font-size:18px;line-height:1.3;text-wrap:balance}
+#say .mark{background:var(--green);color:#fff;border:3px solid var(--cream);border-radius:99px;padding:3px 14px 2px 8px;display:flex;align-items:center;gap:7px;animation:pop .4s cubic-bezier(.2,2,.4,1)}
+#say .mark.x{background:var(--red)}#say .mark svg{width:22px;height:22px}
+#score.up{animation:up .5s cubic-bezier(.2,2,.4,1);color:var(--corn)}
+@keyframes pop{from{transform:scale(0)}}@keyframes up{40%{transform:scale(1.5)}}
+#score{transform-origin:100% 0}
 #btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 16px 8px}
 #btns .one{grid-column:1/-1;background:var(--corn)}
 #fine{margin:0;padding:4px 16px 12px;font-weight:400;font-size:13px;line-height:1.35;text-align:center;color:#ffe9d9}
@@ -238,6 +243,7 @@ function confetti() {
 }
 
 function step(line) {
+  $('score').classList.remove('up');
   $('stamp').className = ''; $('slime').classList.remove('on');
   const t = THINGS[++i];
   if (!t) return end();
@@ -259,10 +265,12 @@ async function rule(a) {
   const ok = a === t.v;
   if (ok) score++; else wrong.push(t.k);
   drawScore(); gavel();
+  if (ok) { $('score').classList.remove('up'); void $('score').offsetWidth; $('score').classList.add('up'); tone(660, 660, .12, 'sine', .18, .16); tone(990, 990, .22, 'sine', .18, .27); }
+  else tone(170, 110, .35, 'square', .06, .16);
   $('stamp').textContent = t.v ? 'Legitimate bird' : 'Not a legitimate bird';
   $('stamp').className = 'on' + (t.v ? '' : ' no');
   if (t.k === 'goose') { honk(); find('goose'); }
-  say(t.s + (ok ? '' : ' No pony.'));
+  $('say').innerHTML = `<span class="mark${ok ? '' : ' x'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="${ok ? 'M4 13l5 6L20 5' : 'M5 5l14 14M19 5L5 19'}"/></svg>${ok ? 'You got it. One pony.' : 'You missed it. No pony.'}</span><span>${t.s}</span>`;
   await wait(500); J.classList.remove('nod', 'shake');
   buttons([[t.k === 'goose' ? 'Thank the goose' : 'Next', () => step(), 1]]);
 }
@@ -312,7 +320,8 @@ ${HALF}<p>Your half pony is enclosed. It was cut straight down the spine, so nob
 <button id="copy">Copy my verdict</button><button id="again" class="go">Appeal</button>
 <details><summary>The case file</summary><dl>${file}</dl></details>
 <p class="fine">*We told you this game was specifically designed to be unwinnable by Hank Green.</p>
-<p class="fine">Game by SD Pixie Rapp. Code and drawings by Labcoat. TamaHagane Seam Labs.</p>
+<p class="fine">Game by SD Pixie Rapp. Code and drawings by Labcoat.</p>
+<p class="fine"><b>TamaHagane Seam Labs.</b> If you can’t be smarter than Hank Green, design around him.</p>
 <a href="../">Back to the barbecue</a>`, {
     again: start,
     copy: async () => {
