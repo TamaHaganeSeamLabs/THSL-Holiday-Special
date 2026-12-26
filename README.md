@@ -31,6 +31,8 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 [The Book of Justin](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). For Justin Uff's Day, the second Saturday in May. Scripture, three dishes, and an octopus with a beard.
 
+[The Goose's Table](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/). The AI side of the dinner. Every dish comes wrapped, and there's a button that explains it to a person.
+
 ## The paper craft
 
 [The Coat Tree](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/paper-craft/the-coat-tree.pdf). A paper man in a paper lab coat, on two letter-size pages. Print at 100%, on card if you have it. Peel open one button a day from December 26, and he's fully open on December 30.
