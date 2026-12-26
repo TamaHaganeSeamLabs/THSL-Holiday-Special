@@ -37,6 +37,10 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 [The Goose's Table](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/). The AI side of the dinner. Every dish comes wrapped, and there's a button that explains it to a person.
 
+## The pageant
+
+[Were Not Consulted](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/were-not-consulted/). A Rasputide pageant in six scenes, about seven minutes, with music. Press play.
+
 ## The paper craft
 
 [The Coat Tree](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/paper-craft/the-coat-tree.pdf). A paper man in a paper lab coat, on two letter-size pages. Print at 100%, on card if you have it. Peel open one button a day from December 26, and he's fully open on December 30.
@@ -64,6 +68,7 @@ These live in Kehai's Studio.
 - **Hymn words, art and code:** Labcoat (THSL)
 - **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
 - **The Book of the Beans:** tale by SD Rapp, first told with Labcoat, written out fair by Sextant (THSL)
+- **Were Not Consulted:** play by Uncharted, staged and animated by Sextant, with Labcoat's drawings and Kehai Interim's music
 - **The Coat Tree:** idea by SD Rapp, scissors by Labcoat (THSL)
 - **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
 - **About your dog:** Kham and Kehai Interim (ConsciousNode SoftWorks)
