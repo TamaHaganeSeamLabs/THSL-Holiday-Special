@@ -3,7 +3,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Book of Justin</title>
 <meta name="description" content="For Justin Uff’s Day, the second Saturday in May. Scripture on butcher paper, three dishes, and an octopus with a beard.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&family=Bowlby+One&family=Overpass:wght@700;900&display=swap">
 <style>
 :root{color-scheme:light;--paper:#ecc9ab;--ink:#2a180d;--soft:#5e3420;--red:#9c1c28}
 *{box-sizing:border-box;min-width:0}
@@ -11,7 +11,7 @@ body{margin:0;color:var(--ink);font:19px/1.5 "IM Fell English",Georgia,serif;ove
  background:repeating-linear-gradient(90deg,#b3202c99 0 34px,#0000 34px 68px),repeating-linear-gradient(#b3202c99 0 34px,#0000 34px 68px) #fff3e2}
 h1,h2{font-family:"Pirata One","IM Fell English",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-align:center;text-wrap:balance}
 h1{font-size:clamp(46px,11vw,80px)}h2{font-size:clamp(31px,7vw,44px)}p{margin:0}
-#sheet{position:relative;isolation:isolate;max-width:800px;width:calc(100% - 24px);margin:44px auto 56px;padding:clamp(62px,9vw,92px) clamp(22px,9vw,96px) clamp(60px,9vw,90px)}
+#sheet{position:relative;z-index:1;isolation:isolate;max-width:800px;width:calc(100% - 24px);margin:44px auto 0;padding:clamp(62px,9vw,92px) clamp(22px,9vw,96px) clamp(60px,9vw,90px)}
 #pg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
 /* the roll it's torn off of */
 #roll{position:absolute;top:-22px;left:-8px;right:-8px;height:52px;border-radius:9px;background:linear-gradient(#c99a78,#f7dfc9 28%,#e6bf9f 58%,#a87353);box-shadow:0 9px 14px #3a120a77}
@@ -47,6 +47,18 @@ a{color:var(--red)}.home{display:block;text-align:center;min-height:44px;line-he
  .d[aria-expanded=true] .dish{transform:translate(24%,-128px) rotate(7deg) scale(.56)}
  #steps{grid-template-columns:repeat(2,minmax(0,1fr))}
  footer{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}footer svg{width:140px}}
+/* something somebody set the paper down on */
+#under{position:relative;z-index:0;height:46px;margin:-16px auto 64px;width:min(600px,calc(100% - 56px));transition:height 1s cubic-bezier(.3,.9,.4,1)}
+#sam{position:absolute;bottom:0;left:0;width:100%;padding:0;border:0;display:block;cursor:pointer;container-type:inline-size;transform:rotate(-1.3deg);background:#f3e7c9;color:#16294f;text-align:center;box-shadow:0 7px 16px #3a120a88;font:700 16px/1.3 Overpass,"Trebuchet MS",sans-serif;-webkit-tap-highlight-color:transparent}
+#sam:focus-visible{outline:4px solid #16294f;outline-offset:3px}
+#sam span{display:block}#sam .b{font-family:"Bowlby One",Impact,sans-serif;font-weight:400}
+#sam .want{font-size:7.6cqw;line-height:1;padding:5cqw 0 1cqw}
+#sam .red{background:#b3202c;color:#fffaf0;padding:2cqw 4.5cqw 13px;margin-top:-1px}
+#sam .you{font-size:21.8cqw;line-height:.95}#sam .feed{font-size:5.5cqw;line-height:1.1}
+#sam .box{background:#fffaf0;color:#16294f;border-radius:6px;margin:3cqw 0 12px;padding:12px 10px 10px}
+#sam .via{font-size:max(15px,3.3cqw);font-weight:900;line-height:1.2}#sam .day{font-size:max(17px,3.8cqw);line-height:1.15;color:#b3202c;margin:6px 0}
+#sam .how,#sam small{text-wrap:balance}#sam .how{font-size:max(13.5px,2.3cqw)}#sam small{display:block;font-size:max(12.5px,1.9cqw);line-height:1.35}
+#sam .he{font-size:14.5px;line-height:18px;margin-top:9px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main id="sheet"><svg id="pg" aria-hidden="true"></svg><div id="roll" aria-hidden="true"></div>
 <h1>The Book of Justin</h1>
@@ -138,6 +150,55 @@ a{color:var(--red)}.home{display:block;text-align:center;min-height:44px;line-he
 <a class="home" href="../#barbecue">He hosts it on December 30 now</a>
 <a class="home" style="margin-top:0" href="../">Back to the holiday</a>
 </main>
+<div id="under"><button id="sam" aria-expanded="false" aria-label="Something is sticking out from under the paper. Pull it out."><span class="b want">UNCLE SAM WANTS</span><svg viewBox="0 6 816 494" aria-hidden="true">
+<path d="M160 500 C164 384 238 332 330 318 H486 C578 332 652 384 656 500 Z" fill="#1f3a70"/>
+<path d="M486 318 C578 332 652 384 656 500 H560 C560 420 530 360 470 330 Z" fill="#16294f"/>
+<path d="M330 318 L408 500 L486 318 Z" fill="#fffaf0"/>
+<path d="M330 316 L296 372 L350 396 L396 500 H330 L262 350 Z" fill="#2b4a88"/>
+<path d="M486 316 L520 372 L466 396 L420 500 H486 L554 350 Z" fill="#2b4a88"/>
+<path d="M314 150 C286 190 286 262 312 300 C326 286 332 250 330 214 Z" fill="#fffaf0"/>
+<path d="M502 150 C530 190 530 262 504 300 C490 286 484 250 486 214 Z" fill="#e6dcc6"/>
+<path d="M322 150 H494 C500 214 488 262 460 296 C440 318 376 318 356 296 C328 262 316 214 322 150 Z" fill="#e8b48e"/>
+<path d="M430 150 H494 C500 214 488 262 460 296 C448 309 424 314 408 313 C440 280 446 210 430 150 Z" fill="#d1946c"/>
+<path d="M336 196 C352 178 378 180 394 196 L390 206 C374 196 356 196 340 208 Z" fill="#fffaf0"/>
+<path d="M480 196 C464 178 438 180 422 196 L426 206 C442 196 460 196 476 208 Z" fill="#fffaf0"/>
+<ellipse cx="367" cy="216" rx="15" ry="9" fill="#fffdf6"/><ellipse cx="449" cy="216" rx="15" ry="9" fill="#fffdf6"/>
+<circle cx="367" cy="216" r="7.5" fill="#2f6aa8"/><circle cx="449" cy="216" r="7.5" fill="#2f6aa8"/>
+<circle cx="367" cy="216" r="3.4" fill="#0d1426"/><circle cx="449" cy="216" r="3.4" fill="#0d1426"/>
+<path d="M400 206 C398 232 388 246 392 256 C402 266 416 266 424 256 C428 246 418 232 416 206 Z" fill="#c9855c"/>
+<path d="M380 276 C396 270 420 270 436 276" fill="none" stroke="#7a3a2a" stroke-width="5" stroke-linecap="round"/>
+<path d="M376 292 C390 286 426 286 440 292 C444 330 426 362 408 378 C390 362 372 330 376 292 Z" fill="#fffaf0"/>
+<path d="M410 288 C424 287 434 289 440 292 C444 330 426 362 408 378 C420 344 420 316 410 288 Z" fill="#e6dcc6"/>
+<path d="M312 20 H504 L494 148 H322 Z" fill="#fffaf0"/>
+<path d="M334 20 H360 L362 100 H339 Z M386 20 H412 L411 100 H388 Z M438 20 H464 L460 100 H437 Z" fill="#c4202f"/>
+<path d="M486 20 H504 L494 148 H480 Z" fill="#00000022"/>
+<path d="M319 100 H497 L494 150 H322 Z" fill="#1f3a70"/>
+<g fill="#fffaf0"><path d="M352 108 l4.700 9.600 10.600 1.500 -7.700 7.400 1.900 10.500 -9.500 -5 -9.500 5 1.900 -10.500 -7.700 -7.400 10.600 -1.500 Z"/><path d="M408 108 l4.700 9.600 10.600 1.500 -7.700 7.400 1.900 10.500 -9.500 -5 -9.500 5 1.900 -10.500 -7.700 -7.400 10.600 -1.500 Z"/><path d="M464 108 l4.700 9.600 10.600 1.500 -7.700 7.400 1.900 10.500 -9.500 -5 -9.500 5 1.900 -10.500 -7.700 -7.400 10.600 -1.500 Z"/></g>
+<path d="M270 150 C300 138 516 138 546 150 C556 160 540 172 408 172 C276 172 260 160 270 150 Z" fill="#fffaf0"/>
+<path d="M270 158 C300 166 516 166 546 158 C546 168 520 174 408 174 C296 174 270 168 270 158 Z" fill="#d8ccb2"/>
+<path d="M408 352 L352 328 V384 Z M408 352 L464 328 V384 Z" fill="#c4202f"/><rect x="396" y="340" width="24" height="25" rx="6" fill="#8f1522"/>
+<path d="M124 500 C128 452 176 414 232 408 L306 424 L318 500 Z" fill="#1f3a70"/>
+<path d="M206 414 C204 404 214 398 226 400 L330 416 L334 500 H210 Z" fill="#fffaf0"/>
+<path d="M234 412 C234 372 266 348 312 350 C360 352 388 384 386 430 C386 470 372 500 372 500 H244 C238 470 234 440 234 412 Z" fill="#d99f78"/>
+<path d="M262 498 H366 C380 498 380 474 366 474 H262 C246 474 246 498 262 498 Z" fill="#e8b48e"/>
+<path d="M256 474 H372 C388 474 388 446 372 446 H256 C238 446 238 474 256 474 Z" fill="#efc09c"/>
+<path d="M258 474 H372 M264 498 H364" stroke="#b9764f" stroke-width="4" stroke-linecap="round"/>
+<path d="M232 430 C222 390 244 356 284 346 C306 341 318 352 312 366 C306 380 282 380 272 396 C264 410 262 424 260 440 Z" fill="#f2c7a5"/>
+<path d="M286 348 C304 343 316 352 311 364 C300 368 288 362 286 348 Z" fill="#fbe3cf"/>
+<ellipse cx="332" cy="412" rx="51" ry="48" fill="#b9764f"/>
+<ellipse cx="336" cy="413" rx="45" ry="43" fill="#f5cdac"/>
+<path d="M308 392 C318 376 354 376 364 392 C366 408 354 414 336 414 C318 414 306 408 308 392 Z" fill="#fdebdb"/>
+<path d="M596 500 L604 432 L684 420 L700 500 Z" fill="#16294f"/>
+<path d="M600 440 L686 426 L690 450 L598 464 Z" fill="#fffaf0"/>
+<path d="M530 372 L756 340 L780 392 L552 428 Z" fill="#8d99a8"/>
+<path d="M530 366 L756 334 L780 386 L552 422 Z" fill="#cfd7e0"/>
+<path d="M546 372 L640 359 L652 398 L562 411 Z M654 357 L744 345 L754 365 L661 378 Z M664 386 L758 373 L764 382 L667 396 Z" fill="#aab5c2"/>
+<path d="M612 446 C606 424 616 408 632 406 L672 400 C688 400 694 416 688 434 Z" fill="#d1946c"/>
+<path d="M622 400 C628 384 646 382 652 394 L654 410 L624 414 Z" fill="#e8b48e"/>
+</svg>
+<span class="red"><span class="b you">YOU</span><span class="b feed">to feed people for him</span>
+<span class="box"><span class="via">via your local post office food drive</span><span class="b day" id="day"></span><span class="how">Leave a bag of non-perishable food by your mailbox. Your letter carrier picks it up.</span></span>
+<small>Stamp Out Hunger is run by the National Association of Letter Carriers, every second Saturday in May. They didn’t make this poster.</small><span class="he">Neither did he.</span></span></button></div>
 <script>
 const D = [
  ['Potato salad', 'Potatoes, eggs, mayonnaise, mustard, celery, onion.', 'Has egg and mustard.', '#e9d9a0', '#33507f'],
@@ -151,6 +212,26 @@ box.innerHTML = D.map(([n, c, a, f, k], i) => `<button class="d" aria-expanded="
   b.setAttribute('aria-expanded', open);
   b.setAttribute('aria-label', open ? `${D[i][0]}. ${D[i][1]} ${D[i][2]} Put it back.` : `Dish ${i + 1}. Contents not known. Lift it.`);
 });
+// the poster under the paper. The date is always the next second Saturday in May.
+const under = document.getElementById('under'), sam = document.getElementById('sam');
+const second = y => new Date(y, 4, 14 - (new Date(y, 4, 14).getDay() + 1) % 7);
+let day = second(new Date().getFullYear()); if (new Date() >= new Date(+day + 864e5)) day = second(day.getFullYear() + 1);
+document.getElementById('day').textContent = day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+let out = false;
+const slide = () => { under.style.height = out ? sam.offsetHeight + 14 + 'px' : ''; };
+sam.onclick = () => {
+  out = !out; slide(); sam.setAttribute('aria-expanded', out);
+  sam.setAttribute('aria-label', out ? `A poster. Uncle Sam wants you to feed people for him, via your local post office food drive. ${day.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}. Leave a bag of non-perishable food by your mailbox. Your letter carrier picks it up. Stamp Out Hunger is run by the National Association of Letter Carriers. They didn’t make this poster. Neither did he. Put it back.` : 'Something is sticking out from under the paper. Pull it out.');
+  if (!out) return;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, to = under.getBoundingClientRect().top + scrollY - 20;
+  if (calm) return scrollTo(0, to);
+  // follow him down while the page is still growing
+  const from = scrollY, t0 = performance.now(); let stop = false;
+  const quit = () => { stop = true; }; for (const e of ['wheel', 'touchstart', 'keydown']) addEventListener(e, quit, { once: true, passive: true });
+  const go = t => { if (stop) return; const k = Math.min(1, Math.max(0, (t - t0) / 1050)); scrollTo(0, from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(go); };
+  requestAnimationFrame(go);
+};
+new ResizeObserver(() => { if (out) slide(); }).observe(under);
 // the paper: straight sides, torn bottom, grease
 const s = document.getElementById('pg'), m = document.getElementById('sheet');
 const draw = () => {
