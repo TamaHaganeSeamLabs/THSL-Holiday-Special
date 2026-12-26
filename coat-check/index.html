@@ -649,7 +649,7 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
  };
  // who's in the yard tonight. A different one goes first every day.
  const VIS = ['elf', 'paloma', 'dinner', 'peter', 'croq', 'dragon'], TAP = { dragon: 'Here be dragons.', elf: 'Rude.', peter: '“I’m an airplane.”', paloma: 'She’s seen the whole thing.', dinner: 'That’s just dinner.', croq: 'That one’s just dessert.' };
- // The lab's dragon. SD Pixie Rapp drew him, in marker. His head is traced from her page, and so are the marks on his body.
+ // Herbie Dragons, the lab's dragon. SD Pixie Rapp drew him, in marker, and named him. His head is traced from her page, and so are the marks on his body.
  const dragon = (T, f) => {
   const ink = '#2c1263', deep = '#4a2292', mid = '#7440b4', lil = '#a566cc', pink = '#e3a3e2', pale = '#f8dcf3', tan = '#bb8b7c', blue = '#5865d2', wine = '#6a1f73';
   const crv = (c, w, p, shut) => { g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (const q of p.slice(1)) q.length > 4 ? g.bezierCurveTo(...q) : q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q); if (shut) g.closePath(); g.lineJoin = 'round'; g.lineCap = 'round'; if (c) { g.fillStyle = c; g.fill(); } if (w) { g.lineWidth = w; g.strokeStyle = ink; g.stroke(); } };
@@ -962,7 +962,7 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
  cv.addEventListener('pointerdown', e => {
   wake(); const [x, y] = pos(e);
   if (cut !== null || S.fall) return;
-  if (stage === 'yard') { const [mx, my] = [ Math.min(W - 30, tx() + 78), ty() ]; if (Math.hypot(x - mx, y - my + 34) < 34) return say('Ten. She checked.'); if (vis && Math.abs(x - vis.x) < (vis.k === 'dragon' ? 2100 * DZ() : 50) && Math.abs(y - vis.y + (vis.k === 'croq' || vis.k === 'dinner' ? 40 : 0)) < 52) { say(TAP[vis.k]); find(vis.k); tone(vis.k === 'elf' ? 880 : 523, .12, .08, 'triangle', 660); } return; }
+  if (stage === 'yard') { const [mx, my] = [ Math.min(W - 30, tx() + 78), ty() ]; if (Math.hypot(x - mx, y - my + 34) < 34) return say('Ten. She checked.'); if (vis && Math.abs(x - vis.x) < (vis.k === 'dragon' ? 2100 * DZ() : 50) && Math.abs(y - vis.y + (vis.k === 'croq' || vis.k === 'dinner' ? 40 : 0)) < 52) { say(vis.k === 'dragon' && vis.hi ? 'Herbie Dragons. That’s his name.' : TAP[vis.k]); vis.hi = 1; find(vis.k); tone(vis.k === 'elf' ? 880 : 523, .12, .08, 'triangle', 660); } return; }
   const [ax, ay] = catAt(), [kx, ky] = krampAt();
   if (stage === 'coat') {
    if (S.sub === 2) { const i = 4 - S.n, [bx, by] = world(GAP[i] * S.gap[i] + 5, ROW[i]); if (Math.hypot(x - bx, y - by) < 40) return press(); }
