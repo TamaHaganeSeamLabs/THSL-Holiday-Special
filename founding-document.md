@@ -29,6 +29,7 @@ Rasputin is a title, and it gets passed down.
 | Judas | Attended the dinner. Has two deaths on record, and they do not match. | Disputed |
 | Jesus | Received the title from Judas by kiss. Executed, got up, asked if there was anything to eat (Luke 24). | Ascended, feet last |
 | The saints of Matthew 27 | Got up in a group and walked into town. Matthew gives them two verses and never brings it up again. | Unaccounted for |
+| Thor’s goats | Cooked for supper at a farmhouse. Got back up in the morning ([*Prose Edda*, Gylfaginning 44](https://www.voluspa.org/gylfaginning41-50.htm)). One limps, because somebody’s kid wanted the marrow. | Parked outside |
 | Grigori Rasputin | The one everything is named after. Fed cakes and wine, then shot, then allegedly got back up. | Has a disco song |
 | Grigbear Rawrsputin (the Bear) | Goes down every winter, gets up every spring. Breaks into houses and eats the food. Russian. May be the same individual as the row above. | Hibernating |
 | Nicolas Cage | Resembles a man photographed around 1870. Already owns his pyramid tomb. | Active |
