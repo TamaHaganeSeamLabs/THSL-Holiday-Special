@@ -589,10 +589,11 @@ const DRAW=[
  if(warm)glow(480,260,620,'#ffd27a',.3*warm);
 }];
 const finale=()=>{g.fillStyle='#12070c';g.fillRect(-700,-900,2400,2600);
- const u=at('end');g.save();g.globalAlpha=ease(u/.8);text('THE END',480,120,64,'#ffc93c');g.restore();
+ const u=at('end');g.save();g.globalAlpha=ease(u/.8);text('THE END',480,98,60,'#ffc93c');g.restore();
  const L=[['A play by Uncharted',26],['for TamaHagane Seam Labs',18],['Holiday, tale and Rasputide by SD Pixie Rapp',18],['Cat, Bear, Goose, Rooster and sweater drawn by Labcoat',18],['Music by Kehai Interim (CNSW), warped by Sextant',18],['Staged and animated by Sextant',18]];
- L.forEach(([t,z],i)=>{g.save();g.globalAlpha=ease((u-1-i*.4)/.6);text(t,480,192+i*31,z,'#fff3dc',`700 ${z}px ${BODY}`.replace(/^700 \d+px /,''));g.restore()});
- g.save();g.globalAlpha=ease((u-4.2)/.7);put(480,512,.8,()=>chick({t:3,lx:0,lid:wink(1),steam:.1,clip:{x:0,y:-46,s:.62,l:u>6?['THANK','YOU']:['…'],t:.9},wings:[[-26,-24],[26,-24]]}));g.restore()};
+ L.forEach(([t,z],i)=>{g.save();g.globalAlpha=ease((u-1-i*.4)/.6);text(t,480,158+i*28,z,'#fff3dc',`700 ${z}px ${BODY}`.replace(/^700 \d+px /,''));g.restore()});
+ g.save();g.globalAlpha=ease((u-4.6)/.7);text('“No roast chicken has ever gotten up.” SD Pixie Rapp*',480,340,19,'#ffc93c',BODY);g.globalAlpha=ease((u-8.2)/.6);text('* Now also roasted. Got up.',480,366,17,'#fff3dc',BODY);g.restore();
+ g.save();g.globalAlpha=ease((u-4.2)/.7);put(480,522,.8,()=>chick({t:3,lx:0,ly:u>8.2&&u<11.5?-.9:0,lid:wink(1),steam:.1,clip:{x:0,y:-46,s:.62,l:u>6?['THANK','YOU']:['…'],t:.9},wings:[[-26,-24],[26,-24]]}));g.restore()};
 
 /* ---------- where to look ---------- */
 /* camera per beat: [x, y, width]. anything missing uses the scene's wide shot */
