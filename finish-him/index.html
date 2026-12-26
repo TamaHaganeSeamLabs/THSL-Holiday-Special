@@ -791,6 +791,7 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
   g.fillRect(0, ty - 20, W, H);
   g.fillStyle = '#4d2d20';
   for (let i = 0; i < 9; i++) g.fillRect(0, ty - 20 + i * i * 5, W, 2.5);
+  poster();
   Guest.show(g, K, 'perchta', cx - 88, ty - 4, .66, '#a394bd', ty - 60);
   Guest.show(g, K, 'man', 42, H - 12, .32, '#d9c0b8');
   const [a, b] = chairAt();
@@ -947,6 +948,39 @@ h1{font:400 26px/1 "Bowlby One",Impact,sans-serif;margin:0}
   if (!id) return;
   e.stopPropagation(); e.preventDefault(); wake(); Guest.seen(id); sign(Guest.line(id));
   tone(523, .09, .08, 'triangle'); setTimeout(() => tone(659, .14, .08, 'triangle'), 90);
+ }, true);
+ const posterAt = () => [ Math.max(36, cx - 160), ty - 172 ];
+ const poster = () => {
+  const [x, y] = posterAt(), [paper, ink, red] = [ '#000c23', '#e3eacf', '#27dfd1' ], T = [ 'NIELS', 'BOHR?' ];
+  g.save();
+  g.translate(x, y);
+  g.rotate(.045);
+  box(-25, -29, 54, 64, 1, '#0004');
+  box(-28, -32, 56, 64, 1, paper);
+  g.fillStyle = ink;
+  g.textAlign = 'center';
+  g.font = '400 25px "Bowlby One",Impact,sans-serif';
+  g.fillText('I', -13, -3);
+  g.fillStyle = red;
+  g.beginPath();
+  g.moveTo(9, -1);
+  g.bezierCurveTo(-7, -12, -4, -24, 4, -23);
+  g.quadraticCurveTo(8, -22, 9, -18);
+  g.quadraticCurveTo(10, -22, 14, -23);
+  g.bezierCurveTo(22, -24, 25, -12, 9, -1);
+  g.fill();
+  g.fillStyle = ink;
+  g.font = `400 ${T.length > 1 ? 13.5 : 8.8}px "Bowlby One",Impact,sans-serif`;
+  T.forEach((t, i) => g.fillText(t, 0, T.length > 1 ? 12 + i * 14 : 17));
+  for (const s of [ -1, 1 ]) oval(s * 23, -28, 1.7, 1.7, '#c9a24a');
+  g.restore();
+ };
+ $('yard').addEventListener('pointerdown', e => {
+  if (e.target !== cv || !(true)) return;
+  const r = cv.getBoundingClientRect(), [a, b] = posterAt(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+  if (Math.abs(x - a) > 29 || Math.abs(y - b) > 33) return;
+  e.stopPropagation(); e.preventDefault(); wake(); find('bohr'); sign('Depends who’s asking.');
+  tone(440, .16, .09, 'triangle', 470);
  }, true);
  const draw = () => {
   g.setTransform(K, 0, 0, K, 0, 0);
