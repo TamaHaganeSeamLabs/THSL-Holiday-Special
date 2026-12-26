@@ -27,6 +27,10 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 [The Book of the Beans](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-the-beans/). The official lore, concerning the Man, the Cat, the Can, and the Toes. One plate is still waiting for the Founder's own hand.
 
+[The Prophecy of the Good Rasputin Wenceslas](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/good-rasputin-wenceslas/). For the Feast of Stephen. A prophecy, a bylaw about candy, and a hymn.
+
+[The Book of Justin](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). For Justin Uff's Day, the second Saturday in May. Scripture, three dishes, and an octopus with a beard.
+
 ## The paper craft
 
 [The Coat Tree](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/paper-craft/the-coat-tree.pdf). A paper man in a paper lab coat, on two letter-size pages. Print at 100%, on card if you have it. Peel open one button a day from December 26, and he's fully open on December 30.
