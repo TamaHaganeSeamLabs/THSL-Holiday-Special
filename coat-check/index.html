@@ -648,18 +648,83 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
   g.save(); g.translate(-50 + (cx + 58) * e, sh - 11); g.rotate(Math.PI / 2 - 13 + 13 * e); pickle(1.05); g.restore();
  };
  // who's in the yard tonight. A different one goes first every day.
- const VIS = [ 'elf', 'paloma', 'dinner', 'peter', 'croq' ], TAP = { elf: 'Rude.', peter: '“I’m an airplane.”', paloma: 'She’s seen the whole thing.', dinner: 'That’s just dinner.', croq: 'That one’s just dessert.' };
+ const VIS = ['elf', 'paloma', 'dinner', 'peter', 'croq', 'dragon'], TAP = { dragon: 'Here be dragons.', elf: 'Rude.', peter: '“I’m an airplane.”', paloma: 'She’s seen the whole thing.', dinner: 'That’s just dinner.', croq: 'That one’s just dessert.' };
+ // The lab's dragon. SD Pixie Rapp drew him, in marker. His head is traced from her page, and so are the marks on his body.
+ const dragon = (T, f) => {
+  const ink = '#2c1263', deep = '#4a2292', mid = '#7440b4', lil = '#a566cc', pink = '#e3a3e2', pale = '#f8dcf3', tan = '#bb8b7c', blue = '#5865d2', wine = '#6a1f73';
+  const crv = (c, w, p, shut) => { g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (const q of p.slice(1)) q.length > 4 ? g.bezierCurveTo(...q) : q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q); if (shut) g.closePath(); g.lineJoin = 'round'; g.lineCap = 'round'; if (c) { g.fillStyle = c; g.fill(); } if (w) { g.lineWidth = w; g.strokeStyle = ink; g.stroke(); } };
+  const st = (w, c, ...p) => { g.lineWidth = w; g.strokeStyle = c; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (const q of p.slice(1)) q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q); g.stroke(); };
+  const within = (p, fn) => { g.save(); g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (const q of p.slice(1)) q.length > 4 ? g.bezierCurveTo(...q) : q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q); g.closePath(); g.clip(); fn(); g.restore(); };
+  // spine, neck to tail. The end does the zigzag.
+  const K = [ [ 1180, 760 ], [ 1480, 800 ], [ 1800, 660 ], [ 2180, 640 ], [ 2560, 800 ], [ 2900, 860 ], [ 3170, 690 ], [ 3330, 480 ], [ 3500, 560 ], [ 3470, 730 ], [ 3640, 760 ], [ 3800, 560 ], [ 3930, 330 ], [ 4060, 300 ] ], TH = [ 215, 210, 225, 230, 195, 150, 108, 84, 68, 58, 50, 40, 24, 4 ];
+  const P = K.map(([x, y], i) => [ x, y + (i > 1 ? Math.sin(T * 1.7 - i * .62) * Math.min(70, (i - 1) * 11) : 0) ]), at4 = u => { const v = u * (P.length - 1), i = Math.min(P.length - 2, v | 0), s = v - i, a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)], h = k => .5 * (2 * b[k] + (c[k] - a[k]) * s + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * s * s + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * s * s * s); return [ h(0), h(1), TH[i] + (TH[i + 1] - TH[i]) * s ]; };
+  const N = 130, sp = []; for (let i = 0; i <= N; i++) { const [x, y, w] = at4(i / N), q = at4(Math.min(1, i / N + .004)), r = at4(Math.max(0, i / N - .004)), a = Math.atan2(q[1] - r[1], q[0] - r[0]); sp.push([ x, y, w, -Math.sin(a), Math.cos(a), a ]); }
+  const side = (i, k) => { const s = sp[Math.max(0, Math.min(N, i))]; return [ s[0] + s[3] * s[2] * k, s[1] + s[4] * s[2] * k ]; };
+  const strip = (a, b, i0 = 0, i1 = N) => { const o = []; for (let i = i0; i <= i1; i++) o.push(side(i, a)); for (let i = i1; i >= i0; i--) o.push(side(i, b)); return o; };
+  const wing = far => {
+    g.save(); g.translate(1980, far ? 610 : 700); g.transform(1, 0, far ? .16 : -.05, f, 0, 0); if (far) g.translate(-70, 0);
+    const M = [ [ -120, 0 ], [ -260, -420, -150, -760 ], [ -90, -980, 60, -1130 ], [ 330, -1020, 660, -1010 ], [ 560, -900, 620, -740 ], [ 790, -760, 1010, -640 ], [ 850, -560, 850, -400 ], [ 990, -350, 1090, -190 ], [ 860, -210, 720, -60 ], [ 480, -110, 260, 60 ] ];
+    crv(far ? deep : lil, 0, M, 1); within(M, () => {
+      if (far) { for (let i = 0; i < 26; i++) st(9, i % 3 ? mid : tan, [ -80, -40 ], [ -300 + i * 62, -1200 + Math.abs(i - 6) * 40 ]); return; }
+      g.fillStyle = pink; g.fillRect(-40, -1200, 1300, 1300); for (let i = 0; i < 120; i++) oval(-160 + i * 137.5 % 1260, -1100 + i * 211.7 % 1160, 13, 11, tan); for (let i = 0; i < 34; i++) { const r = 24 + i * 37 % 34; oval(-60 + i * 233.3 % 1080, -1020 + i * 347.9 % 1020, r, r * .92, mid); } for (let i = 0; i < 9; i++) st(15, wine, [ 40 + i * 118, -880 + i * 66 ], [ 90 + i * 104, -620 + i * 50, 60 + i * 78, -430 + i * 42 ]);
+    });
+    crv(0, 26, M, 1); for (const q of [ [ 60, -1130 ], [ 660, -1010 ], [ 1010, -640 ], [ 1090, -190 ] ]) { st(38, ink, [ -80, -60 ], [ q[0] * .3 - 110, q[1] * .72, ...q ]); st(18, far ? mid : lil, [ -80, -60 ], [ q[0] * .3 - 110, q[1] * .72, ...q ]); } crv(mid, 18, [ [ 60, -1130 ], [ 10, -1190, -50, -1200 ], [ -20, -1140, 0, -1080 ] ], 1); g.restore(); };
+  const leg = (i, k) => { const [x, y] = side(i, .62), s = k * 12; crv(mid, 20, [ [ x - 80, y - 40 ], [ x - 130, y + 120, x - 10 + s, y + 190 ], [ x + 60 + s, y + 240 ], [ x + 120 + s, y + 200, x + 80, y + 130 ], [ x + 130, y + 40, x + 90, y - 40 ] ], 1); for (const c of [ 0, 40, 80 ]) crv(pale, 12, [ [ x + 14 + c + s, y + 200 + c * .1 ], [ x + 40 + c + s, y + 290 ], [ x + 56 + c + s, y + 200 ] ], 1); for (let j = 0; j < 4; j++) st(9, wine, [ x - 60 + j * 8, y + 10 + j * 38 ], [ x + 20, y + 40 + j * 38, x + 70, y + 6 + j * 38 ]); };
+  wing(1); leg(25, -1); leg(53, -1);
+  // body
+  const B = strip(-1, 1); crv(mid, 0, B, 1); within(B, () => {
+    crv(pink, 0, strip(.42, 1.1), 1); for (let i = 2; i < N; i += 2) st(11, i % 4 ? wine : tan, side(i, .46), side(i + 1, 1.02)); crv(tan, 0, strip(.36, .46), 1);
+    for (let i = 0; i < 26; i++) for (let j = 0; j < 4; j++) { const [x, y] = side(i + (j % 2 ? .5 : 0) | 0, -.5 + j * .27); if (i % 3 === j % 3) st(11, i % 2 ? pink : wine, [ x - 26, y - 22 ], [ x + 34, y, x - 26, y + 22 ]); }
+    for (let i = 28; i < 62; i += 5) { st(54, deep, side(i, -1.05), [ ...side(i + 4, -.4), ...side(i + 1, .3) ]); st(15, blue, side(i + 3, -1.05), [ ...side(i + 6, -.5), ...side(i + 3, .1) ]); }
+    for (let i = 64; i < 92; i += 4) { const k = i / 4 % 2 ? 1 : -1; st(19, deep, side(i, -.75), side(i, .2), side(i + 2, .2), side(i + 2, -.3 * k), side(i + 3, -.3 * k)); st(12, tan, side(i + 1, -.8), side(i + 1, -.1)); }
+    for (let i = 94; i < N; i += 3) st(20, i % 2 ? deep : pink, side(i, -1.1), side(i + 1, .4)); });
+  crv(0, 26, B); for (let i = 26; i < 118; i += 5) { const a = side(i, -.98), b = side(i + 4, -.98), c = side(i + 4, -1.42 - (i % 2) * .12); crv(wine, 14, [ a, [ ...side(i + 1, -1.25), ...c ], b ], 1); }
+  { const [x, y] = side(N, 0), [px, py] = side(N - 5, 0), a = Math.atan2(y - py, x - px); g.save(); g.translate(x, y); g.rotate(a); crv(lil, 18, [ [ -40, 0 ], [ 10, -90, 130, -120 ], [ 90, -50, 200, 0 ], [ 90, 40, 120, 110 ], [ 10, 80, -40, 0 ] ], 1); st(9, wine, [ -10, 0 ], [ 140, -4 ]); g.restore(); }
+  leg(30, 1); leg(59, 1); wing(0);
+  // throat and jaw
+  const J = [ [ 200, 640 ], [ 250, 690, 330, 700 ], [ 470, 710, 560, 810 ], [ 640, 940, 770, 985 ], [ 980, 1010, 1200, 1000 ], [ 1400, 1000, 1480, 940 ], [ 1520, 640, 1380, 470 ], [ 900, 420 ], [ 240, 320 ] ];
+  crv(mid, 0, J, 1); within(J, () => { for (let i = 0; i < 34; i++) { const x = 1000 + i * 71 % 450, y = 700 + (i * 71 / 450 | 0) * 46; st(12, i % 2 ? wine : pink, [ x, y - 16 ], [ x + 54, y, x, y + 16 ]); } for (let i = 0; i < 44; i++) st(9, ink, [ 380 + i * 25, 1020 ], [ 400 + i * 25, 700 + Math.min(260, i * 16) + (i > 18 ? 20 : 0) ]); }); crv(0, 22, J.slice(0, 6));
+  // inside of his mouth, and the far lip
+  crv(wine, 0, [ [ 90, 190 ], [ 205, 440 ], [ 225, 600, 290, 690 ], [ 420, 660 ], [ 300, 400 ] ], 1); for (let i = 0; i < 7; i++) st(8, ink, [ 210 + i * 3, 430 + i * 34 ], [ 290 + i * 8, 460 + i * 34 ]);
+  crv(deep, 18, [ [ 35, 220 ], [ 45, 185, 80, 205 ], [ 130, 260, 185, 320 ], [ 215, 380, 205, 470 ], [ 205, 570, 245, 640 ], [ 215, 670, 180, 640 ], [ 130, 480, 125, 350 ], [ 35, 280, 35, 220 ] ], 1); for (let i = 0; i < 13; i++) st(9, i % 3 ? '#8e8ae8' : blue, [ 140 + i * 4, 300 + i * 26 ], [ 190 + i * 2, 312 + i * 26 ]);
+  // face
+  const F = [ [ 85, 172 ], [ 150, 215, 235, 330 ], [ 270, 430, 390, 575 ], [ 520, 625, 655, 715 ], [ 760, 760 ], [ 900, 560 ], [ 700, 280 ], [ 495, 322 ], [ 300, 320, 240, 310 ] ];
+  crv(pink, 0, F, 1); within(F, () => { crv(tan, 0, [ [ 470, 350 ], [ 610, 380 ], [ 760, 560 ], [ 700, 640 ] ], 1); st(26, blue, [ 470, 430 ], [ 640, 560 ]); st(30, mid, [ 480, 380 ], [ 700, 560 ]); for (let i = 0; i < 17; i++) st(9, wine, [ 470 + i * 17, 345 + i * 14 ], [ 462 + i * 17, 385 + i * 14 ]); for (let i = 0; i < 17; i++) oval(262 + i * 24, 352 + i * 17 + (i % 2) * 24, 9, 9, wine); crv(lil, 0, [ [ 250, 360 ], [ 660, 700 ], [ 640, 740 ], [ 380, 600 ] ], 1); for (let i = 0; i < 30; i++) st(9, wine, [ 262 + i * 13, 385 + i * 11 ], [ 262 + i * 11, 440 + i * 9 ]); });
+  crv(deep, 18, [ [ 385, 570 ], [ 520, 620, 645, 700 ], [ 660, 740, 610, 730 ], [ 480, 720, 385, 660 ], [ 350, 610, 385, 570 ] ], 1); for (let i = 0; i < 9; i++) st(8, '#8e8ae8', [ 408 + i * 25, 594 + i * 13 ], [ 396 + i * 25, 640, 414 + i * 25, 668 + i * 7 ]);
+  crv(wine, 16, [ [ 85, 172 ], [ 140, 200, 235, 330 ], [ 260, 400, 330, 470 ], [ 350, 500, 320, 500 ], [ 230, 440, 205, 360 ], [ 150, 270, 85, 172 ] ], 1); for (let i = 0; i < 8; i++) st(8, pink, [ 160 + i * 14, 262 + i * 24 ], [ 192 + i * 13, 268 + i * 23 ]);
+  // the nose
+  const Q = [ [ 85, 172 ], [ 200, 195, 420, 195 ], [ 462, 205, 430, 236 ], [ 445, 262, 468, 268 ], [ 440, 288, 497, 318 ], [ 360, 322, 246, 322 ], [ 190, 240, 85, 172 ] ];
+  crv(lil, 0, Q, 1); within(Q, () => { st(30, pink, [ 190, 222 ], [ 430, 222 ]); st(24, pink, [ 230, 278 ], [ 460, 282 ]); for (let i = 0; i < 9; i++) { st(8, wine, [ 196 + i * 27, 206 ], [ 210 + i * 27, 228, 226 + i * 27, 236 ]); st(8, wine, [ 226 + i * 27, 256 ], [ 240 + i * 27, 280, 256 + i * 27, 292 ]); } }); crv(0, 18, Q, 1);
+  oval(394, 378, 66, 36, ink); oval(394, 374, 52, 23, mid); oval(394, 402, 22, 18, ink); oval(392, 396, 9, 7, blue);
+  // ears. They're fins.
+  const er = Math.sin(T * 2.1) * .05; g.save(); g.translate(1020, 420); g.rotate(er); g.translate(-1020, -420);
+  const E1 = [ [ 1010, 318 ], [ 1170, 330, 1282, 268 ], [ 1305, 312, 1385, 345 ], [ 1335, 380, 1362, 440 ], [ 1350, 470, 1410, 480 ], [ 1200, 510, 1020, 410 ] ]; crv(mid, 0, E1, 1); within(E1, () => { crv(pink, 0, [ [ 1030, 400 ], [ 1200, 370, 1400, 380 ], [ 1400, 520 ], [ 1200, 520 ] ], 1); for (let i = 0; i < 19; i++) { st(9, deep, [ 1040 + i * 21, 300 ], [ 1010 + i * 21, 490 ]); st(7, ink, [ 1030 + i * 21, 380 ], [ 1100 + i * 21, 500 ]); } }); crv(0, 20, E1, 1); g.restore();
+  g.save(); g.translate(960, 640); g.rotate(-er * 1.2); g.translate(-960, -640); const E2 = [ [ 840, 640 ], [ 980, 560, 1070, 492 ], [ 1240, 540, 1395, 525 ], [ 1390, 590, 1465, 612 ], [ 1420, 700, 1440, 822 ], [ 1360, 820, 1290, 862 ], [ 1160, 820, 1058, 655 ], [ 965, 700 ] ]; crv(lil, 0, E2, 1); within(E2, () => { crv(pale, 0, [ [ 930, 660 ], [ 1100, 550 ], [ 1120, 590 ], [ 960, 700 ] ], 1); crv(pale, 0, [ [ 1130, 640 ], [ 1300, 660, 1480, 650 ], [ 1480, 780 ], [ 1230, 740, 1130, 640 ] ], 1); crv(pale, 0, [ [ 1100, 690 ], [ 1180, 780, 1440, 800 ], [ 1300, 860 ], [ 1170, 800, 1100, 690 ] ], 1); for (let i = 0; i < 40; i++) oval(940 + i * 97 % 520, 530 + i * 61 % 320, 9, 8, tan); st(36, mid, [ 1100, 600 ], [ 1260, 650, 1460, 632 ]); st(40, mid, [ 1140, 690 ], [ 1260, 780, 1460, 780 ]); }); crv(0, 22, E2, 1); g.restore();
+  // the ring on his jaw
+  oval(832, 770, 198, 186, ink); oval(832, 766, 184, 174, mid); oval(812, 742, 150, 140, lil); g.save(); g.translate(846, 780); g.rotate(.12); oval(0, 0, 132, 104, ink); oval(0, 0, 122, 95, pale); g.beginPath(); g.ellipse(0, 0, 122, 95, 0, 0, TAU); g.clip(); oval(-12, -22, 74, 52, ink); for (let i = 0; i < 9; i++) st(12, i % 2 ? wine : deep, [ -10 + i * 14, -80 ], [ -20 + i * 14, 40 ]); for (let i = 0; i < 6; i++) st(8, wine, [ -130, -40 + i * 22 ], [ -40, -54 + i * 24 ]); g.restore(); for (let i = 0; i < 15; i++) { const a = .1 + i * .2; st(9, pale, [ 832 + Math.cos(a) * 176, 768 + Math.sin(a) * 164 ], [ 832 + Math.cos(a + .05) * 146, 768 + Math.sin(a + .05) * 138 ]); }
+  // the curl, which is the eye
+  crv(deep, 20, [ [ 600, 345 ], [ 480, 180, 600, 100 ], [ 700, 20, 820, 100 ], [ 860, 150 ], [ 700, 240, 600, 345 ] ], 1); within([ [ 600, 345 ], [ 480, 180, 600, 100 ], [ 700, 20, 820, 100 ], [ 860, 150 ], [ 700, 240, 600, 345 ] ], () => { crv(pink, 0, [ [ 600, 330 ], [ 540, 190, 640, 130 ], [ 740, 80, 830, 130 ], [ 680, 200, 600, 330 ] ], 1); for (let i = 0; i < 15; i++) { st(9, deep, [ 530 + i * 24, 60 ], [ 500 + i * 26, 330 ]); st(8, wine, [ 500 + i * 26, 60 ], [ 580 + i * 24, 320 ]); } });
+  oval(812, 365, 216, 226, ink); oval(812, 365, 201, 211, pink); for (let i = 0; i < 52; i++) { const a = i * TAU / 52; st(9, deep, [ 812 + Math.cos(a) * 203, 365 + Math.sin(a) * 213 ], [ 812 + Math.cos(a + .07) * (170 - i % 3 * 8), 365 + Math.sin(a + .07) * (180 - i % 3 * 8) ]); } for (let i = 0; i < 14; i++) { const a = 1 + i * .34; oval(812 + Math.cos(a) * 158, 365 + Math.sin(a) * 164, 8, 8, tan); }
+  oval(792, 355, 140, 138, ink); oval(792, 355, 126, 124, lil); g.save(); g.beginPath(); g.ellipse(792, 355, 126, 124, 0, 0, TAU); g.clip(); crv('#fff', 12, [ [ 690, 268 ], [ 668, 330, 728, 366 ], [ 716, 310, 720, 262 ] ], 1); crv('#fff', 12, [ [ 838, 412 ], [ 900, 390, 922, 350 ], [ 930, 420, 850, 440 ] ], 1); oval(806, 302, 96, 90, ink); oval(806, 302, 85, 79, blue); oval(806, 302, 64, 60, ink); for (let i = 0; i < 16; i++) { const a = i * TAU / 16; st(7, lil, [ 806 + Math.cos(a) * 28, 302 + Math.sin(a) * 27 ], [ 806 + Math.cos(a) * 52, 302 + Math.sin(a) * 48 ]); } oval(804, 304, 19, 18, pink); oval(806, 306, 10, 10, ink); oval(800, 300, 5, 5, '#fff');
+  crv(deep, 16, [ [ 600, 380 ], [ 690, 470, 740, 366 ], [ 775, 330, 812, 356 ], [ 836, 384, 818, 470 ], [ 790, 520 ], [ 620, 500 ] ], 1); for (let i = 0; i < 12; i++) st(8, lil, [ 668 + i * 13, 420 ], [ 650 + i * 13, 480 ]); g.restore();
+  // whiskers off the top lip
+  [ [ 196, 640, 300 ], [ 246, 650, 330 ], [ 306, 420, 600 ], [ 376, 440, 480 ] ].forEach(([x, y, L], i) => { for (const [w, c] of [ [ 40, ink ], [ 22, wine ] ]) { const p = [ [ x, y ] ]; for (let k = 1; k < 22; k++) { const u = k / 21; p.push([ x + Math.sin(u * 11 - T * 2.4 + i * .4) * 30 * Math.min(1, u * 3) + u * u * 90, y + u * L ]); } st(w, c, ...p); } oval(x, y, 22, 20, wine); });
+ };
+
+ const DZ = () => W > 700 ? .105 : .076;
  let vis = null, visN = 0, visT = 5;
  const visit = dt => {
   if (vis) { vis.t += dt; if (vis.t > vis.d) { vis = null; visT = 13 + R() * 9; } else spot(); return; }
   if (fade > 0 || S.queue > 0) return;
   visT -= dt; if (visT > 0) return;
-  const k = VIS[visN++ % VIS.length]; vis = { k, t: 0, d: k === 'elf' ? 6.2 + W / 120 : (W + 170) / (k === 'peter' ? 62 : k === 'paloma' ? 74 : 40), x: -99, y: -99 }; spot();
+  const k = VIS[visN++ % VIS.length]; vis = { k, t: 0, d: k === 'elf' ? 6.2 + W / 120 : k === 'dragon' ? (W + 4300 * DZ()) / 46 : (W + 170) / (k === 'peter' ? 62 : k === 'paloma' ? 74 : 40), x: -99, y: -99 }; spot();
+  if (k === 'dragon') for (let i = 0; i < 4; i++) tone(74, .5, .09, 'triangle', 46, .4 + i * 2.4);
   if (k === 'peter') for (let i = 0; i < 3; i++) tone(520 + i * 90, .09, .05, 'square', 420, i * .11); if (k === 'elf') for (let i = 0; i < 6; i++) tone(2100, .04, .03, 'sine', null, i * .16);
  };
  const spot = () => {
   const v = vis, p = v.t / v.d, top = ty() - 40;
   if (v.k === 'elf') { const s = Math.max(70, tx() - 150), a = (v.d - 3.4) * .42, b = a + 3.4; v.x = v.t < a ? mixn(-80, s - 14, 1 - (1 - v.t / a) ** 1.6) : v.t < b ? s - 14 + (v.t - a) * 8 : mixn(s + 13, W + 90, ((v.t - b) / (v.d - b)) ** 1.5); v.up = cl(Math.min((v.t - a) / .35, (b - v.t) / .3), 0, 1); v.y = ty() - 262 + Math.sin(v.t * 1.7) * 6; }
+  else if (v.k === 'dragon') { v.x = mixn(W + 2150 * DZ(), -2150 * DZ(), p); v.y = ty() - 292 + Math.sin(v.t * .7) * 14; }
   else if (v.k === 'peter') { v.x = mixn(W + 80, -80, p); v.y = ty() - 236 + Math.sin(v.t * 5) * 9 + Math.sin(v.t * 1.3) * 12; }
   else if (v.k === 'paloma') { v.x = mixn(W + 80, -80, p); v.y = ty() - 268 + Math.sin(v.t * .9) * 16; }
   else { v.x = v.k === 'croq' ? mixn(W + 70, -70, p) : mixn(-70, W + 70, p); v.y = top - 90 + (calm ? 0 : Math.abs(Math.sin(v.t * 3.4)) * -5); }
@@ -689,7 +754,8 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
  const flyer = low => {
   if (!vis || (vis.k === 'dinner' || vis.k === 'croq') !== low) return; const v = vis;
   g.save(); g.translate(v.x, v.y);
-  if (v.k === 'elf') { g.rotate(Math.sin(v.t * 1.7) * .06); g.scale(.92, .92); elfo(v); }
+  if (v.k === 'dragon') { const z = DZ(); g.scale(z, z); g.translate(-2100, -640 - (calm ? 0 : Math.sin(v.t * 2.6 - .8) * 70)); dragon(calm ? 0 : v.t, calm ? .7 : Math.sin(v.t * 2.6) * .8 + .22); }
+  else if (v.k === 'elf') { g.rotate(Math.sin(v.t * 1.7) * .06); g.scale(.92, .92); elfo(v); }
   else if (low) { g.rotate(calm ? 0 : Math.sin(v.t * 3.4) * .03); const z = v.k === 'croq' ? .44 : .62; g.scale(z, z); v.k === 'croq' ? puffs(1) : roast(1); }
   else { const k = v.k === 'paloma' ? 1 : 0, f = calm ? .5 : k ? .25 + Math.sin(v.t * 5) * .75 : Math.sin(v.t * 17); g.rotate(k ? .3 : .16 + Math.sin(v.t * 5) * .1); g.scale(.4, .4); g.translate(0, 85); wing(k, f, 1); g.save(); if (k) { g.beginPath(); g.rect(-120, -240, 260, 214); g.clip(); } bird(k); g.restore(); if (k) for (const x of [ 6, 20 ]) line(5, '#e58a80', [ x, -30 ], [ x + 22, -24 ]); wing(k, f); }
   g.restore();
@@ -896,7 +962,7 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
  cv.addEventListener('pointerdown', e => {
   wake(); const [x, y] = pos(e);
   if (cut !== null || S.fall) return;
-  if (stage === 'yard') { const [mx, my] = [ Math.min(W - 30, tx() + 78), ty() ]; if (Math.hypot(x - mx, y - my + 34) < 34) return say('Ten. She checked.'); if (vis && Math.abs(x - vis.x) < 50 && Math.abs(y - vis.y + (vis.k === 'croq' || vis.k === 'dinner' ? 40 : 0)) < 52) { say(TAP[vis.k]); find(vis.k); tone(vis.k === 'elf' ? 880 : 523, .12, .08, 'triangle', 660); } return; }
+  if (stage === 'yard') { const [mx, my] = [ Math.min(W - 30, tx() + 78), ty() ]; if (Math.hypot(x - mx, y - my + 34) < 34) return say('Ten. She checked.'); if (vis && Math.abs(x - vis.x) < (vis.k === 'dragon' ? 2100 * DZ() : 50) && Math.abs(y - vis.y + (vis.k === 'croq' || vis.k === 'dinner' ? 40 : 0)) < 52) { say(TAP[vis.k]); find(vis.k); tone(vis.k === 'elf' ? 880 : 523, .12, .08, 'triangle', 660); } return; }
   const [ax, ay] = catAt(), [kx, ky] = krampAt();
   if (stage === 'coat') {
    if (S.sub === 2) { const i = 4 - S.n, [bx, by] = world(GAP[i] * S.gap[i] + 5, ROW[i]); if (Math.hypot(x - bx, y - by) < 40) return press(); }
