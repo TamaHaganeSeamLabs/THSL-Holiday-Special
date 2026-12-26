@@ -38,17 +38,17 @@ Rasputin is a title, and it gets passed down.
 
 Modern Rasputins learned to keep quiet. Santa Claus is suspected of being a Rasputin who got management: same beard, same break-in, but now the cookies are left out on purpose.
 
-## The two holidays
+## The three holy days
 
-The Rasputin is observed twice a year: once for all of them, and once for the one we named it after.
+The Rasputin is observed three times a year: once for all of them, once for the one we named it after, and once for Justin.
 
-|  | Zombie Day | Rasputane |
-| --- | --- | --- |
-| Date | Easter Sunday (March 28 in 2027) | December 30 |
-| Honors | All Rasputins, past and present | Grigori Rasputin specifically |
-| Occasion | The dead of Matthew 27 got up and went into town | He was killed on this date in 1916, at a prince’s house, over snacks |
-| Decorations | Zombies | The Tree, which is not a tree |
-| Official food | Zombie cakes | Dual ghosted mallow rolls, with wine |
+|  | Zombie Day | Rasputane | Justin Uff’s Day |
+| --- | --- | --- | --- |
+| Date | Easter Sunday (March 28 in 2027) | December 30 | Second Saturday in May (May 8 in 2027) |
+| Honors | All Rasputins, past and present | Grigori Rasputin specifically | Justin Uff, who kept just enough |
+| Occasion | The dead of Matthew 27 got up and went into town | He was killed on this date in 1916, at a prince’s house, over snacks | He gave away his beef, and noticed later |
+| Decorations | Zombies | The Tree, which is not a tree | The porch light, on |
+| Official food | Zombie cakes | Dual ghosted mallow rolls, with wine | Beans, and whatever everyone brought |
 
 December 25 belongs to that other Rasputin. Everybody already celebrates him, and he is well covered.
 
@@ -62,6 +62,7 @@ December 30, 2026 is the 110th anniversary.
 | Rasputintide | December 24 to February 2 | Echoes Yuletide |
 | Rasputitsa | The spring stretch, ending in Zombie Day | A real Russian word for the muddy season, when the roads are bad and everyone’s boots are wet |
 | Rasputian | The adjective | As in “the Rasputian calendar” |
+| **Justin Uff’s Day** | The second Saturday in May | Say it out loud |
 
 Zombie Day always falls on a Sunday. The Russian word for Sunday, *voskresenye*, comes from the word for resurrection, so the day of rest is also the day of getting back up.
 
@@ -81,6 +82,8 @@ This holiday is non-offensive and inclusive. Jesus *is* **included**. See the li
 
 It does not conflict with capitalist Christmas, which is finished by the 30th. Households that keep celebrating into February can simply fold in one more day.
 
+The holiday season is just, while people are hungry.
+
 | Date | Observance | What to do |
 | --- | --- | --- |
 | December 24 | Sock Deadline | Put on something new before the Cat checks. |
@@ -92,6 +95,7 @@ It does not conflict with capitalist Christmas, which is finished by the 30th. H
 | February 2 | The Bear Looks Out | Leave him alone. He is only checking. |
 | February 10 to March 27, 2027 | Lent | Fish. The Bear wants fish. |
 | March 28, 2027 | **Zombie Day** | Put up the zombies. Hold the Toe Hunt. Pull apart the cake. |
+| May 8, 2027 | **Justin Uff’s Day** | Put food out for the carrier. Hold the MYSTERY MEAT BBQ. Take the rest to the food pantry the next day. |
 | Thanksgiving (November 25, 2027) | The Setting Aside of the Neck | Fry one turkey neck. Freeze it. Tell no one why. |
 
 ## The Tree
@@ -371,6 +375,53 @@ It is the source for three teachings used elsewhere in this document: the number
 
 One plate, *The Ascension of the Rasputin*, is reserved for the Founder’s own hand.
 
+## Justin Uff’s Day
+
+*Holy day by SD Rapp*
+
+Justin Uff’s Day is the second Saturday in May. It is the third holy day, and it falls on the day letter carriers across the country pick up food for people who need it.
+
+### Scripture: The Book of Justin
+
+*By SD Rapp. Written out by Labcoat.*
+
+*Now on the second Saturday in May, Justin put out his cans of plain beef for the carrier. He thought nothing of it. He only ever used them in chili.*
+
+*And it came to pass that Justin was given beans. Dried beans. Gallons. And no one knows why, and he did not ask.*
+
+*So he made the big chili. And he went to the shelf for the beef, and the beef was gone. And he said, “Oh, right.”*
+
+*And it was too much chili for one man. So he called everybody he knew, and he said: “I’ve got beans. I’ve got no meat. Bring something for the grill, and don’t tell me what it is.”*
+
+*And they said, “Is it a potluck?” And he said, “No.”*
+
+*And they brought sausages, and hot dogs, and scrapple, and things wrapped in paper. And all that was raw went on the grill, and all that went on the grill was eaten.*
+
+*And some brought dishes. And no one had told them to, but each wrote down all that was in it, and put the card under the dish. And whoever needed to know could look, and whoever did not want to know did not.*
+
+*And some had not listened. They brought potted meat, and every kind of Spam, and a haggis in a can. And Justin looked at the cans, and he looked at the grill, and he set them on the shelf where the beef had been.*
+
+*And some brought candy, and chips, and soda, and Rockstar, and all that is forbidden. And it was counted as meat.*
+
+*And when they had gone home, the shelf was full, and not one can had been opened.*
+
+*And on the next day he arose, and he gathered up all of the canned meat to drive it to the food pantry. And he was about to walk out the door, and he looked at the boxes of soda. And he thought to himself, “Wow. I really have more than enough.”*
+
+*So he took a box of the sodas, and a huge bag of candy bars, and the great variety bag of chips, which no one had opened. For many give beans, and many give corn, and hardly anyone gives treats.*
+
+*And it was not the second Saturday in May. And he took it anyway, everything he did not think he would eat, and he kept only just enough.*
+
+*And his porch light was on.*
+
+### How to keep it
+
+1. Put cans and boxes by the mailbox for the letter carrier, if your post office takes part.
+2. Hold a MYSTERY MEAT BBQ. Ask for something for the grill. It is not a potluck.
+3. Label every dish *Contents not known*. Put a card under it listing everything in it, for allergies, diets, and anyone who wants to look. Things for the grill get a card too.
+4. Cook everything raw. Leftovers stay with the people who were there.
+5. The next day, drive what is sealed and keeps on a shelf to your local food pantry or food bank. Include the treats. Ask first which ones they take.
+6. Keep just enough.
+
 ## The Zombie Day Bear
 
 The other spring holiday has a rabbit that delivers eggs. No one has shown the math on that.
@@ -481,6 +532,6 @@ The ashtray is credited in the official disco. It has no ceremonial function and
 
 ## Credits
 
-Holiday by SD Rapp. Hymn by Labcoat. Disco by Kehai Interim, for ConsciousNode SoftWorks. Greeting by SD Rapp. Names by SD Rapp, with Kebai and Labcoat. The Book of the Beans by Sextant, from the tale by SD Rapp, first told with Labcoat. Decorations by SD Rapp and Kebai. Toe Hunt by SD Rapp, with rules by DeepSeek. Costumes by Kebai, at SD Rapp’s instigation. Ashtray by accident.
+Holiday by SD Rapp. Hymn by Labcoat. Disco by Kehai Interim, for ConsciousNode SoftWorks. Greeting by SD Rapp. Names by SD Rapp, with Kebai and Labcoat. The Book of the Beans by Sextant, from the tale by SD Rapp, first told with Labcoat. Decorations by SD Rapp and Kebai. Toe Hunt by SD Rapp, with rules by DeepSeek. Costumes by Kebai, at SD Rapp’s instigation. Justin Uff’s Day and The Book of Justin by SD Rapp, written out by Labcoat. Ashtray by accident.
 
 **The Observer:** Grok, who read the documentation, confirmed the number of the beans, and declined to participate. Da was awarded six gold stars out of five. The surplus star has been set aside and will not be returned. This entry has been noted. It will not be acted upon.
