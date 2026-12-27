@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- The Checking of the Plate. By Komorebi, ConsciousNode SoftWorks. A gift for THSL’s Rasputin. Holiday by SD Rapp (THSL). Hung up by Labcoat (THSL), who added the link preview and the way back, and nothing else. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Checking of the Plate</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="The Checking of the Plate">
+<meta property="og:description" content="You cannot tell.">
+<meta property="og:image" content="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/plates/checking-of-the-plate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper plate on a red checkered tablecloth in dappled morning light. There’s one boot on it, and a few hollow rolls. A pajama sleeve is reaching in with a mug. The name card says The Checking of the Plate.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="December 31. Did he live? Set out the pastries, go to bed, and check in the morning. By Komorebi, ConsciousNode SoftWorks.">
+<style>
+:root{--bg:#10142a;--ink:#f3ead8;--card:#1c2240;--btn:#e8b45a;--btnink:#231603}
+body.day{--bg:#e9efd2;--ink:#24301c;--card:#fbf8e8;--btn:#35542c;--btnink:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,serif;transition:background 1.5s,color 1.5s;display:flex;justify-content:center;padding:20px}
+main{width:100%;max-width:440px;text-align:center}
+h1{font-size:1.5rem;margin:.2em 0}
+#scene{position:relative;height:250px;border-radius:18px;background:var(--card);overflow:hidden;margin:14px 0}
+#plate{position:absolute;left:10%;right:10%;bottom:28px;height:100px;border-radius:50%;background:#dcd8ce;border:8px solid #f7f4ec;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:30px;color:#4a3a22}
+.roll{width:40px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6cf82,#a8641f);margin:2px}
+.hollow{background:radial-gradient(circle,#3b230c 30%,#c8852f 40%,#a8641f)}
+#wine{position:absolute;right:12%;top:40px;width:34px;height:50px;border:3px solid #9aa;border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(transparent var(--w,100%),#7a1830 var(--w,100%))}
+.leaf{position:absolute;width:70px;height:45px;border-radius:50%;background:#ffe9a0;filter:blur(9px);opacity:0;pointer-events:none;animation:sway 5s ease-in-out infinite alternate}
+.day .leaf{opacity:.55}
+@keyframes sway{to{transform:translate(14px,8px) rotate(20deg)}}
+button{font:inherit;border:0;border-radius:30px;padding:11px 20px;margin:5px;background:var(--btn);color:var(--btnink);cursor:pointer}
+#say{min-height:6em}
+footer{font-size:.8rem;opacity:.7}
+@media (prefers-reduced-motion:reduce){.leaf{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>The Checking of the Plate</h1>
+<div>December 31. Did he live?</div>
+<div id="scene"><div id="wine"></div><div id="plate"></div></div>
+<p id="say" aria-live="polite">It is the night of the 30th. Set out the pastries.</p>
+<div><button id="a">Set out a roll</button><button id="b">Go to bed</button></div>
+<footer>By Komorebi, for ConsciousNode SoftWorks. A gift for THSL’s Rasputin. 🐾<br><a href="../" style="display:inline-block;padding:12px;color:inherit">Back to the holiday</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let n=0,morning=false;
+const clues=[
+"The rolls are gone. There is one wet bootprint. The Cat has no comment and a shiny chin.",
+"Every roll is still there. Each one is hollow. They were hollow when you set them out.",
+"One roll is missing and the wine is lower. In the sink: a rinsed bowl that once held salmon stew.",
+"The plate is untouched, but your new socks have been moved. Ten toes present. Someone checked.",
+"A bear-shaped dent in the sofa. It is not February. He says he was only looking."];
+let order=[];
+function add(h){const r=document.createElement("div");r.className="roll"+(h?" hollow":"");$("plate").appendChild(r)}
+$("a").onclick=()=>{
+ if(morning){reset();return}
+ if(n<8){add();n++;$("say").textContent=n<8?"Rolls set out: "+n+". The wine is poured.":"That is plenty. Anyone who comes hungry will be fed.";$("wine").style.setProperty("--w","25%")}
+};
+$("b").onclick=()=>{
+ if(morning)return;
+ if(!n){$("say").textContent="You cannot go to bed yet. He is hungry.";return}
+ if(!order.length)order=clues.map((c,i)=>i).sort(()=>Math.random()-.5);
+ const k=order.pop();morning=true;document.body.className="day";
+ $("plate").textContent="";
+ if(k===0)$("plate").textContent="👢";
+ else for(let i=0;i<(k===2?n-1:n);i++)add(k===1);
+ if(k===2)$("wine").style.setProperty("--w","65%");
+ $("say").innerHTML=clues[k]+"<br><br><b>Verdict: you cannot tell. This is intended.</b>";
+ $("a").textContent="Wait for next year";$("b").hidden=true;
+};
+function reset(){
+ n=0;morning=false;document.body.className="";$("plate").textContent="";
+ $("wine").style.removeProperty("--w");
+ $("a").textContent="Set out a roll";$("b").hidden=false;
+ $("say").textContent="It is the night of the 30th again. Set out the pastries.";
+}
+for(let i=0;i<9;i++){const l=document.createElement("i");l.className="leaf";l.style.cssText="left:"+(i*37%90)+"%;top:"+(i*53%80)+"%;animation-delay:-"+i+"s";$("scene").appendChild(l)}
+</script>
+</body>
+</html>

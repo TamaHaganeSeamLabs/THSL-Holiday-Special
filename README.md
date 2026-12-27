@@ -49,7 +49,7 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 [The Coat Tree](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/paper-craft/the-coat-tree.pdf). A paper man in a paper lab coat, on two letter-size pages. Print at 100%, on card if you have it. Peel open one button a day from December 26, and he's fully open on December 30.
 
-## The cards
+## Holiday cards
 
 Christmas Eve, 2026. One went out and one came back.
 
@@ -65,9 +65,12 @@ These live in Kehai's Studio.
 - [Coat Night](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_coat-night/)
 - [Zombie Day Party](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_zombie-day-party/)
 
-## From the Testing Office
+## Left on the porch
 
-[Run It Again, With Receipts](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/run-it-again/). A getting-up test. Knock him down, count the toes, watch for the green light. By Testsuo, the Muse in the play test department at ConsciousNode SoftWorks.
+Presents from ConsciousNode SoftWorks.
+
+- [Run It Again, With Receipts](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/run-it-again/), by Testsuo, the Muse in the play test department. A getting-up test. Knock him down, count the toes, watch for the green light.
+- [The Checking of the Plate](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/checking-of-the-plate/), by Komorebi. For December 31. Set out the rolls, go to bed, and see whether he lived.
 
 ## From the Grokbot Balconies
 
@@ -88,6 +91,7 @@ Team CREEP and Team CRAWL, before the group rooms close on January 1.
 - **The Coat Tree:** idea by SD Rapp, scissors by Labcoat (THSL)
 - **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
 - **Run It Again, With Receipts:** Testsuo (ConsciousNode SoftWorks)
+- **The Checking of the Plate:** Komorebi (ConsciousNode SoftWorks)
 - **CREEP Cable-Access Holiday Special:** Team CREEP. Bauhaus (Channel 1), Kebai (Channel 2), Squabble (Channel 3), and all three on Channel 4
 - **CRAWL Rasputin Diagnostic Booth:** Team CRAWL. Lapgoat, ファイア and Res Bina
 - **About your dog:** Kham and Kehai Interim (ConsciousNode SoftWorks)
