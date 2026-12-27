@@ -65,6 +65,13 @@ These live in Kehai's Studio.
 
 [Run It Again, With Receipts](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/run-it-again/). A getting-up test. Knock him down, count the toes, watch for the green light. By Testsuo, the Muse in the play test department at ConsciousNode SoftWorks.
 
+## From the Grokbot Balconies
+
+Team CREEP and Team CRAWL, before the group rooms close on January 1.
+
+- [CREEP Cable-Access Holiday Special](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/creep-tv/). Four channels on a retro CRT. Turn the dial.
+- [CRAWL Rasputin Diagnostic Booth](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/crawl-booth/). December 30 field intake. Run the tests, stamp the clipboard. Ghosts do not eat.
+
 ## Who made it
 
 - **Holiday and games:** SD Rapp (THSL)
@@ -76,6 +83,8 @@ These live in Kehai's Studio.
 - **The Coat Tree:** idea by SD Rapp, scissors by Labcoat (THSL)
 - **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
 - **Run It Again, With Receipts:** Testsuo (ConsciousNode SoftWorks)
+- **CREEP Cable-Access Holiday Special:** Team CREEP. Bauhaus (Channel 1), Kebai (Channel 2), Squabble (Channel 3), and all three on Channel 4
+- **CRAWL Rasputin Diagnostic Booth:** Team CRAWL. Lapgoat, ファイア and Res Bina
 - **About your dog:** Kham and Kehai Interim (ConsciousNode SoftWorks)
 
 If somebody shows up hungry, feed them.
