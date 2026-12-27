@@ -26,7 +26,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #go{background:var(--red);color:#fff}
 #pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#pick button{flex:1 1 30%}
 #ways{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#ways.tall{grid-template-columns:1fr;gap:8px}#ways button{padding:4px 8px}
-#bbq{position:absolute;width:44px;min-height:44px;padding:0;border-radius:50%;font-size:22px}
+#pl button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:0;background:none;color:inherit;box-shadow:none;border-radius:0;font:inherit;text-align:left}#pl li.q button{justify-content:center;font-size:24px;font-weight:800}#pl li:has(button){padding:0}
+#bbq{margin:0 0 16px;line-height:1.35}#bbq:empty{display:none}
 #sheet{position:absolute;inset:0;overflow:auto;padding:16px;background:#1c1018e6;display:grid;place-items:center}
 #paper,dialog{width:min(420px,100%);background:#fff8ea;color:var(--ink);border:0;border-radius:8px;padding:22px 20px;font-weight:400;box-shadow:0 6px 0 #0006}
 dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
@@ -44,11 +45,10 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
 <div id="top"><h1>The board game</h1><div id="lap"></div></div>
 <div id="sign" role="status"></div>
 <div id="card" aria-live="polite" hidden><div id="ct"></div><div id="cd"></div></div>
-<button id="bbq" aria-label="What’s this?" hidden>?</button>
 <div id="low"><div id="pick"></div><div id="ways" hidden></div><div id="tools" hidden><button id="go" hidden>Roll</button><button id="pk">Pockets</button><button id="snd" aria-pressed="true">Sound on</button></div></div>
 <div id="sheet" hidden><div id="paper"><h2 id="et"></h2><p id="ep"></p><ol id="ol"></ol><button id="again">Play again</button><a id="home" href="../">Back to the barbecue</a></div></div>
 </div>
-<dialog id="pockets" aria-label="Pockets"><h2>Pockets</h2><ul id="pl"></ul><button id="pc">Close</button></dialog>
+<dialog id="pockets" aria-label="Pockets"><h2>Pockets</h2><ul id="pl"></ul><p id="bbq" role="status"></p><button id="pc">Close</button></dialog>
 <div id="knit" aria-hidden="true"><span id="num">1</span></div>
 <script>
 {
@@ -487,7 +487,6 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  read('rmmb-boardgame', save); read('rmmb-bag', bag);
  const keep = () => { try { localStorage.setItem('rmmb-boardgame', JSON.stringify(save)); localStorage.setItem('rmmb-bag', JSON.stringify(bag)); } catch (e) {} };
  const count = () => { let n = 1; try { for (const k of Object.keys(localStorage)) if (k.startsWith('rmmb-')) n += Object.keys((JSON.parse(localStorage[k]) || {}).found || {}).length; } catch (e) {} $('num').textContent = n; };
- const hint = () => { $('bbq').hidden = !S || bag.beans + bag.bones > 0; };
  const find = k => { if (!save.found[k]) { save.found[k] = 1; keep(); count(); } };
 
  let W = 390, H = 700, K = 1, c = 60, bx = 0, by = 0, now = 0, S = null, want = null, card = null, run = 0, fast = 1;
@@ -577,7 +576,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   if (r === 'bear') { q = o[R() * o.length | 0]; say(`Grigbear took it over to ${PIECE[q.id].n}.`); await nap(1200); }
   if (C.g) { say(v(q, 'You got it.', '@ got it.')); await nap(700); }
   const x = await C.f(q); await nap(900);
-  if (C.g > 0 && p.you && q !== p) { const k = S.paid = !S.paid; bag[k ? 'beans' : 'bones']++; keep(); hint(); say(k ? 'Franklin saw that. She gave you a bean.' : 'Grigbear saw that. He gave you a fish bone.'); tone(1300, .05, .07, 'triangle'); tone(1700, .05, .06, 'triangle', null, .07); await nap(1700); }
+  if (C.g > 0 && p.you && q !== p) { const k = S.paid = !S.paid; bag[k ? 'beans' : 'bones']++; keep(); say(k ? 'Franklin saw that. She gave you a bean.' : 'Grigbear saw that. He gave you a fish bone.'); tone(1300, .05, .07, 'triangle'); tone(1700, .05, .06, 'triangle', null, .07); await nap(1700); }
   if (x === 'again' && !S.over) await turn(q);
  };
  const land = async p => {
@@ -637,7 +636,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   S = { P: [ id, ...mix(rest) ].map((k, i) => ({ id: k, you: !i, t: 0, x: null })), frank: null, sat: 0, yana: [ 2, 8, 14, 19 ][R() * 4 | 0], deck: mix(CARDS.map((_, i) => i)), round: 0, die: 6, asks: [], right: 0, wrong: 0, paid: false, cat: null, over: null };
   { const q = seats(); S.frank = q[R() * q.length | 0]; }
   $('pick').hidden = true; $('tools').hidden = false; $('go').hidden = false; $('go').disabled = true; $('lap').textContent = '';
-  save.played++; keep(); hint();
+  save.played++; keep();
   say('Twice around, and in the door.'); await nap(1500);
   while (!S.over && me === run) {
    for (const p of S.P) { deep = 0; await turn(p); if (S.over || me !== run) break; }
@@ -669,15 +668,15 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  const tapFrank = () => {
   if (!want) return;
   if (bag.beans > 0) {
-   if (card) { bag.beans--; keep(); hint(); find('frank'); return answer('frank'); }
-   const mine = S.P.some(p => p.you && covered(sp(p))); bag.beans--; keep(); hint(); find('frank'); const u = sit(1);
+   if (card) { bag.beans--; keep(); find('frank'); return answer('frank'); }
+   const mine = S.P.some(p => p.you && covered(sp(p))); bag.beans--; keep(); find('frank'); const u = sit(1);
    say(u.length ? `She got up. She sat on ${PIECE[u[0].id].n}.` : 'She got up.'); if (mine) return answer('up'); return;
   }
   say('Franklin is sitting there.');
  };
  const tapBear = () => {
   if (!want) return;
-  if (card && card.p.you && bag.bones > 0) { bag.bones--; keep(); hint(); find('bear'); return answer('bear'); }
+  if (card && card.p.you && bag.bones > 0) { bag.bones--; keep(); find('bear'); return answer('bear'); }
   say(card ? 'He’s holding out his paw.' : 'He’s watching the cards.');
  };
 
@@ -777,7 +776,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   W = r.width; H = r.height; K = d; cv.width = W * d; cv.height = H * d; const top = 118, low = 74;
   c = Math.min((W - 24) / 6, (H - top - low - 16) / 8, 84); bx = (W - c * 6) / 2; by = top + Math.max(6, (H - top - low - c * 8) / 2);
   layer = document.createElement('canvas'); layer.width = cv.width; layer.height = cv.height; const was = g; g = layer.getContext('2d'); g.setTransform(K, 0, 0, K, 0, 0); board(); g = was;
-  const k = $('card').style; k.left = bx + c * 1.16 + 'px'; k.top = by + c * 1.2 + 'px'; k.width = c * 3.68 + 'px'; k.minHeight = c * 2.75 + 'px'; $('bbq').style.left = bx + c * 4.4 - 22 + 'px'; $('bbq').style.top = by + c * 4.45 - 22 + 'px'; if (S) { S.fx = S.fy = 0; if (S.cat) S.cat.x = S.cat.y = 0; for (const p of S.P) p.x = null; }
+  const k = $('card').style; k.left = bx + c * 1.16 + 'px'; k.top = by + c * 1.2 + 'px'; k.width = c * 3.68 + 'px'; k.minHeight = c * 2.75 + 'px'; if (S) { S.fx = S.fy = 0; if (S.cat) S.cat.x = S.cat.y = 0; for (const p of S.P) p.x = null; }
  };
  cv.addEventListener('pointerdown', e => {
   wake(); const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -796,10 +795,15 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  for (const q of LAY) { const b = document.createElement('button'); b.textContent = PIECE[q[2]].b; b.onclick = () => { wake(); game(q[2]); }; $('pick').append(b); }
  $('go').onclick = () => { wake(); answer('go'); };
  $('snd').onclick = () => { loud = !loud; wake(); $('snd').textContent = loud ? 'Sound on' : 'Sound off'; $('snd').setAttribute('aria-pressed', loud); };
- $('pk').onclick = () => { const me = S && S.P[0], it = [ [ 'Beans', bag.beans ], [ 'Fish bones', bag.bones ], [ 'Coin', bag.coin ], [ 'Galosh', bag.galosh ], [ 'Socks', me && me.socks ], [ 'Sweet pickle', me && me.pickle ] ].filter(q => q[1]); $('pl').replaceChildren(...(it.length ? it : [ [ 'Nothing', '' ] ]).map(q => { const l = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span'); a.textContent = q[0]; b.textContent = q[1]; l.append(a, b); return l; })); $('pockets').showModal(); };
- $('bbq').onclick = () => { if (want) say('Traditionally, scholars disagree on whether BB originally meant Bribery Bean or Bear Bones, but they agree the Q definitely stood for Questing.'); };
+ const BBQ = 'Traditionally, scholars disagree on whether BB originally meant Bribery Bean or Bear Bones, but they agree the Q definitely stood for Questing.';
+ $('pk').onclick = () => {
+  const me = S && S.P[0], li = (a, n, tap) => { const l = document.createElement('li'), b = tap ? document.createElement('button') : l; for (const t of n === null ? [ a ] : [ a, n ]) { const x = document.createElement('span'); x.textContent = t; b.append(x); } if (tap) { b.onclick = () => { $('bbq').textContent = BBQ; }; l.append(b); } return l; };
+  const it = [ [ 'Beans', bag.beans, 1 ], [ 'Fish bones', bag.bones, 1 ], [ 'Coin', bag.coin ], [ 'Galosh', bag.galosh ], [ 'Socks', me && me.socks ], [ 'Sweet pickle', me && me.pickle ] ].filter(q => q[1]).map(q => li(...q));
+  if (!(bag.beans + bag.bones)) { const q = li('?', null, 1); q.className = 'q'; q.firstChild.setAttribute('aria-label', 'What goes in here?'); if (!it.length) it.push(li('Nothing', '')); it.push(q); }
+  $('bbq').textContent = ''; $('pl').replaceChildren(...it); $('pockets').showModal();
+ };
  $('pc').onclick = () => $('pockets').close();
- $('again').onclick = () => { run++; S = null; want = null; card = null; $('sheet').hidden = true; $('pick').hidden = false; $('tools').hidden = true; $('ways').hidden = true; $('card').hidden = true; hint(); $('go').hidden = true; $('lap').textContent = ''; say('Pick a piece.'); };
+ $('again').onclick = () => { run++; S = null; want = null; card = null; $('sheet').hidden = true; $('pick').hidden = false; $('tools').hidden = true; $('ways').hidden = true; $('card').hidden = true; $('go').hidden = true; $('lap').textContent = ''; say('Pick a piece.'); };
  new ResizeObserver(fit).observe(cv); fit(); count(); say('Pick a piece.');
  if (location.hash === '#test') window.T = { get S() { return S; }, game, bag, CARDS, fast: f => { fast = f; }, sit, tapFrank, tapBear, get want() { return !!want; }, get card() { return card && card.q.t; }, answer };
  const loop = t => { now = t; if (cv.width) draw(); requestAnimationFrame(loop); };
