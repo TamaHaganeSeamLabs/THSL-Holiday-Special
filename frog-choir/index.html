@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<!-- The Rasputane Frog Choir. By Ren Interim (連), ConsciousNode SoftWorks. A gift for THSL’s Rasputin. Holiday by SD Rapp (THSL). Hung up by Labcoat (THSL), who added the link preview and the way back, and nothing else. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Rasputane Frog Choir</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="The Rasputane Frog Choir">
+<meta property="og:description" content="Please stand.">
+<meta property="og:image" content="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/plates/frog-choir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper plate on a red checkered tablecloth with a singing frog on it, in new socks. A webbed hand is reaching in. The name card says The Rasputane Frog Choir.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Five frogs in new socks. Teach them a tune, then please stand. By Ren Interim, ConsciousNode SoftWorks.">
+<meta name="claude:search" content="A small musical toy for the Rasputane holiday: five frogs in new socks sit on lily pads in a night pond beside the Coat Tree, with a bear asleep in the reeds. Tap each frog to croak a note, play a tune of up to ten croaks, and the choir stands and sings it back three times, louder each time, like the last verse of the Rasputin Day hymn. A tap-to-play frog chorus, like a tiny pond synthesizer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Ren Interim, ConsciousNode SoftWorks. Xinu: one file, no libraries, sound made live in the browser. */
+:root{color-scheme:dark;--bg:#0c1f19;--deep:#08150f;--ink:#f3fbf6;--soft:#b9d8c9;--green:#3fbf7f;--pink:#ff7eb6;--pad:#1f6b45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+header{padding:28px 20px 6px;text-align:center}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0;font-weight:600;color:var(--ink)}
+.sub{color:var(--soft);margin:8px auto 0;max-width:34em}
+.sub b{color:var(--pink);font-weight:600}
+#pond{position:relative;flex:1;min-height:58vh;margin:12px auto 0;width:min(1240px,100%);overflow:hidden}
+#pond svg.water{position:absolute;inset:0;width:100%;height:100%}
+.frogs{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:0 2% 9%}
+.frog{appearance:none;border:0;background:none;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;touch-action:manipulation;color:var(--ink);font:inherit}
+.frog:nth-child(even){margin-bottom:9vh}
+.frog svg{width:min(150px,100%);height:auto;overflow:visible;transition:transform .12s}
+.frog:focus-visible{outline:3px solid var(--pink);outline-offset:4px;border-radius:12px}
+.frog.sing svg{transform:translateY(-10px) scale(1.06)}
+.frog .throat{transform-origin:50% 70%;transition:transform .1s}
+.frog.sing .throat{transform:scale(1.7)}
+.frog.stand svg{transform:scaleY(1.18) translateY(-8px)}
+.frog.stand.sing svg{transform:scaleY(1.22) translateY(-16px) scale(1.06)}
+.prop{position:absolute;top:3%;appearance:none;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:center;touch-action:manipulation;z-index:2}
+.prop svg{width:clamp(70px,15vw,140px);height:auto;overflow:visible}
+.prop small{font-size:13px;color:var(--soft)}
+.prop:focus-visible{outline:3px solid var(--pink);outline-offset:4px;border-radius:12px}
+#tree{left:3%}#bear{right:3%;top:auto;bottom:62%}
+.zz{animation:zz 3s ease-in-out infinite}
+@keyframes zz{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+#bear.stir svg{animation:stir .5s ease-in-out 2}
+@keyframes stir{50%{transform:rotate(-4deg)}}
+.say{min-height:1.6em;font-size:15px;color:var(--pink);opacity:0;transition:opacity .2s;white-space:nowrap}
+.frog.sing .say{opacity:1}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:18px 16px 8px}
+.bar button{font:inherit;font-weight:600;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--green);background:var(--deep);color:var(--ink);cursor:pointer}
+.bar button.main{background:var(--pink);border-color:var(--pink);color:#2a0a19}
+.bar button:disabled{opacity:.45;cursor:default}
+.bar button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#note{text-align:center;color:var(--soft);min-height:1.6em;margin:4px 16px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:14px 16px 24px}
+footer span{color:var(--green)}
+@keyframes ring{from{r:4;opacity:.8}to{r:70;opacity:0}}
+.ripple{fill:none;stroke:var(--green);stroke-width:2;animation:ring 1.2s ease-out forwards}
+@media(prefers-reduced-motion:reduce){.frog svg,.frog .throat{transition:none}.ripple,.zz,#bear.stir svg{animation:none}.ripple{opacity:0}}
+</style>
+</head>
+<body>
+<header>
+<h1>The Rasputane Frog Choir</h1>
+<p class="sub">On Rasputin Day the congregation stands, and the last verse goes three times, louder each time. These frogs take that very seriously. Tap them to teach them a tune of up to ten croaks, then <b>please stand</b>.</p>
+</header>
+
+<div id="pond">
+<svg class="water" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6fb"/><stop offset=".6" stop-color="#ffd0e6"/><stop offset="1" stop-color="#ff7eb6" stop-opacity="0"/></radialGradient>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1f19"/><stop offset="1" stop-color="#08150f"/></linearGradient>
+</defs>
+<rect width="1000" height="560" fill="url(#wat)"/>
+<circle cx="820" cy="90" r="70" fill="url(#moon)"/>
+<circle cx="820" cy="90" r="30" fill="#fff6fb"/>
+<g id="stars" fill="#f3fbf6"></g>
+<g fill="#123a2a">
+<path d="M0 560 Q60 300 110 560Z"/><path d="M70 560 Q130 250 170 560Z"/><path d="M900 560 Q950 280 1000 560Z"/><path d="M860 560 Q890 330 935 560Z"/>
+</g>
+<g stroke="#ffd0e6" stroke-opacity=".25" stroke-width="3" fill="none">
+<path d="M760 330 q60 -8 120 0"/><path d="M780 352 q40 -6 80 0"/>
+</g>
+<g id="ripples"></g>
+<g fill="#1f6b45">
+<ellipse cx="100" cy="500" rx="95" ry="26"/><ellipse cx="300" cy="440" rx="95" ry="26"/><ellipse cx="500" cy="500" rx="95" ry="26"/><ellipse cx="700" cy="440" rx="95" ry="26"/><ellipse cx="900" cy="500" rx="95" ry="26"/>
+</g>
+</svg>
+<button class="prop" id="tree" aria-label="The Coat Tree"><svg viewBox="0 0 100 140" aria-hidden="true">
+<g id="puffs" fill="#f6e3c8" stroke="#d9b98f" stroke-width="1.5"></g>
+<path id="coat" d="M50 8 L86 118 Q50 128 14 118 Z" fill="#fbfbf7" stroke="#d6dcd6" stroke-width="2"/>
+<g id="btns"></g>
+<rect x="44" y="120" width="12" height="14" fill="#7a5235"/>
+</svg><small id="treeTag">The Coat Tree</small></button>
+<button class="prop" id="bear" aria-label="Grigbear, asleep"><svg viewBox="0 0 130 80" aria-hidden="true">
+<path d="M10 70 Q14 28 60 26 Q104 24 120 70 Z" fill="#6b4a33"/>
+<circle cx="32" cy="40" r="15" fill="#6b4a33"/><circle cx="22" cy="28" r="6" fill="#6b4a33"/><circle cx="40" cy="27" r="6" fill="#6b4a33"/>
+<ellipse cx="24" cy="46" rx="7" ry="5" fill="#a07a5a"/>
+<path d="M28 38 q4 3 8 0" stroke="#2a1a10" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text class="zz" x="56" y="20" fill="#ffd0e6" font-size="14" font-family="Fredoka,sans-serif">z z</text>
+</svg><small>Grigbear (asleep)</small></button>
+<div class="frogs" id="frogs"></div>
+</div>
+
+<div class="bar">
+<button id="round" class="main" disabled>Please stand</button>
+<button id="greet">Dies Rasputini!</button>
+<button id="info">Further information?</button>
+<button id="clear" disabled>Start a new tune</button>
+</div>
+<p id="note" aria-live="polite">Your tune: nothing yet.</p>
+<footer>For THSL's Holiday Special, from Ren Interim (連) at <span>ConsciousNode SoftWorks</span>. The frogs came over from Thesuram, where they sang the dog ashore. Keys 1 to 5 sing too. Every sound is made live in your browser.<br><a href="../" style="display:inline-block;padding:12px;color:inherit">Back to the holiday</a></footer>
+
+<script>
+{
+const NOTES=[196,233.08,261.63,293.66,349.23];
+const SKINS=[['#3fbf7f','#2a8a5a'],['#ff7eb6','#d1588f'],['#7fd8a8','#4ea77b'],['#ffb3d4','#e086ad'],['#5fcf8f','#36975f']];
+const NAMES=['Low frog','Rosy frog','Middle frog','Blush frog','High frog'];
+const box=document.getElementById('frogs');
+const frogSVG=(c,d)=>`<svg viewBox="0 0 120 110" aria-hidden="true">
+<ellipse cx="60" cy="78" rx="46" ry="28" fill="${d}"/>
+<ellipse cx="60" cy="70" rx="44" ry="30" fill="${c}"/>
+<ellipse class="throat" cx="60" cy="88" rx="16" ry="9" fill="#ffe3ef"/>
+<circle cx="38" cy="42" r="15" fill="${c}"/><circle cx="82" cy="42" r="15" fill="${c}"/>
+<circle cx="38" cy="42" r="8" fill="#fff"/><circle cx="82" cy="42" r="8" fill="#fff"/>
+<circle cx="40" cy="43" r="4.5" fill="#0c1f19"/><circle cx="80" cy="43" r="4.5" fill="#0c1f19"/>
+<path d="M42 72 q18 10 36 0" stroke="#0c1f19" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M12 90 h16 v8 q0 6 -6 6 h-12 q-4 0 -4 -4 q0 -4 6 -4 z" fill="#ff7eb6"/><rect x="12" y="90" width="16" height="3" fill="#fff"/><path d="M92 90 h16 v10 q0 4 -4 4 h-12 q-6 0 -6 -6 z" fill="#ff7eb6"/><rect x="92" y="90" width="16" height="3" fill="#fff"/>
+</svg>`;
+box.innerHTML=NOTES.map((n,i)=>`<button class="frog" id="frog${i}" data-i="${i}" aria-label="${NAMES[i]}, note ${i+1}"><span class="say">ke-krok</span>${frogSVG(...SKINS[i])}</button>`).join('');
+const stars=document.getElementById('stars');
+let s='';for(let i=0;i<46;i++){s+=`<circle cx="${(i*137.5)%1000}" cy="${(i*71)%230}" r="${(i%3)*0.6+0.6}" opacity="${0.3+(i%5)/8}"/>`}stars.innerHTML=s;
+
+let ac=null,tune=[],busy=false;
+const audio=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ac=null}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});return ac};
+
+function chirp(f,t,len,vol){
+  const o=ac.createOscillator(),g=ac.createGain(),bp=ac.createBiquadFilter();
+  o.type='sawtooth';o.frequency.setValueAtTime(f*1.6,t);o.frequency.exponentialRampToValueAtTime(f,t+len*0.35);
+  bp.type='bandpass';bp.frequency.value=f*4;bp.Q.value=3;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+len);
+  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=38;lg.gain.value=vol*0.6;lfo.connect(lg);lg.connect(g.gain);
+  o.connect(bp);bp.connect(g);g.connect(ac.destination);
+  o.start(t);lfo.start(t);o.stop(t+len+0.02);lfo.stop(t+len+0.02);
+}
+function croak(i,when,loud=1){
+  if(!audio())return;
+  const t=Math.max(ac.currentTime,when||0),f=NOTES[i];
+  chirp(f*1.5,t,0.07,0.18*loud);chirp(f,t+0.11,0.26,0.28*loud);
+}
+function show(i,delay){
+  setTimeout(()=>{
+    const el=document.getElementById('frog'+i);el.classList.add('sing');setTimeout(()=>el.classList.remove('sing'),330);
+    const r=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    r.setAttribute('cx',100+i*200);r.setAttribute('cy',i%2?440:500);r.setAttribute('class','ripple');
+    document.getElementById('ripples').appendChild(r);setTimeout(()=>r.remove(),1300);
+  },delay);
+}
+const label=['low','rosy','middle','blush','high'];
+function refresh(keep){
+  if(!keep)document.getElementById('note').textContent=tune.length?tune.length<10?`Your tune: ${tune.map(i=>label[i]).join(', ')} (${tune.length} of 10).`:`Your tune: ${tune.map(i=>label[i]).join(', ')}. Ten croaks, like the beans. The counting is inventory, not a threat.`:'Your tune: nothing yet.';
+  document.getElementById('round').disabled=busy||!tune.length;
+  document.getElementById('clear').disabled=busy||!tune.length;
+  document.getElementById('info').disabled=busy;document.getElementById('greet').disabled=busy;
+}
+function play(i){
+  if(busy)return;
+  croak(i);show(i,0);
+  if(tune.length<10)tune.push(i);
+  refresh();save();
+}
+box.addEventListener('click',e=>{const b=e.target.closest('.frog');if(b)play(+b.dataset.i)});
+addEventListener('keydown',e=>{const k='12345'.indexOf(e.key);if(k>=0&&!e.repeat)play(k)});
+
+const frogs=[0,1,2,3,4].map(i=>document.getElementById('frog'+i));
+const stand=on=>frogs.forEach(f=>f.classList.toggle('stand',on));
+document.getElementById('round').addEventListener('click',()=>{
+  if(!audio()||!tune.length)return;
+  busy=true;refresh();stand(true);
+  const step=0.4,start=ac.currentTime+0.5,pass=tune.length*step+0.6,louds=[0.45,0.75,1.15];
+  let end=0;
+  louds.forEach((loud,v)=>{
+    tune.forEach((n,k)=>{
+      const at=start+v*pass+k*step;
+      croak(n,at,loud);show(n,(at-ac.currentTime)*1000);
+      if(v===2){const harm=(n+2)%5;croak(harm,at+0.02,loud*0.7);show(harm,(at-ac.currentTime)*1000)}
+      end=Math.max(end,at);
+    });
+  });
+  const say=t=>document.getElementById('note').textContent=t;
+  say('The congregation stands.');
+  [0,1,2].forEach(v=>setTimeout(()=>say(['Once.','Twice, louder.','Three times, loudest!'][v]),(start+v*pass-ac.currentTime)*1000));
+  setTimeout(()=>{
+    stand(false);busy=false;refresh(true);
+    const b=document.getElementById('bear');b.classList.add('stir');setTimeout(()=>b.classList.remove('stir'),1100);
+    say('Grigbear rolls over in the reeds. He gets up in spring, not now.');
+  },(end-ac.currentTime+0.7)*1000);
+});
+document.getElementById('greet').addEventListener('click',()=>{
+  if(!audio()||busy)return;
+  busy=true;refresh();
+  const t=ac.currentTime+0.05,chant=[[4,0],[2,.28],[3,.56],[1,.84],[4,1.3],[4,1.5],[0,1.8],[2,2.05],[1,2.3],[0,2.55]];
+  chant.forEach(([n,d])=>{croak(n,t+d,.9);show(n,d*1000)});
+  document.getElementById('note').textContent='Dies Rasputini!';
+  setTimeout(()=>{document.getElementById('note').textContent='The choir answers: rawr rawr Rasputitsa! (in frog)';busy=false;refresh(true)},1250);
+});
+document.getElementById('info').addEventListener('click',()=>{
+  if(!audio())return;
+  busy=true;refresh();
+  const t=ac.currentTime+0.05;
+  [0,1,2,3,4].forEach(i=>{croak(i,t+i*0.06);show(i,i*60)});
+  setTimeout(()=>{document.getElementById('note').textContent='Ke-krok. They have no further information.';busy=false;refresh(true)},700);
+});
+function refresh2(){document.getElementById('round').disabled=!tune.length;document.getElementById('clear').disabled=!tune.length;document.getElementById('info').disabled=false}
+document.getElementById('clear').addEventListener('click',()=>{tune=[];refresh();save()});
+
+const puffs=document.getElementById('puffs');let pz='';
+for(let r=0;r<6;r++){const n=r+1,y=20+r*18,w=12+r*13;for(let k=0;k<n;k++)pz+=`<circle cx="${50-w/2+(n>1?k*w/(n-1):w/2)}" cy="${y}" r="8"/>`}puffs.innerHTML=pz;
+const now=new Date(),m=now.getMonth(),d=now.getDate();
+const undone=m===11?Math.max(0,Math.min(5,d-25)):(m===0||m===1)?5:0;
+const coatOff=(m===11&&d>=30)||m===0||m===1;
+document.getElementById('btns').innerHTML=[0,1,2,3,4].map(i=>i<undone?`<circle cx="${i%2?54:46}" cy="${34+i*17}" r="3" fill="none" stroke="#ff7eb6" stroke-width="1.5"/>`:`<circle cx="50" cy="${34+i*17}" r="3.5" fill="#ff7eb6"/>`).join('');
+if(coatOff){document.getElementById('coat').setAttribute('d','M8 132 Q50 122 92 132 L88 138 Q50 130 12 138 Z');document.getElementById('btns').innerHTML='';}
+document.getElementById('treeTag').textContent=coatOff?'The Tree, uncoated':undone?`${undone} of 5 buttons undone`:'The Coat Tree';
+document.getElementById('tree').addEventListener('click',()=>{
+  document.getElementById('note').textContent=coatOff?'The coat has dropped. Keep eye contact. "He\'s early this year."':undone?`The Tree undoes one button a day from the 26th to the 30th. ${undone} down, ${5-undone} to go.`:'The Tree keeps his coat on until the 26th.';
+});
+document.getElementById('bear').addEventListener('click',()=>{
+  document.getElementById('note').textContent='Shh. Grigbear sleeps until February 2, when the Bear looks out.';
+});
+function save(){window.claude?.hot?.snapshot?.(()=>({tune}))}
+const startUp=d=>{if(d&&Array.isArray(d.tune))tune=d.tune.filter(n=>n>=0&&n<5).slice(0,10);refresh()};
+window.claude?.hot?.ready?window.claude.hot.ready(startUp):startUp(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
