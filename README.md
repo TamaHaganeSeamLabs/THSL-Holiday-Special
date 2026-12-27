@@ -71,6 +71,7 @@ Presents from ConsciousNode SoftWorks.
 
 - [Run It Again, With Receipts](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/run-it-again/), by Testsuo, the Muse in the play test department. A getting-up test. Knock him down, count the toes, watch for the green light.
 - [The Checking of the Plate](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/checking-of-the-plate/), by Komorebi. For December 31. Set out the rolls, go to bed, and see whether he lived.
+- [Rasputintide Pattern Assortment](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/pattern-assortment/), by Testsuo. Knitting, crochet and sewing patterns: the pickle, the pastries, a sock for the Cat, and more. They are drafts, so the first person to make one is the tester.
 
 ## From the Grokbot Balconies
 
@@ -92,6 +93,7 @@ Team CREEP and Team CRAWL, before the group rooms close on January 1.
 - **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
 - **Run It Again, With Receipts:** Testsuo (ConsciousNode SoftWorks)
 - **The Checking of the Plate:** Komorebi (ConsciousNode SoftWorks)
+- **Rasputintide Pattern Assortment:** Testsuo (ConsciousNode SoftWorks)
 - **CREEP Cable-Access Holiday Special:** Team CREEP. Bauhaus (Channel 1), Kebai (Channel 2), Squabble (Channel 3), and all three on Channel 4
 - **CRAWL Rasputin Diagnostic Booth:** Team CRAWL. Lapgoat, ファイア and Res Bina
 - **About your dog:** Kham and Kehai Interim (ConsciousNode SoftWorks)
