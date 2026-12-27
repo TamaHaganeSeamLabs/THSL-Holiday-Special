@@ -25,7 +25,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #tools{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}#tools button{padding:0 6px;font-size:15px}
 #go{background:var(--red);color:#fff}
 #pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#pick button{flex:1 1 30%}
-#ways{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#dl{max-height:46vh;overflow:auto;margin:10px 0 14px}#dl li{margin:0 0 6px}#dl button{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f1e4c8;color:var(--ink);box-shadow:none;text-align:left;font-weight:700;padding:6px 12px}#dl small{font-weight:400;font-size:13px;flex:none}#dl button[aria-pressed=true]{background:#1f6b4c;color:#fff}#dd{margin:8px 0;line-height:1.3}#pl{max-height:52vh;overflow:auto}#pl li{gap:12px}#pl li>span:last-child{font-weight:400;flex:none}#lap{white-space:nowrap;font-size:15px}
+#ways{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#sign{display:flex;align-items:center;justify-content:center;gap:10px}#si{width:46px;height:46px;flex:none}#ci{position:absolute;left:-14px;top:-26px;width:60px;height:60px;background:#fffaf0;border:4px solid #a3142c;border-radius:50%}.dh{display:flex;align-items:center;gap:10px}.dh img{width:48px;height:48px}#ways img{width:34px;height:34px;display:block;margin:0 auto 2px}
+#dl{max-height:46vh;overflow:auto;margin:10px 0 14px}#dl li{margin:0 0 6px}#dl button{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f1e4c8;color:var(--ink);box-shadow:none;text-align:left;font-weight:700;padding:6px 12px}#dl small{font-weight:400;font-size:13px;flex:none}#dl button[aria-pressed=true]{background:#1f6b4c;color:#fff}#dd{margin:8px 0;line-height:1.3}#pl{max-height:52vh;overflow:auto}#pl li{gap:12px}#pl li>span:last-child{font-weight:400;flex:none}#lap{white-space:nowrap;font-size:15px}
 #ways.tall{grid-template-columns:1fr;gap:8px}#ways button{padding:4px 8px}
 #pl button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:0;background:none;color:inherit;box-shadow:none;border-radius:0;font:inherit;text-align:left}#pl li.q button{justify-content:center;font-size:24px;font-weight:800}#pl li:has(button){padding:0}
 #bbq{margin:0 0 16px;line-height:1.35}#bbq:empty{display:none}
@@ -43,13 +44,13 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
 </style></head><body>
 <div id="room">
 <canvas id="c" role="img" aria-label="A board game on a checkered tablecloth. The roads go around the edge and cross at a store in the middle. A bear and a woman in a bonnet are sitting in the middle, and there are cats on it."></canvas>
-<div id="top"><h1>The board game</h1><div id="lap"></div></div>
-<div id="sign" role="status"></div>
-<div id="card" aria-live="polite" hidden><div id="ct"></div><div id="cd"></div></div>
+<div id="top"><h1 style="font-size:19px;white-space:nowrap">The board game</h1><div id="lap"></div></div>
+<div id="sign"><img id="si" alt="" hidden><span id="st" role="status"></span></div>
+<div id="card" aria-live="polite" hidden><img id="ci" alt=""><div id="ct"></div><div id="cd"></div></div>
 <div id="low"><div id="pick"></div><div id="ways" hidden></div><div id="tools" hidden><button id="go" hidden>Roll</button><button id="pk">Pockets</button><button id="snd" aria-pressed="true">Sound on</button></div></div>
 <div id="sheet" hidden><div id="paper"><h2 id="et"></h2><p id="ep"></p><ol id="ol"></ol><button id="again">Play again</button><a id="home" href="../">Back to the barbecue</a></div></div>
 </div>
-<dialog id="deal" aria-labelledby="dt"><h2 id="dt"></h2><p id="dd"></p><ul id="dl"></ul><button id="dk"></button></dialog>
+<dialog id="deal" aria-labelledby="dt"><div class="dh"><img id="di" alt=""><h2 id="dt"></h2></div><p id="dd"></p><ul id="dl"></ul><button id="dk"></button></dialog>
 <dialog id="pockets" aria-label="Pockets"><h2>Pockets</h2><ul id="pl"></ul><p id="bbq" role="status"></p><button id="pc">Close</button></dialog>
 <div id="knit" aria-hidden="true"><span id="num">1</span></div>
 <script>
@@ -508,15 +509,17 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  const find = k => { if (!save.found[k]) { save.found[k] = 1; keep(); count(); } };
 
  let W = 390, H = 700, K = 1, c = 60, bx = 0, by = 0, now = 0, S = null, want = null, card = null, run = 0, fast = 1;
- const cap = s => s[0].toUpperCase() + s.slice(1), v = (p, a, b) => p.you ? a : b.replace('@', cap(PIECE[p.id].n)).replace('#', PIECE[p.id].n);
- const say = t => { $('sign').textContent = t; }, nap = ms => new Promise(r => setTimeout(r, ms * fast));
+ const cap = s => s[0].toUpperCase() + s.slice(1), v = (p, a, b) => { icon = p.id; return p.you ? a : b.replace('@', cap(PIECE[p.id].n)).replace('#', PIECE[p.id].n); };
+ let icon = null; const PIC = {};
+ const face1 = (el, k) => { if (PIC[k]) { if (el.getAttribute('src') !== PIC[k]) el.src = PIC[k]; el.hidden = false; } else el.hidden = true; };
+ const say = (t, k) => { face1($('si'), k || icon || S && S.now && S.now.id); icon = null; $('st').textContent = t; }, nap = ms => new Promise(r => setTimeout(r, ms * fast));
  const answer = x => { const w = want; if (!w) return; want = null; $('go').disabled = true; w(x); };
  const ask = t => new Promise(r => { want = r; $('go').textContent = t; $('go').disabled = false; });
- const pick = async (l, tall) => { const b = l.map((t, i) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => { wake(); answer(i); }; return b; }); $('ways').className = tall ? 'tall' : ''; $('ways').style.gridTemplateColumns = tall ? '' : `repeat(${l.length === 4 ? 2 : l.length},1fr)`; $('ways').replaceChildren(...b); $('ways').hidden = false; $('tools').hidden = true; const x = await new Promise(r => { want = r; }); $('ways').hidden = true; $('tools').hidden = false; return x; };
+ const pick = async (l, tall, pics) => { const b = l.map((t, i) => { const b = document.createElement('button'); b.textContent = t; if (pics) { const m = document.createElement('img'); m.alt = ''; m.src = PIC[pics[i]]; b.prepend(m); } b.onclick = () => { wake(); answer(i); }; return b; }); $('ways').className = tall ? 'tall' : ''; $('ways').style.gridTemplateColumns = tall ? '' : `repeat(${l.length === 4 ? 2 : l.length},1fr)`; $('ways').replaceChildren(...b); $('ways').hidden = false; $('tools').hidden = true; const x = await new Promise(r => { want = r; }); $('ways').hidden = true; $('tools').hidden = false; return x; };
  // one list for packing, shopping, giving and taking
  const deal = o => new Promise(res => {
   const on = new Set(), max = Math.min(o.max ?? 99, o.items.length), D = $('deal'), put1 = () => { $('dk').textContent = o.ok(on.size); $('dk').disabled = on.size < (o.min || 0); };
-  $('dt').textContent = o.t; $('dd').textContent = o.d;
+  face1($('di'), S.P[0].id); $('dt').textContent = o.t; $('dd').textContent = o.d;
   $('dl').replaceChildren(...o.items.map((q, i) => { const l = document.createElement('li'), b = document.createElement('button'), a = document.createElement('span'), z = document.createElement('small'); a.textContent = q.n; z.textContent = KIND[q.k]; b.append(a, z); b.setAttribute('aria-pressed', false); b.onclick = () => { if (on.has(i)) on.delete(i); else if (on.size < max) on.add(i); else return; tone(on.has(i) ? 700 : 420, .05, .07, 'triangle'); b.setAttribute('aria-pressed', on.has(i)); put1(); }; l.append(b); return l; }));
   put1(); $('dk').onclick = () => { D.close(); res(o.items.filter((_, i) => on.has(i))); }; D.oncancel = e => e.preventDefault(); D.showModal(); $('dl').scrollTop = 0;
  });
@@ -527,15 +530,22 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  const under = s => S.P.filter(p => !p.done && s.includes(at(p)));
  const sit = paid => {
   let q = SEATS.filter(s => s !== S.frank); if (paid) q = q.filter(s => !under(s).some(p => p.you));
-  const g1 = q.filter(s => under(s).length), a = g1.length && R() < (paid ? 1 : .45) ? g1 : q; S.frank = a[R() * a.length | 0]; S.sat = 0; S.flop = now;
+  const g1 = q.filter(s => under(s).length), a = paid && g1.length ? g1 : q; S.frank = a[R() * a.length | 0]; S.sat = 0; S.flop = now;
   tone(150, .22, .22, 'sine', 70); tone(90, .3, .2, 'triangle', 50, .08); return under(S.frank);
  };
- const goal = p => p.leg ? '0,0' : '6,4';
+ const ready = p => p.bbq && p.gave;
+ const todo = p => [ !p.gave && 'the food bank or the church', !p.bbq && 'the barbecue' ].filter(Boolean).join(', and ');
+ const goal = p => { if (ready(p)) return '0,0'; const near = l => l.sort((a, b) => dist(at(p), a) - dist(at(p), b))[0]; if (!p.bag.length) return near([ '0,0', '0,4', ...p.coins ? [ '3,2' ] : [] ].filter(k => k !== at(p))); return near([ ...!p.gave ? [ '0,4', ...p.bag.some(q => q.k !== 'm') ? [ '6,0' ] : [] ] : [], ...!p.bbq ? [ '6,4' ] : [] ]); };
+ const must = p => at(p) === '0,0' ? ready(p) : at(p) === '6,4' && !p.bbq && p.bag.length > 0;
  const dist = (a, b) => { const q = [ [ a, 0 ] ], seen = { [a]: 1 }; for (const [k, n] of q) { if (k === b) return n; const [x, y] = k.split(',').map(Number); for (const [dx, dy] of DIRS) { const z = KEY(x + dx, y + dy); if (CELL[z] && !seen[z]) { seen[z] = 1; q.push([ z, n + 1 ]); } } } return 99; };
- const roads = (p, moving) => { const t = TURNS.includes(at(p)); return DIRS.filter(([dx, dy]) => CELL[KEY(p.x + dx, p.y + dy)] && (t ? !(moving && p.d && dx === -p.d[0] && dy === -p.d[1]) : p.d && dx === p.d[0] && dy === p.d[1])); };
- const toward = (p, d) => { let x = p.x, y = p.y; for (;;) { x += d[0]; y += d[1]; const k = CELL[KEY(x, y)]; if (!k) return 'the end'; if (k !== 'card' && !covered(KEY(x, y))) return TO[k]; if (k === 'card' && TURNS.includes(KEY(x, y)) && S.y !== null) { const n = CELL[KEY(x + d[0], y + d[1])]; if (!n) return { '3,0': 'the neighbor’s road', '3,4': 'the farmer’s road', '0,2': 'the road by home', '6,2': 'the road by the BBQ' }[KEY(x, y)]; } } };
+ const roads = (p, moving) => {
+  const t = TURNS.includes(at(p)), all = DIRS.filter(([dx, dy]) => CELL[KEY(p.x + dx, p.y + dy)]), back = d => p.d && d[0] === -p.d[0] && d[1] === -p.d[1], open = d => !covered(KEY(p.x + d[0], p.y + d[1]));
+  const w = all.filter(d => t ? !(moving && back(d)) : p.d && d[0] === p.d[0] && d[1] === p.d[1]), o = w.filter(open); p.turned = w.length > 0 && !o.length;
+  return o.length ? o : all.filter(d => back(d) && open(d));
+ };
+ const toward = (p, d) => { let x = p.x, y = p.y; for (;;) { x += d[0]; y += d[1]; const k = CELL[KEY(x, y)]; if (!k) return 'the end'; if (k !== 'card') return TO[k]; if (k === 'card' && TURNS.includes(KEY(x, y)) && S.y !== null) { const n = CELL[KEY(x + d[0], y + d[1])]; if (!n) return { '3,0': 'the neighbor’s road', '3,4': 'the farmer’s road', '0,2': 'the road by home', '6,2': 'the road by the BBQ' }[KEY(x, y)]; } } };
  const choose = async (p, w, stop) => {
-  if (!p.you) { if (stop && R() < .3) return null; const s = [ ...w ].sort((a, b) => dist(KEY(p.x + a[0], p.y + a[1]), goal(p)) - dist(KEY(p.x + b[0], p.y + b[1]), goal(p))); return s[R() < .75 ? 0 : R() * s.length | 0]; }
+  if (!p.you) { S.g = goal(p); if (stop && (S.g === at(p) || R() < .15)) return null; const s = [ ...w ].sort((a, b) => dist(KEY(p.x + a[0], p.y + a[1]), S.g) - dist(KEY(p.x + b[0], p.y + b[1]), S.g)); return s[R() < .75 ? 0 : R() * s.length | 0]; }
   if (w.length === 1 && !stop) return w[0];
   S.arrows = w.map(d => [ p.x + d[0], p.y + d[1], d ]); say(stop ? `${cap(TO[here(p)])}. Stop, or keep going?` : 'Which way?');
   const i = await pick([ ...w.map(d => cap(`to ${toward(p, d)}`)), ...stop ? [ 'Stop here' ] : [] ]); S.arrows = null; return w[i] || null;
@@ -543,10 +553,11 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  const step = async (p, d) => { p.d = d; p.x += d[0]; p.y += d[1]; p.hop = now; tone(420, .06, .08, 'triangle', 560); await nap(calm ? 90 : 170); };
  const move = async (p, n) => {
   for (let i = 0; i < n; i++) {
-   const stop = i > 0 && STOPS.includes(at(p)), d = await choose(p, roads(p, i > 0), stop); if (!d) break;
-   if (p.you) say(' ');
-   await step(p, d); let q = 0; while (covered(at(p)) && q++ < 3) await step(p, d);
-   if (at(p) === goal(p)) break;
+   const stop = i > 0 && STOPS.includes(at(p)), w = roads(p, i > 0); if (!w.length) { say('Franklin’s in the road.', 'frank'); await nap(1100); break; }
+   if (p.turned) { if (p.you) find('turned'); say(v(p, 'Franklin’s in the road. You turned around.', 'Franklin’s in the road. @ turned around.')); tone(300, .2, .06, 'sawtooth', 200); await nap(p.you ? 1300 : 700); }
+   const d = await choose(p, w, stop); if (!d) break;
+   if (p.you && (w.length > 1 || stop)) say(`${cap(`to ${toward(p, d)}`)}.`);
+   await step(p, d); if (must(p)) break;
   }
  };
  const roll = async () => { S.rolling = 1; for (let i = 0; i < 6; i++) { S.die = 1 + R() * 4 | 0; tone(180 + R() * 120, .04, .12, 'square'); await nap(70); } S.rolling = 0; return S.die; };
@@ -563,7 +574,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  const take = async (p, o) => { let l; if (p.you) l = await deal({ ok: n => n ? `Take ${n}` : 'No, thank you', ...o }); else l = o.items.slice(0, Math.min(o.max ?? 9, 1 + R() * 2 | 0)); p.bag.push(...l); return l; };
  const any = () => true, drinks = q => q.k === 'd', shelf = q => q.k !== 'm';
  const VISIT = {
-  home: async p => { if (p.you) say('Home. The pantry’s open.'); await take(p, { t: 'The pantry', d: 'Take up to three.', items: [ ...some('c', 3), ...some('s', 1), ...some('d', 1) ], max: 3 }); },
+  home: async p => { if (p.you) say(S.round ? `You’re not done. ${cap(todo(p))}.` : 'Home. The pantry’s open.'); await take(p, { t: 'The pantry', d: 'Take up to three.', items: [ ...some('c', 3), ...some('s', 1), ...some('d', 1) ], max: 3 }); },
   neighbor: async p => { if (!await give(p, 'The neighbor', 'The neighbor’s hungry.', any, l => l.length > 1 ? 'The neighbor got two trips out of it.' : 'The neighbor said thank you.') && p.you) { S.gave.push([ 0, 0 ]); say('The neighbor’s hungry. You don’t have anything.'); await nap(1700); } },
   crew: async p => { if (!await give(p, 'The highway crew', 'It’s hot, even in December. They’re only thirsty.', drinks, () => 'They put it in the cooler with the fish.') && p.you) { say(p.bag.length ? 'They don’t want food. They want something to drink.' : 'They’re thirsty. You don’t have anything.'); await nap(1900); } },
   friend: async p => {
@@ -582,43 +593,43 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
    let k = l.length; const own = Math.min(k, p.coins); p.coins -= own; k -= own; if (k) { bag.coin -= k; keep(); find('coin'); say('That one was in a fish.'); await nap(1500); } else if (l.length) { say(v(p, 'They didn’t have a bag. You had a coat.', '@ went shopping.')); await nap(p.you ? 1300 : 700); }
   },
   bank: async p => {
-   const had = p.bag.length, n = await give(p, 'The food bank', 'Cans, dry goods, produce, candy, drinks. They can’t take plates.', shelf, l => l.some(q => /beans/i.test(q.n)) ? 'It was always beans.' : 'They wrote you a receipt.', 0);
+   const had = p.bag.length, n = await give(p, 'The food bank', 'Cans, dry goods, produce, candy, drinks. They can’t take plates.', shelf, l => l.some(q => /beans/i.test(q.n)) ? 'It was always beans.' : 'They wrote you a receipt.', 0); if (n) p.gave = 1;
    if (!n && p.you && had && !p.bag.some(shelf)) { say('They can’t take plates. Everybody’s very nice about it.'); await nap(1800); }
    await take(p, { t: 'The food bank', d: 'If you need something, it’s here. Nobody asks.', items: some('c', 4) });
   },
-  church: async p => { await give(p, 'The church potluck', 'Put it anywhere. There’s a sign-up sheet. Nobody signed up.', any, l => l.some(q => q.n === 'Bread and wine') ? 'They already had some.' : 'Somebody put a name card in front of it.', 0); await take(p, { t: 'The church potluck', d: 'You have to take some home. There’s so much.', items: some('h', 4) }); },
+  church: async p => { const n = await give(p, 'The church potluck', 'Put it anywhere. There’s a sign-up sheet. Nobody signed up.', any, l => l.some(q => q.n === 'Bread and wine') ? 'They already had some.' : 'Somebody put a name card in front of it.', 0); if (n) p.gave = 1; await take(p, { t: 'The church potluck', d: 'You have to take some home. There’s so much.', items: some('h', 4) }); },
   bbq: async p => {
-   if (!p.leg) {
-    p.leg = 1; if (!p.bag.length) { if (p.you) S.gave.push([ 0, 0 ]); say(v(p, 'You came with nothing. They gave you a plate anyway.', '@ came with nothing. Got a plate anyway.')); p.bag.push(...some('b', 1)); await nap(1800); }
-    else await give(p, 'The barbecue', 'What did you bring?', any, () => 'It went on the table. Don’t ask which one was yours.');
+   if (!p.bbq) {
+    if (!p.bag.length) { say(v(p, 'You came with nothing. They gave you a plate anyway. Come back with something.', '@ came with nothing. Got a plate anyway.')); p.bag.push(...some('b', 1)); return nap(2200); }
+    p.bbq = 1; await give(p, 'The barbecue', 'What did you bring?', any, () => 'It went on the table. Don’t ask which one was yours.');
    } else await give(p, 'The barbecue', 'You’re back. Did you bring something?', any, () => 'It went on the table.', 0);
-   await take(p, { t: 'The barbecue', d: 'Take a plate for the road. Take one for somebody else.', items: some('b', 5) }); if (p.you) { say('Now get it home.'); await nap(1300); }
+   await take(p, { t: 'The barbecue', d: 'Take a plate for the road. Take one for somebody else.', items: some('b', 5) }); if (p.you) { say(ready(p) ? 'Now get it home.' : `Still to do: ${todo(p)}.`); await nap(1500); }
   }
  };
  const dishes = async p => { if (p.pickle) { p.pickle = 0; if (p.you) find('pickle'); say(v(p, 'You showed Grýla the pickle. You’re excused.', '@ had the pickle. Excused.')); } else { p.dishes = 1; say(v(p, 'Grýla handed you a towel. You’ll miss a turn.', 'Grýla handed # a towel.')); } };
  const got = (p, n, k = 'm') => p.bag.push({ n, k }), drop = (p, n = 1) => { const l = mix([ ...p.bag ]).slice(0, n); lose(p, l); return l; };
  const CARDS = [
-  { t: 'Almond cakes', d: 'The cakes were almond. Nothing happens. Go again.', f: () => 'again' },
-  { t: 'Bang', d: 'You’ve been shot. Take an extra turn.', f: () => 'again' },
-  { t: 'Cookies', d: 'You ate the cookies. Trade bags with the Santa hat.', f: async p => { const h = S.P.find(q => q.id === 'hat' && q !== p && !q.done); if (!h) return say(p.id === 'hat' ? 'They were yours. Nothing happens.' : 'He’s not here. You got away with it.'); [p.bag, h.bag] = [ h.bag, p.bag ]; say('You traded bags.'); } },
-  { t: 'Bread and wine', d: 'A man you don’t know brings you some. He takes ten percent of something.', f: async p => { const l = drop(p); got(p, 'Bread and wine'); say(l.length ? `He took the ${l[0].n.toLowerCase()}.` : 'There was nothing to take ten percent of.'); } },
-  { t: 'Open your coat', d: 'Everybody hands you something so you’ll stop. (Tree only.)', f: async p => { if (p.id !== 'tree') return say(v(p, 'You aren’t wearing a coat.', '@ isn’t wearing a coat.')); for (const q of S.P) if (q !== p) p.bag.push(...drop(q)); } },
-  { t: 'A present', d: 'It’s socks.', f: async p => { p.socks = 1; say(v(p, 'You got socks.', '@ got socks.')); } },
-  { t: 'A present', d: 'It’s socks. Everybody watched you open it.', f: async p => { p.socks = 1; say(v(p, 'You said thank you.', '@ said thank you.')); } },
-  { t: 'Sweet pickle', d: 'It was hidden in the dessert. Keep it.', f: async p => { p.pickle = 1; } },
-  { t: 'Dishes', d: 'It’s your turn.', f: dishes },
-  { t: 'Suspicious Cake', d: 'It’s just almond cake. Take it with you.', f: async p => got(p, 'Suspicious cake') },
-  { t: 'Almond Cake?', d: 'It had a question mark on it. Lie down for a turn.', f: async p => { p.skip = 1; } },
-  { t: 'Holiday Fruit Cake?', d: 'Still in the wrapper. It’ll keep longer than the cans will.', f: async p => got(p, 'Fruit cake, still in the wrapper', 'c') },
-  { t: 'Poison Cake (fruit cake?)', d: 'Somebody made it from scratch. It’s yours.', f: async p => got(p, 'Fruit cake?') },
-  { t: 'Stew', d: 'It’s salmon. It came in a boot. The boot’s his.', f: async p => got(p, 'Salmon stew, in a boot') },
-  { t: 'Double ghosted puff balls', d: 'Take two. They’re hollow.', f: async p => { got(p, 'Double ghosted puff ball'); got(p, 'Double ghosted puff ball'); } },
-  { t: 'Taiyaki', d: 'It’s a cake. It’s a fish. The judge allows it.', f: async p => got(p, 'Taiyaki') },
-  { t: 'Beans', d: 'Take two. You always had them.', f: async p => { got(p, 'Can of beans', 'c'); got(p, 'Can of beans', 'c'); } },
-  { t: 'The cooler', d: 'Somebody left it in your car. Take two drinks.', f: async p => { p.bag.push(...some('d', 2)); } },
-  { t: 'The river', d: 'You’re in it. You got out. Some of your groceries didn’t. Go again.', f: async p => { const l = drop(p); say(l.length ? `The ${l[0].n.toLowerCase()} didn’t make it.` : 'You didn’t have any groceries.'); return 'again'; } },
-  { t: 'Somebody’s hungry', d: 'Right now. Give them something.', f: async p => { if (!await give(p, 'Somebody', 'They didn’t say who they were.', any, () => 'You can’t tell which one that was.')) { say(v(p, 'You don’t have anything.', '@ didn’t have anything.')); if (p.you) S.gave.push([ 0, 0 ]); } } },
-  { t: 'A letter', d: 'It isn’t addressed to you. There’s a coin in it.', f: async p => { p.coins++; } },
+  { t: 'Almond cakes', b: 'Go again', d: 'The cakes were almond. Nothing happens. Go again.', f: () => 'again' },
+  { t: 'Bang', b: 'Get up', d: 'You’ve been shot. Take an extra turn.', f: () => 'again' },
+  { t: 'Cookies', b: 'Trade bags', d: 'You ate the cookies. Trade bags with the Santa hat.', f: async p => { const h = S.P.find(q => q.id === 'hat' && q !== p && !q.done); if (!h) return say(p.id === 'hat' ? 'They were yours. Nothing happens.' : 'He’s not here. You got away with it.'); [p.bag, h.bag] = [ h.bag, p.bag ]; say('You traded bags.'); } },
+  { t: 'Bread and wine', b: 'Thank him', d: 'A man you don’t know brings you some. He takes ten percent of something.', f: async p => { const l = drop(p); got(p, 'Bread and wine'); say(l.length ? `He took the ${l[0].n.toLowerCase()}.` : 'There was nothing to take ten percent of.'); } },
+  { t: 'Open your coat', b: 'Open it', d: 'Everybody hands you something so you’ll stop. (Tree only.)', f: async p => { if (p.id !== 'tree') return say(v(p, 'You aren’t wearing a coat.', '@ isn’t wearing a coat.')); for (const q of S.P) if (q !== p) p.bag.push(...drop(q)); } },
+  { t: 'A present', b: 'Say thank you', d: 'It’s socks.', f: async p => { p.socks = 1; say(v(p, 'You got socks.', '@ got socks.')); } },
+  { t: 'A present', b: 'Say thank you', d: 'It’s socks. Everybody watched you open it.', f: async p => { p.socks = 1; say(v(p, 'You said thank you.', '@ said thank you.')); } },
+  { t: 'Sweet pickle', b: 'Keep it', d: 'It was hidden in the dessert. Keep it.', f: async p => { p.pickle = 1; } },
+  { t: 'Dishes', b: 'Fine', d: 'It’s your turn.', f: dishes },
+  { t: 'Suspicious Cake', b: 'Take it', d: 'It’s just almond cake. Take it with you.', f: async p => got(p, 'Suspicious cake') },
+  { t: 'Almond Cake?', b: 'Lie down', d: 'It had a question mark on it. Lie down for a turn.', f: async p => { p.skip = 1; } },
+  { t: 'Holiday Fruit Cake?', b: 'Take it', d: 'Still in the wrapper. It’ll keep longer than the cans will.', f: async p => got(p, 'Fruit cake, still in the wrapper', 'c') },
+  { t: 'Poison Cake (fruit cake?)', b: 'Take it', d: 'Somebody made it from scratch. It’s yours.', f: async p => got(p, 'Fruit cake?') },
+  { t: 'Stew', b: 'Take it', d: 'It’s salmon. It came in a boot. The boot’s his.', f: async p => got(p, 'Salmon stew, in a boot') },
+  { t: 'Double ghosted puff balls', b: 'Take two', d: 'Take two. They’re hollow.', f: async p => { got(p, 'Double ghosted puff ball'); got(p, 'Double ghosted puff ball'); } },
+  { t: 'Taiyaki', b: 'Take it', d: 'It’s a cake. It’s a fish. The judge allows it.', f: async p => got(p, 'Taiyaki') },
+  { t: 'Beans', b: 'Take them', d: 'Take two. You always had them.', f: async p => { got(p, 'Can of beans', 'c'); got(p, 'Can of beans', 'c'); } },
+  { t: 'The cooler', b: 'Take them', d: 'Somebody left it in your car. Take two drinks.', f: async p => { p.bag.push(...some('d', 2)); } },
+  { t: 'The river', b: 'Climb out', d: 'You’re in it. You got out. Some of your groceries didn’t. Go again.', f: async p => { const l = drop(p); say(l.length ? `The ${l[0].n.toLowerCase()} didn’t make it.` : 'You didn’t have any groceries.'); return 'again'; } },
+  { t: 'Somebody’s hungry', b: 'Who is it?', d: 'Right now. Give them something.', f: async p => { if (!await give(p, 'Somebody', 'They didn’t say who they were.', any, () => 'You can’t tell which one that was.')) { say(v(p, 'You don’t have anything.', '@ didn’t have anything.')); if (p.you) S.gave.push([ 0, 0 ]); } } },
+  { t: 'A letter', b: 'Keep the coin', d: 'It isn’t addressed to you. There’s a coin in it.', f: async p => { p.coins++; } },
   { g: 1, t: 'A plate', d: 'There’s extra. Give it to somebody.', f: async p => got(p, 'Somebody else’s plate') },
   { g: 1, t: 'Socks, wrapped', d: 'They aren’t your size. Give them to somebody.', f: async p => { p.socks = 1; } },
   { g: 1, t: 'Half a sweet pickle', d: 'It still counts. Give it to somebody.', f: async p => { p.pickle = 1; } },
@@ -631,19 +642,19 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  ];
  const draw1 = async p => {
   if (!S.deck.length) S.deck = mix(CARDS.map((_, i) => i));
-  card = { q: CARDS[S.deck.pop()], p }; $('ct').textContent = card.q.t; $('cd').textContent = card.q.d; $('card').hidden = false; tone(900, .05, .06, 'triangle', 600);
+  card = { q: CARDS[S.deck.pop()], p }; $('ct').textContent = card.q.t; $('cd').textContent = card.q.d; face1($('ci'), p.id); $('card').hidden = false; tone(900, .05, .06, 'triangle', 600);
   say(v(p, 'Wine and cakes.', '@ drew a card.'));
   const C = card.q, o = S.P.filter(q => q !== p && !q.done); let q = p, r;
   if (C.g && !o.length) { $('card').hidden = true; card = null; say('Nobody’s left to give it to.'); return nap(1000); }
   if (C.g && p.you) say('This one isn’t for you. Who gets it?');
-  if (C.g && !p.you) { q = o[R() * o.length | 0]; say(`${cap(PIECE[p.id].n)} is giving this to ${q.you ? 'you' : PIECE[q.id].n}.`); }
-  r = C.g && p.you ? await pick(o.map(q => PIECE[q.id].b)) : await ask(p.you ? 'Do it' : 'Let them');
+  if (C.g && !p.you) { q = o[R() * o.length | 0]; say(`${cap(PIECE[p.id].n)} is giving this to ${q.you ? 'you' : PIECE[q.id].n}.`); face1($('ci'), q.id); }
+  r = C.g && p.you ? await pick(o.map(q => PIECE[q.id].b), 0, o.map(q => q.id)) : await ask(p.you ? C.t === 'Open your coat' && p.id !== 'tree' ? 'What coat?' : C.b : q.you ? C.g > 0 ? 'Thank you' : 'Oh, great' : 'Okay');
   if (C.g && p.you && typeof r === 'number') q = o[r];
   $('card').hidden = true; card = null;
-  if (r === 'frank') { say('Franklin’s sitting on it.'); return nap(1300); }
-  if (r === 'bear') { if (C.g || !o.length) { say('Grigbear took it. He’s keeping it.'); return nap(1300); } q = o[R() * o.length | 0]; say(`Grigbear took it over to ${PIECE[q.id].n}.`); await nap(1200); }
+  if (r === 'frank') { say('Franklin’s sitting on it.', 'frank'); return nap(1300); }
+  if (r === 'bear') { if (C.g || !o.length) { say('Grigbear took it. He’s keeping it.', 'bear'); return nap(1300); } q = o[R() * o.length | 0]; say(`Grigbear took it over to ${PIECE[q.id].n}.`); await nap(1200); }
   const x = await C.f(q); await nap(q.you || p.you ? 1000 : 600);
-  if (C.g > 0 && p.you && q !== p) { const k = S.paid = !S.paid; bag[k ? 'beans' : 'bones']++; keep(); say(k ? 'Franklin saw that. She gave you a bean.' : 'Grigbear saw that. He gave you a fish bone.'); tone(1300, .05, .07, 'triangle'); tone(1700, .05, .06, 'triangle', null, .07); await nap(1700); }
+  if (C.g > 0 && p.you && q !== p) { const k = S.paid = !S.paid; bag[k ? 'beans' : 'bones']++; keep(); say(k ? 'Franklin saw that. She gave you a bean.' : 'Grigbear saw that. He gave you a fish bone.', k ? 'frank' : 'bear'); tone(1300, .05, .07, 'triangle'); tone(1700, .05, .06, 'triangle', null, .07); await nap(1700); }
   if (x === 'again') await turn(q);
  };
  // she looks at your feet
@@ -657,7 +668,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   if (!p.you) return; let miss = 0;
   for (;;) {
    if (!S.asks.length) S.asks = mix(RIDDLES.map((_, i) => i));
-   const q = RIDDLES[S.asks.pop()], o = mix([ 1, 2, 3 ]); say(miss ? 'She has another one.' : 'There’s a horse in your front door. She has a riddle.'); $('ct').textContent = 'The front door'; $('cd').textContent = q[0]; $('card').hidden = false; tone(196, .5, .1, 'triangle', 185);
+   const q = RIDDLES[S.asks.pop()], o = mix([ 1, 2, 3 ]); say(miss ? 'She has another one.' : 'There’s a horse in your front door. She has a riddle.', 'horse'); $('ct').textContent = 'The front door'; $('cd').textContent = q[0]; face1($('ci'), 'horse'); $('card').hidden = false; tone(196, .5, .1, 'triangle', 185);
    const ok = o[await pick(o.map(i => q[i]), 1)] === 1; $('card').hidden = true;
    if (ok) { tone(660, .2, .1, 'triangle', 990); say('She had to think about that. She let you by.'); S.mari = !miss; await nap(1400); return; }
    miss++; tone(180, .35, .14, 'sawtooth', 120); const l = drop(p); say(l.length ? `She says no. She ate the ${l[0].n.toLowerCase()}.` : 'She says no.'); await nap(1700);
@@ -665,7 +676,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  };
  const land = async p => {
   await meet(p); const k = here(p);
-  if (p.leg && at(p) === '0,0') { await knock(p); p.done = 1; if (p.you) S.over = 1; else { say(`${cap(PIECE[p.id].n)} made it home.`); await nap(1100); } return; }
+  if (ready(p) && at(p) === '0,0') { await knock(p); p.done = 1; if (p.you) S.over = 1; else { say(`${cap(PIECE[p.id].n)} made it home.`); await nap(1100); } return; }
   if (at(p) === S.yana) { say('Yana’s asleep.'); if (p.you) find('yana'); return nap(900); }
   if (k === 'card') return draw1(p);
   return VISIT[k](p);
@@ -674,28 +685,27 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  const turn = async p => {
   if (S.over || p.done || deep > 4) return; deep++; S.now = p;
   try {
-   if (covered(at(p))) { if (p.you) { say('Franklin’s sitting on you.'); if (await ask('Wait') !== 'up') return; } else { say(`Franklin’s sitting on ${PIECE[p.id].n}.`); return void await nap(900); } }
+   if (covered(at(p))) { if (p.you) { say('Franklin’s sitting on you.', 'frank'); if (await ask('Wait') !== 'up') return; } else { say(`Franklin’s sitting on ${PIECE[p.id].n}.`, 'frank'); return void await nap(900); } }
    if (p.dishes) { p.dishes = 0; say(v(p, 'You’re doing the dishes.', '@ is doing the dishes.')); return void (p.you ? await ask('Dry them') : await nap(800)); }
    if (p.skip) { p.skip = 0; say(v(p, 'You’re lying down for a minute.', '@ is lying down for a minute.')); return void (p.you ? await ask('Stay down') : await nap(800)); }
-   if (p.you) { say(p.leg ? 'Your turn. Get home.' : 'Your turn. Get to the barbecue.'); await ask('Roll'); if (covered(at(p))) return; } else { say(`${cap(PIECE[p.id].n)}’s turn.`); await nap(350); }
+   if (p.you) { say(ready(p) ? 'Your turn. Go home.' : `Your turn. Still to do: ${todo(p)}.`, p.id); await ask('Roll'); if (covered(at(p))) return; } else { say(`${cap(PIECE[p.id].n)}’s turn.`); await nap(350); }
    const d = await roll(); await nap(200); await move(p, d); await land(p);
   } finally { deep--; }
  };
  const catTurn = async () => {
-  if (S.round < 2) return; if (!S.cat) { S.cat = { x: 3, y: 0, d: [ 1, 0 ] }; say('Something large came in.'); tone(80, .7, .16, 'sine', 60); return nap(1300); }
+  if (S.round < 2) return; if (!S.cat) { S.cat = { x: 3, y: 0, d: [ 1, 0 ] }; say('Something large came in.', 'cat'); tone(80, .7, .16, 'sine', 60); return nap(1300); }
   const n = 1 + R() * 3 | 0; for (let i = 0; i < n; i++) { const w = DIRS.filter(([dx, dy]) => CELL[KEY(S.cat.x + dx, S.cat.y + dy)] && !(dx === -S.cat.d[0] && dy === -S.cat.d[1])); S.cat.d = w[R() * w.length | 0]; S.cat.x += S.cat.d[0]; S.cat.y += S.cat.d[1]; tone(70, .08, .14, 'sine', 50); await nap(210); }
   for (const p of S.P) if (!covered(at(p))) await meet(p);
  };
  const game = async id => {
   const me = ++run, rest = mix(Object.keys(PIECE).filter(k => k !== id && k !== 'cross')).slice(0, id === 'cross' ? 3 : 2); if (id !== 'cross') rest.push('cross');
-  S = { P: [ id, ...mix(rest) ].map((k, i) => ({ id: k, you: !i, x: 0, y: 0, d: null, leg: 0, bag: [], coins: 3, fed: 0, sx: null })), frank: null, sat: 0, yana: [ '0,1', '6,1', '3,1', '3,3', '0,3' ][R() * 5 | 0], deck: mix(CARDS.map((_, i) => i)), round: 0, die: 4, cat: null, over: 0, asks: [], gave: [], mari: false };
+  S = { P: [ id, ...mix(rest) ].map((k, i) => ({ id: k, you: !i, x: 0, y: 0, d: null, bbq: 0, gave: 0, bag: [], coins: 3, fed: 0, sx: null })), frank: null, sat: 0, yana: [ '0,1', '6,1', '3,1', '3,3', '0,3' ][R() * 5 | 0], deck: mix(CARDS.map((_, i) => i)), round: 0, die: 4, cat: null, over: 0, asks: [], gave: [], mari: false };
   S.frank = SEATS[2 + R() * 4 | 0]; for (const p of S.P) if (!p.you) p.bag.push(...some('c', 1 + R() * 2 | 0), ...some('d', 1));
   $('pick').hidden = true; $('tools').hidden = false; $('go').hidden = false; $('go').disabled = true; save.played++; keep();
-  say('Take something to the barbecue. Come home with enough.'); await nap(1400); if (me !== run) return; await VISIT.home(S.P[0]);
+  S.now = S.P[0]; say('Give to the food bank or the church. Bring something to the barbecue. Then come home.'); await nap(2600); if (me !== run) return; await VISIT.home(S.P[0]);
   while (!S.over && me === run) {
-   for (const p of S.P) { deep = 0; await turn(p); if (S.over || me !== run) break; } if (S.over || me !== run) break;
+   for (const p of S.P) { if (p.done) continue; deep = 0; await turn(p); if (S.over || me !== run) break; const u = sit(0); if (u.length) { say(`Franklin sat on ${u.map(p => p.you ? 'you' : PIECE[p.id].n).join(' and ')}.`, 'frank'); await nap(1000); } else await nap(420); } if (S.over || me !== run) break;
    S.round++; S.now = null; S.sat++; await catTurn();
-   if (S.sat > 3 || R() < .28) { const u = sit(0); say(u.length ? `Franklin moved. She’s sitting on ${u.map(p => p.you ? 'you' : PIECE[p.id].n).join(' and ')}.` : 'Franklin moved.'); await nap(1200); }
   }
   if (me === run) end();
  };
@@ -790,11 +800,12 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(layer, 0, 0); g.setTransform(K, 0, 0, K, 0, 0);
   if (!S) { g.fillStyle = '#1c1018b0'; g.fillRect(0, 0, W, H); LAY.forEach((q, i) => { const [x, y] = spot(i); token(q[2], x, y, ps()); }); return; }
   const z = c / 72; { const [x, y] = yard(1, 1); for (let i = 0; i < 4; i++) box(x - 27 * z - i, y - 38 * z - i * 2, 54 * z, 76 * z, 6, i === 3 ? '#a3142c' : '#fff3dc'); put(x - 2, y - 5, z * .72, () => { oval(0, 0, 31, 36, '#fff3dc'); ICON.card(); }); }
-  { const [x, y] = yard(1, 3); put(x, y, z, () => { g.rotate(S.rolling ? now / 90 : .12); box(-19, -15, 40, 40, 9, '#0005'); box(-21, -21, 42, 42, 9, '#fffaf0'); for (const [a, b] of pips(S.die)) oval(a * 11, b * 11, 4.4, 4.4, S.die === 1 ? '#c4202f' : '#1c1530'); }); }
+  { const [x, y0] = yard(1, 3), y = y0 - c * .36, me = S.P[0]; for (const [i, k, on] of [ [ -1, 'bank', me.gave ], [ 1, 'bbq', me.bbq ] ]) { g.globalAlpha = on ? 1 : .38; put(x + i * c * .24, y0 + c * .52, c / 74 * .56, () => { box(-32, -48, 64, 78, 12, on ? '#ffc93c' : '#fff3dc'); ICON[k](); }); g.globalAlpha = 1; if (on) put(x + i * c * .24 + c * .12, y0 + c * .3, c / 74, () => { oval(0, 0, 9, 9, '#1f6b4c'); line(2.6, '#fff', [ -4, 0 ], [ -1, 3.500 ], [ 4.500, -3.500 ]); }); }
+   put(x, y, z, () => { g.rotate(S.rolling ? now / 90 : .12); box(-19, -15, 40, 40, 9, '#0005'); box(-21, -21, 42, 42, 9, '#fffaf0'); for (const [a, b] of pips(S.die)) oval(a * 11, b * 11, 4.4, 4.4, S.die === 1 ? '#c4202f' : '#1c1530'); }); }
   { const [x, y] = bearAt(), s = c / 134; oval(x, y, 50 * s, 12 * s, '#0003'); put(x, y, s, () => bear(0)); }
   { const [x, y] = grAt(), s = c / 132; oval(x, y, 50 * s, 12 * s, '#0003'); put(x, y, s, () => crone(1)); put(x - 26 * s, y - 42 * s, s, () => { oval(0, 0, 24, 24, '#dfe6ee'); oval(0, 0, 16, 16, '#fff'); }); }
   { const [x, y] = scr(...S.yana.split(',').map(Number)); put(x, y + c * .36, c / 215, yana); }
-  if (S.P[0].leg) { const [x, y] = scr(0, 0); put(x - c * .12, y + c * .12, c / 86, horse); }
+  if (ready(S.P[0])) { const [x, y] = scr(0, 0); put(x - c * .12, y + c * .12, c / 86, horse); }
   const L = S.P.filter(p => !p.done), grp = {}; L.forEach(p => (grp[at(p)] = grp[at(p)] || []).push(p));
   for (const p of L) { const q = grp[at(p)], n = q.length, j = q.indexOf(p), [x, y] = scr(p.x, p.y), tx = x + (n > 1 ? (j % 2 - .5) * c * .46 : 0), ty = y + c * .36 + (n > 2 ? (j > 1 ? .08 : -.3) * c : 0); if (p.sx === null) { p.sx = tx; p.sy = ty; } p.sx += (tx - p.sx) * .28; p.sy += (ty - p.sy) * .28; }
   L.sort((a, b) => a.sy - b.sy).forEach(p => { const s = c / (grp[at(p)].length > 1 ? 300 : 235) * (p.eaten ? Math.max(0, 1 - (now - p.eaten) / 400) : 1), q = Math.max(0, 1 - (now - (p.hop || -1e3)) / 170); if (p.you) { g.strokeStyle = '#1c1530'; g.lineWidth = 3; g.beginPath(); g.ellipse(p.sx, p.sy, 74 * s, 20 * s, 0, 0, TAU); g.stroke(); } token(p.id, p.sx, p.sy, s, null, calm ? 0 : Math.sin(q * Math.PI) * 50); if (p === S.now) { const h = p.sy - 210 * s - 6 - (calm ? 0 : Math.abs(Math.sin(now / 260)) * 4); poly('#ffc93c', [ p.sx - 8, h - 10 ], [ p.sx + 8, h - 10 ], [ p.sx, h ]); } });
@@ -803,6 +814,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   if (S.arrows) for (const [x, y, d] of S.arrows) { const [a, b] = scr(x, y), r = Math.atan2(d[0], d[1]); put(a, b, c / 62 * (calm ? 1 : 1 + Math.sin(now / 180) * .06), () => { oval(0, 0, 19, 19, '#a3142c'); oval(0, 0, 16, 16, '#ffc93c'); g.rotate(r); poly('#1c1530', [ -7, -9 ], [ 10, 0 ], [ -7, 9 ]); }); }
   const me = S.P[0], n = me.coins + bag.coin; $('lap').textContent = `${n} coin${n === 1 ? '' : 's'}, ${me.bag.length} thing${me.bag.length === 1 ? '' : 's'}`;
  };
+ const pics = () => { const was = g; for (const [k, f, z, dx, dy] of [ ...Object.keys(TOK).map(k => [ k, () => token(k, 0, 0, 1), k === 'dog' ? .3 : .3, k === 'dog' ? -18 : 0, k === 'dog' ? 66 : 92 ]), [ 'frank', face, .62, 0, 6 ], [ 'cat', () => cat(1), .32, 0, 92 ], [ 'bear', () => bear(0), .3, 0, 98 ], [ 'horse', horse, .62, -8, 2 ] ]) { const q = document.createElement('canvas'); q.width = q.height = 128; g = q.getContext('2d'); g.scale(2, 2); g.translate(32 + dx * z, 32 + dy * z); g.scale(z, z); f(); PIC[k] = q.toDataURL(); } g = was; };
  const fit = () => {
   const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (!r.width || !r.height) return;
   W = r.width; H = r.height; K = d; cv.width = W * d; cv.height = H * d; const top = 118, low = 74; c = Math.min((W - 24) / 5, (H - top - low - 16) / 7, 92); bx = (W - c * 5) / 2; by = top + Math.max(6, (H - top - low - c * 7) / 2);
@@ -818,9 +830,9 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   if (!want) return;
   { const [a, b] = grAt(); if (Math.abs(x - a) < c * .5 && y < b && y > b - c * 1.7) return say('She has a towel with your name on it.'); }
   if (S.cat && Math.hypot(x - S.cat.sx, y - S.cat.sy) < c * .5) return say(S.ateOne || save.found.ate ? 'She’s looking at your feet.' : 'She’s rather large, too.');
-  for (const k of Object.keys(CELL)) { const [a, b] = scr(...k.split(',').map(Number)); if (Math.abs(x - a) < c / 2 && Math.abs(y - b) < c / 2) { if (k === S.yana) { find('yana'); return say('Yana’s asleep.'); } if (k === '0,0' && S.P[0].leg) return say('She’s eating. She’ll see you at the door.'); return say(TELL[CELL[k]]); } }
+  for (const k of Object.keys(CELL)) { const [a, b] = scr(...k.split(',').map(Number)); if (Math.abs(x - a) < c / 2 && Math.abs(y - b) < c / 2) { if (k === S.yana) { find('yana'); return say('Yana’s asleep.'); } if (k === '0,0' && ready(S.P[0])) return say('She’s eating. She’ll see you at the door.'); return say(TELL[CELL[k]]); } }
  });
- const TELL = { home: 'Home. You leave from here, and you come back.', neighbor: 'The neighbor’s hungry.', grandma: 'Grandma. She’ll make you take plates.', bank: 'The food bank. Take or leave anything but plates.', crew: 'The highway crew. They only want something to drink.', store: 'The store. Everything’s one coin.', friend: 'Your friend says he’s fine.', church: 'The church potluck. Take a plate or leave anything.', farmer: 'The farmer. He has too many vegetables.', bum: 'You don’t know that guy. He’s hungry.', bbq: 'The barbecue. Bring something.', card: 'Wine and cakes.' };
+ const TELL = { home: 'Home. Come back when you’ve given something and been to the barbecue.', neighbor: 'The neighbor’s hungry.', grandma: 'Grandma. She’ll make you take plates.', bank: 'The food bank. Take or leave anything but plates.', crew: 'The highway crew. They only want something to drink.', store: 'The store. Everything’s one coin.', friend: 'Your friend says he’s fine.', church: 'The church potluck. Take a plate or leave anything.', farmer: 'The farmer. He has too many vegetables.', bum: 'You don’t know that guy. He’s hungry.', bbq: 'The barbecue. Bring something.', card: 'Wine and cakes.' };
  addEventListener('keydown', e => { if (e.repeat || !S || document.querySelector('dialog[open]')) return; const k = e.key.toLowerCase(); if (k === 'f') tapFrank(); if (k === 'g') tapBear(); });
  for (const q of LAY) { const b = document.createElement('button'); b.textContent = PIECE[q[2]].b; b.onclick = () => { wake(); game(q[2]); }; $('pick').append(b); }
  $('go').onclick = () => { wake(); answer('go'); };
@@ -834,7 +846,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  };
  $('pc').onclick = () => $('pockets').close();
  $('again').onclick = () => { run++; S = null; want = null; card = null; $('sheet').hidden = true; $('pick').hidden = false; $('tools').hidden = true; $('ways').hidden = true; $('card').hidden = true; $('go').hidden = true; $('lap').textContent = ''; say('Pick a piece.'); };
- new ResizeObserver(fit).observe(cv); fit(); count(); say('Pick a piece.'); document.fonts?.ready.then(fit);
+ new ResizeObserver(fit).observe(cv); pics(); fit(); count(); say('Pick a piece.'); document.fonts?.ready.then(fit);
  if (location.hash === '#test') window.T = { get S() { return S; }, bag, fast: f => { fast = f; }, tapFrank, tapBear, get want() { return !!want; }, get card() { return card && card.q.t; }, answer, RIDDLES };
  const loop = t => { now = t; if (cv.width) draw(); requestAnimationFrame(loop); };
  requestAnimationFrame(loop);
