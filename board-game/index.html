@@ -467,7 +467,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  const KIND = [ 'door', 'card', 'grass', 'card', 'can', 'river', 'tomb', 'card', 'hedge', 'card', 'pool', 'card', 'sink', 'card', 'grass', 'card', 'plate', 'porch', 'card', 'hedge', 'card', 'chair', 'card', 'near' ];
  const PIECE = {
   dog: { n: 'the wiener dog', b: 'Wiener dog', c: '#c4202f' }, hat: { n: 'the Santa hat', b: 'Santa hat', c: '#2f8f5a' }, cross: { n: 'the cross', b: 'Cross', c: '#3f6fae' },
-  tree: { n: 'the Tree', b: 'Tree', c: '#e0a22a' }, bird: { n: 'the chicken', b: 'Chicken', c: '#8a4fae' }, kevin: { n: 'Kevin', b: 'Kevin', c: '#2f9fa0' }
+  tree: { n: 'the man in the coat', b: 'Man in Coat', r: 'Man in Coat', c: '#e0a22a' }, bird: { n: 'a man', b: 'A Man', r: 'A Man', c: '#8a4fae' }, kevin: { n: 'Kevin', b: 'Kevin', c: '#2f9fa0' }
  };
  const RIDDLES = [
   [ 'You hand it over whole. He hands it back with nothing on it, and he calls that even. What’s it good for?', 'Bribing a bear', 'Soup', 'Nothing. He’s just like that.' ],
@@ -517,7 +517,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   { t: 'Bang', d: 'You’ve been shot. Take an extra turn.', f: p => 'again' },
   { t: 'Cookies', d: 'You ate the cookies. Trade places with the Santa hat.', f: async p => { const h = S.P.find(q => q.id === 'hat' && q !== p); if (!h) return say(p.id === 'hat' ? 'They were yours. Nothing happens.' : 'He’s not here. You got away with it.'); [p.t, h.t] = [ h.t, p.t ]; for (const q of [ p, h ]) if (q.t > N) q.pass = 1; tone(500, .1, .1, 'triangle', 900); } },
   { t: 'The tomb', d: 'Go directly to the tomb. Stay two turns. On the third, nobody can find you.', f: async p => { p.t = (Math.min(p.t, HOME - 1) / N | 0) * N + TOMB; p.tomb = 2; } },
-  { t: 'Open your coat', d: 'Everyone else moves back three. (Tree only.)', f: async p => { if (p.id !== 'tree') return say(v(p, 'You aren’t wearing a coat.', '@ isn’t wearing a coat.')); for (const q of S.P) if (q !== p) await shift(q, -3); } },
+  { t: 'Open your coat', d: 'Everyone else moves back three. (Man in Coat only.)', f: async p => { if (p.id !== 'tree') return say(v(p, 'You aren’t wearing a coat.', '@ isn’t wearing a coat.')); for (const q of S.P) if (q !== p) await shift(q, -3); } },
   { t: 'Bread', d: 'A man brings bread. Lose ten percent of something.', f: async p => { await shift(p, -Math.max(1, Math.round(p.t * .1))); say(v(p, 'You’re ten percent less far along.', '@ is ten percent less far along.')); } },
   { t: 'A present', d: 'It’s socks.', f: async p => { p.socks = 1; say(v(p, 'You got socks.', '@ got socks.')); } },
   { t: 'A present', d: 'It’s socks. Everybody watched you open it.', f: async p => { p.socks = 1; say(v(p, 'You said thank you.', '@ said thank you.')); } },
@@ -654,7 +654,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   if (mari) find('mari');
   for (const p of r) {
    if (p.id === 'cross') rows.push([ p === r[0] ? '1st (+1)' : ord(++n), 'Melchizedek', 'did not enter' ]);
-   rows.push([ ord(++n), p.you ? 'You' : cap(PIECE[p.id].n), p === S.over ? 'in the door' : p.t >= HOME ? 'still on the riddle' : `${HOME - p.t} from the door` ]);
+   rows.push([ ord(++n), p.you ? 'You' : PIECE[p.id].r || cap(PIECE[p.id].n), p === S.over ? 'in the door' : p.t >= HOME ? 'still on the riddle' : `${HOME - p.t} from the door` ]);
    if (mari && p === r[0]) horse();
   }
   if (!mari) horse();

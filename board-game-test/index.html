@@ -475,7 +475,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  const DIRS = [ [ 1, 0 ], [ -1, 0 ], [ 0, 1 ], [ 0, -1 ] ];
  const PIECE = {
   dog: { n: 'the wiener dog', b: 'Wiener dog', c: '#c4202f' }, hat: { n: 'the Santa hat', b: 'Santa hat', c: '#2f8f5a' }, cross: { n: 'the cross', b: 'Cross', c: '#3f6fae' },
-  tree: { n: 'the Tree', b: 'Tree', c: '#e0a22a' }, bird: { n: 'the chicken', b: 'Chicken', c: '#8a4fae' }, kevin: { n: 'Kevin', b: 'Kevin', c: '#2f9fa0' } };
+  tree: { n: 'the man in the coat', b: 'Man in Coat', r: 'Man in Coat', c: '#e0a22a' }, bird: { n: 'a man', b: 'A Man', r: 'A Man', c: '#8a4fae' }, kevin: { n: 'Kevin', b: 'Kevin', c: '#2f9fa0' } };
  // c cans and dry goods, p produce, s candy, d drinks, m plates somebody made
  const KIND = { c: 'canned or dry', p: 'produce', s: 'candy', d: 'drink', m: 'plate' };
  const SHELF = {
@@ -613,7 +613,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   { t: 'Bang', b: 'Get up', d: 'You’ve been shot. Take an extra turn.', f: () => 'again' },
   { t: 'Cookies', b: 'Trade bags', d: 'You ate the cookies. Trade bags with the Santa hat.', f: async p => { const h = S.P.find(q => q.id === 'hat' && q !== p && !q.done); if (!h) return say(p.id === 'hat' ? 'They were yours. Nothing happens.' : 'He’s not here. You got away with it.'); [p.bag, h.bag] = [ h.bag, p.bag ]; say('You traded bags.'); } },
   { t: 'Bread and wine', b: 'Thank him', d: 'A man you don’t know brings you some. He takes ten percent of something.', f: async p => { const l = drop(p); got(p, 'Bread and wine'); say(l.length ? `He took the ${l[0].n.toLowerCase()}.` : 'There was nothing to take ten percent of.'); } },
-  { t: 'Open your coat', b: 'Open it', d: 'Everybody hands you something so you’ll stop. (Tree only.)', f: async p => { if (p.id !== 'tree') return say(v(p, 'You aren’t wearing a coat.', '@ isn’t wearing a coat.')); for (const q of S.P) if (q !== p) p.bag.push(...drop(q)); } },
+  { t: 'Open your coat', b: 'Open it', d: 'Everybody hands you something so you’ll stop. (Man in Coat only.)', f: async p => { if (p.id !== 'tree') return say(v(p, 'You aren’t wearing a coat.', '@ isn’t wearing a coat.')); for (const q of S.P) if (q !== p) p.bag.push(...drop(q)); } },
   { t: 'A present', b: 'Say thank you', d: 'It’s socks.', f: async p => { p.socks = 1; say(v(p, 'You got socks.', '@ got socks.')); } },
   { t: 'A present', b: 'Say thank you', d: 'It’s socks. Everybody watched you open it.', f: async p => { p.socks = 1; say(v(p, 'You said thank you.', '@ said thank you.')); } },
   { t: 'Sweet pickle', b: 'Keep it', d: 'It was hidden in the dessert. Keep it.', f: async p => { p.pickle = 1; } },
@@ -715,7 +715,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   const r = [ ...S.P ].sort((a, b) => (just ? (a === me) - (b === me) : 0) || b.fed - a.fed), rows = []; let n = 0;
   const horse = () => rows.push([ ord(++n), 'The Mari Lwyd', S.mari ? 'finally quit talking and came in' : 'eating on the porch' ]);
   if (S.mari) find('mari'); find(S.end);
-  for (const p of r) { if (p.id === 'cross') rows.push([ p === r[0] ? '1st (+1)' : ord(++n), 'Melchizedek', 'did not enter' ]); rows.push([ ord(++n), p === me ? just ? 'Justin' : 'You' : cap(PIECE[p.id].n), p === me && just ? 'had just enough' : p.fed === 1 ? 'fed 1' : `fed ${p.fed}` ]); if (S.mari && p === r[0]) horse(); }
+  for (const p of r) { if (p.id === 'cross') rows.push([ p === r[0] ? '1st (+1)' : ord(++n), 'Melchizedek', 'did not enter' ]); rows.push([ ord(++n), p === me ? just ? 'Justin' : 'You' : PIECE[p.id].r || cap(PIECE[p.id].n), p === me && just ? 'had just enough' : p.fed === 1 ? 'fed 1' : `fed ${p.fed}` ]); if (S.mari && p === r[0]) horse(); }
   if (!S.mari) horse(); if (!just) rows.push([ '', 'Justin', 'stayed home' ]); rows.push([ '', 'Reserved', 'hasn’t come in yet' ]);
   $('ol').replaceChildren(...rows.map(q => { const l = document.createElement('li'); for (const t of q) { const s = document.createElement('span'); s.textContent = t; l.append(s); } return l; }));
   $('et').textContent = just ? 'You’re Justin.' : bad ? 'It spoiled.' : 'You’re home.';
