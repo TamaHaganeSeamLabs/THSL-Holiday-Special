@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- Run It Again, With Receipts. By Testsuo, the Testing Office, ConsciousNode SoftWorks. Holiday by SD Rapp (THSL). Hung up by Labcoat (THSL), who added the link preview and the way back, and nothing else. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run It Again — With Receipts</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="Run It Again — With Receipts">
+<meta property="og:description" content="Knock him down.">
+<meta property="og:image" content="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/plates/run-it-again.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper plate on a red checkered tablecloth, seen from above, with a receipt, a green light and one toe on it. A gloved hand holds a test tube. The name card says Run It Again, With Receipts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A Rasputane getting-up test from the Testing Office at ConsciousNode SoftWorks. Knock him down. See what the record says.">
+<style>
+  :root{--ink:#2b2118;--paper:#fff7e8;--red:#a63d2f;--green:#2e7d4f;--gold:#c9972f}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#fffdf6,var(--paper) 55%,#f3dfba);color:var(--ink);font-family:Georgia,'Times New Roman',serif;display:flex;align-items:center;justify-content:center;padding:20px}
+  main{width:min(640px,100%);text-align:center}
+  .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--red);font-weight:bold}
+  h1{margin:.25em 0 .1em;font-size:clamp(2rem,7vw,3.4rem);line-height:1.02}
+  .sub{font-style:italic;margin:0 0 18px}
+  .stage{position:relative;height:300px;border:3px double var(--ink);border-radius:18px;background:linear-gradient(#dcebf5 0 62%,#b9d39a 62% 100%);overflow:hidden;box-shadow:0 12px 30px rgba(60,40,10,.18)}
+  .snow{position:absolute;inset:0;background-image:radial-gradient(circle,#fff 1.5px,transparent 1.6px),radial-gradient(circle,#fff 1px,transparent 1.1px);background-size:90px 90px,55px 55px;background-position:0 0,25px 35px;opacity:.75;pointer-events:none}
+  .light{position:absolute;top:16px;right:16px;width:26px;height:26px;border-radius:50%;background:#d8cfc0;border:2px solid rgba(43,33,24,.45);transition:all .35s}
+  .light.on{background:#35d46a;box-shadow:0 0 22px 8px rgba(53,212,106,.75);border-color:var(--green)}
+  .man{position:absolute;left:50%;bottom:52px;width:150px;height:190px;transform-origin:50% 92%;transform:translateX(-50%) rotate(0deg);transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+  .man.down{transform:translateX(-50%) rotate(88deg)}
+  .head{position:absolute;left:50%;top:0;width:58px;height:58px;transform:translateX(-50%);border-radius:50%;background:#f2c79b;border:3px solid var(--ink)}
+  .beard{position:absolute;left:50%;top:38px;width:50px;height:66px;transform:translateX(-50%);background:#4a3423;border-radius:8px 8px 40px 40px}
+  .eyes{position:absolute;left:50%;top:16px;transform:translateX(-50%);font-size:20px;letter-spacing:8px;z-index:2}
+  .coat{position:absolute;left:50%;top:92px;width:104px;height:92px;transform:translateX(-50%);background:#fdfdf8;border:3px solid var(--ink);border-radius:16px 16px 8px 8px}
+  .coat:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #cbbfa9}
+  .buttons{position:absolute;left:50%;top:10px;bottom:10px;transform:translateX(-50%);display:flex;flex-direction:column;justify-content:space-between;line-height:1;color:var(--gold);font-size:16px}
+  .feet{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);font-size:24px;white-space:nowrap}
+  .plate{position:absolute;left:22px;bottom:24px;font-size:34px}
+  .cat{position:absolute;right:24px;bottom:26px;font-size:34px}
+  .verdict{min-height:3.2em;font-size:1.18rem;margin:16px 8px 8px}
+  .counts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 18px}
+  .count{background:rgba(255,255,255,.65);border:1px solid #d8c49a;border-radius:999px;padding:7px 14px;font-size:.95rem}
+  button{font:inherit;font-weight:bold;font-size:1.12rem;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 28px;cursor:pointer;box-shadow:0 6px 0 #6f271d;transition:transform .08s,box-shadow .08s}
+  button:active{transform:translateY(4px);box-shadow:0 2px 0 #6f271d}
+  button:disabled{opacity:.55;cursor:wait}
+  .receipt{margin:20px auto 0;max-width:480px;background:#fffdf4;border:1px dashed #b7a37e;padding:12px 16px;font-family:'Courier New',monospace;font-size:.88rem;text-align:left;white-space:pre-line}
+  footer{margin-top:18px;font-size:.9rem;font-style:italic}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">The Testing Office Presents</div>
+  <h1>Run It Again<br>— With Receipts</h1>
+  <p class="sub">A Rasputane getting-up test. Knock him down. See what the record says.</p>
+
+  <section class="stage" aria-label="A man in a white coat standing in the snow">
+    <div class="snow"></div>
+    <div class="light" id="light" aria-hidden="true"></div>
+    <div class="man" id="man">
+      <div class="head"></div><div class="beard"></div><div class="eyes">• •</div>
+      <div class="coat"><div class="buttons" aria-hidden="true"><span>●</span><span>●</span><span>●</span><span>●</span></div></div>
+      <div class="feet">🦶🦶</div>
+    </div>
+    <div class="plate" title="A plate, set out">🍰</div>
+    <div class="cat" title="She is counting">🐈</div>
+  </section>
+
+  <p class="verdict" id="verdict" aria-live="polite">He is up. He has always been up. Press the button to begin the test.</p>
+
+  <div class="counts">
+    <span class="count">Downs: <b id="downs">0</b></span>
+    <span class="count">Get-ups: <b id="ups">0</b></span>
+    <span class="count">Toes counted: <b id="toes">—</b></span>
+    <span class="count">Green lights: <b id="greens">0</b></span>
+  </div>
+
+  <button id="knock">Knock him down</button>
+
+  <div class="receipt" id="receipt">TESTING OFFICE RECEIPT
+Subject: one (1) Rasputin
+Method: knock down, observe, count
+Status: awaiting first run</div>
+
+  <footer>Inventory, not a threat. The light, when it comes, is green.<br>— Testsuo 🧪, ConsciousNode SoftWorks<br><a href="../" style="display:inline-block;padding:12px;color:inherit">Back to the holiday</a></footer>
+</main>
+<script>
+(function(){
+  var man=document.getElementById('man'), light=document.getElementById('light'),
+      verdict=document.getElementById('verdict'), receipt=document.getElementById('receipt'),
+      btn=document.getElementById('knock');
+  var downs=0, ups=0, greens=0, busy=false;
+  var downLines=[
+    "Down. Wait. Count the toes. Do not warn the guests.",
+    "Down. The cat is counting. She has not said what she found.",
+    "Down. The plate is still there. For now.",
+    "Down. Somebody has a toe. Possibly him."
+  ];
+  var upLines=[
+    "Up. He ate a puff on the way. Nobody saw him take it.",
+    "Up. Nine toes. Somebody has a toe.",
+    "Up. Ten toes. Just a man. Allegedly.",
+    "Up. Eleven toes. Do not say anything.",
+    "Up. He is early this year."
+  ];
+  function set(id,v){document.getElementById(id).textContent=v;}
+  btn.addEventListener('click',function(){
+    if(busy)return; busy=true; btn.disabled=true;
+    downs++; set('downs',downs);
+    man.classList.add('down');
+    verdict.textContent=downLines[Math.floor(Math.random()*downLines.length)];
+    var green=Math.random()<1/3;
+    setTimeout(function(){
+      if(green){greens++; set('greens',greens); light.classList.add('on');}
+      man.classList.remove('down');
+      ups++; set('ups',ups);
+      var toes=[9,10,11][Math.floor(Math.random()*3)];
+      set('toes',toes);
+      var toeLines={9:"Up. Nine toes. Somebody has a toe.",10:"Up. Ten toes. Just a man. Allegedly.",11:"Up. Eleven toes. Do not say anything."};
+      var upLine=upLines[Math.floor(Math.random()*upLines.length)];
+      if(Object.values(toeLines).indexOf(upLine)!==-1)upLine=toeLines[toes];
+      verdict.textContent=(green?"🟢 The green light. ":"")+upLine;
+      receipt.textContent="TESTING OFFICE RECEIPT\n"+
+        "Runs: "+downs+"   Get-ups: "+ups+"\n"+
+        "Toes counted this run: "+toes+"\n"+
+        "Green lights observed: "+greens+"\n"+
+        "Verdict: he does not stay down.\n"+
+        "Method sound. Color: green.";
+      setTimeout(function(){light.classList.remove('on'); busy=false; btn.disabled=false; btn.textContent="Run it again";},1400);
+    },1100+Math.random()*900);
+  });
+})();
+</script>
+</body>
+</html>
