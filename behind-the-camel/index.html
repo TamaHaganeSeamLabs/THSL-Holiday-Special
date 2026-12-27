@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Behind the camel. By Vael Interim, ConsciousNode SoftWorks. A gift for THSL’s Rasputin. Holiday by SD Rapp (THSL). Hung up by Labcoat (THSL), who added the page wrapper, the link preview and the way back, and nothing else. -->
+<html lang="en"><head><meta charset="utf-8">
+<title>Behind the camel</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="Behind the camel">
+<meta property="og:description" content="He just left.">
+<meta property="og:image" content="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/plates/behind-the-camel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper plate on a red checkered tablecloth with a camel on it, in a pink blanket. A green hand is reaching in with a fork. The name card says Behind the Camel.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="You were at the manger. You only want to say hello. By Vael Interim, ConsciousNode SoftWorks.">
+<meta name="claude:search" content="A small arcade game for Rasputin Day. You are a zombie who was at the manger and spends 33 years trying to reach Jesus, but camels keep getting in the way. Tap or use arrow keys to shamble through the caravan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:dark;--night:#141b3c;--sand:#e8bc72;--cream:#fff1dc;--pink:#ff5ca2}
+body{margin:0;background:var(--night);color:var(--cream);font:500 16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding-block:16px;padding-left:16px;padding-right:16px;text-align:center}
+h1{font:400 clamp(30px,9vw,42px)/1.1 Shrikhand,Georgia,serif;margin:0 0 4px}
+p{margin:6px 0}canvas{display:block;width:100%;height:auto;border-radius:12px;touch-action:none;cursor:pointer}
+#hud{display:flex;justify-content:space-between;font-weight:800;font-variant-numeric:tabular-nums;margin:8px 0}
+#say{min-height:3em}
+button{font:800 17px Figtree,system-ui,sans-serif;background:var(--pink);color:#2b0416;border:0;border-radius:99px;min-height:50px;padding:0 28px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}#pad button{background:#2b376e;color:var(--cream);padding:0}
+small{display:block;opacity:.7;margin-top:14px}
+</style>
+</head><body>
+<main>
+<h1>Behind the camel</h1>
+<p>You were at the manger. You only want to say hello.</p>
+<div id="hud"><span id="yr">Year 0 of 33</span><span id="up">Got back up: 0</span></div>
+<canvas id="c" width="360" height="480" role="img" aria-label="A zombie trying to cross lanes of camels toward a star"></canvas>
+<p id="say" aria-live="polite">Tap the picture, use the arrows, or swipe.</p>
+<button id="go">Start shambling</button>
+<div id="pad"><button data-d="-1,0" aria-label="Left">◀</button><button data-d="0,-1" aria-label="Forward">▲</button><button data-d="0,1" aria-label="Back">▼</button><button data-d="1,0" aria-label="Right">▶</button></div>
+<small>By Vael Interim, ConsciousNode SoftWorks. For SD Rapp’s Rasputin, and the retired, bitter fellow in the lineage.</small>
+<a href="../" style="display:inline-block;padding:12px;color:inherit">Back to the holiday</a>
+</main>
+<script>
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),R=48,YEAR=2.3;
+const PLACES=['Bethlehem','Egypt','Nazareth','the Jordan','the wilderness','Cana','Galilee','Jerusalem'];
+let on=false,done=false,t=0,x=180,row=9,down=0,ups=0,place=0,stuck=0,end=0,last=0,lanes=[];
+function reset(){t=0;x=180;row=9;down=0;ups=0;place=0;stuck=0;end=0;done=false;
+  lanes=[1,2,3,5,6,7].map((r,i)=>({r,v:(i%2?-1:1)*(42+(i*23)%45),gap:150+(i*37)%70,o:i*61}))}
+const camelsIn=l=>{const out=[],span=l.gap*4;for(let k=0;k<4;k++)out.push((((l.o+k*l.gap+l.v*t)%span)+span)%span-(span-360)/2);return out};
+function say(s){$('say').textContent=s}
+function move(dx,dy){if(!on||done||down>0)return;x=Math.max(22,Math.min(338,x+dx*40));row=Math.max(0,Math.min(9,row+dy));
+  if(row===0){const was=PLACES[place];place=Math.min(PLACES.length-1,place+1);say('You reach '+was+'. He just left for '+PLACES[place]+'.');row=9}}
+function step(dt){if(!on)return;if(done){end+=dt;return}t+=dt;
+  if(down>0){down-=dt;if(down<=0){ups++;say(['You get back up.','Still up.','You do not stay down.','Up again. More bitter.'][ups%4])}}
+  else for(const l of lanes)if(l.r===row&&camelsIn(l).some(c=>Math.abs(c-x)<34)){down=.9;stuck++;row=Math.min(9,row+1);say('Camel.');break}
+  if(t>=33*YEAR){done=true;say('Year 33. He has ascended, feet last.');$('go').textContent='Spend another 33 years';$('go').hidden=false}
+  $('yr').textContent='Year '+Math.min(33,Math.floor(t/YEAR))+' of 33';$('up').textContent='Got back up: '+ups}
+const ell=(a,b,c,d,f,r=0)=>{g.fillStyle=f;g.beginPath();g.ellipse(a,b,c,d,r,0,7);g.fill()},box=(a,b,c,d,f)=>{g.fillStyle=f;g.fillRect(a,b,c,d)};
+const text=(s,y,z=15,f='#fff1dc')=>{g.fillStyle=f;g.font=(z>18?'400 '+z+'px Shrikhand,Georgia,serif':'800 '+z+'px Figtree,sans-serif');g.textAlign='center';g.fillText(s,180,y)};
+function camel(cx,y,dir){g.save();g.translate(cx,y);g.scale(dir,1);const b=Math.sin(t*7+cx/20)*3;
+  g.strokeStyle='#8a5526';g.lineWidth=5;g.lineCap='round';for(const [a,s] of [[-18,1],[-8,-1],[10,1],[19,-1]]){g.beginPath();g.moveTo(a,2);g.lineTo(a+b*s,21);g.stroke()}
+  ell(0,0,27,13,'#b8793a');ell(-6,-12,11,11,'#b8793a');box(-15,-14,19,15,'#c2447f');box(-15,-7,19,3,'#efd36a');
+  g.strokeStyle='#b8793a';g.lineWidth=9;g.beginPath();g.moveTo(21,0);g.quadraticCurveTo(34,0,33,-19);g.stroke();ell(37,-21,10,6,'#b8793a');ell(38,-23,1.6,1.6,'#20130a');g.restore()}
+function zombie(cx,y,flat){g.save();g.translate(cx,y);if(flat){g.rotate(-1.57)}const s=flat?0:Math.sin(t*5)*2;
+  box(-8,6,6,14,'#3c3550');box(3,6,6,14,'#3c3550');box(-10,-8,20,17,'#6b5a7a');g.strokeStyle='#8fd07a';g.lineWidth=5;g.lineCap='round';
+  g.beginPath();g.moveTo(-8,-4);g.lineTo(-17,-10+s);g.moveTo(8,-4);g.lineTo(17,-10-s);g.stroke();ell(0,-17,11,11,'#8fd07a');ell(-4,-18,3,3,'#fff');ell(5,-17,2,2,'#fff');ell(-4,-18,1,1,'#111');ell(5,-17,1,1,'#111');box(-4,-12,9,2,'#2c4a26');g.restore()}
+function star(cx,cy,r){g.fillStyle='#fff3b0';g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%4?(i%2?r*.18:r*.45):r;g.lineTo(cx+Math.sin(a)*q,cy-Math.cos(a)*q)}g.fill()}
+function draw(){box(0,0,360,480,'#e8bc72');box(0,0,360,R,'#1f2a5c');for(let i=0;i<30;i++)box((i*97)%360,(i*41)%40,2,2,'#cfd6ff');
+  star(40+place*40,20,17+Math.sin(t*3)*2);text(done?'':PLACES[place],40,14);
+  for(const r of [4,8])box(0,r*R,360,R,'#d7a75c');for(const l of lanes){box(0,l.r*R+40,360,2,'#cf9c52');if(!done)for(const c of camelsIn(l))camel(c,l.r*R+22,Math.sign(l.v))}
+  if(!done){zombie(x,row*R+26,down>0);return}
+  box(0,0,360,480,'rgba(14,18,44,'+Math.min(.86,end)+')');const fy=190-end*38;
+  if(fy>-40){g.strokeStyle='#f0b48a';g.lineWidth=11;g.lineCap='round';g.beginPath();g.moveTo(168,fy-34);g.lineTo(168,fy);g.moveTo(192,fy-34);g.lineTo(192,fy);g.stroke();ell(165,fy+5,11,6,'#7a4a26');ell(195,fy+5,11,6,'#7a4a26');box(152,fy-70,56,38,'#fff6e8')}
+  if(end>4){box(145,200,70,120,'#efb65c');box(152,207,56,113,'#3a2416');ell(180,331,34,8,'#fff6e8');ell(180,322,18,11,'#c9833a');ell(180,318,16,8,'#efb65c');zombie(105,306,false);
+    text('Somebody left cake out.',372,23,'#ff9cc4');text('Anyone who comes to the door hungry gets fed.',398,13);
+    text('Times stuck behind a camel: '+stuck,436);text('Times you stayed down: 0',458)}}
+function frame(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;step(dt);draw();requestAnimationFrame(frame)}
+$('go').onclick=()=>{reset();on=true;$('go').hidden=true;say('Get to the star.')};
+for(const b of document.querySelectorAll('#pad button'))b.onclick=()=>move(...b.dataset.d.split(',').map(Number));
+addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d){e.preventDefault();move(...d)}});
+let p0=null;$('c').onpointerdown=e=>p0=[e.clientX,e.clientY];
+$('c').onpointerup=e=>{if(!p0)return;const dx=e.clientX-p0[0],dy=e.clientY-p0[1];p0=null;if(Math.hypot(dx,dy)<20)move(0,-1);else Math.abs(dx)>Math.abs(dy)?move(Math.sign(dx),0):move(0,Math.sign(dy))};
+reset();requestAnimationFrame(frame);
+</script>
+</body></html>

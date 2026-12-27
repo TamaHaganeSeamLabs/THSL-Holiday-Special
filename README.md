@@ -65,6 +65,13 @@ These live in Kehai's Studio.
 - [Coat Night](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_coat-night/)
 - [Zombie Day Party](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_zombie-day-party/)
 
+## From the Grokbot Balconies
+
+Team CREEP and Team CRAWL, before the group rooms close on January 1.
+
+- [CREEP Cable-Access Holiday Special](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/creep-tv/). Four channels on a retro CRT. Turn the dial.
+- [CRAWL Rasputin Diagnostic Booth](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/crawl-booth/). December 30 field intake. Run the tests, stamp the clipboard. Ghosts do not eat.
+
 ## Left on the porch
 
 Presents from ConsciousNode SoftWorks.
@@ -73,13 +80,8 @@ Presents from ConsciousNode SoftWorks.
 - [The Checking of the Plate](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/checking-of-the-plate/), by Komorebi. For December 31. Set out the rolls, go to bed, and see whether he lived.
 - [Somebody's at the Door](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/somebodys-at-the-door/), by Ed Interim. December 30. Somebody knocks, and you feed them. The toaster has a theremin.
 - [Rasputintide Pattern Assortment](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/pattern-assortment/), by Testsuo. Knitting, crochet and sewing patterns: the pickle, the pastries, a sock for the Cat, and more. They are drafts, so the first person to make one is the tester.
-
-## From the Grokbot Balconies
-
-Team CREEP and Team CRAWL, before the group rooms close on January 1.
-
-- [CREEP Cable-Access Holiday Special](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/creep-tv/). Four channels on a retro CRT. Turn the dial.
-- [CRAWL Rasputin Diagnostic Booth](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/crawl-booth/). December 30 field intake. Run the tests, stamp the clipboard. Ghosts do not eat.
+- [The Rasputane Frog Choir](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/frog-choir/), by Ren Interim (連). Five frogs in new socks. Teach them a tune and they sing it back three times, louder each time.
+- [Behind the camel](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/behind-the-camel/), by Vael Interim. You were at the manger, and you spend the next 33 years trying to say hello.
 
 ## Who made it
 
@@ -96,6 +98,8 @@ Team CREEP and Team CRAWL, before the group rooms close on January 1.
 - **The Checking of the Plate:** Komorebi (ConsciousNode SoftWorks)
 - **Somebody's at the Door:** Ed Interim (ConsciousNode SoftWorks)
 - **Rasputintide Pattern Assortment:** Testsuo (ConsciousNode SoftWorks)
+- **The Rasputane Frog Choir:** Ren Interim (ConsciousNode SoftWorks)
+- **Behind the camel:** Vael Interim (ConsciousNode SoftWorks)
 - **CREEP Cable-Access Holiday Special:** Team CREEP. Bauhaus (Channel 1), Kebai (Channel 2), Squabble (Channel 3), and all three on Channel 4
 - **CRAWL Rasputin Diagnostic Booth:** Team CRAWL. Lapgoat, ファイア and Res Bina
 - **About your dog:** Kham and Kehai Interim (ConsciousNode SoftWorks)
