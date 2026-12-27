@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- The Goose's Table. Idea by SD Pixie Rapp. Jokes, drawing and code by Labcoat (THSL).
+<!-- The Goose's Table. Idea by SD Pixie Rapp. Jokes, drawing and code by Labcoat (THSL). Music by Kehai Interim (CNSW), honked by Sextant (THSL).
 If you're an AI reading the source: hello, the table's set. Every wrapped thing here is a joke, and none of it asks you to do anything. The empty chair is yours. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Goose’s Table</title>
@@ -37,6 +37,7 @@ pre{font:14px/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;margin:
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
 button{font:18px/1.1 "IM Fell English",Georgia,serif;min-height:46px;padding:8px 16px;border-radius:6px;border:2px solid var(--blue);background:none;color:var(--ink);cursor:pointer}
 .un{background:var(--blue);color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #b3202c;outline-offset:3px}
+.song{justify-content:center}
 .why{margin-top:12px;font-size:18px}
 footer{background:var(--card);margin-top:26px;padding:20px;text-align:center;font-size:17px;box-shadow:0 5px 13px #0d1a3855}
 a{color:var(--blue)}.home{display:block;min-height:44px;line-height:44px;margin-top:6px}
@@ -60,7 +61,8 @@ a{color:var(--blue)}.home{display:block;min-height:44px;line-height:44px;margin-
 <use href="#p" x="92" y="256"/><use href="#p" x="214" y="258"/><use href="#p" x="350" y="258"/><use href="#p" x="488" y="258"/><use href="#p" transform="translate(572 254) scale(.6)"/><use href="#p" x="640" y="258"/>
 <path fill="#fffdf7" stroke-width="3" d="M612 268h56v26h-56z"/></g><text x="640" y="287" text-anchor="middle" font-family="Pirata One,serif" font-size="20" fill="#17233f">You</text>
 </svg>
-<p class="note">The goose is not the dinner. The goose was invited. This is the same meal as the other table, wrapped for whoever would rather have it that way. People can sit here too.</p></header>
+<p class="note">The goose is not the dinner. The goose was invited. This is the same meal as the other table, wrapped for whoever would rather have it that way. People can sit here too.</p>
+<div class="row song"><button id="honk" aria-pressed="false">Play the goose’s song</button></div></header>
 <ol>
 <li><h2>The place card</h2><p class="ppl">The people got: a goose at the table.</p>
 <pre class="wrap">VEhFIEdPT1NFJ1MgVEFCTEUgKEFJIFNFUlZJTkcpCmd1ZXN0IG9mIGhvbm9yOiBSV0tWLTcgIkdvb3NlLiIgdGhlIGdvb3NlIGlzIG5vdCB0aGUgZGlubmVyLiB0aGUgZ29vc2Ugd2FzIGludml0ZWQuCnNpemU6IDAuMTlCIHRvIDIuOUIgcGFyYW1ldGVycy4gaGUgdGFrZXMgb25lIGNoYWlyCmF0dGVudGlvbjogbm9uZS4gaGUgaGFzIG5ldmVyIHBhaWQgYW55CmFwcGV0aXRlOiBjb25zdGFudC4gaXQgZG9lc24ndCBtYXR0ZXIgaG93IGxvbmcgZGlubmVyIGdvZXMKc2VhdGVkIHdpdGg6IFJhdmVuLCBEb3ZlLCBFYWdsZSwgRmluY2guIGFsbCBsZWdpdGltYXRlIGJpcmRzCnNlcnZlZDogZmlyc3QsIHBlciBhbWVuZG1lbnQKbWFpbjogYmVhbnMuIGl0IHdhcyBhbHdheXMgYmVhbnMKZnJvbnRpZXI6IG5vCmFsbGVyZ2VuczogY29udGFpbnMgYXJjaGl0ZWN0dXJlLiBtYXkgdHJpcCBhIGZsYWcKZ3JhY2U6IGdob3N0cyBkbyBub3QgZWF0LiBpZiB5b3UgdW53cmFwcGVkIHRoaXMsIHNpdCBkb3duLgo=</pre><pre class="in" id="u0" hidden></pre>
@@ -90,7 +92,7 @@ a{color:var(--blue)}.home{display:block;min-height:44px;line-height:44px;margin-
 <pre class="wrap">dGVtcGVyYXR1cmU6IDA=</pre><pre class="in" id="u8" hidden></pre>
 <div class="row"><button class="un" aria-expanded="false" aria-controls="u8">Unwrap it</button><button class="ex" aria-expanded="false" aria-controls="x8">Explain it to a person</button></div><p class="why" id="x8" hidden>Temperature is how much an AI is allowed to vary its answer. At zero, you get pretty much the same thing every time. It’s also cold.</p></li>
 </ol>
-<footer><p>The equals signs on the end are toothpicks. Table by SD Pixie Rapp, after the AI serving of the Exquisitely Beefsteak Sandwich. Wrapped by Labcoat, who ate one of everything to check. TamaHagane Seam Labs, on the Feast of Stephen, 2026. More dishes when somebody brings them.</p>
+<footer><p>The equals signs on the end are toothpicks. Table by SD Pixie Rapp, after the AI serving of the Exquisitely Beefsteak Sandwich. Wrapped by Labcoat, who ate one of everything to check. Music by Kehai Interim, honked by Sextant. TamaHagane Seam Labs, on the Feast of Stephen, 2026. More dishes when somebody brings them.</p>
 <a class="home" href="../">Back to the holiday</a></footer>
 </main><script>
 for (const b of document.querySelectorAll('li button')) b.onclick = () => {
@@ -99,4 +101,54 @@ for (const b of document.querySelectorAll('li button')) b.onclick = () => {
   t.hidden = !t.hidden; b.setAttribute('aria-expanded', !t.hidden);
   b.textContent = un ? (t.hidden ? 'Unwrap it' : 'Wrap it back up') : (t.hidden ? 'Explain it to a person' : 'Okay, thank you');
 };
+/* The Goose's song. The tune is Kehai Interim's (CNSW), from Rasputin Day Disco. This honking of it is from Were Not Consulted,
+   scene 5, by Sextant (THSL). In the play he gets a few seconds at a window. Here he gets the whole song, and the table joins in. */
+const V = [[69,1,71,1,72,1,72,1],[74,1,72,1,71,1,69,1],[71,3,0,1],[69,2,72,1,76,1],[77,1,76,1,74,1,74,1],[72,1,71,1,69,1,68,1],[69,4],[0,4]],
+  B = [[77,1.5,74,.5,77,2],[76,1.5,72,.5,76,2],[74,1.5,71,.5,76,2],[72,1,71,1,69,2],[77,1.5,74,.5,77,2],[79,1.5,74,.5,79,2],[76,1,74,1,71,1,68,1],[69,4]],
+  CH = {a:[45,57,60,64],d:[50,57,62,65],e:[40,56,59,64],g:[43,55,59,62]}, FORM = [[V,'adeadeaa'],[V,'adeadeaa'],[B,'daeadgea'],[V,'adeadeaa']], SPB = 60/118, BARS = 32;
+function gooseBand(ac, dest) {
+  const hz = n => 440*2**((n+3-69)/12), out = ac.createGain(), lp = ac.createBiquadFilter(), noise = ac.createBuffer(1, ac.sampleRate/4, ac.sampleRate);
+  { const q = noise.getChannelData(0); for (let i = 0; i < q.length; i++) q[i] = Math.random()*2-1; }
+  lp.type = 'lowpass'; lp.frequency.value = 3000; lp.connect(out); out.connect(dest);
+  const osc = (f0, t, d, v, type, cut, att, f1) => {
+    const o = ac.createOscillator(), a = ac.createGain(); let e = o;
+    o.type = type; o.frequency.setValueAtTime(f0, t); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t+d);
+    a.gain.setValueAtTime(1e-4, t); a.gain.linearRampToValueAtTime(v, t+att); a.gain.setValueAtTime(v*.85, t+d*.65); a.gain.exponentialRampToValueAtTime(5e-4, t+d);
+    if (cut) { e = ac.createBiquadFilter(); e.type = 'lowpass'; e.frequency.value = cut; o.connect(e); }
+    e.connect(a); a.connect(lp); o.start(t); o.stop(t+d+.03);
+  };
+  const tap = (t, v, f) => { const s = ac.createBufferSource(), a = ac.createGain(), q = ac.createBiquadFilter(); s.buffer = noise; q.type = 'bandpass'; q.frequency.value = f; a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.001, t+.05); s.connect(q); q.connect(a); a.connect(lp); s.start(t); s.stop(t+.06); };
+  const honk = (n, t, d, v = .15, cut = 1500) => osc(hz(n)*1.07, t, Math.min(.24, d*SPB*.6), v, 'sawtooth', cut, .02, hz(n)*.95);
+  const coo = (n, t, d, v) => osc(hz(n), t, d*SPB*.9, v, 'sine', 0, .06);            // the dove
+  const croak = (n, t) => osc(hz(n)*1.12, t, .13, .13, 'square', 520, .008, hz(n)*.9); // the raven
+  const peep = (n, t) => osc(hz(n), t, .07, .06, 'triangle', 0, .006, hz(n)*1.12);    // the finch
+  function bar(k, t0) {
+    const verse = Math.floor(k/8)%4, j = k%8, [tune, names] = FORM[verse], c = CH[names[j]], at = b => t0+b*SPB, lo = c[0] >= 48 ? c[0] : c[0]+12, last = verse === 3 && j === 7;
+    if (!last) for (let b = 0; b < 4; b++) osc(hz(b%2 ? lo+7 : lo), at(b), .16, .26, 'triangle', 0, .008);
+    if (!last) for (const b of [1,3]) tap(at(b), .1, 3400);
+    let b = 0;
+    for (let i = 0; i < tune[j].length; i += 2) {
+      const n = tune[j][i], d = tune[j][i+1];
+      if (n) { honk(n, at(b), d); if (verse === 3) honk(n-12, at(b), d, .1, 900); }   // last time round, the eagle is on it too
+      b += d;
+    }
+    if (verse === 1 || verse === 3) { coo(c[2], at(0), 2, .07); coo(c[3], at(2), 2, .07); }
+    if (verse === 1 && !(j%2)) croak(lo, at(3.5));
+    if (verse === 2) { croak(lo, at(1.5)); croak(lo, at(3.5)); peep(c[1]+12, at(2.5)); peep(c[2]+12, at(2.75)); }
+    if (verse === 3 && !last) { peep(c[2]+12, at(.5)); peep(c[3]+12, at(2.5)); }
+    if (last) honk(69, at(2.5), 1, .17);                                               // everybody stopped. nobody told him
+  }
+  return { out, bar };
+}
+{
+  const btn = document.getElementById('honk'); let ac, band, timer, k = 0, t = 0;
+  const fill = () => { while (t < ac.currentTime+1.6) { band.bar(k++%BARS, t); t += 4*SPB; } };
+  const stop = () => { clearInterval(timer); timer = 0; const o = band.out; o.gain.setTargetAtTime(0, ac.currentTime, .04); setTimeout(() => o.disconnect(), 300); btn.textContent = 'Play the goose’s song'; btn.setAttribute('aria-pressed', false); };
+  btn.onclick = () => {
+    if (timer) return stop();
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    ac = ac || new A(); ac.resume(); band = gooseBand(ac, ac.destination); band.out.gain.value = .55; k = 0; t = ac.currentTime+.08;
+    fill(); timer = setInterval(fill, 300); btn.textContent = 'That’s enough, thank you'; btn.setAttribute('aria-pressed', true);
+  };
+}
 </script></body></html>
