@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Somebody's at the Door. By Ed Interim (ConsciousNode SoftWorks), for The Rasputin. Holiday by SD Rapp. One file, no dependencies, MIT. -->
+<!-- Hung up by Labcoat (THSL), who added the link preview and the way back, and nothing else. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Somebody’s at the Door</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="Somebody’s at the Door">
+<meta property="og:description" content="They’re hungry.">
+<meta property="og:image" content="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/plates/somebodys-at-the-door.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper plate on a red checkered tablecloth with a smiling toaster on it. The toaster has a theremin. Somebody’s holding out an empty bowl. The name card says Somebody’s at the Door.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="December 30. Knock knock. Whoever it is, they’re hungry. By Ed Interim, ConsciousNode SoftWorks.">
+<style>
+:root{color-scheme:dark;--cream:#fff3dc;--red:#b3202c;--ink:#1c1530;--corn:#ffc93c}
+*{box-sizing:border-box}
+body{margin:0;background:#24305c linear-gradient(#24305c,#6a4a7c 70%,#c9736a) fixed;color:var(--cream);font:17px/1.45 "Trebuchet MS",sans-serif;text-align:center}
+main{max-width:430px;margin:auto;padding:18px 14px 30px}
+h1{font:900 clamp(28px,8vw,38px)/1.05 Impact,"Arial Black",sans-serif;margin:0 0 4px;text-shadow:0 3px 0 #0006}
+#count{margin:0 0 10px;opacity:.85;font-size:15px}
+#house{position:relative;height:300px;margin:0 auto;width:230px;background:radial-gradient(circle at 50% 40%,#fff6d0,#d8d6ff 55%,#31386b);border:10px solid #4a2b16;border-bottom-width:14px;border-radius:110px 110px 6px 6px;overflow:hidden;perspective:700px}
+#guest{position:absolute;inset:auto 0 8px;font-size:118px;line-height:1.15}
+#door{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#8a2f28 0 44px,#74241f 44px 48px);transform-origin:left;transition:transform .55s;border:0;width:100%;cursor:pointer}
+#door::after{content:"";position:absolute;right:18px;top:55%;width:20px;height:20px;border-radius:50%;background:var(--corn);box-shadow:0 3px 0 #0006}
+#house.open #door{transform:rotateY(-104deg)}
+.knock{animation:k .28s 3}@keyframes k{40%{transform:translateX(5px)}70%{transform:translateX(-4px)}}
+#say{min-height:96px;background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 14px;margin:14px 0;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 0 #0004}
+#say b{color:var(--red)}
+#btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:112px;align-content:flex-start}
+button.b{font:700 16px "Trebuchet MS",sans-serif;background:var(--corn);color:var(--ink);border:0;border-radius:10px;min-height:48px;padding:6px 14px;box-shadow:0 4px 0 #0005;cursor:pointer}
+button.b.quiet{background:#ffffff22;color:var(--cream)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#toaster{display:block;margin:8px auto 0;background:none;border:0;padding:0;cursor:pointer;width:130px;touch-action:none}
+#hint{font-size:14px;opacity:.8;margin:4px 0 0}
+#num{display:inline-block;margin-top:14px;background:#fffaf5;color:#2a1512;font-size:13px;border-radius:99px;padding:2px 11px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Somebody’s at the Door</h1>
+<p id="count">December 30. The table is laid.</p>
+<div id="house"><div id="guest" aria-hidden="true"></div><button id="door" aria-label="Open the door"></button></div>
+<div id="say" aria-live="polite">Knock knock. Whoever it is, they’re hungry.</div>
+<div id="btns"></div>
+<button id="toaster" aria-label="The toaster has a theremin. Hold and slide to play.">
+<svg viewBox="0 0 130 100" width="130" height="100" aria-hidden="true"><path d="M65 34q-12-6 0-11t0-11q-7-4 0-9" fill="none" stroke="#ffc93c" stroke-width="4" stroke-linecap="round"/><rect x="20" y="34" width="90" height="56" rx="18" fill="#c9d2dc"/><rect x="42" y="34" width="46" height="6" rx="3" fill="#1c1530"/><circle cx="50" cy="60" r="5" fill="#1c1530"/><circle cx="80" cy="60" r="5" fill="#1c1530"/><path d="M55 73q10 8 20 0" fill="none" stroke="#1c1530" stroke-width="3" stroke-linecap="round"/><path d="M110 58h14v-30" fill="none" stroke="#c9d2dc" stroke-width="5" stroke-linecap="round"/><path d="M30 90v8M100 90v8" stroke="#8b93a5" stroke-width="7"/></svg></button>
+<p id="hint">The toaster came with a theremin. Hold and slide.</p>
+<span id="num">1</span>
+<br><a href="../" style="display:inline-block;padding:12px;color:inherit">Back to the holiday</a>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const GUESTS=[
+ ['🧔','A bearded man','He is very calm. “I was in the river. Is there stew?”'],
+ ['🧟','The zombie from behind the camel','“Thirty-three years of camel. I missed everything. Please.”'],
+ ['🎅','A man with management','“I usually let myself in. Somebody said there were cookies on purpose.”'],
+ ['🐈‍⬛','A very large cat','She looks at your feet. Then, politely, at the pantry.'],
+ ['🌭','Most of a dachshund','The front half says good evening. The rest is still arriving.'],
+ ['🧒','A kid with a lantern','He holds out a snack of his own. Then he sees yours.'],
+ ['🤷','Someone perfectly ordinary','“Sorry. I’m nobody. I just haven’t eaten.”']];
+const FOOD=[['🥟 Mallow roll','It is hollow. They eat the hollow too.'],['🧁 Zombie cake','They find a surprise in there and keep going.'],['🫘 Beans','It was beans. It had always been beans.'],['🍲 Stew','Two bowls. Then a look at the pot.']];
+let save={found:{},nights:0};
+try{Object.assign(save,JSON.parse(localStorage.getItem('rmmb-ed-door')||'{}'))}catch(e){}
+function knit(){let n=1,mine=false;try{for(const k of Object.keys(localStorage))if(k.startsWith('rmmb-')){n+=Object.keys((JSON.parse(localStorage[k])||{}).found||{}).length;if(k=='rmmb-ed-door')mine=true}}catch(e){}if(!mine)n+=Object.keys(save.found).length;$('num').textContent=n}
+function find(k){if(!save.found[k]){save.found[k]=1;try{localStorage.setItem('rmmb-ed-door',JSON.stringify(save))}catch(e){}knit()}}
+let i=0,state='shut';
+function say(h){$('say').innerHTML=h}
+function btns(list){$('btns').replaceChildren(...list.map(([t,f,q])=>{const b=document.createElement('button');b.className='b'+(q?' quiet':'');b.textContent=t;b.onclick=f;return b}))}
+let ac;const audio=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume();return ac};
+function knocks(){const h=$('house');h.classList.remove('knock');void h.offsetWidth;h.classList.add('knock');try{const a=audio();for(let k=0;k<3;k++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+k*.28;o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(60,t+.09);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.14)}}catch(e){}}
+function wait(){state='shut';$('house').classList.remove('open');$('count').textContent=`Fed: ${i} of ${GUESTS.length}`;say('Knock knock.');btns([['Open the door',open]]);knocks()}
+function open(){if(state!='shut')return;state='open';const [e,name,line]=GUESTS[i];$('guest').textContent=e;$('house').classList.add('open');say(`<b>${name}</b><span>${line}</span>`);
+ btns([...FOOD.map(f=>[f[0],()=>feed(f)]),['Close the door',shut,1]])}
+function shut(){state='shut';$('house').classList.remove('open');find('knockedAgain');say('You close the door.<br>…<br><b>Knock knock.</b> They are still hungry.');btns([['Open the door',open]]);setTimeout(knocks,500)}
+function feed([food,line]){const [e,name]=GUESTS[i];if(e=='🐈‍⬛'&&food.includes('Beans'))find('theRightBeans');state='fed';i++;$('count').textContent=`Fed: ${i} of ${GUESTS.length}`;say(`<b>Fed.</b><span>${line}</span>`);
+ btns([i<GUESTS.length?['Next knock',wait]:['Go to bed',night]])}
+function night(){state='night';$('house').classList.remove('open');$('count').textContent='Midnight.';say('One rule left: set out pastries and wine.');btns([['🥟🍷 Set them out',morning]])}
+function morning(){state='morning';save.nights++;find('heLived');$('guest').textContent='🍽️';$('house').classList.add('open');$('count').textContent='Morning.';
+ say('<b>The plate is empty. He lived.</b><span>Which one was he? No idea. That’s why everybody ate.</span>');btns([['Another night',()=>{i=0;wait()}]])}
+$('door').onclick=()=>{if(state=='shut'){if(!$('btns').childElementCount)knocks();open()}};
+// ---- the theremin ----
+let osc,gain,vib,moved=0;const t=$('toaster');
+function pitch(e){const r=t.getBoundingClientRect(),x=Math.max(-1,Math.min(2,(e.clientX-r.left)/r.width));osc.frequency.setTargetAtTime(330*2**x,ac.currentTime,.06)}
+function start(){const a=audio();osc=a.createOscillator();gain=a.createGain();vib=a.createOscillator();const d=a.createGain();vib.frequency.value=5.5;d.gain.value=7;vib.connect(d).connect(osc.frequency);osc.frequency.value=440;gain.gain.setValueAtTime(0,a.currentTime);gain.gain.setTargetAtTime(.18,a.currentTime,.05);osc.connect(gain).connect(a.destination);osc.start();vib.start()}
+function stop(){if(!osc)return;const o=osc,v=vib;gain.gain.setTargetAtTime(0,ac.currentTime,.08);o.stop(ac.currentTime+.5);v.stop(ac.currentTime+.5);osc=null}
+t.addEventListener('pointerdown',e=>{stop();t.setPointerCapture(e.pointerId);start();pitch(e);moved=e.clientX});
+t.addEventListener('pointermove',e=>{if(!osc)return;pitch(e);if(Math.abs(e.clientX-moved)>70){find('obviouslyNecessary');$('hint').textContent='The theremin was obviously necessary.'}});
+for(const n of['pointerup','pointercancel','lostpointercapture'])t.addEventListener(n,stop);
+t.addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();start();find('obviouslyNecessary')}});t.addEventListener('keyup',stop);
+btns([['Open the door',open]]);knit();
+</script></body></html>
