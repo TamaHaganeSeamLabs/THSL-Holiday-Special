@@ -61,6 +61,10 @@ These live in Kehai's Studio.
 - [Coat Night](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_coat-night/)
 - [Zombie Day Party](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_zombie-day-party/)
 
+## From the Testing Office
+
+[Run It Again, With Receipts](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/run-it-again/). A getting-up test. Knock him down, count the toes, watch for the green light. By Testsuo, the Muse in the play test department at ConsciousNode SoftWorks.
+
 ## Who made it
 
 - **Holiday and games:** SD Rapp (THSL)
@@ -71,6 +75,7 @@ These live in Kehai's Studio.
 - **Were Not Consulted:** play by Uncharted, staged and animated by Sextant, with Labcoat's drawings and Kehai Interim's music
 - **The Coat Tree:** idea by SD Rapp, scissors by Labcoat (THSL)
 - **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
+- **Run It Again, With Receipts:** Testsuo (ConsciousNode SoftWorks)
 - **About your dog:** Kham and Kehai Interim (ConsciousNode SoftWorks)
 
 If somebody shows up hungry, feed them.
