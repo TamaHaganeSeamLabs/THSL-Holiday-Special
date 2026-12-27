@@ -460,11 +460,11 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   });
  };
  // the board
- const N = 24, HOME = 48, KITCHEN = 12, TOMB = 16;
- const KIND = [ 'door', 'card', 'grass', 'card', 'can', 'river', 'plate', 'card', 'hedge', 'card', 'pool', 'card', 'sink', 'card', 'grass', 'card', 'tomb', 'porch', 'card', 'hedge', 'card', 'chair', 'card', 'near' ];
+ const N = 24, HOME = 48, KITCHEN = 12, TOMB = 6;
+ const KIND = [ 'door', 'card', 'grass', 'card', 'can', 'river', 'tomb', 'card', 'hedge', 'card', 'pool', 'card', 'sink', 'card', 'grass', 'card', 'plate', 'porch', 'card', 'hedge', 'card', 'chair', 'card', 'near' ];
  const PIECE = {
   dog: { n: 'the wiener dog', b: 'Wiener dog', c: '#c4202f' }, hat: { n: 'the Santa hat', b: 'Santa hat', c: '#2f8f5a' }, cross: { n: 'the cross', b: 'Cross', c: '#3f6fae' },
-  tree: { n: 'the Tree', b: 'Tree', c: '#e0a22a' }, bird: { n: 'the chicken', b: 'Chicken', c: '#8a4fae' }
+  tree: { n: 'the Tree', b: 'Tree', c: '#e0a22a' }, bird: { n: 'the chicken', b: 'Chicken', c: '#8a4fae' }, kevin: { n: 'Kevin', b: 'Kevin', c: '#2f9fa0' }
  };
  const RIDDLES = [ 'You hand it over whole. He hands it back with nothing on it, and he calls that even. What’s it good for?', 'The bear owes you one. The cat owes you one. Where do you go to collect?' ];
  const save = { found: {}, played: 0, mari: 0 }, bag = { bones: 0, coin: 0, galosh: 0, beans: 0 };
@@ -474,7 +474,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  const count = () => { let n = 1; try { for (const k of Object.keys(localStorage)) if (k.startsWith('rmmb-')) n += Object.keys((JSON.parse(localStorage[k]) || {}).found || {}).length; } catch (e) {} $('num').textContent = n; };
  const find = k => { if (!save.found[k]) { save.found[k] = 1; keep(); count(); } };
 
- let W = 390, H = 700, K = 1, c = 60, bx = 0, by = 0, now = 0, S = null, want = null, card = null, run = 0, fast = 1, up = 0, upT = 0;
+ let W = 390, H = 700, K = 1, c = 60, bx = 0, by = 0, now = 0, S = null, want = null, card = null, run = 0, fast = 1;
  const cap = s => s[0].toUpperCase() + s.slice(1), who = p => p.you ? 'you' : PIECE[p.id].n, v = (p, a, b) => p.you ? a : b.replace('@', cap(PIECE[p.id].n)).replace('#', PIECE[p.id].n);
  const say = t => { $('sign').textContent = t; };
  const nap = ms => new Promise(r => setTimeout(r, ms * fast));
@@ -552,11 +552,11 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   if (i === S.yana) { say('Yana’s asleep.'); if (p.you) find('yana'); return nap(900); }
   if (k === 'card') return draw1(p);
   if (k === 'river') { say(v(p, 'You’re in the river. You got out. Go again.', '@ went in the river. Got out. Goes again.')); tone(300, .4, .1, 'sine', 90); await nap(1100); return turn(p); }
-  if (k === 'plate') { say(v(p, 'Somebody left a plate out. You ate it. Go ahead two.', '@ ate the plate somebody left out.')); await nap(900); return shift(p, 2); }
+  if (k === 'plate') { say(v(p, 'The horse is eating that one. You let her finish. Go ahead two.', '@ let the horse finish eating. Goes ahead two.')); await nap(900); return shift(p, 2); }
   if (k === 'sink') { await kitchen(p); return nap(1000); }
   if (k === 'pool') { if (p.you) { bag.bones++; keep(); } say(v(p, 'You handed Grigbear a fish.', '@ handed Grigbear a fish.')); return nap(1000); }
   if (k === 'can') { if (p.you) { bag.beans++; keep(); } say(v(p, 'You counted Franklin’s toes for her.', '@ counted Franklin’s toes for her.')); return nap(1000); }
-  if (k === 'porch') { if (p.you) { say(RIDDLES[save.mari++ % RIDDLES.length]); keep(); await ask('Shut the door'); } else { say('There’s a horse on the porch. She’d like to come in.'); await nap(1300); } return; }
+  if (k === 'porch') { if (p.you) { say(RIDDLES[save.mari++ % RIDDLES.length]); keep(); await ask('Shut the door'); } else { say('There’s a horse on the porch. She’s eating.'); await nap(1300); } return; }
   if (k === 'chair') { say('That seat’s reserved. Go back one.'); await nap(900); return shift(p, -1); }
   say({ grass: 'Grass. It’s nice grass.', hedge: 'That’s a hedge.', tomb: 'It’s empty.', near: v(p, 'You can smell dinner from here.', '@ can smell dinner from here.'), door: 'Once around.' }[k]); return nap(800);
  };
@@ -632,15 +632,15 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  // drawing
  const base = (col, w = 60) => { oval(0, 3, w, 13, '#0004'); oval(0, 0, w, 12, '#fff'); oval(0, -2, w - 4, 10, col); };
  const WOOL = [ '#fffaf5', '#a3142c', '#fffaf5', '#0f3d31', '#fffaf5', '#a3142c', '#fffaf5' ];
+ const crown = () => { poly('#a3142c', [ -20, 0 ], [ -23, -24 ], [ -11, -11 ], [ 0, -29 ], [ 11, -11 ], [ 23, -24 ], [ 20, 0 ]); for (const x of [ -23, 0, 23 ]) oval(x, x ? -25 : -30, 4, 4, '#ffc93c'); };
+ const kevin = () => { oval(0, 52, 38, 44, '#f2b3a6'); for (const s of [ -1, 1 ]) oval(s * 37, 50, 10, 24, '#e79a8c', s * -.35); for (let i = 0; i < 9; i++) oval(Math.cos(i * 2.4) * 20, 56 + Math.sin(i * 2.4) * 24, 1.6, 1.6, '#cf7f70'); poly('#1d6b4f', [ -40, -4 ], [ -10, -34, 30, -20 ], [ 48, -10, 58, 2 ], [ 40, 22, 6, 24 ], [ -26, 22, -40, -4 ]); poly('#17543b', [ -34, -4 ], [ -62, -24 ], [ -54, 0 ], [ -62, 22 ]); oval(24, -5, 8, 8, '#fff'); oval(26, -5, 4, 4, '#1c1530'); line(3, '#0f3d31', [ 56, 4 ], [ 42, 8 ]); put(2, -22, .9, crown); };
  const TOK = {
   dog: () => { const B = '#8f4d28', D = '#6b3519'; for (const x of [ -62, -44, 40, 56 ]) box(x - 7, -34, 14, 32, 6, x === -44 || x === 56 ? D : B); line(12, B, [ -76, -62 ], [ -100, -92 ]); box(-84, -84, 160, 52, 26, B); for (let i = 0; i < 7; i++) box(-60 + i * 15, -86, 15.5, 56, 0, WOOL[i]); poly(B, [ 50, -74 ], [ 58, -132, 88, -130 ], [ 112, -124, 144, -104 ], [ 148, -92, 134, -90 ], [ 104, -88, 92, -62 ], [ 70, -44, 50, -50 ]); oval(142, -101, 8, 7, '#1f1416'); oval(98, -114, 5, 5.5, '#1c120e'); oval(99.500, -115.500, 1.600, 1.600, '#fff'); oval(72, -100, 14, 30, D, .15); },
   hat: () => { poly('#c4202f', [ -52, -30 ], [ -46, -130, 10, -140 ], [ 62, -140, 76, -82 ], [ 50, -106, 52, -30 ]); poly('#9a1722', [ 18, -138 ], [ 62, -140, 76, -82 ], [ 54, -106, 44, -96 ], [ 36, -126, 18, -138 ]); box(-64, -44, 128, 34, 17, '#fffaf5'); oval(76, -76, 17, 17, '#fffaf5'); oval(-30, -30, 16, 6, '#e7dccb'); },
   cross: () => { box(-15, -170, 30, 168, 3, '#8a5a34'); box(-56, -128, 112, 28, 3, '#9c6a40'); box(-15, -170, 9, 168, 3, '#a9764c'); line(2, '#6b4226', [ -44, -114 ], [ -20, -112 ]); line(2, '#6b4226', [ 4, -60 ], [ 6, -20 ]); oval(0, -114, 4, 4, '#5a3520'); },
-  tree: () => put(0, 0, .86, () => fir(0)), bird: () => put(0, 0, 1, () => roast(0))
+  tree: () => put(0, 0, .86, () => fir(0)), bird: () => put(0, 0, 1, () => roast(0)), kevin: () => put(0, -108, 1.12, kevin)
  };
  const token = (id, x, y, s, col, dy = 0) => put(x, y, s, () => { base(col || PIECE[id].c, id === 'dog' ? 84 : 60); g.translate(0, -4 - dy); TOK[id](); });
- const crown = () => { poly('#a3142c', [ -20, 0 ], [ -23, -24 ], [ -11, -11 ], [ 0, -29 ], [ 11, -11 ], [ 23, -24 ], [ 20, 0 ]); for (const x of [ -23, 0, 23 ]) oval(x, x ? -25 : -30, 4, 4, '#ffc93c'); };
- const nothing = () => { oval(0, 52, 38, 44, '#f2b3a6'); for (const s of [ -1, 1 ]) oval(s * 37, 50, 10, 24, '#e79a8c', s * -.35); for (let i = 0; i < 9; i++) oval(Math.cos(i * 2.4) * 20, 56 + Math.sin(i * 2.4) * 24, 1.6, 1.6, '#cf7f70'); poly('#1d6b4f', [ -40, -4 ], [ -10, -34, 30, -20 ], [ 48, -10, 58, 2 ], [ 40, 22, 6, 24 ], [ -26, 22, -40, -4 ]); poly('#17543b', [ -34, -4 ], [ -62, -24 ], [ -54, 0 ], [ -62, 22 ]); oval(24, -5, 8, 8, '#fff'); oval(26, -5, 4, 4, '#1c1530'); line(3, '#0f3d31', [ 56, 4 ], [ 42, 8 ]); put(2, -22, .9, crown); };
  const yana = () => { oval(0, -6, 92, 19, '#c9a23f'); oval(0, -2, 84, 15, '#94711f'); poly('#8f8d92', [ -70, -10 ], [ -72, -62, -20, -72 ], [ 50, -76, 74, -40 ], [ 84, -14, 66, -8 ]); poly('#706d74', [ 22, -72 ], [ 76, -66, 76, -30 ], [ 80, -10, 66, -8 ], [ 34, -10 ], [ 44, -44, 22, -72 ]); poly('#9d9ba1', [ -58, -66 ], [ -54, -120 ], [ -34, -100 ], [ -8, -100 ], [ 12, -120 ], [ 16, -66 ], [ 12, -34, -20, -34 ], [ -54, -34, -58, -66 ]); poly('#e0a987', [ -50, -108 ], [ -48, -94 ], [ -39, -99 ]); poly('#e0a987', [ 8, -108 ], [ 6, -94 ], [ -3, -99 ]); oval(-44, -78, 8, 11, '#d9bfa4'); g.strokeStyle = '#2a1a1a'; g.lineWidth = 4; g.lineCap = 'round'; for (const x of [ -38, -4 ]) { g.beginPath(); g.arc(x, -66, 9, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); } poly('#a3243a', [ -26, -58 ], [ -16, -58 ], [ -21, -51 ]); for (const s of [ -1, 1 ]) line(1.6, '#fff', [ -21 + s * 16, -54 ], [ -21 + s * 50, -58 ]); box(-46, -30, 50, 14, 7, '#b1afb5'); };
  // from above, the way you see her when she’s on you
  const franklin = () => {
@@ -673,9 +673,16 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   pool: () => { oval(0, 0, 29, 25, '#3f8fb5'); oval(0, 0, 24, 20, '#bfe6f2'); oval(-2, 1, 11, 5, '#4f7f8f'); poly('#4f7f8f', [ 7, 1 ], [ 16, -6 ], [ 16, 8 ]); },
   sink: () => { box(-28, -8, 56, 32, 6, '#8d95a3'); box(-23, -4, 46, 22, 5, '#5f9fc4'); line(5, '#6d7584', [ 0, -8 ], [ 0, -28 ], [ 14, -28 ], [ 14, -20 ]); for (const [x, y, r] of [ [ -14, -6, 8 ], [ -4, -11, 6 ], [ 8, -5, 7 ] ]) oval(x, y, r, r, '#fff'); },
   tomb: () => { poly('#7d776c', [ -28, 24 ], [ -28, -30, 0, -30 ], [ 28, -30, 28, 24 ]); oval(0, 10, 13, 17, '#241f2a'); oval(22, 12, 14, 14, '#9c958a'); },
-  porch: () => { poly('#fffdf6', [ 8, -30 ], [ 28, -20, 18, 0 ], [ -4, 14, -24, 12 ], [ -30, 4, -22, -4 ], [ -6, -22, 8, -30 ]); oval(8, -12, 5, 5, '#1b1420'); oval(8, -12, 2.4, 2.4, '#d8323c'); for (const [i, q] of [ '#d8323c', '#4f9fd1', '#ffc93c' ].entries()) line(4, q, [ 16, -18 ], [ 18 + i * 6, 22 ]); },
+  porch: () => { for (let i = -2; i < 3; i++) line(2, '#4c3323', [ -34, i * 14 ], [ 34, i * 14 ]); },
   chair: () => { box(-15, -28, 30, 30, 4, '#7a4a2a'); box(-18, 0, 36, 8, 3, '#a3142c'); for (const x of [ -15, 11 ]) box(x, 6, 4, 20, 1, '#6b3f22'); box(-11, -20, 22, 11, 1, '#fff8e4'); line(1.6, '#5a5068', [ -7, -14.500 ], [ 7, -14.500 ]); },
   near: () => { for (const x of [ -14, 0, 14 ]) { g.strokeStyle = '#a3142c'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, 20); g.bezierCurveTo(x - 12, 6, x + 12, -6, x, -20); g.stroke(); } }
+ };
+ // she'd still like to come in, but she's eating
+ const horse = () => {
+  const n = calm ? 0 : Math.sin(now / 260) * 1.6;
+  poly('#f4f0e6', [ -34, 34 ], [ -40, -30, -12, -34 ], [ 14, -36, 22, -12 ], [ 10, 4, 4, 34 ]); for (const x of [ -24, -10 ]) line(2, '#d9d2c2', [ x, -18 ], [ x - 3, 30 ]);
+  put(28, 2 + n, 1, () => { for (const [i, q] of [ '#d8323c', '#4f9fd1', '#ffc93c', '#4c9a55' ].entries()) line(4, q, [ -18, -16 ], [ -26 - i * 5, 2 ], [ -24 - i * 7, 22 ]); for (const x of [ -18, -9 ]) poly('#fffdf6', [ x - 4, -15 ], [ x - 3, -32 ], [ x + 5, -14 ]); poly('#fffdf6', [ -20, -18 ], [ 4, -24, 18, -6 ], [ 32, 4, 32, 12 ], [ 28, 19, 18, 16 ], [ 0, 12, -16, 8 ], [ -28, -4, -20, -18 ]); oval(-2, -8, 6.5, 6, '#1b1420'); oval(-2, -8, 2.8, 2.8, '#d8323c'); oval(26, 7, 2.6, 2, '#1b1420'); for (let i = 0; i < 4; i++) line(1.5, '#1b1420', [ 9 + i * 5, 9 + i * 1.5 ], [ 8 + i * 5, 14 + i * 1.3 ]); }, .22);
+  for (const [x, y] of [ [ 54, 27 ], [ 68, 30 ], [ 86, 24 ] ]) oval(x, y, 1.8, 1.5, '#c98a3e');
  };
  let layer;
  const board = () => {
@@ -689,11 +696,11 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  const pips = n => [ [ [ 0, 0 ] ], [ [ -1, -1 ], [ 1, 1 ] ], [ [ -1, -1 ], [ 0, 0 ], [ 1, 1 ] ], [ [ -1, -1 ], [ 1, 1 ], [ -1, 1 ], [ 1, -1 ] ], [ [ -1, -1 ], [ 1, 1 ], [ -1, 1 ], [ 1, -1 ], [ 0, 0 ] ], [ [ -1, -1 ], [ 1, 1 ], [ -1, 1 ], [ 1, -1 ], [ -1, 0 ], [ 1, 0 ] ] ][n - 1];
  const bearAt = () => [ bx + c * 2.15, by + c * 6.8 ], grAt = () => [ bx + c * 4.05, by + c * 6.85 ], deckAt = () => [ bx + c * 3, by + c * 2.6 ], dieAt = () => [ bx + c * 3, by + c * 4.45 ];
  const seatAt = s => { const [x, y] = at(s + 1); return [ x, y, s < 5 ? 0 : s < 12 ? Math.PI / 2 : s < 17 ? Math.PI : -Math.PI / 2 ]; };
- const LAY = [ [ .27, .25, 'dog' ], [ .74, .25, 'hat' ], [ .22, .62, 'cross' ], [ .52, .63, 'tree' ], [ .82, .62, 'bird' ] ];
+ const LAY = [ [ .23, .28, 'dog' ], [ .56, .28, 'hat' ], [ .84, .28, 'kevin' ], [ .2, .7, 'cross' ], [ .5, .7, 'tree' ], [ .81, .7, 'bird' ] ];
  const spot = i => { const h = H - 96 - 172; return [ W / 2 + (LAY[i][0] - .5) * Math.min(W, 460), 96 + 70 + LAY[i][1] * h ]; };
  const ps = () => Math.min(.72, (H - 268) / 560);
  const picker = () => {
-  LAY.forEach((q, i) => { const [x, y] = spot(i), s = ps(); if (!i) { const h = calm ? up : Math.min(1, up ? (now - upT) / 260 : 0); put(x - 14 * s, y - (91 + h * 78) * s, s, up ? nothing : crown); } token(q[2], x, y, s); });
+  LAY.forEach((q, i) => { const [x, y] = spot(i); token(q[2], x, y, ps()); });
  };
  const draw = () => {
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(layer, 0, 0); g.setTransform(K, 0, 0, K, 0, 0);
@@ -703,6 +710,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   { const [x, y] = bearAt(), s = c / 118; oval(x, y, 62 * s, 14 * s, '#0003'); put(x, y, s, () => bear(0)); }
   { const [x, y] = grAt(), s = c / 124; oval(x, y, 60 * s, 13 * s, '#0003'); put(x, y, s, () => crone(1)); put(x - 34 * s, y - 42 * s, s, () => { oval(0, 0, 26, 26, '#dfe6ee'); oval(0, 0, 17, 17, '#fff'); }); }
   put(ex, ey, z, () => { const r = S.rolling ? now / 90 : .12; g.rotate(r); box(-19, -15, 40, 40, 9, '#0005'); box(-21, -21, 42, 42, 9, '#fffaf0'); for (const [x, y] of pips(S.die)) oval(x * 11, y * 11, 4.4, 4.4, S.die === 1 ? '#c4202f' : '#1c1530'); });
+  { const [x, y] = at(17); put(x, y, c / 74, horse); }
   { const [x, y] = at(S.yana); put(x, y + c * .4, c / 205, yana); }
   const group = {}; S.P.forEach(p => { (group[sp(p)] = group[sp(p)] || []).push(p); });
   const todo = S.P.map(p => { const q = group[sp(p)], n = q.length, j = q.indexOf(p), [x, y] = at(sp(p)), tx = x + (n > 1 ? (j % 2 - .5) * c * .46 : 0), ty = y + c * .36 + (n > 2 ? (j > 1 ? .08 : -.3) * c : 0); if (p.x === null) { p.x = tx; p.y = ty; } p.x += (tx - p.x) * .28; p.y += (ty - p.y) * .28; return p; }).sort((a, b) => a.y - b.y);
@@ -722,12 +730,12 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  cv.addEventListener('pointerdown', e => {
   wake(); const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
   if (!S) {
-   const s = ps(), [a, b] = spot(0);
-   if (up ? Math.hypot(x - (a - 14 * s), y - (b - 160 * s)) < 66 * s : Math.hypot(x - (a - 14 * s), y - (b - 108 * s)) < 25) { if (up) location.href = 'https://consciousnodesoftworks.neocities.org/cupboard/'; else { up = 1; upT = now; tone(300, .12, .12, 'triangle', 900); } return; }
-   LAY.some((q, i) => { const [a, b] = spot(i); if (Math.abs(x - a) < 100 * s && y < b + 22 * s && y > b - 190 * s) { game(q[2]); return true; } }); return;
+   const s = ps();
+   LAY.some((q, i) => { const [a, b] = spot(i); if (Math.abs(x - a) < 84 * s && y < b + 22 * s && y > b - 190 * s) { game(q[2]); return true; } }); return;
   }
   if (S.frank !== null) { const [a, b, r] = seatAt(S.frank), h = Math.abs(Math.sin(r)) > .5; if (Math.abs(x - a) < (h ? .75 : 1.55) * c && Math.abs(y - b) < (h ? 1.55 : .75) * c) return tapFrank(); }
   const [a, b] = bearAt(); if (Math.abs(x - a) < c * .7 && y < b + 6 && y > b - c * 1.75) return tapBear();
+  { const [a, b] = at(17); if (want && Math.hypot(x - a, y - b) < c * .6) { say(RIDDLES[save.mari++ % RIDDLES.length]); return keep(); } }
   { const [a, b] = at(S.yana); if (Math.hypot(x - a, y - b) < c / 2 && want) { find('yana'); return say('Yana’s asleep.'); } }
   if (S.cat && Math.hypot(x - S.cat.x, y - S.cat.y + c * .3) < c * .7 && want) return say(S.ateOne || save.found.ate ? 'She’s looking at your feet.' : 'She’s rather large, too.');
   { const [a, b] = grAt(); if (Math.abs(x - a) < c * .6 && y < b && y > b - c * 1.6 && want) say('She has a towel with your name on it.'); }
@@ -738,7 +746,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  $('snd').onclick = () => { loud = !loud; wake(); $('snd').textContent = loud ? 'Sound on' : 'Sound off'; $('snd').setAttribute('aria-pressed', loud); };
  $('pk').onclick = () => { const me = S && S.P[0], it = [ [ 'Beans', bag.beans ], [ 'Fish bones', bag.bones ], [ 'Coin', bag.coin ], [ 'Galosh', bag.galosh ], [ 'Socks', me && me.socks ], [ 'Sweet pickle', me && me.pickle ] ].filter(q => q[1]); $('pl').replaceChildren(...(it.length ? it : [ [ 'Nothing', '' ] ]).map(q => { const l = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span'); a.textContent = q[0]; b.textContent = q[1]; l.append(a, b); return l; })); $('pockets').showModal(); };
  $('pc').onclick = () => $('pockets').close();
- $('again').onclick = () => { run++; S = null; up = 0; want = null; card = null; $('sheet').hidden = true; $('pick').hidden = false; $('tools').hidden = true; $('go').hidden = true; $('lap').textContent = ''; say('Pick a piece.'); };
+ $('again').onclick = () => { run++; S = null; want = null; card = null; $('sheet').hidden = true; $('pick').hidden = false; $('tools').hidden = true; $('go').hidden = true; $('lap').textContent = ''; say('Pick a piece.'); };
  new ResizeObserver(fit).observe(cv); fit(); count(); say('Pick a piece.');
  if (location.hash === '#test') window.T = { get S() { return S; }, game, bag, CARDS, fast: f => { fast = f; }, sit, tapFrank, tapBear, get want() { return !!want; }, get card() { return card && card.q.t; }, answer };
  const loop = t => { now = t; if (cv.width) draw(); requestAnimationFrame(loop); };
