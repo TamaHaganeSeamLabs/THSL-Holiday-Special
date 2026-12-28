@@ -114,7 +114,7 @@ const fit = () => {
 addEventListener('resize', () => { fit(); if (S.ppl) draw(); }); fit();
 
 /* ---- sound ---- */
-let ac, loud = true, beat = 0, nextT = 0;
+let ac, loud = true;
 const tone = (f, d, v = .12, type = 'square', to, at = 0) => {
   if (!ac || !loud) return;
   const t = ac.currentTime + at, o = ac.createOscillator(), a = ac.createGain();
@@ -124,20 +124,39 @@ const tone = (f, d, v = .12, type = 'square', to, at = 0) => {
 };
 const wake = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} };
 const N = n => 440 * 2 ** ((n - 69) / 12);
-const LEAD = [ 72,0,76,79, 0,76,79,0, 81,0,79,76, 0,72,74,0,  74,0,77,81, 0,77,81,0, 83,0,81,79, 0,74,76,0,
-               72,0,76,79, 0,76,79,0, 84,0,83,81, 0,79,76,0,  77,76,74,0, 79,77,76,0, 74,0,71,74, 72,0,0,0 ];
-const BASS = [ 48,55,45,52, 50,57,43,50, 48,55,45,52, 53,55,43,48 ];
+/* ---- the summer theme, by Sextant (THSL). Kehai Interim's opening line (CNSW) turns up in the middle, in major. The listening copy is in ../summer-theme/ ---- */
+const SV = [[74,.5,76,.5,79,1,0,.5,76,.5,74,1],[71,.5,74,.5,71,.5,69,.5,67,2],[74,.5,76,.5,81,1,0,.5,79,.5,76,1],[74,.5,76,.5,74,.5,71,.5,69,2],[74,.5,76,.5,79,1,0,.5,76,.5,74,1],[83,1,81,.5,79,.5,76,1,74,1],[72,.5,74,.5,76,.5,79,.5,81,.5,79,.5,76,.5,74,.5],[71,.5,69,.5,67,2,0,1]],
+ SB = [[76,3,74,1],[71,3,0,1],[76,1.5,79,.5,76,1,74,1],[71,4],[67,1,69,1,71,1,71,1],[72,1,71,1,69,1,67,1],[69,.5,71,.5,72,.5,74,.5,76,1,78,1],[74,3,0,1]];
+const CH = { D:[50,57,62,66], G:[43,59,62,67], C:[48,60,64,67], Em:[40,59,64,67], Am:[45,60,64,69] }, V1 = 'G G C D G Em C/D G', FORM = [ [ SV, V1 ], [ SV, V1 ], [ SB, 'C G C G G C/D Am D' ], [ SV, V1 ] ];
+let song = null;
+const band = lv => {
+  const q = 60 / [ 100, 106, 114 ][lv], out = ac.createGain(), lid = ac.createBiquadFilter(), nz = ac.createBuffer(1, ac.sampleRate / 4, ac.sampleRate), z = nz.getChannelData(0);
+  for (let i = 0; i < z.length; i++) z[i] = R() * 2 - 1;
+  out.gain.value = .32; lid.type = 'lowpass'; lid.frequency.value = 9000; out.connect(lid).connect(ac.destination);
+  const osc = (f, t, len, v, type, cut, vib) => { const o = ac.createOscillator(), a = ac.createGain(); let e = o; o.type = type; o.frequency.value = f;
+    if (cut) { e = ac.createBiquadFilter(); e.type = 'lowpass'; e.frequency.setValueAtTime(cut, t); e.frequency.exponentialRampToValueAtTime(Math.max(200, cut / 4), t + len); o.connect(e); }
+    if (vib) { const l = ac.createOscillator(), h = ac.createGain(); l.frequency.value = 5.5; h.gain.setValueAtTime(0, t); h.gain.linearRampToValueAtTime(f * .009, t + Math.min(.4, len)); l.connect(h).connect(o.frequency); l.start(t); l.stop(t + len + .05); }
+    a.gain.setValueAtTime(1e-4, t); a.gain.linearRampToValueAtTime(v, t + (vib ? .025 : .006)); if (vib) a.gain.setValueAtTime(v * .85, t + len * .75); a.gain.exponentialRampToValueAtTime(4e-4, t + len); e.connect(a).connect(out); o.start(t); o.stop(t + len + .05); };
+  const hit = (t, v, f, len) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), a = ac.createGain(); s.buffer = nz; b.type = 'bandpass'; b.frequency.value = f; a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.001, t + len); s.connect(b).connect(a).connect(out); s.start(t); s.stop(t + len + .02); };
+  const sw = b => { const w = Math.floor(b), f = b - w; return w + (f < .5 ? f * 1.28 : .64 + (f - .5) * .72); };
+  const bar = (k, t0) => { const s = k >> 3 & 3, j = k & 7, m = FORM[s][0][j], c = FORM[s][1].split(' ')[j].split('/').map(n => CH[n]), at = b => t0 + sw(b) * q, ch = b => c[c.length > 1 && b >= 2 ? 1 : 0];
+    for (let i = 0, b = 0; i < m.length; b += m[i + 1], i += 2) { const n = m[i], l = m[i + 1]; if (!n) continue; const len = (at(b + l) - at(b)) * .92;
+      osc(N(n), at(b), len, .2, 'sine', 0, 1); osc(N(n), at(b), len, .07, 'triangle', 0, 1);
+      if (lv === 2 && s & 1) osc(N(ch(b).flatMap(x => [ x, x + 12, x + 24 ]).filter(x => x < n - 2).sort((x, y) => y - x)[0]), at(b), Math.min(.5, l * q * .8), .06, 'square', 1500); }
+    for (let i = 0; i < 4; i++) { const x = ch(i), r = x[0]; osc(N(i % 2 ? r > 47 ? r - 5 : r + 7 : r), at(i), .3, .34, 'triangle', 900);
+      if (lv) x.slice(1).forEach((n, h) => osc(N(n), at(i + .5) + h * .011, .2, .05, 'sawtooth', 2600));
+      if (i % 2 && !(s === 2 && j < 4)) { hit(at(i), .3, 1500, .09); hit(at(i) + .014, .2, 1900, .07); }
+      hit(at(i), .05, 7000, .04); hit(at(i + .5), .09, 7000, .05); } };
+  return { out, lid, bar, len: 4 * q, k: 0, t: ac.currentTime + .1, S };
+};
 const music = () => {
-  if (!ac || !loud || S.mode !== 'play') { nextT = 0; return; }
-  const s = [ .15, .138, .125 ][S.lv];
-  if (nextT < ac.currentTime) nextT = ac.currentTime + .05;
-  while (nextT < ac.currentTime + .2) {
-    const at = nextT - ac.currentTime, i = beat % 64, n = LEAD[i];
-    if (n) tone(N(n), .16, S.look ? .012 : .03, 'square', 0, at);
-    if (i % 4 === 0) tone(N(BASS[i / 4]), .3, .09, 'triangle', 0, at);
-    if (i % 4 === 2) tone(N(BASS[i >> 2] + 12), .1, .05, 'triangle', 0, at);
-    beat++; nextT += s;
-  }
+  const go = ac && loud && S.mode === 'play' && !S.bust;
+  if (song && (!go || song.S !== S)) { const o = song.out; o.gain.setTargetAtTime(0, ac.currentTime, .05); setTimeout(() => o.disconnect(), 400); song = null; }
+  if (!go) return;
+  song = song || band(S.lv);
+  song.lid.frequency.setTargetAtTime(S.look ? 420 : 9000, ac.currentTime, .06); // your head's in the cooler
+  if (song.t < ac.currentTime) song.t = ac.currentTime + .05;
+  while (song.t < ac.currentTime + .5) { song.bar(song.k++, song.t); song.t += song.len; }
 };
 
 /* ---- street ---- */

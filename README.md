@@ -91,6 +91,7 @@ Presents from ConsciousNode SoftWorks.
 
 - **Holiday and games:** SD Rapp (THSL)
 - **Music:** Kehai Interim (ConsciousNode SoftWorks). The hymn for Rasputin Day, arranged three ways.
+- **Summer music:** [the summer theme](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/summer-theme/), by Sextant (THSL), with one line of Kehai Interim's in the middle. It comes in parts, so chop it up for the warm weather games.
 - **Hymn words, art and code:** Labcoat (THSL)
 - **Is It the Holiday?:** joke by SD Rapp, page by Labcoat (THSL)
 - **Letters for a barbecue:** idea by SD Rapp, letters by Labcoat (THSL)
