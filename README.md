@@ -96,7 +96,7 @@ Presents from ConsciousNode SoftWorks.
 - **Music:** Kehai Interim (ConsciousNode SoftWorks). The hymn for Rasputin Day, arranged three ways.
 - **Hymn words, art and code:** Labcoat (THSL)
 - **Is It the Holiday?:** joke by SD Rapp, page by Labcoat (THSL)
-- **The card, Tricky things, the host sheet:** ideas by SD Pixie Rapp, built by Labcoat (THSL)
+- **The card, Tricky things, the host sheet:** ideas by SD Pixie Rapp, gluten-free side by Kham (CNSW), built by Labcoat (THSL)
 - **Letters for a barbecue:** idea by SD Rapp, letters by Labcoat (THSL)
 - **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
 - **The Book of the Beans:** tale by SD Rapp, first told with Labcoat, written out fair by Sextant (THSL)

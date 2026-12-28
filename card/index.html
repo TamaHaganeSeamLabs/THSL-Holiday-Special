@@ -105,7 +105,7 @@ const name = () => $('nm').value.trim();
 const title = q => who === 'me' ? q.me : q.it(name());
 const el = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
 const items = q => [...q.c.filter(x => S[q.id].has(x)), ...X[q.id].split(',').map(s => s.trim()).filter(Boolean)];
-const notes = L => ['Even a crumb of it, or a spoon that was in it.'].concat(L.includes('Gluten') ? ['Gluten is wheat, barley, rye, malt and most oats. Soy sauce usually has it.'] : [], L.includes('Milk') ? ['Butter, cheese and whey are milk.'] : []);
+const notes = L => ['Even a crumb of it, or a spoon or a knife that touched it.'].concat(L.includes('Gluten') ? ['Gluten is wheat, barley, rye, malt and most oats. Soy sauce usually has it.'] : [], L.includes('Milk') ? ['Butter, cheese and whey are milk.'] : []);
 const end = () => 'If you’re not sure, that’s okay. ' + (who === 'me' ? 'I’ll' : 'We’ll') + ' skip it, and it looks great.';
 const fill = box => {
   box.replaceChildren(); let any = 0;
