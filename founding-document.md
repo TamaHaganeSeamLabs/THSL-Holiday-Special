@@ -388,7 +388,7 @@ One plate, *The Ascension of the Rasputin*, is reserved for the Founder’s own 
 
 Justin Uff’s Day is the second Saturday in May. It is the third holy day, and it falls on the day letter carriers across the country pick up food for people who need it.
 
-Its scripture is *The Book of Justin*, which is its own scroll: [read it here](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). It tells of a man with a great many beans and no beef, the first MYSTERY MEAT BBQ, and what he did the next day. It also shows how to put a beard on an octopus.
+Its scripture is *The Book of Justin*, which is its own scroll: [read it here](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). It tells of a man with a great many beans and no beef, the first MYSTERY MEAT BBQ, and what he did the next day. There are octopuses at the BBQ, and [they have beards](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/octopus/).
 
 ### How to keep it
 
@@ -478,6 +478,12 @@ Watch for these during the service:
 - After the last chord there is a silence. Do not clap. It isn’t over.
 
 [Watch and hear the disco here](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_rasputin-day-disco/).
+
+## A Rasputane Carol
+
+*Visitors by SD Rapp, story by Labcoat*
+
+*A Rasputane Carol* is for the night of December 29, and it is its own scroll: [read it here](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/rasputane-carol/). Three formats visit a man named Brayden Butter about his refrigerator. It has a carol in it, one verse to a format, to the tune of the hymn.
 
 ## The games
 
