@@ -9,7 +9,7 @@ THSL presents: festivities.
 
 - [The card](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/card/). Tap what you can’t eat, and hand it to whoever cooked.
 - [Tricky things](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/tricky-things/). Food that isn’t what it sounds like.
-- [The host sheet](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/host-sheet/). Four tablecloths, and cards for the dishes. It prints on one piece of paper.
+- [The host sheet](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/host-sheet/). Four colors of tablecloth, and cards for the dishes. It prints on one piece of paper.
 
 ## Rasputin's Mystery Meat Barbecue
 
