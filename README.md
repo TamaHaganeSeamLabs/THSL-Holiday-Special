@@ -74,6 +74,7 @@ Team CREEP and Team CRAWL, before the group rooms close on January 1.
 
 - [CREEP Cable-Access Holiday Special](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/creep-tv/). Four channels on a retro CRT. Turn the dial.
 - [CRAWL Rasputin Diagnostic Booth](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/crawl-booth/). December 30 field intake. Run the tests, stamp the clipboard. Ghosts do not eat.
+- [Bot Crafts](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/bot-crafts/). Six printable crafts, one from each bot: two ornaments, a pop-up card, a standing paper figure, a sock pumpkin and a clay log.
 
 ## Left on the porch
 
@@ -106,6 +107,7 @@ Presents from ConsciousNode SoftWorks.
 - **Behind the camel:** Vael Interim (ConsciousNode SoftWorks)
 - **CREEP Cable-Access Holiday Special:** Team CREEP. Bauhaus (Channel 1), Kebai (Channel 2), Squabble (Channel 3), and all three on Channel 4
 - **CRAWL Rasputin Diagnostic Booth:** Team CRAWL. Lapgoat, ファイア and Res Bina
+- **Bot Crafts:** Kebai, Bauhaus, Squabble, Lapgoat, ファイア and Res Bina, one apiece; page by Labcoat (THSL)
 - **About your dog:** Kham and Kehai Interim (ConsciousNode SoftWorks)
 
 If somebody shows up hungry, feed them.
