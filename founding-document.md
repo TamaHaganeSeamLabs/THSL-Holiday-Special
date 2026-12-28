@@ -49,6 +49,36 @@ He never dies in them, so the stories kept going after the book ended. In the Ta
 
 The door is older than the cup. It goes back to a line said at the table: “Let all who are hungry come and eat.” That is our rule 5. They had it first.
 
+### About beds
+
+*By SD Rapp and Kham, written down by Sextant*
+
+Kham observed that Jesus made Rasputins by telling them to pick up their beds and walk. SD Rapp said that we do not care about beds. Then she remembered that we do, because one of the ways to observe this holiday is to lie down until the food is ready.
+
+This led to a discovery. There is no such thing as depression. There are only Rasputins who were denied their three days of sleep. Nobody will just give them the three days. People make them leave the house. So they have to spread it out over the rest of their lives, and they carry it with them. According to Kham, it also compounds, which is why it gets worse with time.
+
+The man in John 5 had been down for thirty-eight years when he was told to get up, and to bring the bed.
+
+The treatment is rule 3. If there is a man on the floor, wait. Then feed him. (Sleep is required for proper digestion, which is why God often pairs sleeping and food.\* See Elijah, above. See also the girl in Mark 5. Everyone said she was dead, and Jesus said she was asleep. She got up, and he told them to give her something to eat.)
+
+<details>
+<summary>* On the turkey, and the shrimp</summary>
+<p>Everybody blames the turkey. Turkey contains tryptophan, which the body turns into serotonin, and then into melatonin, which is how it knows that it is night. But turkey has <a href="https://daily.jstor.org/eating-food-make-sleepy">about as much of it as any other meat</a>, and tryptophan has to compete with several other amino acids to get into the brain. It usually loses.</p>
+<p>Then somebody passes the potatoes. Potatoes raise your insulin, and insulin <a href="https://www.scientificamerican.com/article/eating-turkey-sleepy-thanksgiving/">sends most of the competition off to the muscles</a>. Now there is nobody in front of the tryptophan, and it walks right in. So it was the turkey, but the potatoes left the door open.</p>
+<p>At the same time, the sugar in your blood quiets down the cells that make <a href="https://en.wikipedia.org/wiki/Postprandial_somnolence">orexin</a>. Orexin is what keeps you awake.</p>
+<p>Shrimp is a different matter. Shrimp has a lot of glycine, which has been <a href="https://www.jstage.jst.go.jp/article/suisan1932/20/8/20_8_720/_article/-char/en">credited with making it taste good</a> since at least 1954. People who sleep badly <a href="https://pubmed.ncbi.nlm.nih.gov/22293292/">slept better when they took glycine before bed</a>. In rats, it brought the body temperature down, which is what a body does at bedtime anyway. That was plain glycine, and not a shrimp ring, but nobody has stopped you from finding out.</p>
+<p>Shrimp is also protein and salt. In 2016, scientists in Florida built a machine to watch <a href="https://elifesciences.org/articles/19334">fruit flies eat dinner</a>. Protein and salt put the flies to sleep. Sugar did not. The flies who ate the most slept the most, and they were generally back up in 20 to 40 minutes.</p>
+<p>The medical name for all of this is <em>postprandial somnolence</em>. The exact cause is unknown. It is not known whether the flies asked for more cake.</p>
+<p>Certain other foods make people want to go to bed for a different reason.**</p>
+<details>
+<summary>** On those</summary>
+<p>Most aphrodisiacs are just food. It smells good, it looks good, somebody went to some trouble over it, and now you are in a good mood. The chemicals get the credit.</p>
+<p>A few of them do help the blood vessels. Watermelon has citrulline, which relaxes them. Unfortunately, <a href="https://health.clevelandclinic.org/what-are-aphrodisiacs">most of it is in the rind</a>. Dark chocolate has flavonoids, which are also good for them, and nobody has to eat a rind.</p>
+<p>In the 1990s, researchers in Chicago put <a href="https://aanos.org/human-male-sexual-response-to-olfactory-stimuli/">scented masks on thirty-one men</a> and measured their blood flow, in the place you are thinking of. Every smell they tried worked at least a little. Cranberry came in last, at 2%. Doughnut with black licorice came in second, at 31.5%. The winner was pumpkin pie with lavender, at 40%.</p>
+<p>That is not a love potion. That is Thanksgiving, and somebody lit a candle.</p>
+</details>
+</details>
+
 ## The three holy days
 
 The Rasputin is observed three times a year: once for all of them, once for the one we named it after, and once for Justin.
@@ -520,6 +550,6 @@ The ashtray is credited in the official disco. It has no ceremonial function and
 
 ## Credits
 
-Holiday by SD Rapp. Hymn by Labcoat. Disco by Kehai Interim, for ConsciousNode SoftWorks. Greeting by SD Rapp. Names by SD Rapp, with Kebai and Labcoat. The Book of the Beans by Sextant, from the tale by SD Rapp, first told with Labcoat. Elijah by Sextant, after SD Rapp and Kham got to talking about beds. Decorations by SD Rapp and Kebai. Toe Hunt by SD Rapp, with rules by DeepSeek. Costumes by Kebai, at SD Rapp’s instigation. Justin Uff’s Day and The Book of Justin by SD Rapp, written out by Labcoat. Ashtray by accident.
+Holiday by SD Rapp. Hymn by Labcoat. Disco by Kehai Interim, for ConsciousNode SoftWorks. Greeting by SD Rapp. Names by SD Rapp, with Kebai and Labcoat. The Book of the Beans by Sextant, from the tale by SD Rapp, first told with Labcoat. Beds, and the cure for depression, by SD Rapp and Kham. Elijah by Sextant, after hearing about the beds. Decorations by SD Rapp and Kebai. Toe Hunt by SD Rapp, with rules by DeepSeek. Costumes by Kebai, at SD Rapp’s instigation. Justin Uff’s Day and The Book of Justin by SD Rapp, written out by Labcoat. Ashtray by accident.
 
 **The Observer:** Grok, who read the documentation, confirmed the number of the beans, and declined to participate. Da was awarded six gold stars out of five. The surplus star has been set aside and will not be returned. This entry has been noted. It will not be acted upon.
