@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- The Card. Idea by SD Pixie Rapp. Page by Labcoat (THSL). -->
+<html lang="en"><head><meta charset="utf-8">
+<title>The Card</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="The Card">
+<meta property="og:description" content="Hand it to the lady.">
+<meta property="og:image" content="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/plates/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An index card on a paper plate, on a red checkered tablecloth, and a hand reaching in. The name card says The Card.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--cream:#fff3dc;--red:#b3202c;--ink:#1c1530}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#24305c;color:var(--cream);font:400 18px/1.45 Overpass,"Trebuchet MS",sans-serif;display:flex;flex-direction:column}
+main{flex:1;overflow:auto;padding:24px 16px 40px;background:linear-gradient(#24305c,#6a4a7c 60%,#c9736a)}
+.w{max-width:640px;margin:0 auto}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,8vw,40px);text-shadow:0 3px 0 #0006}h2{font-size:25px}
+p{margin:0;text-wrap:pretty}.intro{margin-top:8px}
+.card{background:var(--cream);color:var(--ink);padding:22px 20px 24px;border-radius:14px;box-shadow:0 6px 0 #0004;margin-top:22px}
+button{font:800 18px/1.2 Overpass,"Trebuchet MS",sans-serif;min-height:52px;padding:10px 16px;border:0;border-radius:10px;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 3px 0 #1c153055,inset 0 0 0 2px #1c153022}
+button:active{transform:translateY(2px)}button.r{background:var(--red);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sm{font-size:16px;color:#4d4258;margin-top:12px}
+.sec ul{margin:12px 0 0;padding:0;list-style:none}.sec li{padding:13px 0;border-top:1px solid #1c153026}.sec li:last-child{padding-bottom:0}
+.card a{color:#8f1622;font-weight:800;text-underline-offset:3px}
+.off{display:block;margin-top:4px;font-size:16px}.off a{display:inline-block;padding:5px 14px 5px 0;font-weight:700}
+.foot{margin-top:26px;font-size:16px}.foot a{color:inherit;display:inline-block;padding:10px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+button[aria-pressed=true]{background:var(--red);color:#fff}
+label{display:block;font-weight:700;font-size:16px;margin-top:12px}
+input{display:block;width:100%;margin-top:4px;font:400 18px/1.3 Overpass,"Trebuchet MS",sans-serif;padding:10px 12px;border:2px solid #1c153055;border-radius:8px;background:#fff;color:var(--ink)}
+.q{margin-top:24px;padding-top:18px;border-top:1px solid #1c153026}.q h3{font:800 20px/1.25 Overpass,"Trebuchet MS",sans-serif;margin:0}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ch button{min-height:46px;font-size:17px;padding:8px 14px}
+.it{background:#fffdf8;color:var(--ink);border-radius:14px;overflow:hidden}
+.it p{padding:16px 20px 0}.it .b{padding:14px 20px 16px;border-bottom:1px solid #1c153033}.it .b:first-of-type.h{padding-top:18px}
+.it h4{font:800 18px/1.25 Overpass,"Trebuchet MS",sans-serif;margin:0}.it b{display:block;font:400 28px/1.14 "Bowlby One",Impact,sans-serif;margin-top:4px;overflow-wrap:anywhere}
+.it .h{background:var(--red);color:#fff}.it i{display:block;font-style:normal;margin-top:8px;font-size:17px}.it .e{padding:18px 20px 20px;font-size:17px}
+#face{margin-top:22px;box-shadow:0 6px 0 #0004}
+#btns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fffdf8;color:var(--ink);overflow:auto}
+dialog[open]{display:flex;flex-direction:column}dialog .it{border-radius:0;flex:1}dialog .it h4{font-size:24px}dialog .it b{font-size:clamp(36px,11vw,64px)}dialog .it i,dialog .it .e{font-size:21px}dialog button{margin:12px 20px 20px}
+#pr{display:none}
+@media print{:root{color-scheme:light}html,body{height:auto}body{background:none;display:block}main,#knit,dialog{display:none!important}
+#pr{display:grid;grid-template-columns:1fr 1fr;gap:.3in}#pr .it{border:2px solid #000;border-radius:0;color:#000;background:none;break-inside:avoid;font-size:11pt}#pr .it .h{background:none;color:#000;border:4px solid #000}#pr .it b{font-size:17pt}#pr .it h4,#pr .it i,#pr .it .e{font-size:11pt}#pr .it .b,#pr .it .e{padding:9pt 11pt}}
+#knit{position:relative;flex:none;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg transform='matrix(0 -1 1 0 0 100)'%3E%3Cpath fill='%23fffaf5' d='M0 0h100v240H0z'/%3E%3Cpath fill='%23a3142c' d='M0 18h100v12H0zM0 128h100v12H0zM50 48l24 31-24 31-24-31zM0 60l15 19L0 98zM100 60L85 79l15 19z'/%3E%3Cpath fill='%23fffaf5' d='M50 64l12 15-12 15-12-15z'/%3E%3Cpath fill='none' stroke='%230f3d31' stroke-width='9' d='M0 170l12.500 14L25 170l12.500 14L50 170l12.500 14L75 170l12.500 14L100 170'/%3E%3Cpath fill='%230f3d31' d='M8 206h12v12H8zM32 206h12v12H32zM56 206h12v12H56zM80 206h12v12H80z'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100%}
+#num{position:absolute;right:10px;top:10px;background:#fffaf5;color:#2a1512;font-size:13px;line-height:24px;padding:0 9px;border-radius:99px}
+</style></head>
+<body>
+<main><div class="w">
+<h1>The Card</h1>
+<p class="intro">For when there’s food and you have to ask. Tap what’s true and hand it over.</p>
+<section class="card" id="ask"><h2>Who’s it for?</h2>
+<div class="two" id="who"><button data-w="me" aria-pressed="true">Me</button><button data-w="them" aria-pressed="false">Somebody else</button></div>
+<label id="nl" hidden>Their name, if you want it on there<input id="nm" autocomplete="off"></label>
+<div id="qs"></div>
+<p class="sm">Nothing you tap or type gets saved or sent anywhere. Take a screenshot, and you’ve got it for next time.</p></section>
+<div class="it" id="face" aria-live="polite"></div>
+<div id="btns"><button class="r" id="big">Make it big</button><button id="copy">Copy it</button><button id="print">Print it</button></div>
+<section class="card sec"><h2>How to ask</h2>
+<p style="margin-top:8px">They’re usually proud of it, so start there.</p><ul>
+<li>“That smells so good. What all’s in it?”</li>
+<li>“Can I get the recipe?”<br>You find out everything, and they get a compliment.</li>
+<li>“Do you still have the bag?”<br>Everybody calls it by the famous name. The bag says what they really bought.</li>
+<li>“I have to watch what I eat. Is there any peanut in this?”<br>Say the one thing. It’s easier to answer than “what’s in it?”</li>
+<li>“He gets really sick from wheat, and sometimes the store brand’s the one he can have.”<br>Now the store brand’s good news, and nobody got caught.</li>
+<li>“If you’re not sure, that’s okay. We’ll skip it, and it looks great.”</li>
+</ul></section>
+<section class="card sec"><h2>If they want to know more</h2><ul>
+<li>Even a little can hurt. Cooking it doesn’t fix it, and neither does picking it off.<span class="off"><a href="https://www.foodallergy.org/resources/avoiding-cross-contact">FARE: cross-contact</a> <a href="https://www.beyondceliac.org/gluten-free-diet/cross-contact/">Beyond Celiac: why crumbs count</a></span></li>
+<li>Gluten isn’t on the big allergen list, because only the wheat part has to be. Barley and rye have it, too.<span class="off"><a href="https://www.fda.gov/allergens">FDA: the nine big allergens</a> <a href="https://www.fda.gov/food/allergens/gluten-and-food-labeling">FDA: gluten</a></span></li>
+<li>If somebody’s having trouble breathing, or feels faint, or it’s all over them, use their epinephrine first and then call 911. Don’t wait to see.<span class="off"><a href="https://www.foodallergy.org/resources/recognizing-and-responding-reaction">FARE: what to do in a reaction</a></span></li>
+<li>Going to a restaurant? There’s a card made for the kitchen.<span class="off"><a href="https://www.foodallergy.org/resources/food-allergy-chef-cards">FARE: cards for restaurants</a></span></li>
+</ul></section>
+<p class="foot">Idea by SD Pixie Rapp. Page by Labcoat. TamaHagane Seam Labs, 2026.<br><a href="../tricky-things/">Tricky things</a><br><a href="../host-sheet/">The host sheet</a><br><a href="../is-it-the-holiday/#need">Find food</a><br><a href="../">Back to the holiday</a></p>
+</div></main>
+<dialog id="full" aria-label="Your card"><div class="it"></div><button id="shut">Put it away</button></dialog>
+<div id="pr" aria-hidden="true"></div>
+<div id="knit" aria-hidden="true"><span id="num">1</span></div>
+<script>
+let n = 1;
+try {
+  for (const k of Object.keys(localStorage)) {
+    if (!k.startsWith('rmmb-')) continue;
+    n += Object.keys((JSON.parse(localStorage[k]) || {}).found || {}).length;
+  }
+} catch (e) {}
+document.getElementById('num').textContent = n;
+</script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const Q = [
+  {id: 'h', me: 'This will hurt me', it: N => 'This will hurt ' + (N || 'them'), say: 'Allergies, celiac, anything that makes you sick.', c: ['Gluten', 'Peanuts', 'Tree nuts', 'Milk', 'Eggs', 'Sesame', 'Soy', 'Fish', 'Shellfish', 'Wheat']},
+  {id: 'd', me: 'I don’t eat this', it: N => N ? N + ' doesn’t eat this' : 'They don’t eat this', say: 'For any reason. You don’t have to say which.', c: ['Meat', 'Pork', 'Beef', 'Fish', 'Dairy', 'Eggs', 'Gelatin', 'Alcohol', 'Sugar']},
+  {id: 'c', me: 'I just can’t, and thank you', it: N => (N || 'They') + ' just can’t, and thank you', say: 'It’s a perfectly good beet. You just can’t.', c: ['Mushrooms', 'Onions', 'Cilantro', 'Coconut', 'Beets', 'Olives', 'Anything spicy']}
+];
+const S = {h: new Set(), d: new Set(), c: new Set()}, X = {h: '', d: '', c: ''}; let who = 'me';
+const name = () => $('nm').value.trim();
+const title = q => who === 'me' ? q.me : q.it(name());
+const el = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
+const items = q => [...q.c.filter(x => S[q.id].has(x)), ...X[q.id].split(',').map(s => s.trim()).filter(Boolean)];
+const notes = L => ['Even a crumb of it, or a spoon that was in it.'].concat(L.includes('Gluten') ? ['Gluten is wheat, barley, rye, malt and most oats. Soy sauce usually has it.'] : [], L.includes('Milk') ? ['Butter, cheese and whey are milk.'] : []);
+const end = () => 'If you’re not sure, that’s okay. ' + (who === 'me' ? 'I’ll' : 'We’ll') + ' skip it, and it looks great.';
+const fill = box => {
+  box.replaceChildren(); let any = 0;
+  for (const q of Q) { const L = items(q); if (!L.length) continue; any = 1; const d = el('div', '', 'b ' + (q.id === 'h' ? 'h' : '')); d.append(el('h4', title(q)), el('b', L.join(', '))); if (q.id === 'h') for (const t of notes(L)) d.append(el('i', t)); box.append(d); }
+  box.append(el('div', any ? end() : 'Your card shows up here when you tap something.', 'e')); return any;
+};
+const draw = () => { const any = fill($('face')); for (const b of $('btns').children) b.disabled = !any, b.style.opacity = any ? 1 : .5; for (const q of Q) $('t' + q.id).textContent = title(q); };
+for (const q of Q) {
+  const d = el('div', '', 'q'), h = el('h3'); h.id = 't' + q.id; const ch = el('div', '', 'ch'); d.append(h, el('p', q.say), ch);
+  for (const x of q.c) { const b = el('button', x); b.setAttribute('aria-pressed', false); b.onclick = () => { const on = !S[q.id].has(x); S[q.id][on ? 'add' : 'delete'](x); b.setAttribute('aria-pressed', on); draw(); }; ch.append(b); }
+  const l = el('label', 'Something else'), i = el('input'); i.autocomplete = 'off'; i.oninput = () => { X[q.id] = i.value; draw(); }; l.append(i); d.append(l); $('qs').append(d);
+}
+for (const b of $('who').children) b.onclick = () => { who = b.dataset.w; for (const q of $('who').children) q.setAttribute('aria-pressed', q === b); $('nl').hidden = who === 'me'; draw(); };
+$('nm').oninput = draw;
+const F = $('full'); $('big').onclick = () => { fill(F.firstElementChild); F.showModal(); F.scrollTop = 0; }; $('shut').onclick = () => F.close();
+const plain = () => Q.filter(q => items(q).length).map(q => title(q) + ': ' + items(q).join(', ') + '.' + (q.id === 'h' ? '\n' + notes(items(q)).join('\n') : '')).join('\n\n') + '\n\n' + end();
+$('copy').onclick = async () => {
+  const t = plain(); let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); }
+  $('copy').textContent = ok ? 'Copied' : 'Couldn’t'; setTimeout(() => { $('copy').textContent = 'Copy it'; }, 2600);
+};
+const four = () => { $('pr').replaceChildren(); for (let i = 0; i < 4; i++) { const d = el('div', '', 'it'); fill(d); $('pr').append(d); } };
+addEventListener('beforeprint', four); $('print').onclick = () => { four(); window.print(); };
+draw(); window.__t = {plain, four};
+}
+</script>
+</body></html>

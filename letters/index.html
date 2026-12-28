@@ -41,7 +41,7 @@ input{display:block;width:100%;margin-top:4px;font:400 18px/1.3 Overpass,"Trebuc
 .foot{margin-top:26px;font-size:16px}.foot a{color:inherit;display:inline-block;padding:10px 0}
 #knit{position:relative;flex:none;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg transform='matrix(0 -1 1 0 0 100)'%3E%3Cpath fill='%23fffaf5' d='M0 0h100v240H0z'/%3E%3Cpath fill='%23a3142c' d='M0 18h100v12H0zM0 128h100v12H0zM50 48l24 31-24 31-24-31zM0 60l15 19L0 98zM100 60L85 79l15 19z'/%3E%3Cpath fill='%23fffaf5' d='M50 64l12 15-12 15-12-15z'/%3E%3Cpath fill='none' stroke='%230f3d31' stroke-width='9' d='M0 170l12.500 14L25 170l12.500 14L50 170l12.500 14L75 170l12.500 14L100 170'/%3E%3Cpath fill='%230f3d31' d='M8 206h12v12H8zM32 206h12v12H32zM56 206h12v12H56zM80 206h12v12H80z'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100%}
 #num{position:absolute;right:10px;top:10px;background:#fffaf5;color:#2a1512;font-size:13px;line-height:24px;padding:0 9px;border-radius:99px}
-@media print{html,body{height:auto}body,main{background:none;display:block;padding:0;overflow:visible}h1,.intro,#ask,.sec,.foot,#knit,#btns{display:none!important}.w{max-width:none}#letter{box-shadow:none;padding:0;margin:0;background:none;color:#000;font-size:12pt}mark{background:none;padding:0}}
+@media print{:root{color-scheme:light}html,body{height:auto}body,main{background:none;display:block;padding:0;overflow:visible}h1,.intro,#ask,.sec,.foot,#knit,#btns{display:none!important}.w{max-width:none}#letter{box-shadow:none;padding:0;margin:0;background:none;color:#000;font-size:12pt}mark{background:none;padding:0}}
 </style></head>
 <body>
 <main><div class="w">
@@ -53,7 +53,7 @@ input{display:block;width:100%;margin-top:4px;font:400 18px/1.3 Overpass,"Trebuc
 <p class="sm">Fill in what you know. Whatever’s blank stays marked in the letter. Nothing you type here gets saved or sent anywhere, so copy it before you close the page.</p></section>
 <article class="card" id="letter" aria-label="Your letter"></article>
 <div class="two" id="btns"><button id="copy">Copy the letter</button><button id="print">Print it</button></div>
-<section class="card sec" id="yes"><h2>If they say yes</h2><ul>
+<section class="card sec" id="yes"><h2>If they say yes</h2><p style="margin-top:8px"><a href="../host-sheet/">Print the host sheet</a>. It has the tables on the front and cards for the dishes on the back.</p><ul>
 <li>Every dish gets a card that says everything in it. Every dish keeps its own spoon, too.<span class="off"><a href="https://www.fda.gov/allergens">FDA: the nine big allergens</a> <a href="https://www.foodallergy.org/resources/avoiding-cross-contact">FARE: how a safe dish stops being safe</a></span></li>
 <li>“Wheat-free” isn’t “gluten-free.” Barley and rye have it too, and the label doesn’t have to warn you.<span class="off"><a href="https://www.fda.gov/food/allergens/gluten-and-food-labeling">FDA: gluten</a> <a href="https://celiac.org/gluten-free-living/what-is-gluten/sources-of-gluten/">Celiac Disease Foundation: where it hides</a></span></li>
 <li>Drinks go in one cooler and food goes in another. Raw meat stays away from everything.<span class="off"><a href="https://www.fda.gov/food/buy-store-serve-safe-food/eating-outdoors-handling-food-safely">FDA: eating outdoors</a></span></li>
