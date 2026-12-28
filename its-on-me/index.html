@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<!-- Rasputin’s Mystery Meat Barbecue. It’s On Me. Holiday and game by SD Rapp. Road test by Kham. Code, drawing and tune by Sextant (THSL). -->
+<html lang="en"><head><meta charset="utf-8">
+<title>It’s On Me</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="It’s On Me">
+<meta property="og:description" content="Somebody’s thirsty.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light;--cream:#fff3dc;--red:#b3202c;--ink:#1c1530;--corn:#ffc93c;--big:"Bowlby One",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#d9b45c;color:var(--ink);font:700 16px/1.4 Overpass,"Trebuchet MS",sans-serif;overflow:hidden}
+button{font:800 17px/1.1 Overpass,"Trebuchet MS",sans-serif;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:var(--cream);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #0005;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
+canvas:focus{outline:none}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#yard{position:fixed;inset:0;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-tap-highlight-color:transparent}
+#hud{position:absolute;inset:10px 10px auto;max-width:620px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--ink);color:var(--cream);border-radius:14px;padding:8px 14px;pointer-events:none;z-index:3}
+#mph{font:400 32px/1 var(--big);min-width:58px;text-align:center}
+#hud small{display:block;font-size:13px;line-height:1.2;text-align:center}
+#bars{display:grid;gap:5px;font-size:13px;line-height:1}
+#bars div{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:6px}
+#bars i{height:11px;border-radius:9px;background:#ffffff2e;overflow:hidden}
+#bars b{display:block;height:100%;width:0;border-radius:9px;background:#ff5a4d}
+#ice{background:#8fe0ff!important}
+#mph.ok{color:#8df08a}#mph.no{color:#ff8478}
+#say{position:absolute;inset:92px 14px auto;text-align:center;font:400 20px/1.2 var(--big);color:#fff;text-shadow:0 2px 0 var(--ink),0 0 10px var(--ink),0 0 4px var(--ink);pointer-events:none;z-index:4;text-wrap:balance}
+#cool{position:absolute;inset:88px 10px auto;max-width:620px;margin:0 auto;background:#c8202f;border-radius:20px;padding:10px 12px 14px;z-index:5;box-shadow:0 8px 0 #7d101b,0 14px 30px #0008}
+#cool p{margin:0 0 8px;color:#fff;text-align:center;font:400 18px/1.2 var(--big)}
+#tub{position:relative;background:#dff5ff;border-radius:12px;padding:10px 6px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;box-shadow:inset 0 6px 14px #2a7aa155}
+#tub button{background:none;box-shadow:none;padding:0;height:66px;display:grid;place-items:center}
+#tub button{position:relative;z-index:1;will-change:transform}
+#water{position:absolute;inset:auto 0 0;height:0;background:#58bdeb8c;border-top:3px solid #fff;border-radius:0 0 12px 12px;pointer-events:none}
+#tub .cube{z-index:2}
+#tub svg{height:64px;width:34px;overflow:visible}
+#tub .cube{position:absolute;width:30px;height:27px;border-radius:7px;background:#ffffffc4;border:2px solid #a9dff6;pointer-events:none}
+#pads{position:absolute;inset:auto 10px max(12px,env(safe-area-inset-bottom));max-width:620px;margin:0 auto;display:grid;grid-template-columns:84px minmax(0,1fr) 84px;gap:10px;z-index:6}
+#pads button{height:64px;padding:0 8px}
+#act{background:var(--corn);font-size:19px}#act.no{background:var(--red);color:#fff}#act.go{background:#7ede7a}
+#snd{position:absolute;right:10px;bottom:92px;min-height:44px;font-size:14px;padding:0 12px;z-index:6}
+</style>
+<div id="yard">
+<canvas id="c" tabindex="0" aria-label="A purple car seen from above, driving up a hot street with thirsty people on both sidewalks. Left and right arrows steer, up and down change speed, space looks in the cooler and throws."></canvas>
+<div id="hud" hidden><div><div id="mph">0</div><small>mph</small></div>
+<div id="bars"><div>Ice<i><b id="ice"></b></i></div></div>
+<div><div id="left" style="font:400 26px/1 var(--big);text-align:center">6</div><small>bottles left</small></div></div>
+<div id="say" role="status"></div>
+<div id="cool" hidden><p id="want"></p><div id="tub"></div></div>
+<button id="snd" aria-pressed="true" hidden>Sound on</button>
+<div id="pads" hidden><button id="brake">Brake</button><button id="act">Look in the cooler</button><button id="gas">Gas</button></div>
+
+<style>
+#end{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;z-index:9;padding:14px}
+#end.law{background:var(--corn)}
+#end.card{background:#1c153099}
+#box{width:min(620px,100%);text-align:center;margin:auto}
+.law h1{font:400 clamp(38px,11.5vw,78px)/.98 var(--big);margin:0 0 14px;text-wrap:balance}
+.law p{font-size:18px;line-height:1.4;margin:0 auto 14px;max-width:520px}
+.law #box{background:var(--corn);border:10px solid var(--ink);border-radius:26px;padding:24px 18px}
+.card #box{width:min(440px,100%);background:var(--cream);border-radius:20px;padding:24px 20px}
+.card h1{font:400 34px/1.05 var(--big);margin:0 0 10px;text-wrap:balance}
+.card p{margin:0 0 14px;font-weight:400;font-size:17px}
+.card ul{list-style:none;margin:0 0 16px;padding:0;text-align:left}
+.card li{padding:8px 0;border-top:2px solid #1c15301f;font-weight:400}
+#box button{width:100%;margin-top:8px;background:var(--red);color:#fff;min-height:56px;font-size:19px}
+#box button+button{background:#1c153018;color:var(--ink);box-shadow:none;min-height:48px;font-size:16px}
+#box .home{display:block;min-height:44px;line-height:44px;margin-top:6px;color:var(--ink);font-weight:700;font-size:16px}
+#box .fine{font-size:14px;margin:14px 0 0;font-weight:700}
+</style>
+<div id="end" class="law"><div id="box"></div></div>
+</div>
+
+<script>
+{
+const $ = i => document.getElementById(i), cv = $('c'), g = cv.getContext('2d'), R = Math.random, TAU = Math.PI * 2;
+const cl = (v, a, b) => Math.max(a, Math.min(b, v)), pick = a => a[R() * a.length | 0];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const DRINK = [
+  { n: 'purple', c: '#8e4fd8', d: '#5f2b9f' },
+  { n: 'green', c: '#4cc24a', d: '#237f2b' },
+  { n: 'blue', c: '#25b4ee', d: '#0f6d9c' } ];
+
+/* ---- rules you can fiddle with ---- */
+const RULES = {
+  catchMph: 25,        // at or under this, they catch it
+  topMph: 45,
+  lane: 26,            // how far off center before it counts as swerving
+  curb: 45,
+  levels: [
+    { colors: 1, ice: 50, drift: .5, bend: 20, swerve: 1, cop: false },
+    { colors: 2, ice: 80, drift: .75, bend: 28, swerve: 1.1, cop: false },
+    { colors: 3, ice: 110, drift: 1.05, bend: 34, swerve: 1.35, cop: true } ] };
+
+const HAPPY = [ 'Oh, that’s COLD.', 'What is this? Never mind.', 'I can see again.', 'It’s hydrating. I think.', 'You’re an angel. Drive careful.', 'I was about to lie down.', 'Is there stew?', 'I’m a new man.', 'My feet quit hurting.', 'What flavor is it?', 'That’s the good ice.' ];
+const CREW = [ 'Going in the cooler with the fish.', 'It’s hot, even in December.', 'Break time, y’all.', 'Slow down! Thank you!' ];
+
+let W = 400, H = 720, K = 1, now = 0, S = { mode: 'law', lv: 0 }, keys = {}, wantX = null, best = 0;
+try { best = +localStorage.getItem('rmmb-itsonme') || 0; } catch (e) {}
+const fit = () => {
+  const w = innerWidth, h = innerHeight, q = Math.min(devicePixelRatio || 1, 2);
+  cv.width = w * q; cv.height = h * q; K = Math.max(.6, Math.min(w / 380, h / 700)); W = w / K; H = h / K;
+  g.setTransform(q * K, 0, 0, q * K, 0, 0);
+};
+addEventListener('resize', () => { fit(); if (S.ppl) draw(); }); fit();
+
+/* ---- sound ---- */
+let ac, loud = true, beat = 0, nextT = 0;
+const tone = (f, d, v = .12, type = 'square', to, at = 0) => {
+  if (!ac || !loud) return;
+  const t = ac.currentTime + at, o = ac.createOscillator(), a = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+  a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.0008, t + d);
+  o.connect(a).connect(ac.destination); o.start(t); o.stop(t + d + .02);
+};
+const wake = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} };
+const N = n => 440 * 2 ** ((n - 69) / 12);
+const LEAD = [ 72,0,76,79, 0,76,79,0, 81,0,79,76, 0,72,74,0,  74,0,77,81, 0,77,81,0, 83,0,81,79, 0,74,76,0,
+               72,0,76,79, 0,76,79,0, 84,0,83,81, 0,79,76,0,  77,76,74,0, 79,77,76,0, 74,0,71,74, 72,0,0,0 ];
+const BASS = [ 48,55,45,52, 50,57,43,50, 48,55,45,52, 53,55,43,48 ];
+const music = () => {
+  if (!ac || !loud || S.mode !== 'play') { nextT = 0; return; }
+  const s = [ .15, .138, .125 ][S.lv];
+  if (nextT < ac.currentTime) nextT = ac.currentTime + .05;
+  while (nextT < ac.currentTime + .2) {
+    const at = nextT - ac.currentTime, i = beat % 64, n = LEAD[i];
+    if (n) tone(N(n), .16, S.look ? .012 : .03, 'square', 0, at);
+    if (i % 4 === 0) tone(N(BASS[i / 4]), .3, .09, 'triangle', 0, at);
+    if (i % 4 === 2) tone(N(BASS[i >> 2] + 12), .1, .05, 'triangle', 0, at);
+    beat++; nextT += s;
+  }
+};
+
+/* ---- street ---- */
+const xc = D => { const b = RULES.levels[S.lv].bend; return b * Math.sin(D / 520) + b * .35 * Math.sin(D / 230); };
+const carY = () => H * (RULES.levels[S.lv].cop ? .6 : .68);
+const sy = D => carY() - (D - S.d);
+const sx = (x, D) => W / 2 + x + xc(D);
+const hash = n => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+
+const total = () => S.bag.length + (S.hand === null ? 0 : 1);
+const stock = () => S.bag.concat(S.hand === null ? [] : [ S.hand ]);
+const wish = () => { const b = stock(); return b.length ? pick(b) : 0; };
+const say = (t, s = 2.2) => { $('say').textContent = t; S.sayT = s; };
+
+const KINDS = [ 'walker', 'walker', 'jogger', 'mail', 'hat', 'longdog' ];
+let dogSeen = 0;
+const person = (D, side, k, still) => {
+  if (k === 'longdog') { if (dogSeen === S.lv + 1) k = 'hat'; else dogSeen = S.lv + 1; }
+  S.ppl.push({ D, side, k, still, x: side * (still ? 80 : 88 + R() * 14), want: wish(), ok: 0, w: R() * 9, dir: R() < .5 ? 1 : -1,
+    skin: pick([ '#f3c9a2', '#d99b6c', '#a5683f', '#70432a' ]), top: pick([ '#e8604c', '#3e7cb1', '#e9b44c', '#5e8c61', '#b86fb0' ]), t: 0, talk: '', talkT: 0 });
+};
+const spawn = () => {
+  while (S.next < S.d + H + 200) {
+    if (S.next > S.nextLight - 330) { // a light, with people waiting on the corners
+      const D = S.nextLight;
+      S.light = { D, st: 'green', t: 0, wait: 0 };
+      person(D - 30, 1, pick([ 'walker', 'hat', 'mail' ]), 1); person(D - 78, -1, pick([ 'walker', 'jogger' ]), 1);
+      if (S.lv) person(D - 95, 1, 'walker', 1);
+      S.next = D + 420; S.nextLight = D + 2500 + R() * 500; continue;
+    }
+    const side = R() < .5 ? -1 : 1;
+    if (R() < .28) {
+      person(S.next, side, 'crew', 1); person(S.next + 62, side, 'crew', 1);
+      for (let i = 0; i < 6; i++) S.cones.push({ D: S.next - 60 + i * 34, side });
+      S.next += 430 + R() * 160;
+    } else { person(S.next, side, pick(KINDS)); S.next += 290 + R() * 190; }
+  }
+};
+
+const start = lv => {
+  const L = RULES.levels[lv], bag = [];
+  for (let i = 0; i < 6 * L.colors; i++) bag.push(i % L.colors);
+  bag.sort(() => R() - .5);
+  S = { mode: 'play', lv, L, d: 0, x: 0, vx: 0, mph: 18, bag, all: bag.length, hand: null, look: 0, dir: 1, dig: 0, digK: 0, ppl: [], cones: [], fly: [], pop: [],
+    next: 420, nextLight: 1700, light: null, sw: 0, rise: 0, eyes: 0, why: [ 0, 0 ], ice: L.ice, gave: 0, handed: 0, right: 0, stopT: 0, sayT: 0, copX: 0, curbT: 0, bust: null, total: S.total || [ 0, 0, 0 ] };
+  S.total[lv] = 0; keys = {}; wantX = null;
+  $('end').hidden = true; for (const i of [ 'hud', 'pads', 'snd' ]) $(i).hidden = false; $('cool').hidden = true;
+  say(L.cop ? 'Don’t look now. There’s a cop behind you.' : lv ? 'They’re picky now. Check the color.' : 'Somebody’s thirsty.', 3);
+  spawn(); cv.focus({ preventScroll: true });
+};
+
+/* ---- the cooler ---- */
+const art = k => { const b = DRINK[k];
+  return `<svg viewBox="0 0 34 64" aria-hidden="true"><rect x="11" y="1" width="12" height="9" rx="2" fill="#fff" stroke="#1c1530" stroke-width="2"/><path d="M11 10h12v5q8 4 8 12v29q0 7-7 7H10q-7 0-7-7V27q0-8 8-12z" fill="${b.c}" stroke="#1c1530" stroke-width="2"/><rect x="4" y="31" width="26" height="19" fill="#fff"/>${
+  k === 0 ? `<circle cx="17" cy="40.500" r="6" fill="${b.d}"/>` : k === 1 ? `<path d="M19 32l-8 10h5l-2 8 9-11h-6z" fill="${b.d}"/>` : `<path d="M17 33l8 7.500-8 7.500-8-7.500z" fill="${b.d}"/>`}</svg>`; };
+const near = () => { let b = null, q = 1e9; for (const p of S.ppl) { const a = p.D - S.d; if (!p.ok && !p.pend && a > -45 && a < 430 && Math.abs(a - 90) < q) { q = Math.abs(a - 90); b = p; } } return b; };
+const open = () => {
+  if (S.look || S.hand !== null || !S.bag.length) return;
+  S.look = .001; S.dir = R() < .5 ? -1 : 1; S.dig = 0; S.bag.sort(() => R() - .5);
+  const p = near();
+  $('want').textContent = S.L.colors === 1 ? 'It’s purple. They’re all purple.' : p ? 'Next person wants ' + DRINK[p.want].n + '.' : 'Pick one.';
+  $('tub').innerHTML = S.bag.map((k, i) => `<button data-i="${i}" aria-label="${DRINK[k].n}">${art(k)}</button>`).join('') +
+    '<div id="water"></div>' + Array.from({ length: Math.round((S.bag.length + 3) * S.ice / S.L.ice) }, () => `<span class="cube" style="left:${R() * 90}%;top:${20 + R() * 62}%;transform:rotate(${R() * 80 | 0}deg) scale(${.5 + .5 * S.ice / S.L.ice})"></span>`).join('');
+  S.bob = S.bag.map(() => [ R() * 26 - 13, R() * TAU, 1.6 + R() * 1.4, 1.8 + R() * 1.6 ]); slosh();
+  $('cool').hidden = false; tone(300, .09, .08, 'triangle', 700); tone(1900, .05, .03, 'square', 900, .07);
+};
+const slosh = () => { // Pixie's: as the ice melts, the bottles float
+  const f = cl((.92 - S.ice / S.L.ice) / .7, 0, 1), m = calm ? 0 : f, roll = cl(-S.vx * .3, -14, 14) * m, el = $('tub').children;
+  $('water').style.height = f * 88 + '%';
+  S.bob.forEach(([ a, p, w, h ], i) => { el[i].style.transform = `translate(${(Math.sin(now * w + p) * 20 * m + roll).toFixed(1)}px,${(Math.sin(now * h + p * 2) * 13 * m).toFixed(1)}px) rotate(${(a + Math.sin(now * w * .8 + p) * 24 * m).toFixed(1)}deg)`; });
+};
+const shut = () => { S.look = 0; S.dig = 0; $('cool').hidden = true; };
+const grab = i => { if (S.dig || i < 0 || i >= S.bag.length) return; S.dig = .28; S.digK = i; tone(2200, .04, .04); tone(1700, .05, .04, 'square', 0, .07); };
+$('tub').onpointerdown = e => { const b = e.target.closest('button'); if (b) { e.preventDefault(); grab(+b.dataset.i); } };
+$('tub').onclick = e => { const b = e.target.closest('button'); if (b) grab(+b.dataset.i); };
+
+/* ---- giving somebody a drink ---- */
+const reach = only => {
+  let b = null, q = 1e9;
+  for (const p of S.ppl) {
+    const a = p.D - S.d;
+    if (p.ok || p.pend || a < -70 || a > 215 || (only && p !== only)) continue;
+    const s = Math.abs(a - 20) + (p.want === S.hand ? 0 : 130);
+    if (s < q) { q = s; b = p; }
+  }
+  return b;
+};
+const give = only => {
+  if (S.hand === null) return;
+  const p = reach(only);
+  if (!p) return say('Nobody’s close enough. That’s littering.', 1.6);
+  const k = S.hand, stop = S.mph < 3; S.hand = null; p.pend = 1;
+  S.fly.push({ p, k, t: 0, len: stop ? .3 : .45, stop, fast: S.mph > RULES.catchMph, mph: S.mph, x: S.x + p.side * 22, D: S.d + 6 });
+  if (!stop) tone(420, .22, .07, 'triangle', 1100);
+};
+const land = f => {
+  const p = f.p; p.pend = 0;
+  if (f.fast) { p.hit = 1; tone(160, .25, .25, 'square', 50); return bust('hit', f.mph); }
+  p.ok = 1; p.t = 0; p.got = f.k; S.gave++; S.total[S.lv]++; if (f.stop) S.handed++;
+  const match = f.k === p.want; if (match) S.right++;
+  p.talk = !match ? 'I said ' + DRINK[p.want].n + '. I’ll take it.' : pick(p.k === 'crew' ? CREW : HAPPY); p.talkT = 2.6;
+  if (p.talk === 'What flavor is it?') p.talk += ' ' + DRINK[f.k].n[0].toUpperCase() + DRINK[f.k].n.slice(1) + '.';
+  [ 76, 79, 84 ].forEach((n, i) => tone(N(n), .16, .09, 'square', 0, i * .06));
+  for (let i = 0; i < 9; i++) S.pop.push({ x: p.x, D: p.D + 40, vx: R() * 120 - 60, vD: R() * 120 - 20, t: 0 });
+  if (!S.bag.includes(p.want) || S.lv) for (const q of S.ppl) if (!q.ok && !stock().includes(q.want)) q.want = wish();
+  if (!total() && S.fly.every(f => f.done)) { S.won = 1.7; say(S.L.cop ? 'Cooler’s empty. He’s got nothing on you.' : 'That’s everybody.', 3); }
+};
+const act = () => {
+  if (S.mode !== 'play' || S.won) return;
+  if (S.look) { if (S.L.colors === 1) grab(0); else shut(); return; }
+  S.hand === null ? open() : give();
+};
+
+/* ---- getting caught ---- */
+const bust = (why, mph) => {
+  if (S.bust || S.won) return;
+  shut(); S.bust = { why, mph: Math.round(mph || S.mph), t: 0 }; keys = {}; wantX = null;
+  say(why === 'hit' ? 'OW.' : 'Pull over.', 9);
+  if (!S.L.cop) S.copX = S.x;
+  for (let i = 0; i < 6; i++) { tone(620, .24, .07, 'sawtooth', 980, .2 + i * .5); tone(980, .24, .07, 'sawtooth', 620, .45 + i * .5); }
+};
+
+const step = dt => {
+  if (S.mode !== 'play') return;
+  const L = S.L, m = S.mph / 25;
+  if (S.sayT > 0 && (S.sayT -= dt) <= 0) $('say').textContent = '';
+  if (S.bust) {
+    S.bust.t += dt; S.mph = Math.max(0, S.mph - 26 * dt); S.x += (30 - S.x) * 1.5 * dt;
+    if (S.bust.t > 3) return over();
+  } else {
+    if (keys.gas) S.mph += 20 * dt; if (keys.brake) S.mph -= 42 * dt;
+    S.mph = cl(S.mph, 0, RULES.topMph);
+    let u = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    if (wantX !== null) u = cl((wantX - S.x) / 22, -1, 1);
+    const roll = Math.min(1, m);
+    if (S.look) { // eyes off the road
+      S.look += dt;
+      S.vx += (u * 75 * roll - S.vx) * 1.4 * dt + S.dir * (16 + 34 * S.look) * L.drift * roll * dt * 1.6;
+    } else S.vx += (u * 165 * roll - S.vx) * 7 * dt;
+    // the road bends, the car doesn't
+    S.x += S.vx * dt - (xc(S.d + S.mph * 9 * dt) - xc(S.d));
+    const off = Math.abs(S.x); S.curbT -= dt; S.eyes = S.look ? 1.2 : S.eyes - dt;
+    const fill = v => { S.sw += v; S.rise = .3; S.why[S.eyes > 0 || u * S.x > 0 ? 0 : 1] += v; };
+    if (off > RULES.curb) {
+      S.x = Math.sign(S.x) * RULES.curb; S.vx *= -.35;
+      if (S.curbT <= 0 && S.mph > 3) { fill(.07 * L.swerve); S.curbT = .7; S.shake = .25; tone(90, .16, .25, 'square', 45); say('Curb.', .9); }
+    }
+    if (S.mph > 3 && off > RULES.lane) fill((.08 + (off - RULES.lane) / 90) * L.swerve * dt);
+    else S.sw -= (L.cop ? .14 : .18) * dt;
+    S.rise -= dt; S.sw = cl(S.sw, 0, 1); if (!S.sw) S.why = [ 0, 0 ]; if (S.sw >= 1) bust(S.why[1] > S.why[0] ? 'bend' : 'swerve');
+    if (S.dig && (S.dig -= dt) <= 0) { S.hand = S.bag.splice(S.digK, 1)[0]; shut(); }
+    S.ice -= dt;
+    if (S.ice <= 0 && !S.won) { S.ice = 0; S.melt = 1; S.won = 1.7; shut(); say('The ice is gone.', 3); }
+    // lights
+    const q = S.light;
+    if (q) {
+      const a = q.D - 48 - S.d; q.t += dt;
+      if (q.st === 'green' && a < 430 && a > 100) { q.st = 'yellow'; q.t = 0; say('Light.', 1.2); }
+      else if (q.st === 'yellow' && q.t > 1.5) { q.st = 'red'; q.t = 0; }
+      else if (q.st === 'red') {
+        if (S.mph < 3 && a < 170) { if (!q.wait) say('You’re stopped. Hand it to them.', 2.4); q.wait += dt; if (q.wait > 6.5) { q.st = 'go'; say('Green.', 1); tone(880, .12, .06); } }
+        if (a < -22) bust('light');
+      }
+      if (a < -300) S.light = null;
+    }
+    const held = q && q.st === 'red' || S.won;
+    S.stopT = S.mph < 3 && !held ? S.stopT + dt : 0;
+    if (S.stopT > 3) { S.stopT = 0; tone(392, .4, .1, 'sawtooth'); tone(494, .4, .1, 'sawtooth'); say('HONK.', 1.2); S.ice = Math.max(.1, S.ice - 3); }
+    if (S.won && (S.won -= dt) <= 0) return clear();
+  }
+  S.d += S.mph * 9 * dt; S.shake = Math.max(0, (S.shake || 0) - dt);
+  S.copX += (S.x - S.copX) * 1.6 * dt;
+  spawn();
+  for (const p of S.ppl) {
+    p.t += dt; p.talkT -= dt; p.w += dt * (p.ok ? 9 : p.still ? 0 : p.k === 'jogger' ? 6 : 3.200);
+    if (!p.still && !p.pend && !p.hit) p.D += p.dir * (p.k === 'jogger' ? 15 : 6) * dt * (p.ok ? 2.5 : 1);
+  }
+  for (const f of S.fly) if ((f.t += dt) >= f.len) { f.done = 1; land(f); }
+  for (const b of S.pop) { b.t += dt; b.x += b.vx * dt; b.D += b.vD * dt; }
+  S.fly = S.fly.filter(f => !f.done); S.pop = S.pop.filter(b => b.t < .7);
+  const back = S.d - H * .5 - 60; S.ppl = S.ppl.filter(p => p.D > back); S.cones = S.cones.filter(c => c.D > back);
+  if (S.look) slosh();
+  hud();
+};
+const hud = () => {
+  const m = Math.round(S.mph), ok = m <= RULES.catchMph;
+  $('mph').textContent = m; $('mph').className = ok ? 'ok' : 'no';
+  $('ice').style.width = S.ice / S.L.ice * 100 + '%'; $('left').textContent = total();
+  const a = $('act'), t = S.look ? (S.L.colors === 1 ? 'Grab one' : 'Eyes up') : S.hand === null ? 'Look in the cooler' : m < 3 ? 'Hand it over' : ok ? 'Throw it' : 'Too fast to throw';
+  if (a.textContent !== t) a.textContent = t; a.className = S.look || S.hand === null ? '' : ok ? 'go' : 'no';
+};
+
+/* ---- cards ---- */
+const NOPE = 'We do not condone the actual chucking of beverages out car windows.';
+const show = (cls, html, btns) => {
+  for (const i of [ 'hud', 'pads', 'snd', 'cool' ]) $(i).hidden = true; $('say').textContent = '';
+  $('end').className = cls; $('end').hidden = false; $('end').scrollTop = 0;
+  $('box').innerHTML = html[0] + btns.map((b, i) => `<button id="b${i}">${b[0]}</button>`).join('') + (cls === 'card' ? '<a class="home" href="../">Back to the barbecue</a>' : '') + (html[1] || '');
+  btns.forEach((b, i) => $('b' + i).onclick = () => { wake(); b[1](); });
+  $('b0').focus({ preventScroll: true });
+};
+const law = () => { S = { mode: 'law', lv: 0 }; show('law', [ `<h1>Do not chuck beverages out of car windows</h1><p>${NOPE} It’s a safety hazard, and it’s against the official rules of the holiday.</p><p>In real life, park the car, get out, and hand it to them.</p>` ], [ [ 'I will not chuck beverages', () => how() ] ]); };
+const how = () => { S = { mode: 'how', lv: 0 }; show('card', [ `<h1>It’s On Me</h1><p>It’s hot, even in December. Somebody left a cooler in your car.</p><ul>
+<li><b>Steer</b> by dragging on the road, or with the left and right arrows.</li>
+<li><b>Speed</b> stays where you leave it. They can catch at ${RULES.catchMph} or slower.</li>
+<li><b>The cooler</b> is on the passenger seat. You can’t look at it and the road. On a keyboard, space looks and throws, and 1, 2 and 3 grab a color.</li>
+<li><b>At a red light</b>, stop and hand it to them.</li>
+<li><b>The ice</b> is melting, and the bottles will start to float. When it’s gone, the level’s over.</li>
+<li><b>If the bar behind your car fills up, you run a light or you bean somebody</b>, you’re getting pulled over. Stay in the middle to bring it back down.</li></ul>`,
+`<p class="fine">Game by SD Pixie Rapp. Code, drawing and tune by Sextant. Road test by Kham. TamaHagane Seam Labs.${best ? `<br>Your best: ${best} of 36 people.` : ''}</p>` ], [ [ 'Drive', () => start(0) ] ]); };
+const keep = () => { const n = S.total.reduce((a, b) => a + b, 0); if (n > best) { best = n; try { localStorage.setItem('rmmb-itsonme', n); } catch (e) {} } return n; };
+const over = () => {
+  const b = S.bust, n = S.gave, lv = S.lv, tot = S.total; keep(); S.mode = 'over';
+  const T = {
+    swerve: [ 'You got pulled over', 'He asked if you’ve been drinking. You said no, but everybody else has.' ],
+    bend: [ 'You got pulled over', 'He said the road turned. You didn’t.' ],
+    hit: [ 'That one was on them', `You were going ${b.mph}. Nobody can catch a beverage at ${b.mph}. He was behind you before it hit the ground.` ],
+    light: [ 'That was a red light', 'They were standing right there. You could’ve just handed it to them.' ] }[b.why];
+  show('card', [ `<h1>${T[0]}</h1><p>${T[1]}</p><p><b>${n} of ${S.all}</b> bottles made it to somebody.</p>`, `<p class="fine">${NOPE}</p>` ],
+    [ [ 'Try level ' + (lv + 1) + ' again', () => { S.total = tot; start(lv); } ], [ 'Start over', () => { S = { lv: 0 }; start(0); } ] ]);
+};
+const clear = () => {
+  const lv = S.lv, tot = S.total, n = keep(); S.mode = 'clear';
+  const got = `<p><b>${S.gave} of ${S.all}</b> people got a cold drink${S.handed ? `, and you handed ${S.handed} of them over like a person` : ''}.${lv ? ` ${S.right} got the color they asked for.` : ''}</p>${S.melt ? '<p>The rest got warm. The ice was only ever going to last so long.</p>' : ''}`;
+  if (lv < 2) show('card', [ `<h1>${S.melt ? 'The ice is gone' : 'The cooler’s empty'}</h1>${got}<p>${lv ? 'You got eighteen more: purple, green and blue. Also, there’s a cop behind you. He’s been there a while.' : 'You got twelve more. Now there’s purple and green, and people have opinions.'}</p>` ], [ [ 'Keep driving', () => { S.total = tot; start(lv + 1); } ] ]);
+  else show('card', [ `<h1>He turned off</h1><p>He followed you the whole way and got nothing.</p>${got}<p><b>${n} of 36</b>, all day. One of them might have been a Rasputin. You don’t know which one he was.</p>`, `<p class="fine">${NOPE} Park, get out, and hand it to them.</p>` ], [ [ 'Drive again', () => { S = { lv: 0 }; start(0); } ] ]);
+};
+
+/* ---- drawing ---- */
+const rr = (x, y, w, h, r, f, s) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (f) { g.fillStyle = f; g.fill(); } if (s) { g.strokeStyle = s; g.stroke(); } };
+const dot = (x, y, r, f, s) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = f; g.fill(); if (s) { g.strokeStyle = s; g.stroke(); } };
+const line = (c, w, ...p) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.stroke(); };
+const INK = '#1c1530';
+const bottle = (x, y, k, z = 1, a = 0) => {
+  const b = DRINK[k]; g.save(); g.translate(x, y); g.rotate(a); g.scale(z, z); g.lineWidth = 1.8;
+  rr(-3.500, -15, 7, 5, 1, '#fff', INK); rr(-7, -10, 14, 23, 5, b.c, INK); g.fillStyle = '#fff'; g.fillRect(-6, -3, 12, 9); g.fillStyle = b.d;
+  g.beginPath(); if (k === 0) g.arc(0, 1.500, 3.200, 0, TAU); else if (k === 1) { g.moveTo(1, -3); g.lineTo(-3.500, 2); g.lineTo(0, 2); g.lineTo(-1, 6); g.lineTo(4, 1); g.lineTo(0, 1); } else { g.moveTo(0, -2.500); g.lineTo(4, 1.500); g.lineTo(0, 5.500); g.lineTo(-4, 1.500); } g.fill(); g.restore();
+};
+const ribbon = (a, b, col) => {
+  g.fillStyle = col; g.beginPath(); const top = S.d + carY() + 20, bot = S.d - (H - carY()) - 20;
+  for (let D = bot; D <= top; D += 16) g.lineTo(sx(a, D), sy(D));
+  for (let D = top; D >= bot; D -= 16) g.lineTo(sx(b, D), sy(D)); g.fill();
+};
+const street = () => {
+  g.fillStyle = '#d9b45c'; g.fillRect(0, 0, W, H);
+  const lo = Math.floor((S.d - H * .5) / 150), hi = Math.ceil((S.d + H) / 150);
+  for (let i = lo; i <= hi; i++) for (const s of [ -1, 1 ]) { // yards
+    const h = hash(i * 2 + (s > 0 ? 1 : 0)), y = sy(i * 150 + h * 60), x = sx(s * (150 + h * 26), i * 150), far = sx(s * 285, i * 150);
+    g.fillStyle = '#c9a048'; for (let j = 0; j < 4; j++) g.fillRect(x + (hash(i * 9 + j) - .5) * 90, y + hash(i * 5 + j) * 110, 3, 8);
+    if (h < .55) { dot(x + 5, y + 8, 27, '#00000022'); dot(x, y, 26, '#7f9a3c'); dot(x - 6, y - 7, 15, '#98b24a'); }
+    else if (h < .75) { g.lineWidth = 2; rr(x - 2, y, 4, 20, 1, '#7a5230'); rr(x - 9, y - 10, 18, 12, 5, '#e8e2f2', INK); }
+    if (W > 520 && i % 2 === 0) { g.lineWidth = 3; const c = pick2([ '#b5483a', '#6d7fa8', '#8a5a86', '#4f8a7a' ], i * 3 + s); rr(far - 58, y - 70, 116, 130, 8, '#00000022'); rr(far - 62, y - 76, 116, 130, 6, c, INK); line('#ffffff55', 4, far - 4, y - 74, far - 4, y + 50); }
+  }
+  ribbon(-122, 122, '#efe0c0'); ribbon(-70, 70, '#fff8e6'); ribbon(-64, 64, '#72627a');
+  for (let i = Math.floor((S.d - H) / 60); i < (S.d + H) / 60; i++) for (const s of [ -1, 1 ]) line('#d8c5a0', 2, sx(s * 71, i * 60), sy(i * 60), sx(s * 121, i * 60), sy(i * 60));
+  g.setLineDash([ 26, 22 ]); g.lineDashOffset = -S.d % 48; for (const s of [ -1, 1 ]) { g.beginPath(); for (let y = -10; y < H + 20; y += 14) { const D = S.d + carY() - y; g.lineTo(sx(s * 53, D), y); } g.strokeStyle = '#ffe9a8'; g.lineWidth = 3; g.stroke(); } g.setLineDash([]);
+  const q = S.light;
+  if (q) {
+    const y = sy(q.D); g.fillStyle = '#72627a'; g.fillRect(0, y - 130, W, 104);
+    line('#ffe9a8', 3, 0, y - 78, sx(-70, q.D), y - 78); line('#ffe9a8', 3, sx(70, q.D), y - 78, W, y - 78);
+    g.fillStyle = '#fff8e6'; for (let i = -3; i <= 3; i++) g.fillRect(sx(i * 17, q.D) - 5, y - 22, 10, 18); g.fillRect(sx(-60, q.D), y + 1, 120, 6);
+  }
+};
+const pick2 = (a, n) => a[Math.floor(hash(n) * a.length)];
+const lights = () => {
+  const q = S.light; if (!q) return; const y = Math.max(sy(q.D) - 150, 108), x = sx(0, q.D);
+  g.lineWidth = 3; line(INK, 5, x - 118, y, x + 118, y); rr(x - 48, y - 17, 96, 34, 10, '#2b2140', INK);
+  const st = q.st === 'go' ? 'green' : q.st; [ [ 'red', '#ff4d43' ], [ 'yellow', '#ffd23c' ], [ 'green', '#5fe36a' ] ].forEach(([ n, c ], i) => { const on = st === n; if (on) dot(x - 29 + i * 29, y, 17, c + '55'); dot(x - 29 + i * 29, y, 10, on ? c : '#51446b'); });
+};
+const ped = p => {
+  const y = sy(p.D), x = sx(p.x, p.D); if (y < -80 || y > H + 90) return;
+  const ok = p.ok, s = Math.sin(p.w * 2), c = p.k, sl = ok ? 0 : 1, hop = ok && !calm ? Math.abs(Math.sin(p.t * 7)) * 9 * Math.max(0, 1 - p.t / 2.5) : 0;
+  if (c === 'longdog') { // one dog
+    g.lineCap = 'round';
+    const L = 190, d = p.side; g.lineWidth = 2; for (const o of [ 18, 34, L - 16, L ]) line('#5c2f17', 6, x + d * 20 - 11, y + o + s * 3, x + d * 20 + 11, y + o - s * 3);
+    line(INK, 19, x + d * 20, y + 8, x + d * 20, y + L); line('#8a4a24', 15, x + d * 20, y + 8, x + d * 20, y + L); line('#8a4a24', 4, x + d * 20, y + L, x + d * 20 + 7 + s * 4, y + L + 16);
+    dot(x + d * 20, y, 10, '#8a4a24', INK); g.beginPath(); g.ellipse(x + d * 20 - 9, y + 2, 4, 9, .2, 0, TAU); g.ellipse(x + d * 20 + 9, y + 2, 4, 9, -.2, 0, TAU); g.fillStyle = '#5c2f17'; g.fill();
+    dot(x + d * 20 - 3, y - 2, 1.500, INK); dot(x + d * 20 + 3, y - 2, 1.500, INK); dot(x + d * 20, y + 4, 2.500, INK); line('#e8604c', 2, x + 6 * d, y - 26, x + d * 20, y + 10); g.lineCap = 'butt';
+  }
+  g.save(); g.translate(x, y); g.fillStyle = '#0003'; g.beginPath(); g.ellipse(2, 1, 17, 6, 0, 0, TAU); g.fill();
+  if (ok && p.t < 3) { g.save(); g.translate(0, -44); g.rotate(p.t); g.fillStyle = '#fff6b0' + (p.t < 2 ? 'cc' : '66'); for (let i = 0; i < 10; i++) { g.rotate(TAU / 10); g.beginPath(); g.moveTo(-5, -26); g.lineTo(0, -44); g.lineTo(5, -26); g.fill(); } g.restore(); }
+  g.translate(0, -hop); g.scale(1.18, 1.18); if (p.hit) g.rotate(p.side * .5); g.lineCap = 'round';
+  const top = c === 'crew' ? '#ff8a1f' : c === 'mail' ? '#6fa3d8' : c === 'walker' ? '#6b6a52' : p.top, leg = c === 'jogger' ? p.skin : c === 'mail' ? '#3b4c74' : '#40364f', a = p.still ? 0 : s * 4;
+  line(leg, 6, -4, -18, -5 + a, -2); line(leg, 6, 4, -18, 5 - a, -2); line(INK, 5, -7 + a, -1, -3 + a, -1); line(INK, 5, 3 - a, -1, 8 - a, -1);
+  g.lineWidth = 2; g.save(); g.rotate(sl * .13 * -p.side); g.translate(0, sl * 3);
+  rr(-10, -39, 20, 24, 7, top, INK);
+  if (c === 'crew') { line('#fff36b', 3.500, -5, -38, -5, -17); line('#fff36b', 3.500, 5, -38, 5, -17); line('#fff36b', 3, -8, -26, 8, -26); }
+  if (c === 'walker') { line('#4d4c3a', 2, 0, -37, 0, -17); rr(p.side * 9 - 5, -32, 10, 15, 4, '#a5824e', INK); }
+  if (c === 'mail') { line('#8a5a30', 3, -9, -37, 9, -20); rr(4, -24, 11, 10, 2, '#8a5a30', INK); }
+  if (ok) { line(p.skin, 5, -9, -34, -17, -48); line(p.skin, 5, 9, -34, 15, -50); bottle(17, -56, p.got, .8, .5); }
+  else { line(p.skin, 5, -9, -34, -13, -17 + s); line(p.skin, 5, 9, -34, 13, -17 - s); }
+  const hy = -49 + sl * 5, hx = sl * -p.side * 3; g.lineWidth = 2;
+  if (c === 'hat') dot(hx, hy + 1, 12, '#4a2b1c'); dot(hx, hy, 10.500, p.skin, INK);
+  if (c === 'walker') { g.beginPath(); g.moveTo(hx - 10, hy + 1); g.quadraticCurveTo(hx - 9, hy + 17, hx, hy + 18); g.quadraticCurveTo(hx + 9, hy + 17, hx + 10, hy + 1); g.quadraticCurveTo(hx, hy + 5, hx - 10, hy + 1); g.fillStyle = '#d8d3cc'; g.fill(); g.stroke(); g.beginPath(); g.arc(hx, hy - 3, 11, Math.PI, 0); g.fillStyle = '#5a4a7a'; g.fill(); g.stroke(); }
+  if (c === 'crew') { g.beginPath(); g.arc(hx, hy - 3, 11, Math.PI, 0); g.fillStyle = '#ffd23c'; g.fill(); g.stroke(); line(INK, 3, hx - 14, hy - 3, hx + 14, hy - 3); }
+  if (c === 'mail') { g.beginPath(); g.arc(hx, hy - 3, 11, Math.PI, 0); g.fillStyle = '#3b4c74'; g.fill(); g.stroke(); }
+  if (c === 'jogger') { line('#fff', 4, hx - 10, hy - 5, hx + 10, hy - 5); }
+  if (c === 'hat' || c === 'longdog') { g.beginPath(); g.ellipse(hx, hy - 6, 17, 5, 0, 0, TAU); g.fillStyle = '#f2d98b'; g.fill(); g.stroke(); g.beginPath(); g.arc(hx, hy - 7, 9, Math.PI, 0); g.fill(); g.stroke(); }
+  g.strokeStyle = INK; g.lineWidth = 1.800;
+  if (ok) { for (const e of [ -4, 4 ]) { g.beginPath(); g.arc(hx + e, hy + 1, 2.400, Math.PI, 0); g.stroke(); } g.beginPath(); g.arc(hx, hy + 3.500, 4, 0, Math.PI); g.fillStyle = '#fff'; g.fill(); g.stroke(); }
+  else if (p.hit) { for (const e of [ -4, 4 ]) { line(INK, 1.800, hx + e - 2, hy - 2, hx + e + 2, hy + 2); line(INK, 1.800, hx + e + 2, hy - 2, hx + e - 2, hy + 2); } dot(hx, hy + 6, 2.500, INK); }
+  else { line(INK, 1.800, hx - 6, hy, hx - 2.500, hy + .8); line(INK, 1.800, hx + 2.500, hy + .8, hx + 6, hy); dot(hx, hy + 6, 2.600, INK); g.fillStyle = '#f0788a'; g.fillRect(hx - 1.500, hy + 6, 3, 5);
+    const d = (now * 1.1 + p.w) % 1; g.fillStyle = '#58c4f2'; g.beginPath(); g.ellipse(hx + 13, hy - 6 + d * 16, 2, 3.200, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(hx - 13, hy - 6 + (d + .5) % 1 * 16, 2, 3.200, 0, 0, TAU); g.fill(); }
+  g.restore(); g.restore(); g.lineCap = 'butt';
+};
+const bubbles = p => {
+  const y = sy(p.D), x = sx(p.x, p.D); if (y < 60 || y > H + 40) return;
+  if (!p.ok && !p.hit) { const bx = x + p.side * 31, by = y - 82; if (S.hand !== null && reach() === p) { g.setLineDash([ 6, 5 ]); g.lineWidth = 3; g.strokeStyle = '#fff'; g.beginPath(); g.ellipse(x, y - 30, 30, 48, 0, 0, TAU); g.stroke(); g.setLineDash([]); }
+    dot(x + p.side * 16, y - 62, 3, '#fff'); g.lineWidth = 2; dot(bx, by, 18, '#fff', INK); bottle(bx, by + 1, p.want, .85); }
+  if (p.talkT > 0 && p.talk) { g.font = '800 14px Overpass, sans-serif'; const w = g.measureText(p.talk).width + 18, bx = cl(x - w / 2, 6, W - w - 6); g.lineWidth = 2; rr(bx, y - 108, w, 26, 9, '#fff', INK); g.fillStyle = INK; g.textAlign = 'left'; g.fillText(p.talk, bx + 9, y - 90); }
+};
+const car = () => {
+  const x = sx(S.x, S.d), y = carY(); g.save(); g.translate(x, y); g.rotate(cl(S.vx / 260, -.35, .35)); g.lineWidth = 2.500;
+  rr(-21, -42, 48, 92, 14, '#0003'); for (const a of [ -25, 18 ]) for (const b of [ -30, 22 ]) rr(a, b, 7, 18, 3, INK);
+  rr(-22, -46, 44, 92, 14, '#7d3fc4', INK); rr(-16, -42, 32, 18, 8, '#9a5de0'); dot(-14, -42, 4, '#fff6b0', INK); dot(14, -42, 4, '#fff6b0', INK);
+  rr(-17, -22, 34, 8, 4, '#bfeaff', INK); rr(-17, -13, 34, 42, 7, '#3a2160', INK); rr(-14, 32, 28, 9, 4, '#9a5de0'); rr(-19, 42, 9, 4, 2, '#ff4d43'); rr(10, 42, 9, 4, 2, '#ff4d43');
+  rr(2, -4, 13, 22, 3, S.look ? '#dff5ff' : '#c8202f', INK); if (S.look) for (let i = 0; i < 4; i++) dot(5 + i % 2 * 7, 2 + (i >> 1) * 9, 2.500, DRINK[i % S.L.colors].c); else line('#fff', 2.500, 3, 7, 14, 7);
+  g.save(); g.translate(-7, 4); g.rotate(S.look ? 1.1 : 0); const f = calm ? 0 : Math.sin(now * 9) * .06 * Math.min(1, S.mph / 20); g.lineWidth = 1.800; // the driver
+  for (const e of [ -1, 1 ]) { g.save(); g.translate(e * 3.500, 3); g.rotate(e * (-.18) + f); g.beginPath(); g.ellipse(0, 11, 3.400, 11, 0, 0, TAU); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = INK; g.stroke(); g.beginPath(); g.ellipse(0, 12, 1.500, 7, 0, 0, TAU); g.fillStyle = '#f6a8c0'; g.fill(); g.restore(); }
+  dot(0, 0, 8, '#fff', INK); dot(0, -6.500, 1.700, '#f6779b'); g.restore();
+  if (S.hand !== null) { const p = reach(), s = p ? p.side : 1; line(INK, 7, -4, 0, s * 26, -4); line('#fff', 4, -4, 0, s * 26, -4); bottle(s * 29, -10, S.hand, 1); }
+  g.restore();
+};
+const meter = () => { // how close you are to getting pulled over
+  if (S.bust || S.mode === 'law') return;
+  const x = sx(S.x, S.d), y = carY() + 60, up = S.rise > 0, f = up && (calm || Math.floor(now * 5) % 2);
+  g.lineWidth = 3; rr(x - 38, y, 76, 15, 8, f ? '#ffc93c' : INK, f ? '#fff' : INK);
+  rr(x - 34, y + 3.500, 68, 8, 4, '#4a3f63'); if (S.sw > .02) rr(x - 34, y + 3.500, Math.max(8, 68 * S.sw), 8, 4, S.sw > .65 ? '#ff2d3d' : '#ff7a4d');
+};
+const cop = () => {
+  if (!S.L.cop && !S.bust) return;
+  const y = Math.min(carY() + 132, H - 96) + (S.bust && !S.L.cop ? Math.max(0, 1 - S.bust.t * 3) * 200 : 0), x = sx(S.copX, S.d - 130), on = S.bust, f = Math.floor(now * 4) % 2;
+  if (on && !calm) { g.fillStyle = f ? '#ff2d3d30' : '#2d6bff30'; g.fillRect(0, 0, W, H); }
+  g.lineWidth = 2.500; rr(x - 21, y - 40, 48, 92, 12, '#0003'); for (const a of [ -25, 18 ]) for (const b of [ -28, 22 ]) rr(x + a, y + b, 7, 18, 3, INK);
+  rr(x - 22, y - 44, 44, 90, 12, '#fff', INK); rr(x - 20, y - 42, 40, 22, 8, '#2b2140'); rr(x - 17, y - 18, 34, 10, 4, '#bfeaff', INK); rr(x - 20, y + 26, 40, 18, 7, '#2b2140');
+  dot(x - 14, y - 41, 4, '#fff6b0', INK); dot(x + 14, y - 41, 4, '#fff6b0', INK);
+  rr(x - 17, y - 2, 34, 10, 4, '#3a3350', INK); rr(x - 15, y, 14, 6, 2, on && f ? '#ff3b4a' : '#7a2430'); rr(x + 1, y, 14, 6, 2, on && !f ? '#3b7bff' : '#24407a');
+  g.fillStyle = INK; g.font = '800 10px Overpass, sans-serif'; g.textAlign = 'center'; g.fillText('COP', x, y + 21);
+};
+const draw = () => {
+  g.save(); if (S.shake && !calm) g.translate(R() * 6 - 3, R() * 6 - 3); street();
+  if (S.mode === 'play' || S.ppl) {
+    for (const c of S.cones) { const x = sx(c.side * 62, c.D), y = sy(c.D); g.lineWidth = 2; rr(x - 9, y - 4, 18, 6, 2, '#e0651a', INK); g.beginPath(); g.moveTo(x - 6, y - 4); g.lineTo(x, y - 22); g.lineTo(x + 6, y - 4); g.closePath(); g.fillStyle = '#ff8a1f'; g.fill(); g.stroke(); line('#fff', 4, x - 4, y - 11, x + 4, y - 11); }
+    S.ppl.sort((a, b) => b.D - a.D); S.ppl.forEach(ped); cop(); car(); S.ppl.forEach(bubbles); lights();
+    for (const f of S.fly) { const t = f.t / f.len, x0 = sx(f.x, S.d), y0 = carY() - 8, x1 = sx(f.p.x, f.p.D), y1 = sy(f.p.D) - 48; bottle(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t - Math.sin(t * Math.PI) * (f.stop ? 4 : 46), f.k, 1.1, f.stop ? 0 : t * 9 * f.p.side); }
+    for (const b of S.pop) dot(sx(b.x, b.D), sy(b.D), 4 * (1 - b.t), '#8fe0ff');
+    if (S.look) { g.fillStyle = 'rgba(28,21,48,' + Math.min(.62, S.look * 3) + ')'; g.fillRect(0, 0, W, H); car(); }
+    meter();
+  }
+  g.restore();
+};
+
+/* ---- hands ---- */
+const MAP = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'gas', w: 'gas', ArrowDown: 'brake', s: 'brake' };
+addEventListener('keydown', e => {
+  if (S.mode !== 'play') return; const k = MAP[e.key] || MAP[e.key.toLowerCase()];
+  if (k) { if (!S.bust) keys[k] = 1; wantX = null; e.preventDefault(); }
+  else if (e.key === ' ' || e.key === 'Enter') { if (e.target === $('snd')) return; e.preventDefault(); if (!e.repeat) act(); }
+  else if (S.look && '123'.includes(e.key)) grab(S.bag.indexOf(+e.key - 1));
+});
+addEventListener('keyup', e => { const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k) keys[k] = 0; });
+addEventListener('blur', () => { keys = {}; wantX = null; });
+for (const i of [ 'gas', 'brake' ]) { const b = $(i); b.onpointerdown = e => { b.setPointerCapture(e.pointerId); if (!S.bust) keys[i] = 1; }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => keys[i] = 0; b.oncontextmenu = e => e.preventDefault(); }
+let drag = null;
+cv.onpointerdown = e => {
+  if (S.mode !== 'play' || S.bust) return; cv.setPointerCapture(e.pointerId); drag = { id: e.pointerId, x: e.clientX, from: S.x, m: 0 };
+};
+cv.onpointermove = e => { if (!drag || drag.id !== e.pointerId) return; const dx = (e.clientX - drag.x) / K; drag.m = Math.max(drag.m, Math.abs(dx)); if (drag.m > 5) wantX = cl(drag.from + dx, -48, 48); };
+cv.onpointerup = cv.onpointercancel = e => {
+  if (!drag || drag.id !== e.pointerId) return;
+  if (drag.m < 6 && e.type === 'pointerup' && S.hand !== null && !S.bust) { const x = e.clientX / K, y = e.clientY / K, p = S.ppl.find(p => Math.abs(sx(p.x, p.D) - x) < 42 && y > sy(p.D) - 100 && y < sy(p.D) + 20); if (p) give(p); }
+  drag = null; wantX = null;
+};
+$('act').onclick = act;
+$('snd').onclick = () => { loud = !loud; wake(); $('snd').textContent = loud ? 'Sound on' : 'Sound off'; $('snd').setAttribute('aria-pressed', loud); };
+
+let last = performance.now(), manual = false;
+const loop = t => { const dt = cl((t - last) / 1e3, .001, .05); last = t; requestAnimationFrame(loop); if (manual || document.hidden) return; now += dt; step(dt); music(); if (S.ppl) draw(); };
+window.itsOnMe = { get S() { return S; }, step: dt => { manual = true; now += dt; step(dt); }, draw, act, grab, give, reach, keys, start, set(k, v) { keys[k] = v; }, steer(x) { wantX = x; }, xc };
+// something to look at behind the sign
+start(0); S.mode = 'law'; draw(); law();
+requestAnimationFrame(loop);
+}
+</script>
+</body></html>

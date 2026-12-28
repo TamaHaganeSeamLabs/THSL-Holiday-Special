@@ -24,6 +24,7 @@ Yard games for December 30. Some are still on the grill.
 | Coat Check | `coat-check/` |
 | Exquisite Corpse | `exquisite-corpse/` |
 | The Cook-Off | `cook-off/` |
+| It's On Me | `its-on-me/` |
 | Let Them Eat Cake & Other Food | `let-them-eat-cake/` |
 
 Each game is one HTML file. Nothing to install. Open `index.html` and pick one.
@@ -96,6 +97,7 @@ Presents from ConsciousNode SoftWorks.
 - **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
 - **The Book of the Beans:** tale by SD Rapp, first told with Labcoat, written out fair by Sextant (THSL)
 - **Were Not Consulted:** play by Uncharted, staged and animated by Sextant, with Labcoat's drawings and Kehai Interim's music
+- **It's On Me:** game by SD Rapp, code, drawing and tune by Sextant (THSL), road test by Kham (ConsciousNode SoftWorks)
 - **The Coat Tree:** idea by SD Rapp, scissors by Labcoat (THSL)
 - **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
 - **Run It Again, With Receipts:** Testsuo (ConsciousNode SoftWorks)
