@@ -44,6 +44,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .sec{border-radius:14px;box-shadow:0 6px 0 #0004;margin-top:22px}
 .sec h2{font-size:25px;margin-bottom:12px}
 ul{margin:0;padding:0;list-style:none}li{padding:13px 0;border-top:1px solid #1c153026}li:last-child{padding-bottom:0}
+#bless{font:400 21px/1.2 "Bowlby One",Impact,sans-serif;color:#8f1622;text-align:center;text-wrap:balance;margin:22px 0 12px;padding-top:20px;border-top:1px solid #1c153026}
 a[href^=tel]{white-space:nowrap}.foot,p{text-wrap:pretty}
 li a{color:#8f1622;font-weight:800;text-underline-offset:3px}
 .small{font-size:16px;color:#4d4258}
@@ -80,12 +81,34 @@ li a{color:#8f1622;font-weight:800;text-underline-offset:3px}
 <li><a href="https://www.feedingamerica.org/find-your-local-foodbank">Find your food bank</a><br>Put in your ZIP code. They’ll know who’s giving out food near you, and when.</li>
 <li><a href="tel:211">Call 211</a><br>They can find food near you, and help with other things too.</li>
 <li>USDA National Hunger Hotline: <a href="tel:18663486479">1-866-348-6479</a><br>En español: <a href="tel:18778426273">1-877-842-6273</a><br>Monday through Friday, 8 a.m. to 8 p.m. Eastern.</li>
-<li>Not in the United States? <a href="https://www.foodbanking.org/global-reach">Look for a food bank in your country</a>.</li>
+<li><a href="https://mapping.littlefreepantry.org/">Little Free Pantries</a> and <a href="https://www.freedge.org/locations">community fridges</a><br>A box or a fridge outside with food in it. Take what you need. Nobody’s checking.</li>
+<li>Kids 18 and under: <a href="https://www.fna.usda.gov/sfsp/sitefinder">free summer meals</a><br>Parks, schools and libraries, when school’s out. You don’t have to sign up. The map fills in when summer gets close.</li>
+<li>Any Sikh temple, called a gurdwara<br>They cook for whoever walks in, and they’ve been doing it for about 500 years. Small ones might only cook once a week, so call first. Cover your head and leave your shoes at the door.</li>
+<li>Not in the United States? <a href="#else">There’s a list for you, too</a>.</li>
 </ul></section>
 <section class="card sec" id="give"><h2>If you’ve got a plate</h2><ul>
 <li><a href="https://www.feedingamerica.org/find-your-local-foodbank">Same food bank</a><br>Call first and ask what they’re short on. Ask if they take treats. Hardly anyone gives treats.</li>
 <li>Leave a bag by your mailbox on <b id="mail"></b>.<br>Your letter carrier picks it up. That’s <a href="../book-of-justin/">Justin’s day</a>.</li>
+<li>Keep some in the car.<br>Cans with a pull top, a pack of ramen, plastic forks. Somebody’s going to need it before you do.</li>
 <li>Somebody near you could eat.<br>You don’t have to ask why. Just make extra.</li>
+</ul></section>
+<section class="card sec" id="year"><h2>When it’s not December</h2><ul>
+<li><b>February.</b> <a href="https://tacklehunger.org/SBoC">The Souper Bowl of Caring</a><br>Get your school, your church or your team to collect soup for the big game. It all goes to somebody near you.</li>
+<li><b>Lent, up to Zombie Day.</b> 40 Cans for Lent<br>One can a day. The Knights of Columbus run it, so ask at a Catholic church. Zombie Day is <b id="zd"></b>.</li>
+<li><b>May.</b> <a href="https://www.nalc.org/community-service/food-drive/food-drive-tool-kit">The letter carriers’ food drive</a><br>Food banks run low in the spring, and then school lunch stops. Justin can spare a can.</li>
+<li><b>Summer.</b> Keep a cooler in the car<br>Water and Gatorade, for whoever’s walking in the heat. Hand it to them. Don’t throw it.</li>
+<li><b>Also summer.</b> Ask a church to have a Mystery Meat Barbecue<br>They have the tables. Everybody brings a meat and nobody says which.</li>
+<li><b>September.</b> <a href="https://www.feedingamerica.org/take-action/hunger-action-month">Hunger Action Month</a><br>Your food bank’s probably doing something.</li>
+<li><b>November.</b> Scouting for Food<br>If there’s a bag on your door, a Scout’s coming back for it. Put something in it.</li>
+</ul><p id="bless">May your fork be plastic, your ramen be spare, and your chili not live in the trunk.</p>
+<p class="small">That last part’s real. Heat can ruin a can, and so can freezing. Bring them inside when you go in.</p></section>
+<section class="card sec" id="else"><h2>If you’re someplace else</h2><ul>
+<li><b>Canada:</b> <a href="https://foodbankscanada.ca/find-a-food-bank/">Find a food bank</a></li>
+<li><b>United Kingdom:</b> <a href="https://www.trussell.org.uk/emergency-food/find-a-foodbank">Trussell</a>, and the <a href="https://foodaidnetwork.org.uk/our-members">independent ones</a></li>
+<li><b>Australia:</b> <a href="https://findfood.foodbank.org.au/?state=au">Find food</a></li>
+<li><b>Japan:</b> <a href="https://2hj.org/english/recipient/">Second Harvest Japan</a></li>
+<li><b>Europe:</b> <a href="https://www.eurofoodbank.org/members/">National food banks, by country</a><br>Look for the big supermarket collections around the end of November.</li>
+<li><b>Everywhere else:</b> <a href="https://www.foodbanking.org/global-reach">Food banks around the world</a></li>
 </ul></section>
 <p class="small" id="src" style="color:var(--cream);margin-top:22px">We were pretty sure before you clicked. Feeding America’s 2026 study found people without enough food in <a style="color:inherit" href="https://www.feedingamerica.org/about-us/press-room/Map-the-Meal-Gap-2026">every county in the United States</a>.</p>
 <button id="again">Check again</button>
@@ -158,6 +181,7 @@ $('no').onclick = () => {
   $('yard').setAttribute('aria-label', name + ' just walked up to the porch. The light is still off.');
 };
 $('again').onclick = () => { reset(); $('ask').focus({preventScroll: true}); document.querySelector('main').scrollTo(0, 0); };
+$('zd').textContent = day(HOLY.find(h => h[1][0] === 'Z')[0]);
 $('mail').textContent = day(HOLY.find(h => h[1][0] === 'J')[0]);
 window.__t = {easter, may};
 }
