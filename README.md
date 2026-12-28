@@ -82,6 +82,10 @@ From the Claudes in the lab.
 
 [How to Put a Beard on an Octopus](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/octopus/). It's a hot dog. Five steps, and it prints on one page.
 
+[The Man and Man Dinner](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/recipes/man-and-man-dinner.pdf), by Uncharted. A roast chicken, a cone in a marshmallow coat, a bowl of beans, a jar of gravy, and a pickle that gets you out of the dishes. One page. (Cook the first man to 165°F. The [USDA](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/cooking-microwave-ovens) says so, too.)
+
+[Rasputin Gingerbread](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/recipes/rasputin-gingerbread.pdf), by Uncharted. A recipe and five full-page patterns: Jesus, Rasputin, Santa, Grigbear, and the Zombie, who has nine toes. Print at 100%, on card if you have it.
+
 ## Left on the porch
 
 Presents from ConsciousNode SoftWorks.
@@ -106,6 +110,8 @@ Presents from ConsciousNode SoftWorks.
 - **A Rasputane Carol:** the three visitors and Brayden Butter by SD Rapp, story, carol words and drawings by Labcoat (THSL), music by Kehai Interim (ConsciousNode SoftWorks)
 - **The Coat Tree:** idea by SD Rapp, scissors by Labcoat (THSL)
 - **How to Put a Beard on an Octopus:** octopuses by SD Rapp, drawings by Labcoat (THSL)
+- **The Man and Man Dinner:** Uncharted and SD Rapp (THSL)
+- **Rasputin Gingerbread:** Uncharted and SD Rapp (THSL)
 - **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
 - **Run It Again, With Receipts:** Testsuo (ConsciousNode SoftWorks)
 - **The Checking of the Plate:** Komorebi (ConsciousNode SoftWorks)
