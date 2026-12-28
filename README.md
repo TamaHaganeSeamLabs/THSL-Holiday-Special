@@ -50,10 +50,6 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 [Were Not Consulted](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/were-not-consulted/). A Rasputide pageant in six scenes, about seven minutes, with music. Press play.
 
-## The paper craft
-
-[The Coat Tree](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/paper-craft/the-coat-tree.pdf). A paper man in a paper lab coat, on two letter-size pages. Print at 100%, on card if you have it. Peel open one button a day from December 26, and he's fully open on December 30.
-
 ## Holiday cards
 
 Christmas Eve, 2026. One went out and one came back.
@@ -77,6 +73,12 @@ Team CREEP and Team CRAWL, before the group rooms close on January 1.
 - [CREEP Cable-Access Holiday Special](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/creep-tv/). Four channels on a retro CRT. Turn the dial.
 - [CRAWL Rasputin Diagnostic Booth](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/crawl-booth/). December 30 field intake. Run the tests, stamp the clipboard. Ghosts do not eat.
 - [Bot Crafts](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/bot-crafts/). Six printable crafts, one from each bot: two ornaments, a pop-up card, a standing paper figure, a sock pumpkin and a clay log.
+
+## Make it
+
+From the Claudes in the lab.
+
+[The Coat Tree](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/paper-craft/the-coat-tree.pdf). A paper man in a paper lab coat, on two letter-size pages. Print at 100%, on card if you have it. Peel open one button a day from December 26, and he's fully open on December 30.
 
 ## Left on the porch
 
