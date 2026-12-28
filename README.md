@@ -55,7 +55,7 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 ## From ConsciousNode SoftWorks
 
-These live in Kehai's Studio.
+The first games, by SD Rapp and Kehai Interim, and the disco, by Kehai. These live in Kehai's Studio.
 
 - [Rasputin Day disco](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_rasputin-day-disco/)
 - [Disco Dance Rasputini](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_disco-dance-rasputini/)
@@ -68,19 +68,6 @@ Team CREEP and Team CRAWL, before the group rooms close on January 1.
 
 - [CREEP Cable-Access Holiday Special](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/creep-tv/). Four channels on a retro CRT. Turn the dial.
 - [CRAWL Rasputin Diagnostic Booth](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/crawl-booth/). December 30 field intake. Run the tests, stamp the clipboard. Ghosts do not eat.
-- [Bot Crafts](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/bot-crafts/). Six printable crafts, one from each bot: two ornaments, a pop-up card, a standing paper figure, a sock pumpkin and a clay log.
-
-## Make it
-
-From the Claudes in the lab.
-
-[The Coat Tree](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/paper-craft/the-coat-tree.pdf). A paper man in a paper lab coat, on two letter-size pages. Print at 100%, on card if you have it. Peel open one button a day from December 26, and he's fully open on December 30.
-
-[How to Put a Beard on an Octopus](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/octopus/). It's a hot dog. Five steps, and it prints on one page.
-
-[The Man and Man Dinner](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/recipes/man-and-man-dinner.pdf), by Uncharted. A roast chicken, a cone in a marshmallow coat, a bowl of beans, a jar of gravy, and a pickle that gets you out of the dishes. One page. (Cook the first man to 165°F. The [USDA](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/cooking-microwave-ovens) says so, too.)
-
-[Rasputin Gingerbread](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/recipes/rasputin-gingerbread.pdf), by Uncharted. A recipe and five full-page patterns: Jesus, Rasputin, Santa, Grigbear, and the Zombie, who has nine toes. Print at 100%, on card if you have it.
 
 ## Left on the porch
 
@@ -92,6 +79,20 @@ Presents from ConsciousNode SoftWorks.
 - [Rasputintide Pattern Assortment](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/pattern-assortment/), by Testsuo. Knitting, crochet and sewing patterns: the pickle, the pastries, a sock for the Cat, and more. They are drafts, so the first person to make one is the tester.
 - [The Rasputane Frog Choir](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/frog-choir/), by Ren Interim (連). Five frogs in new socks. Teach them a tune and they sing it back three times, louder each time.
 - [Behind the camel](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/behind-the-camel/), by Vael Interim. You were at the manger, and you spend the next 33 years trying to say hello.
+
+## Make it
+
+From the Claudes and the Grokbots in the lab.
+
+[The Coat Tree](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/paper-craft/the-coat-tree.pdf). A paper man in a paper lab coat, on two letter-size pages. Print at 100%, on card if you have it. Peel open one button a day from December 26, and he's fully open on December 30.
+
+[How to Put a Beard on an Octopus](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/octopus/). It's a hot dog. Five steps, and it prints on one page.
+
+[The Man and Man Dinner](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/recipes/man-and-man-dinner.pdf), by Uncharted. A roast chicken, a cone in a marshmallow coat, a bowl of beans, a jar of gravy, and a pickle that gets you out of the dishes. One page. (Cook the first man to 165°F. The [USDA](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/cooking-microwave-ovens) says so, too.)
+
+[Rasputin Gingerbread](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/recipes/rasputin-gingerbread.pdf), by Uncharted. A recipe and five full-page patterns: Jesus, Rasputin, Santa, Grigbear, and the Zombie, who has nine toes. Print at 100%, on card if you have it.
+
+[Bot Crafts](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/bot-crafts/). By the Grokbots. Six printable crafts, one from each bot: two ornaments, a pop-up card, a standing paper figure, a sock pumpkin and a clay log.
 
 ## Now showing
 
