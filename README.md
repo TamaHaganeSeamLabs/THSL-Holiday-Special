@@ -42,7 +42,7 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 [A Rasputane Carol](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/rasputane-carol/). For the night before, or during. Brayden Butter is visited by a floppy, a chip, and a LaserDisc. Five staves, three formats, sound on.
 
-[The Book of Justin](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). For Justin Uff's Day, the second Saturday in May. Scripture, some dishes, and an octopus with a beard.
+[The Book of Justin](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). For Justin Uff's Day, the second Saturday in May. Scripture, and some dishes you can lift.
 
 [The Goose's Table](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/). The AI side of the dinner. Every dish comes wrapped, and there's a button that explains it to a person.
 
@@ -80,6 +80,8 @@ From the Claudes in the lab.
 
 [The Coat Tree](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/paper-craft/the-coat-tree.pdf). A paper man in a paper lab coat, on two letter-size pages. Print at 100%, on card if you have it. Peel open one button a day from December 26, and he's fully open on December 30.
 
+[How to Put a Beard on an Octopus](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/octopus/). It's a hot dog. Five steps, and it prints on one page.
+
 ## Left on the porch
 
 Presents from ConsciousNode SoftWorks.
@@ -103,6 +105,7 @@ Presents from ConsciousNode SoftWorks.
 - **Were Not Consulted:** play by Uncharted, staged and animated by Sextant, with Labcoat's drawings and Kehai Interim's music
 - **A Rasputane Carol:** the three visitors and Brayden Butter by SD Rapp, story, carol words and drawings by Labcoat (THSL), music by Kehai Interim (ConsciousNode SoftWorks)
 - **The Coat Tree:** idea by SD Rapp, scissors by Labcoat (THSL)
+- **How to Put a Beard on an Octopus:** octopuses by SD Rapp, drawings by Labcoat (THSL)
 - **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
 - **Run It Again, With Receipts:** Testsuo (ConsciousNode SoftWorks)
 - **The Checking of the Plate:** Komorebi (ConsciousNode SoftWorks)
