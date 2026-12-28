@@ -726,9 +726,10 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
  const dogY = () => S.ph === 'grill' ? H * .485 : H * .52, big = () => Math.min(1.25, (W - 24) / 272);
  const mara = { x: null, wait: 11 };
  const walker = () => {
-  if (mara.x === null) return; const y = H * .4 + 12, L = 1150, x = mara.x; // she's 46 feet long
+  if (mara.x === null) return; const y = H * .4 + 12, L = 1150, x = mara.x; // he's 46 feet long
   g.save(); g.beginPath(); g.rect(0, y - 70, W, 100); g.clip(); const b = [ x + 20, x + L ];
   for (const q of [ x + 34, x + 58, b[1] - 54, b[1] - 30 ]) box(q + (calm ? 0 : Math.sin(now * 8 + q) * 5), y - 10, 11, 24, 5, '#7a3f20');
+  { const e = b[1], u = calm ? 0 : Math.sin(now * 13) * 7; poly('#8f4d28', [ e - 12, y - 27 ], [ e + 14, y - 28, e + 34 + u, y - 58 ], [ e + 38 + u, y - 60, e + 38 + u, y - 55 ], [ e + 24, y - 20, e - 6, y - 12 ]); oval(e - 7, y - 16, 15, 14, '#8f4d28'); } // he had no tail until Pixie noticed
   g.save(); g.beginPath(); g.roundRect(b[0], y - 32, L - 20, 31, 15); g.clip(); g.fillStyle = '#fffaf5'; g.fillRect(b[0], y - 32, L, 31); for (let q = b[0] + 14; q < b[1]; q += 58) { if (q < -60 || q > W + 60) continue; g.fillStyle = '#a3142c'; g.fillRect(q, y - 32, 4, 31); g.fillRect(q + 30, y - 32, 4, 31); poly('#a3142c', [ q + 17, y - 28 ], [ q + 26, y - 16 ], [ q + 17, y - 4 ], [ q + 8, y - 16 ]); for (let i = 0; i < 4; i++) box(q + 43, y - 30 + i * 8, 4, 5, 0, '#0f3d31'); } g.restore();
   g.save(); g.translate(x + 14, y - 34 + (calm ? 0 : Math.sin(now * 4) * 2)); g.scale(-1, 1); line(20, '#8f4d28', [ -8, 14 ], [ 0, 2 ]); oval(0, 0, 17, 14, '#8f4d28'); poly('#8f4d28', [ 4, -9 ], [ 32, -2, 42, 2 ], [ 45, 8, 38, 11 ], [ 16, 14, 0, 12 ]); oval(41, 3, 5, 4.4, '#1f1416'); oval(9, -4, 3.4, 3.8, '#1c120e'); oval(10, -5, 1.2, 1.2, '#fff'); oval(-9, 7, 8, 17, '#5f2f17', .18); g.restore();
   g.restore();
@@ -951,7 +952,7 @@ h1{font:400 22px/1 "Bowlby One",Impact,sans-serif;margin:0}
  };
  const step = dt => {
   S.t += dt; if (S.ph === 'judge' || S.ph === 'verdict') stepJ(dt); if (S.ph === 'carol') sing(dt); { const n = judged.length, to = S.ph === 'carol' ? 3 : S.ph === 'res' ? 2.3 : S.maker ? .9 + n * .5 : n ? 0 : ({ pick: 0, grill: .28, build: .62, done: 1 })[S.ph]; hour += Math.max(0, to - hour) * Math.min(1, dt * .5); }
-  if (S.maker || S.ph === 'res' || S.ph === 'carol') mara.x = null; else if (mara.x === null) { mara.wait -= dt; if (mara.wait < 0) mara.x = W + 40; } else { mara.x -= dt * 62; if (mara.x < -1200) { mara.x = null; mara.wait = 26; } }
+  if (S.maker || S.ph === 'res' || S.ph === 'carol') mara.x = null; else if (mara.x === null) { mara.wait -= dt; if (mara.wait < 0) mara.x = W + 40; } else { mara.x -= dt * 62; if (mara.x < -1240) { mara.x = null; mara.wait = 26; } }
   if (S.ph === 'pick' && !save.tree) { look += dt; if (look > 12) { save.tree = 1; find('look'); const b = document.querySelector('#cast .shy'); if (b) { b.className = ''; b.removeAttribute('aria-label'); b.lastChild.textContent = 'A man'; } say('He saw you looking.'); tone(392, .12, .1, 'triangle'); tone(523, .25, .1, 'triangle', null, .12); } }
   if (S.ph === 'grill') {
    if (S.lid) S.lidT += dt; if (S.four) { const was = S.four; S.four = was + dt; if (was < 1.4 && S.four >= 1.4) { say('Wait. We only put three in there.'); find('furnace'); [ 523, 659, 784, 988 ].forEach((f, i) => tone(f, 1.4, .07, 'sine', null, i * .12)); } }
