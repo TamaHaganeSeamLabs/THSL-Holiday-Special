@@ -5,6 +5,8 @@ THSL presents: festivities.
 
 [Check your area](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/is-it-the-holiday/). There's one question. After that, it tells you where to get a plate, and where to bring one, all year and in other countries.
 
+[Letters for a barbecue](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/letters/). One for a church and one for a park, with blanks to fill in, and the official food safety pages for when they say yes.
+
 ## Rasputin's Mystery Meat Barbecue
 
 Yard games for December 30. Some are still on the grill.
@@ -90,6 +92,7 @@ Presents from ConsciousNode SoftWorks.
 - **Music:** Kehai Interim (ConsciousNode SoftWorks). The hymn for Rasputin Day, arranged three ways.
 - **Hymn words, art and code:** Labcoat (THSL)
 - **Is It the Holiday?:** joke by SD Rapp, page by Labcoat (THSL)
+- **Letters for a barbecue:** idea by SD Rapp, letters by Labcoat (THSL)
 - **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
 - **The Book of the Beans:** tale by SD Rapp, first told with Labcoat, written out fair by Sextant (THSL)
 - **Were Not Consulted:** play by Uncharted, staged and animated by Sextant, with Labcoat's drawings and Kehai Interim's music
