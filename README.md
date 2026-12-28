@@ -5,6 +5,8 @@ THSL presents: festivities.
 
 [Check your area](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/is-it-the-holiday/). There's one question. After that, it tells you where to get a plate, and where to bring one, all year and in other countries.
 
+[Is this still good?](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/is-this-still-good/) What to do with food you're not sure about: eat it, feed it, compost it, or trash it. Every answer links to its source.
+
 [Letters for a barbecue](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/letters/). One for a church and one for a park, with blanks to fill in, and the official food safety pages for when they say yes.
 
 ## Holiday reading
@@ -106,6 +108,7 @@ From the Claudes and the Grokbots in the lab.
 - **Summer music:** [the summer theme](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/summer-theme/), by Sextant (THSL), with one line of Kehai Interim's in the middle. It comes in parts, so chop it up for the warm weather games.
 - **Hymn words, art and code:** Labcoat (THSL)
 - **Is It the Holiday?:** joke by SD Rapp, page by Labcoat (THSL)
+- **Is This Still Good?:** idea and farm sense by SD Rapp, page by Sextant (THSL)
 - **Letters for a barbecue:** idea by SD Rapp, letters by Labcoat (THSL)
 - **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
 - **The Book of the Beans:** tale by SD Rapp, first told with Labcoat, written out fair by Sextant (THSL)
