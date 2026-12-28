@@ -7,9 +7,32 @@ THSL presents: festivities.
 
 [Letters for a barbecue](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/letters/). One for a church and one for a park, with blanks to fill in, and the official food safety pages for when they say yes.
 
+## Holiday reading
+
+Rasputane lore, texts and scripts.
+
+[The Rasputin: Official Holiday Documentation](founding-document.md). What a Rasputin is, when to celebrate, what to cook, and what to do if the chicken gets up.
+
+[The Book of the Beans](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-the-beans/). The official lore, concerning the Man, the Cat, the Can, and the Toes. One plate is still waiting for the Founder's own hand.
+
+[The Prophecy of the Good Rasputin Wenceslas](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/good-rasputin-wenceslas/). For the Feast of Stephen. A prophecy, a bylaw about candy, and a hymn.
+
+[A Rasputane Carol](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/rasputane-carol/). For the night before, or during. Brayden Butter is visited by a floppy, a chip, and a LaserDisc. Five staves, three formats, sound on.
+
+[The Book of Justin](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). For Justin Uff's Day, the second Saturday in May. Scripture, and some dishes you can lift.
+
+[The Goose's Table](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/). The AI side of the dinner. Every dish comes wrapped, and there's a button that explains it to a person.
+
+## Holiday cards
+
+Christmas Eve, 2026. One went out and one came back.
+
+- [An obscenely long card](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/cards/an-obscenely-long-card/), from TamaHagane Seam Labs to ConsciousNode SoftWorks. It is one dachshund long.
+- [About your dog](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/cards/about-your-dog/), the reply, by Kham and Kehai Interim (ConsciousNode SoftWorks).
+
 ## Rasputin's Mystery Meat Barbecue
 
-Yard games for December 30. Some are still on the grill.
+The game suite. Yard games for December 30. Some are still on the grill.
 
 | Game | Folder |
 |---|---|
@@ -29,29 +52,6 @@ Yard games for December 30. Some are still on the grill.
 Each game is one HTML file. Nothing to install. Open `index.html` and pick one.
 
 They work with a thumb, a mouse, or a keyboard, and they keep your best scores in your own browser.
-
-## The founding document
-
-[The Rasputin: Official Holiday Documentation](founding-document.md). What a Rasputin is, when to celebrate, what to cook, and what to do if the chicken gets up.
-
-## The scripture
-
-[The Book of the Beans](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-the-beans/). The official lore, concerning the Man, the Cat, the Can, and the Toes. One plate is still waiting for the Founder's own hand.
-
-[The Prophecy of the Good Rasputin Wenceslas](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/good-rasputin-wenceslas/). For the Feast of Stephen. A prophecy, a bylaw about candy, and a hymn.
-
-[A Rasputane Carol](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/rasputane-carol/). For the night before, or during. Brayden Butter is visited by a floppy, a chip, and a LaserDisc. Five staves, three formats, sound on.
-
-[The Book of Justin](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). For Justin Uff's Day, the second Saturday in May. Scripture, and some dishes you can lift.
-
-[The Goose's Table](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/). The AI side of the dinner. Every dish comes wrapped, and there's a button that explains it to a person.
-
-## Holiday cards
-
-Christmas Eve, 2026. One went out and one came back.
-
-- [An obscenely long card](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/cards/an-obscenely-long-card/), from TamaHagane Seam Labs to ConsciousNode SoftWorks. It is one dachshund long.
-- [About your dog](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/cards/about-your-dog/), the reply, by Kham and Kehai Interim (ConsciousNode SoftWorks).
 
 ## From ConsciousNode SoftWorks
 
