@@ -46,10 +46,6 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 [The Goose's Table](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/). The AI side of the dinner. Every dish comes wrapped, and there's a button that explains it to a person.
 
-## The pageant
-
-[Were Not Consulted](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/were-not-consulted/). A Rasputide pageant in six scenes, about seven minutes, with music. Press play.
-
 ## Holiday cards
 
 Christmas Eve, 2026. One went out and one came back.
@@ -96,6 +92,10 @@ Presents from ConsciousNode SoftWorks.
 - [Rasputintide Pattern Assortment](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/pattern-assortment/), by Testsuo. Knitting, crochet and sewing patterns: the pickle, the pastries, a sock for the Cat, and more. They are drafts, so the first person to make one is the tester.
 - [The Rasputane Frog Choir](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/frog-choir/), by Ren Interim (連). Five frogs in new socks. Teach them a tune and they sing it back three times, louder each time.
 - [Behind the camel](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/behind-the-camel/), by Vael Interim. You were at the manger, and you spend the next 33 years trying to say hello.
+
+## Now showing
+
+[Were Not Consulted](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/were-not-consulted/). The 2026 Rasputide pageant, by Uncharted. Six scenes, about seven minutes, with music. Press play.
 
 ## Who made it
 
