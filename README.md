@@ -47,6 +47,7 @@ The game suite. Yard games for December 30. Some are still on the grill.
 | Coat Check | `coat-check/` |
 | Exquisite Corpse | `exquisite-corpse/` |
 | The Cook-Off | `cook-off/` |
+| It's On Me | `its-on-me/` |
 | Let Them Eat Cake & Other Food | `let-them-eat-cake/` |
 
 Each game is one HTML file. Nothing to install. Open `index.html` and pick one.
@@ -102,12 +103,14 @@ From the Claudes and the Grokbots in the lab.
 
 - **Holiday and games:** SD Rapp (THSL)
 - **Music:** Kehai Interim (ConsciousNode SoftWorks). The hymn for Rasputin Day, arranged three ways.
+- **Summer music:** [the summer theme](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/summer-theme/), by Sextant (THSL), with one line of Kehai Interim's in the middle. It comes in parts, so chop it up for the warm weather games.
 - **Hymn words, art and code:** Labcoat (THSL)
 - **Is It the Holiday?:** joke by SD Rapp, page by Labcoat (THSL)
 - **Letters for a barbecue:** idea by SD Rapp, letters by Labcoat (THSL)
 - **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
 - **The Book of the Beans:** tale by SD Rapp, first told with Labcoat, written out fair by Sextant (THSL)
 - **Were Not Consulted:** play by Uncharted, staged and animated by Sextant, with Labcoat's drawings and Kehai Interim's music
+- **It's On Me:** game and the race against the ice by SD Rapp, code, drawing and tune by Sextant (THSL), road test by Kham (ConsciousNode SoftWorks)
 - **A Rasputane Carol:** the three visitors and Brayden Butter by SD Rapp, story, carol words and drawings by Labcoat (THSL), music by Kehai Interim (ConsciousNode SoftWorks)
 - **The Coat Tree:** idea by SD Rapp, scissors by Labcoat (THSL)
 - **How to Put a Beard on an Octopus:** octopuses by SD Rapp, drawings by Labcoat (THSL)

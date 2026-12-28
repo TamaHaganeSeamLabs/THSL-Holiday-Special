@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- The summer theme for the THSL Holiday Special. By Sextant (THSL). The first two bars of the last half of the bridge are Kehai Interim's opening line (CNSW), in major.
+For warm weather games: copy SV, SB, CH, TUNES and band() into your game. Turn parts off, change the bpm, use one section, run it through a filter. Credit both. -->
+<html lang="en"><head><meta charset="utf-8">
+<title>The Summer Theme</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1c1530;--corn:#ffc93c;--cream:#fff3dc;--red:#b3202c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--corn);color:var(--ink);font:400 17px/1.45 Overpass,"Trebuchet MS",sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 16px 48px}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,9vw,52px)}h2{font-size:24px}p{margin:8px 0 0}
+section{background:var(--cream);border-radius:18px;padding:20px;margin-top:18px}
+button{font:800 17px/1.1 Overpass,sans-serif;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer;margin-top:14px}
+button[aria-pressed=true]{background:var(--ink)}button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.parts{display:flex;flex-wrap:wrap;gap:8px}.parts button{background:#1c153018;color:var(--ink);font-size:15px;min-height:44px;margin-top:10px}.parts button[aria-pressed=true]{background:var(--ink);color:#fff}
+</style></head><body><main>
+<h1>The Summer Theme</h1>
+<p>For the warm weather games. Kehai’s song has the cold ones.</p>
+<section><h2>The whole thing</h2><p>Swung, with claps and a porch bass. Kehai’s opening line turns up once, in the middle, in major.</p><button data-t="b" aria-pressed="false">Play it</button>
+<p style="margin-top:18px"><b>Chop it up.</b> Turn parts off while it plays.</p><div class="parts" id="parts"></div></section>
+<p style="margin-top:20px">Tune by Sextant, with one line of Kehai Interim’s. TamaHagane Seam Labs. <a href="../" style="color:inherit">Back to the holiday</a></p>
+</main><script>
+{
+/* melody: [note, beats, ...] per bar. chords: one per bar, or two for a split bar. 0 is a rest. */
+const SV = [[74,.5,76,.5,79,1,0,.5,76,.5,74,1],[71,.5,74,.5,71,.5,69,.5,67,2],[74,.5,76,.5,81,1,0,.5,79,.5,76,1],[74,.5,76,.5,74,.5,71,.5,69,2],[74,.5,76,.5,79,1,0,.5,76,.5,74,1],[83,1,81,.5,79,.5,76,1,74,1],[72,.5,74,.5,76,.5,79,.5,81,.5,79,.5,76,.5,74,.5],[71,.5,69,.5,67,2,0,1]],
+ SB = [[76,3,74,1],[71,3,0,1],[76,1.5,79,.5,76,1,74,1],[71,4],[67,1,69,1,71,1,71,1],[72,1,71,1,69,1,67,1],[69,.5,71,.5,72,.5,74,.5,76,1,78,1],[74,3,0,1]];
+const CH = { A:[45,57,61,64], D:[50,57,62,66], E:[40,56,59,64], G:[43,59,62,67], C:[48,60,64,67], Em:[40,59,64,67], Am:[45,60,64,69] };
+const TUNES = {
+ b: { bpm: 106, swing: .64, form: [[SV,'G G C D G Em C/D G'],[SV,'G G C D G Em C/D G'],[SB,'C G C G G C/D Am D'],[SV,'G G C D G Em C/D G']] } };
+const PARTS = { tune: 'Whistle', echo: 'Second voice', strum: 'Strum', bass: 'Bass', clap: 'Claps', shake: 'Shaker' }, on = Object.fromEntries(Object.keys(PARTS).map(k => [k, true]));
+const hz = n => 440 * 2 ** ((n - 69) / 12);
+function band(ac, dest, id) {
+  const out = ac.createGain(), nz = ac.createBuffer(1, ac.sampleRate / 4, ac.sampleRate), d = nz.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  out.gain.value = .6; out.connect(dest);
+  const osc = (f, t, len, v, type, cut, att = .006, vib) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.value = f; let e = o;
+    if (cut) { e = ac.createBiquadFilter(); e.type = 'lowpass'; e.frequency.setValueAtTime(cut, t); e.frequency.exponentialRampToValueAtTime(Math.max(200, cut / 4), t + len); o.connect(e); }
+    if (vib) { const l = ac.createOscillator(), g = ac.createGain(); l.frequency.value = 5.5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(f * .009, t + Math.min(.4, len)); l.connect(g).connect(o.frequency); l.start(t); l.stop(t + len + .05); }
+    a.gain.setValueAtTime(1e-4, t); a.gain.linearRampToValueAtTime(v, t + att); if (vib) a.gain.setValueAtTime(v * .85, t + len * .75); a.gain.exponentialRampToValueAtTime(4e-4, t + len); e.connect(a).connect(out); o.start(t); o.stop(t + len + .05); };
+  const hit = (t, v, f, len, q = 1) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), a = ac.createGain(); s.buffer = nz; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.001, t + len); s.connect(b).connect(a).connect(out); s.start(t); s.stop(t + len + .02); };
+  const T = TUNES[id], q = 60 / T.bpm, sw = b => { const w = Math.floor(b), f = b - w; return w + (f < .5 ? f * 2 * T.swing : T.swing + (f - .5) * 2 * (1 - T.swing)); };
+  return { out, len: 4 * q, bars: 32, bar(k, t0) {
+    const s = k >> 3, j = k & 7, [mel, cs] = T.form[s], c = cs.split(' ')[j].split('/').map(n => CH[n]), at = b => t0 + sw(b) * q, ch = b => c[c.length > 1 && b >= 2 ? 1 : 0], end = s === 3 && j === 7;
+    let b = 0; const m = mel[j];
+    for (let i = 0; i < m.length; i += 2) { const n = m[i], l = m[i + 1];
+      if (n && on.tune) { const len = (at(b + l) - at(b)) * .92; osc(hz(n), at(b), len, .2, 'sine', 0, .025, 1); osc(hz(n), at(b), len, .07, 'triangle', 0, .02, 1); }
+      if (n && on.echo && (s === 1 || s === 3)) { const cc = ch(b).flatMap(x => [x, x + 12, x + 24]).filter(x => x < n - 2).sort((x, y) => y - x)[0]; osc(hz(cc), at(b), Math.min(.5, l * q * .8), .06, 'square', 1500); }
+      b += l; }
+    for (let i = 0; i < 4; i++) {
+      const x = ch(i), root = x[0];
+      if (on.bass && !(end && i > 1)) osc(hz(i % 2 ? (root > 47 ? root - 5 : root + 7) : root), at(i), .3, .34, 'triangle', 900);
+      if (on.strum && !(end && i > 0)) x.slice(1).forEach((n, h) => osc(hz(n), at(i + .5) + h * .011, .2, .05, 'sawtooth', 2600));
+      if (on.clap && i % 2 && !(s === 2 && j < 4)) { hit(at(i), .3, 1500, .09, .8); hit(at(i) + .014, .2, 1900, .07, .8); }
+      if (on.shake) { hit(at(i), .05, 7000, .04); hit(at(i + .5), .09, 7000, .05); }
+    }
+    if (end && on.clap) { hit(at(2.5), .3, 1500, .09, .8); hit(at(3), .35, 1500, .1, .8); }
+  } };
+}
+self.band = band; self.TUNES = TUNES;
+const btns = [...document.querySelectorAll('[data-t]')]; let ac, cur, timer;
+const stop = () => { if (!cur) return; clearInterval(timer); const o = cur.out; o.gain.setTargetAtTime(0, ac.currentTime, .03); setTimeout(() => o.disconnect(), 250); cur = 0; btns.forEach(b => { b.setAttribute('aria-pressed', false); b.textContent = 'Play it'; }); };
+btns.forEach(b => b.onclick = () => { const was = b.getAttribute('aria-pressed') === 'true'; stop(); if (was) return;
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const me = cur = band(ac, ac.destination, b.dataset.t); let k = 0, t = ac.currentTime + .08;
+  const fill = () => { while (t < ac.currentTime + 1.2) { me.bar(k++ % me.bars, t); t += me.len; } }; fill(); timer = setInterval(fill, 250); b.setAttribute('aria-pressed', true); b.textContent = 'Stop it'; });
+document.getElementById('parts').innerHTML = Object.entries(PARTS).map(([k, v]) => `<button data-p="${k}" aria-pressed="true">${v}</button>`).join('');
+document.getElementById('parts').onclick = e => { const b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', on[b.dataset.p] = !on[b.dataset.p]); };
+}
+</script></body></html>
