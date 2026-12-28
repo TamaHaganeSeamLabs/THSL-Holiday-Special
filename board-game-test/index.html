@@ -533,9 +533,12 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   const g1 = q.filter(s => under(s).length), a = paid && g1.length ? g1 : q; S.frank = a[R() * a.length | 0]; S.sat = 0; S.flop = now;
   tone(150, .22, .22, 'sine', 70); tone(90, .3, .2, 'triangle', 50, .08); return under(S.frank);
  };
- const ready = p => p.bbq && p.gave;
- const todo = p => [ !p.gave && 'the food bank or the church', !p.bbq && 'the barbecue' ].filter(Boolean).join(', and ');
- const goal = p => { if (ready(p)) return '0,0'; const near = l => l.sort((a, b) => dist(at(p), a) - dist(at(p), b))[0]; if (!p.bag.length) return near([ '0,0', '0,4', ...p.coins ? [ '3,2' ] : [] ].filter(k => k !== at(p))); return near([ ...!p.gave ? [ '0,4', ...p.bag.some(q => q.k !== 'm') ? [ '6,0' ] : [] ] : [], ...!p.bbq ? [ '6,4' ] : [] ]); };
+ // somebody hungry: the neighbor, the crew, your friend and that guy. Any two.
+ const HUNGRY = { neighbor: '2,0', crew: '1,2', friend: '5,2', bum: '4,4' }, NEED = 2;
+ const canFeed = (p, k) => k in HUNGRY && p.bag.some(q => k !== 'crew' || q.k === 'd');
+ const ready = p => p.bbq && p.gave && p.met.length >= NEED;
+ const todo = p => { const l = [ !p.gave && 'the food bank or the church', !p.bbq && 'the barbecue', p.met.length < NEED && (p.met.length ? 'one more hungry person' : 'two hungry people') ].filter(Boolean); return l.length > 2 ? `${l[0]}, ${l[1]}, and ${l[2]}` : l.join(', and '); };
+ const goal = p => { if (ready(p)) return '0,0'; const near = l => l.sort((a, b) => dist(at(p), a) - dist(at(p), b))[0]; if (!p.bag.length) return near([ '0,0', '0,4', ...p.coins ? [ '3,2' ] : [] ].filter(k => k !== at(p))); return near([ ...!p.gave ? [ '0,4', ...p.bag.some(q => q.k !== 'm') ? [ '6,0' ] : [] ] : [], ...!p.bbq ? [ '6,4' ] : [], ...p.met.length < NEED ? Object.keys(HUNGRY).filter(k => !p.met.includes(k) && canFeed(p, k)).map(k => HUNGRY[k]) : [] ]); };
  const must = p => at(p) === '0,0' ? ready(p) : at(p) === '6,4' && !p.bbq && p.bag.length > 0;
  const dist = (a, b) => { const q = [ [ a, 0 ] ], seen = { [a]: 1 }; for (const [k, n] of q) { if (k === b) return n; const [x, y] = k.split(',').map(Number); for (const [dx, dy] of DIRS) { const z = KEY(x + dx, y + dy); if (CELL[z] && !seen[z]) { seen[z] = 1; q.push([ z, n + 1 ]); } } } return 99; };
  const roads = (p, moving) => {
@@ -553,7 +556,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  const step = async (p, d) => { p.d = d; p.x += d[0]; p.y += d[1]; p.hop = now; tone(420, .06, .08, 'triangle', 560); await nap(calm ? 90 : 170); };
  const move = async (p, n) => {
   for (let i = 0; i < n; i++) {
-   const stop = i > 0 && STOPS.includes(at(p)), w = roads(p, i > 0); if (!w.length) { say('Franklin’s in the road.', 'frank'); await nap(1100); break; }
+   const stop = i > 0 && (STOPS.includes(at(p)) || canFeed(p, here(p))), w = roads(p, i > 0); if (!w.length) { say('Franklin’s in the road.', 'frank'); await nap(1100); break; }
    if (p.turned) { if (p.you) find('turned'); say(v(p, 'Franklin’s in the road. You turned around.', 'Franklin’s in the road. @ turned around.')); tone(300, .2, .06, 'sawtooth', 200); await nap(p.you ? 1300 : 700); }
    const d = await choose(p, w, stop); if (!d) break;
    if (p.you && (w.length > 1 || stop)) say(`${cap(`to ${toward(p, d)}`)}.`);
@@ -679,7 +682,8 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   if (ready(p) && at(p) === '0,0') { await knock(p); p.done = 1; if (p.you) S.over = 1; else { say(`${cap(PIECE[p.id].n)} made it home.`); await nap(1100); } return; }
   if (at(p) === S.yana) { say('Yana’s asleep.'); if (p.you) find('yana'); return nap(900); }
   if (k === 'card') return draw1(p);
-  return VISIT[k](p);
+  const was = p.fed; await VISIT[k](p);
+  if (k in HUNGRY && p.fed > was && !p.met.includes(k)) { p.met.push(k); if (p.you && p.met.length === NEED) { tone(659, .14, .1, 'triangle'); tone(988, .24, .1, 'triangle', null, .12); } }
  };
  let deep = 0;
  const turn = async p => {
@@ -700,10 +704,10 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
  };
  const game = async id => {
   const me = ++run, rest = mix(Object.keys(PIECE).filter(k => k !== id && k !== 'cross')).slice(0, id === 'cross' ? 3 : 2); if (id !== 'cross') rest.push('cross');
-  S = { P: [ id, ...mix(rest) ].map((k, i) => ({ id: k, you: !i, x: 0, y: 0, d: null, bbq: 0, gave: 0, bag: [], coins: 3, fed: 0, sx: null })), frank: null, sat: 0, yana: [ '0,1', '6,1', '3,1', '3,3', '0,3' ][R() * 5 | 0], deck: mix(CARDS.map((_, i) => i)), round: 0, die: 4, cat: null, over: 0, asks: [], gave: [], mari: false, gr: 0, asked: 0, rest: 0 };
+  S = { P: [ id, ...mix(rest) ].map((k, i) => ({ id: k, you: !i, x: 0, y: 0, d: null, bbq: 0, gave: 0, met: [], bag: [], coins: 3, fed: 0, sx: null })), frank: null, sat: 0, yana: [ '0,1', '6,1', '3,1', '3,3', '0,3' ][R() * 5 | 0], deck: mix(CARDS.map((_, i) => i)), round: 0, die: 4, cat: null, over: 0, asks: [], gave: [], mari: false, gr: 0, asked: 0, rest: 0 };
   S.frank = SEATS[2 + R() * 4 | 0]; for (const p of S.P) if (!p.you) p.bag.push(...some('c', 1 + R() * 2 | 0), ...some('d', 1));
   $('pick').hidden = true; $('tools').hidden = false; $('go').hidden = false; $('go').disabled = true; save.played++; keep();
-  S.now = S.P[0]; say('Give to the food bank or the church. Bring something to the barbecue. Then come home.'); await nap(2600); if (me !== run) return; await VISIT.home(S.P[0]);
+  S.now = S.P[0]; say('Give to the food bank or the church. Bring something to the barbecue. Feed two hungry people. Then come home.'); await nap(3400); if (me !== run) return; await VISIT.home(S.P[0]);
   while (!S.over && me === run) {
    for (const p of S.P) { if (p.done) continue; deep = 0; await turn(p); if (S.over || me !== run) break; const u = sit(0); if (u.length) { say(`Franklin sat on ${u.map(p => p.you ? 'you' : PIECE[p.id].n).join(' and ')}.`, 'frank'); await nap(1000); } else await nap(420); } if (S.over || me !== run) break;
    S.round++; S.now = null; S.sat++; await catTurn();
@@ -816,7 +820,8 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(layer, 0, 0); g.setTransform(K, 0, 0, K, 0, 0);
   if (!S) { g.fillStyle = '#1c1018b0'; g.fillRect(0, 0, W, H); LAY.forEach((q, i) => { const [x, y] = spot(i); token(q[2], x, y, ps()); }); return; }
   const z = c / 72; { const [x, y] = yard(1, 1); for (let i = 0; i < 4; i++) box(x - 27 * z - i, y - 38 * z - i * 2, 54 * z, 76 * z, 6, i === 3 ? '#a3142c' : '#fff3dc'); put(x - 2, y - 5, z * .72, () => { oval(0, 0, 31, 36, '#fff3dc'); ICON.card(); }); }
-  { const [x, y0] = yard(1, 3), y = y0 - c * .36, me = S.P[0]; for (const [i, k, on] of [ [ -1, 'bank', me.gave ], [ 1, 'bbq', me.bbq ] ]) { g.globalAlpha = on ? 1 : .38; put(x + i * c * .24, y0 + c * .52, c / 74 * .56, () => { box(-32, -48, 64, 78, 12, on ? '#ffc93c' : '#fff3dc'); ICON[k](); }); g.globalAlpha = 1; if (on) put(x + i * c * .24 + c * .12, y0 + c * .3, c / 74, () => { oval(0, 0, 9, 9, '#1f6b4c'); line(2.6, '#fff', [ -4, 0 ], [ -1, 3.500 ], [ 4.500, -3.500 ]); }); }
+  { const [x, y0] = yard(1, 3), y = y0 - c * .56, me = S.P[0], m = me.met;
+   for (const [i, j, k, on] of [ [ -1, 0, 'bank', me.gave ], [ 1, 0, 'bbq', me.bbq ], [ -1, 1, m[0], m[0] ], [ 1, 1, m[1], m[1] ] ]) { const u = x + i * c * .24, w = y0 + c * (.18 + j * .47); g.globalAlpha = on ? 1 : .4; put(u, w, c / 74 * .56, () => { box(-32, -48, 64, 78, 12, on ? j ? k === 'crew' ? '#8cc6e6' : '#e98a7c' : '#ffc93c' : '#fff3dc'); if (k) ICON[k](); else { oval(0, -6, 23, 21, '#1c1530'); oval(0, -6, 20, 18, '#fff3dc'); oval(0, -6, 13, 11.500, '#d9ccb0'); } }); g.globalAlpha = 1; if (on) put(u + c * .13, w - c * .2, c / 74, () => { oval(0, 0, 8.500, 8.500, '#1f6b4c'); line(2.6, '#fff', [ -4, 0 ], [ -1, 3.500 ], [ 4.500, -3.500 ]); }); }
    put(x, y, z, () => { g.rotate(S.rolling ? now / 90 : .12); box(-19, -15, 40, 40, 9, '#0005'); box(-21, -21, 42, 42, 9, '#fffaf0'); for (const [a, b] of pips(S.die)) oval(a * 11, b * 11, 4.4, 4.4, S.die === 1 ? '#c4202f' : '#1c1530'); }); }
   { const [x, y] = bearAt(), s = c / 134; oval(x, y, 50 * s, 12 * s, '#0003'); put(x, y, s, () => bear(0)); }
   { const [x, y] = grAt(), s = c / 132; oval(x, y, 50 * s, 12 * s, '#0003'); put(x, y, s, () => crone(1)); put(x - 26 * s, y - 42 * s, s, () => { oval(0, 0, 24, 24, '#dfe6ee'); oval(0, 0, 16, 16, '#fff'); for (let i = 0; i < S.gr % 13; i++) { oval(0, -14 - i * 5, 24, 7, '#aab4c0'); oval(0, -16 - i * 5, 24, 6.500, '#fff'); } }); }
@@ -848,7 +853,7 @@ dialog{width:min(320px,calc(100% - 32px))}dialog::backdrop{background:#1c1018b0}
   if (S.cat && Math.hypot(x - S.cat.sx, y - S.cat.sy) < c * .5) return say(S.ateOne || save.found.ate ? 'She’s looking at your feet.' : 'She’s rather large, too.');
   for (const k of Object.keys(CELL)) { const [a, b] = scr(...k.split(',').map(Number)); if (Math.abs(x - a) < c / 2 && Math.abs(y - b) < c / 2) { if (k === S.yana) { find('yana'); return say('Yana’s asleep.'); } if (k === '0,0' && ready(S.P[0])) return say('She’s eating. She’ll see you at the door.'); return say(TELL[CELL[k]]); } }
  });
- const TELL = { home: 'Home. Come back when you’ve given something and been to the barbecue.', neighbor: 'The neighbor’s hungry.', grandma: 'Grandma. She’ll make you take plates.', bank: 'The food bank. Take or leave anything but plates.', crew: 'The highway crew. They only want something to drink.', store: 'The store. Everything’s one coin.', friend: 'Your friend says he’s fine.', church: 'The church potluck. Take a plate or leave anything.', farmer: 'The farmer. He has too many vegetables.', bum: 'You don’t know that guy. He’s hungry.', bbq: 'The barbecue. Bring something.', card: 'Wine and cakes.' };
+ const TELL = { home: 'Home. Come back when you’ve given something, been to the barbecue and fed two hungry people.', neighbor: 'The neighbor’s hungry.', grandma: 'Grandma. She’ll make you take plates.', bank: 'The food bank. Take or leave anything but plates.', crew: 'The highway crew. They only want something to drink.', store: 'The store. Everything’s one coin.', friend: 'Your friend says he’s fine.', church: 'The church potluck. Take a plate or leave anything.', farmer: 'The farmer. He has too many vegetables.', bum: 'You don’t know that guy. He’s hungry.', bbq: 'The barbecue. Bring something.', card: 'Wine and cakes.' };
  addEventListener('keydown', e => { if (e.repeat || !S || document.querySelector('dialog[open]')) return; const k = e.key.toLowerCase(); if (k === 'f') tapFrank(); if (k === 'g') tapBear(); if (k === 'y') tapGr(); });
  for (const q of LAY) { const b = document.createElement('button'); b.textContent = PIECE[q[2]].b; b.onclick = () => { wake(); game(q[2]); }; $('pick').append(b); }
  $('go').onclick = () => { wake(); answer('go'); };
