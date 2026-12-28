@@ -33,6 +33,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #bars i{height:11px;border-radius:9px;background:#ffffff2e;overflow:hidden}
 #bars b{display:block;height:100%;width:0;border-radius:9px;background:#ff5a4d}
 #ice{background:#8fe0ff!important}
+#clock{height:42px;display:grid;place-items:end center;position:relative}
+#clock i{position:absolute;bottom:0;height:7px;border-radius:50%;background:#58bdeb;width:20%}
+#block{position:relative;display:grid;place-items:center;width:100%;height:40px;border-radius:9px;background:linear-gradient(160deg,#fff,#bfeaff 45%,#8fe0ff);border:2px solid #fff;color:var(--ink);font:400 22px/1 var(--big);overflow:visible}
+#block.low{color:var(--red)}
 #mph.ok{color:#8df08a}#mph.no{color:#ff8478}
 #say{position:absolute;inset:92px 14px auto;text-align:center;font:400 20px/1.2 var(--big);color:#fff;text-shadow:0 2px 0 var(--ink),0 0 10px var(--ink),0 0 4px var(--ink);pointer-events:none;z-index:4;text-wrap:balance}
 #cool{position:absolute;inset:88px 10px auto;max-width:620px;margin:0 auto;background:#c8202f;border-radius:20px;padding:10px 12px 14px;z-index:5;box-shadow:0 8px 0 #7d101b,0 14px 30px #0008}
@@ -52,8 +56,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div id="yard">
 <canvas id="c" tabindex="0" aria-label="A purple car seen from above, driving up a hot street with thirsty people on both sidewalks. Left and right arrows steer, up and down change speed, space looks in the cooler and throws."></canvas>
 <div id="hud" hidden><div><div id="mph">0</div><small>mph</small></div>
-<div id="bars"><div>Ice<i><b id="ice"></b></i></div></div>
-<div><div id="left" style="font:400 26px/1 var(--big);text-align:center">6</div><small>bottles left</small></div></div>
+<div id="bars"><div id="bar">Ice<i><b id="ice"></b></i></div><div id="clock" style="grid-template-columns:none" hidden><i id="melt"></i><span id="block"></span></div></div>
+<div><div id="left" style="font:400 26px/1 var(--big);text-align:center">6</div><small id="lab">bottles left</small></div></div>
 <div id="say" role="status"></div>
 <div id="cool" hidden><p id="want"></p><div id="tub"></div></div>
 <button id="snd" aria-pressed="true" hidden>Sound on</button>
@@ -99,14 +103,15 @@ const RULES = {
   levels: [
     { colors: 1, ice: 50, drift: .5, bend: 20, swerve: 1, cop: false },
     { colors: 2, ice: 80, drift: .75, bend: 28, swerve: 1.1, cop: false },
-    { colors: 3, ice: 110, drift: 1.05, bend: 34, swerve: 1.35, cop: true } ] };
+    { colors: 3, ice: 110, drift: 1.05, bend: 34, swerve: 1.35, cop: true },
+    { colors: 3, ice: 60, drift: .8, bend: 28, swerve: 1.1, cop: false, race: true } ] }; // Pixie’s: the ice is the clock
 
 const HAPPY = [ 'Oh, that’s COLD.', 'What is this? Never mind.', 'I can see again.', 'It’s hydrating. I think.', 'You’re an angel. Drive careful.', 'I was about to lie down.', 'Is there stew?', 'I’m a new man.', 'My feet quit hurting.', 'What flavor is it?', 'That’s the good ice.' ];
 const CREW = [ 'Going in the cooler with the fish.', 'It’s hot, even in December.', 'Break time, y’all.', 'Slow down! Thank you!' ];
 
 let W = 400, H = 720, K = 1, now = 0, S = { mode: 'law', lv: 0 }, keys = {}, wantX = null;
-const save = { best: 0, found: {} };
-try { const q = JSON.parse(localStorage.getItem('rmmb-itsonme') || '{}'); if (typeof q === 'number') save.best = q; else { save.best = +q.best || 0; save.found = q.found || {}; } } catch (e) {}
+const save = { best: 0, ice: 0, found: {} };
+try { const q = JSON.parse(localStorage.getItem('rmmb-itsonme') || '{}'); if (typeof q === 'number') save.best = q; else { save.best = +q.best || 0; save.ice = +q.ice || 0; save.found = q.found || {}; } } catch (e) {}
 const put = () => { try { localStorage.setItem('rmmb-itsonme', JSON.stringify(save)); } catch (e) {} };
 const find = k => { if (!save.found[k]) { save.found[k] = 1; put(); } };
 const fit = () => {
@@ -133,7 +138,7 @@ const SV = [[74,.5,76,.5,79,1,0,.5,76,.5,74,1],[71,.5,74,.5,71,.5,69,.5,67,2],[7
 const CH = { D:[50,57,62,66], G:[43,59,62,67], C:[48,60,64,67], Em:[40,59,64,67], Am:[45,60,64,69] }, V1 = 'G G C D G Em C/D G', FORM = [ [ SV, V1 ], [ SV, V1 ], [ SB, 'C G C G G C/D Am D' ], [ SV, V1 ] ];
 let song = null;
 const band = lv => {
-  const q = 60 / [ 100, 106, 114 ][lv], out = ac.createGain(), lid = ac.createBiquadFilter(), nz = ac.createBuffer(1, ac.sampleRate / 4, ac.sampleRate), z = nz.getChannelData(0);
+  const q = 60 / [ 100, 106, 114, 118 ][lv], out = ac.createGain(), lid = ac.createBiquadFilter(), nz = ac.createBuffer(1, ac.sampleRate / 4, ac.sampleRate), z = nz.getChannelData(0);
   for (let i = 0; i < z.length; i++) z[i] = R() * 2 - 1;
   out.gain.value = .32; lid.type = 'lowpass'; lid.frequency.value = 9000; out.connect(lid).connect(ac.destination);
   const osc = (f, t, len, v, type, cut, vib) => { const o = ac.createOscillator(), a = ac.createGain(); let e = o; o.type = type; o.frequency.value = f;
@@ -203,13 +208,13 @@ const spawn = () => {
 const start = lv => {
   dogSeen = 0; // he comes back every time you do
   const L = RULES.levels[lv], bag = [];
-  for (let i = 0; i < 6 * L.colors; i++) bag.push(i % L.colors);
+  for (let i = 0; i < (L.race ? 12 : 6 * L.colors); i++) bag.push(i % L.colors);
   bag.sort(() => R() - .5);
   S = { mode: 'play', lv, L, d: 0, x: 0, vx: 0, mph: 18, bag, all: bag.length, hand: null, look: 0, dir: 1, dig: 0, digK: 0, ppl: [], cones: [], fly: [], pop: [],
     next: 420, nextLight: 1700, light: null, sw: 0, rise: 0, eyes: 0, why: [ 0, 0 ], ice: L.ice, gave: 0, handed: 0, right: 0, stopT: 0, sayT: 0, copX: 0, curbT: 0, bust: null, total: S.total || [ 0, 0, 0 ] };
-  S.total[lv] = 0; keys = {}; wantX = null;
+  if (!L.race) S.total[lv] = 0; keys = {}; wantX = null; $('bar').hidden = !!L.race; $('clock').hidden = !L.race; $('lab').textContent = L.race ? 'people' : 'bottles left';
   $('end').hidden = true; for (const i of [ 'hud', 'pads', 'snd' ]) $(i).hidden = false; $('cool').hidden = true;
-  say(L.cop ? 'Don’t look now. There’s a cop behind you.' : lv ? 'They’re picky now. Check the color.' : 'Somebody’s thirsty.', 3);
+  say(L.race ? 'The ice is the clock.' : L.cop ? 'Don’t look now. There’s a cop behind you.' : lv ? 'They’re picky now. Check the color.' : 'Somebody’s thirsty.', 3);
   spawn(); cv.focus({ preventScroll: true });
 };
 
@@ -260,7 +265,7 @@ const give = only => {
 const land = f => {
   const p = f.p; p.pend = 0;
   if (f.fast) { p.hit = 1; tone(160, .25, .25, 'square', 50); return bust('hit', f.mph); }
-  p.ok = 1; p.t = 0; p.got = f.k; S.gave++; S.total[S.lv]++; if (f.stop) S.handed++;
+  p.ok = 1; p.t = 0; p.got = f.k; S.gave++; if (!S.L.race) S.total[S.lv]++; if (f.stop) S.handed++;
   const match = f.k === p.want; if (match) S.right++;
   if (p.k === 'wet') { S.met = 1; find('wet'); }
   p.talk = p.k === 'wet' ? 'I’ve had plenty of water. What’s this?' : !match ? 'I said ' + DRINK[p.want].n + '. I’ll take it.' : pick(p.k === 'crew' ? CREW : HAPPY); p.talkT = 2.6;
@@ -313,8 +318,9 @@ const step = dt => {
     if (S.mph > 3 && off > RULES.lane) fill((.08 + (off - RULES.lane) / 90) * L.swerve * dt);
     else S.sw -= (L.cop ? .14 : .18) * dt;
     S.rise -= dt; S.sw = cl(S.sw, 0, 1); if (!S.sw) S.why = [ 0, 0 ]; if (S.sw >= 1) bust(S.why[1] > S.why[0] ? 'bend' : 'swerve');
-    if (S.dig && (S.dig -= dt) <= 0) { S.hand = S.bag.splice(S.digK, 1)[0]; shut(); }
+    if (S.dig && (S.dig -= dt) <= 0) { S.hand = S.bag.splice(S.digK, 1)[0]; if (L.race) S.bag.push(S.hand); shut(); }
     S.ice -= dt;
+    if (L.race && !S.won && S.ice < 10 && Math.ceil(S.ice) !== S.tick) { S.tick = Math.ceil(S.ice); tone(S.tick % 2 ? 1320 : 1100, .05, .07); }
     if (S.ice <= 0 && !S.won) { S.ice = 0; S.melt = 1; S.won = 1.7; shut(); say('The ice is gone.', 3); }
     // lights
     const q = S.light;
@@ -350,7 +356,8 @@ const step = dt => {
 const hud = () => {
   const m = Math.round(S.mph), ok = m <= RULES.catchMph;
   $('mph').textContent = m; $('mph').className = ok ? 'ok' : 'no';
-  $('ice').style.width = S.ice / S.L.ice * 100 + '%'; $('left').textContent = total();
+  $('ice').style.width = S.ice / S.L.ice * 100 + '%'; $('left').textContent = S.L.race ? S.gave : total();
+  if (S.L.race) { const f = S.ice / S.L.ice, b = $('block'); b.textContent = Math.ceil(S.ice); b.style.width = 34 + 66 * f + '%'; b.style.height = 24 + 16 * f + 'px'; b.style.borderRadius = 9 + 7 * (1 - f) + 'px'; b.className = S.ice < 10 ? 'low' : ''; $('melt').style.width = 20 + 80 * (1 - f) + '%'; }
   const a = $('act'), t = S.look ? (S.L.colors === 1 ? 'Grab one' : 'Eyes up') : S.hand === null ? 'Look in the cooler' : m < 3 ? 'Hand it over' : ok ? 'Throw it' : 'Too fast to throw';
   if (a.textContent !== t) a.textContent = t; a.className = S.look || S.hand === null ? '' : ok ? 'go' : 'no';
 };
@@ -370,25 +377,34 @@ const how = () => { S = { mode: 'how', lv: 0 }; show('card', [ `<h1>It’s On Me
 <li><b>Speed</b> stays where you leave it. They can catch at ${RULES.catchMph} or slower.</li>
 <li><b>The cooler</b> is on the passenger seat. You can’t look at it and the road. On a keyboard, space looks and throws, and 1, 2 and 3 grab a color.</li>
 <li><b>At a red light</b>, stop and hand it to them.</li>
-<li><b>The ice</b> is melting, and the bottles will start to float. When it’s gone, the level’s over.</li>
+<li><b>The ice</b> is melting, and the bottles will start to float. When it’s gone, the rest are warm and you keep driving.</li>
 <li><b>If the bar behind your car fills up, you run a light or you bean somebody</b>, you’re getting pulled over. Stay in the middle to bring it back down.</li></ul>`,
-`<p class="fine">Game by SD Pixie Rapp. Code, drawing and tune by Sextant. Road test by Kham. TamaHagane Seam Labs.${save.best ? `<br>Your best: ${save.best} of 36 people.` : ''}</p>` ], [ [ 'Drive', () => start(0) ] ]); };
+`<p class="fine">Game by SD Pixie Rapp. Code, drawing and tune by Sextant. Road test by Kham. TamaHagane Seam Labs.${save.best ? `<br>Your best: ${save.best} of 36 people.` : ''}${save.ice ? `<br>Racing the ice: ${save.ice} people.` : ''}</p>` ], [ [ 'Drive', () => start(0) ], [ 'Race the ice', () => race() ] ]); };
+const race = () => { S = { mode: 'how', lv: 0 }; show('card', [ `<h1>The ice is the clock</h1><p>The cooler won’t run out this time. The ice will.</p><ul>
+<li><b>You’ve got ${RULES.levels[3].ice} seconds</b> of ice, and it’s melting the whole time. When it’s gone, you’re done.</li>
+<li><b>Count people, not bottles.</b> See how many you can get to. Any color counts, but they’ll say something.</li>
+<li><b>If you hold up traffic</b>, somebody honks, and you lose 3 seconds of ice.</li></ul>`, `<p class="fine">${NOPE}${save.ice ? `<br>Your best: ${save.ice} people.` : ''}</p>` ], [ [ 'Go, it’s melting', () => start(3) ], [ 'Never mind', () => how() ] ]); };
+const people = n => n === 1 ? '1 person' : n + ' people';
+const iced = () => { const n = S.gave, top = n > (save.ice || 0); if (top) { save.ice = n; put(); } return `<p><b>${people(n)}</b> got a cold drink${S.handed && S.handed === n ? ', and you handed every one of them over like a person' : ''}. ${top ? 'That’s your best.' : `Your best is ${save.ice || 0}.`}</p>`; };
+const again = [ [ 'Get more ice', () => start(3) ], [ 'Back to the start', () => how() ] ];
 const keep = () => { const n = S.total.reduce((a, b) => a + b, 0); if (n > save.best) { save.best = n; put(); } return n; };
 const over = () => {
-  const b = S.bust, n = S.gave, lv = S.lv, tot = S.total; keep(); S.mode = 'over';
+  const b = S.bust, n = S.gave, lv = S.lv, tot = S.total, ic = S.L.race ? iced() : ''; if (!ic) keep(); S.mode = 'over';
   const T = {
     swerve: [ 'You got pulled over', 'He asked if you’ve been drinking. You said no, but everybody else has.' ],
     bend: [ 'You got pulled over', 'He said the road turned. You didn’t.' ],
     hit: [ 'That one was on them', `You were going ${b.mph}. Nobody can catch a beverage at ${b.mph}. He was behind you before it hit the ground.` ],
     light: [ 'That was a red light', 'They were standing right there. You could’ve just handed it to them.' ] }[b.why];
+  if (ic) return show('card', [ `<h1>${T[0]}</h1><p>${T[1]}</p>${ic}<p>The ice kept melting the whole time he was talking.</p>`, `<p class="fine">${NOPE}</p>` ], again);
   show('card', [ `<h1>${T[0]}</h1><p>${T[1]}</p><p><b>${n} of ${S.all}</b> bottles made it to somebody.</p>`, `<p class="fine">${NOPE}</p>` ],
     [ [ 'Try level ' + (lv + 1) + ' again', () => { S.total = tot; start(lv); } ], [ 'Start over', () => { S = { lv: 0 }; start(0); } ] ]);
 };
 const clear = () => {
+  if (S.L.race) { const ic = iced(); S.mode = 'clear'; return show('card', [ `<h1>That’s all the ice</h1>${ic}<p>The next person got a warm one. They said thank you anyway.</p>`, `<p class="fine">${NOPE}</p>` ], again); }
   const lv = S.lv, tot = S.total, n = keep(), legal = S.handed === S.all; S.mode = 'clear'; if (legal) find('legal'); if (S.met) tot.met = 1;
   const got = `<p><b>${S.gave} of ${S.all}</b> people got a cold drink${S.handed ? `, and you handed ${S.handed} of them over like a person` : ''}.${lv ? ` ${S.right} got the color they asked for.` : ''}</p>${legal ? '<p>Nobody chucked anything. That’s the official way to do it, and you’re the first person who’s read the sign.</p>' : ''}${S.melt ? '<p>The rest got warm. The ice was only ever going to last so long.</p>' : ''}`;
   if (lv < 2) show('card', [ `<h1>${S.melt ? 'The ice is gone' : 'The cooler’s empty'}</h1>${got}<p>${lv ? 'You got eighteen more: purple, green and blue. Also, there’s a cop behind you. He’s been there a while.' : 'You got twelve more. Now there’s purple and green, and people have opinions.'}</p>` ], [ [ 'Keep driving', () => { S.total = tot; start(lv + 1); } ] ]);
-  else show('card', [ `<h1>He turned off</h1><p>He followed you the whole way and got nothing.</p>${got}<p><b>${n} of 36</b>, all day. ${tot.met ? 'One of them was a Rasputin. It hasn’t rained in weeks, and he was soaking wet.' : 'One of them might have been a Rasputin. You don’t know which one he was.'}</p>`, `<p class="fine">${NOPE} Park, get out, and hand it to them.</p>` ], [ [ 'Drive again', () => { S = { lv: 0 }; start(0); } ] ]);
+  else show('card', [ `<h1>He turned off</h1><p>He followed you the whole way and got nothing.</p>${got}<p><b>${n} of 36</b>, all day. ${tot.met ? 'One of them was a Rasputin. It hasn’t rained in weeks, and he was soaking wet.' : 'One of them might have been a Rasputin. You don’t know which one he was.'}</p>`, `<p class="fine">${NOPE} Park, get out, and hand it to them.</p>` ], [ [ 'Drive again', () => { S = { lv: 0 }; start(0); } ], [ 'Race the ice', () => race() ] ]);
 };
 
 /* ---- drawing ---- */
