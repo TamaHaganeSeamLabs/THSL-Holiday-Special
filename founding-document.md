@@ -479,6 +479,12 @@ Watch for these during the service:
 
 [Watch and hear the disco here](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_rasputin-day-disco/).
 
+## A Rasputane Carol
+
+*Visitors by SD Rapp, story by Labcoat*
+
+*A Rasputane Carol* is for the night of December 29, and it is its own scroll: [read it here](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/rasputane-carol/). Three formats visit a man named Brayden Butter about his refrigerator. It has a carol in it, one verse to a format, to the tune of the hymn.
+
 ## The games
 
 *Games by SD Rapp and Kehai Interim, for ConsciousNode SoftWorks*

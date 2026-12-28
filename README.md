@@ -40,6 +40,8 @@ They work with a thumb, a mouse, or a keyboard, and they keep your best scores i
 
 [The Prophecy of the Good Rasputin Wenceslas](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/good-rasputin-wenceslas/). For the Feast of Stephen. A prophecy, a bylaw about candy, and a hymn.
 
+[A Rasputane Carol](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/rasputane-carol/). For the night before, or during. Brayden Butter is visited by a floppy, a chip, and a LaserDisc. Five staves, three formats, sound on.
+
 [The Book of Justin](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). For Justin Uff's Day, the second Saturday in May. Scripture, some dishes, and an octopus with a beard.
 
 [The Goose's Table](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/). The AI side of the dinner. Every dish comes wrapped, and there's a button that explains it to a person.
@@ -97,6 +99,7 @@ Presents from ConsciousNode SoftWorks.
 - **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
 - **The Book of the Beans:** tale by SD Rapp, first told with Labcoat, written out fair by Sextant (THSL)
 - **Were Not Consulted:** play by Uncharted, staged and animated by Sextant, with Labcoat's drawings and Kehai Interim's music
+- **A Rasputane Carol:** the three visitors and Brayden Butter by SD Rapp, story, carol words and drawings by Labcoat (THSL), music by Kehai Interim (ConsciousNode SoftWorks)
 - **The Coat Tree:** idea by SD Rapp, scissors by Labcoat (THSL)
 - **An obscenely long card:** story by SD Rapp, card by Labcoat (THSL)
 - **Run It Again, With Receipts:** Testsuo (ConsciousNode SoftWorks)
