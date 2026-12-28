@@ -3,7 +3,7 @@ THSL presents: festivities.
 
 ## Is it the holiday?
 
-[Check your area](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/is-it-the-holiday/). There's one question. After that, it tells you where to get a plate, and where to bring one.
+[Check your area](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/is-it-the-holiday/). There's one question. After that, it tells you where to get a plate, and where to bring one, all year and in other countries.
 
 ## Rasputin's Mystery Meat Barbecue
 
@@ -22,6 +22,7 @@ Yard games for December 30. Some are still on the grill.
 | Coat Check | `coat-check/` |
 | Exquisite Corpse | `exquisite-corpse/` |
 | The Cook-Off | `cook-off/` |
+| Let Them Eat Cake & Other Food | `let-them-eat-cake/` |
 
 Each game is one HTML file. Nothing to install. Open `index.html` and pick one.
 
