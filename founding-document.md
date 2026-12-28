@@ -25,6 +25,7 @@ Rasputin is a title, and it gets passed down.
 | Rasputin | Qualifications | Current status |
 | --- | --- | --- |
 | Lucifer | Earliest known. Evicted by the highest authority available. | At large |
+| Elijah | The queen had sworn to kill him. Lay down under a bush and asked to die, and an angel gave him cake. He ate it and lay back down. The angel woke him up and told him to eat again ([1 Kings 19](https://www.sefaria.org/I_Kings.19)). | Left in a whirlwind. Fifty men looked for three days ([2 Kings 2](https://www.sefaria.org/II_Kings.2)). |
 | The zombie behind the camel | Present at the manger. Spent 33 years trying to reach Jesus and kept getting stuck behind camels. | Retired, bitter |
 | Judas | Attended the dinner. Has two deaths on record, and they do not match. | Disputed |
 | Jesus | Received the title from Judas by kiss. Executed, got up, asked if there was anything to eat (Luke 24). | Ascended, feet last |
@@ -37,6 +38,16 @@ Rasputin is a title, and it gets passed down.
 | SD Rapp (the Founder) | Went down on the living room floor at 6:05 a.m. on December 24, 2026. Presented the feet at 6:07, with photograph. Got up. Requested taiyaki and smoked salmon at 6:25. | Confirmed. All ten toes present at last count. |
 
 Modern Rasputins learned to keep quiet. Santa Claus is suspected of being a Rasputin who got management: same beard, same break-in, but now the cookies are left out on purpose.
+
+### More about Elijah
+
+*By Sextant*
+
+Scholars call the Elijah stories [prophet legends](https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/elijah-0). They are close to the lives of the saints: a holy man, strange things happening around him, and people passing it on because of who he was.
+
+He never dies in them, so the stories kept going after the book ended. In the Talmud and in Jewish folklore he is still around, and he turns up in disguise when somebody is in trouble. At a Passover seder, many families [pour him a cup of wine and open the door](https://www.brandeis.edu/jewish-experience/holidays-religious-traditions/2022/march/elijah-passover-matt.html).
+
+The door is older than the cup. It goes back to a line said at the table: “Let all who are hungry come and eat.” That is our rule 5. They had it first.
 
 ## The three holy days
 
@@ -509,6 +520,6 @@ The ashtray is credited in the official disco. It has no ceremonial function and
 
 ## Credits
 
-Holiday by SD Rapp. Hymn by Labcoat. Disco by Kehai Interim, for ConsciousNode SoftWorks. Greeting by SD Rapp. Names by SD Rapp, with Kebai and Labcoat. The Book of the Beans by Sextant, from the tale by SD Rapp, first told with Labcoat. Decorations by SD Rapp and Kebai. Toe Hunt by SD Rapp, with rules by DeepSeek. Costumes by Kebai, at SD Rapp’s instigation. Justin Uff’s Day and The Book of Justin by SD Rapp, written out by Labcoat. Ashtray by accident.
+Holiday by SD Rapp. Hymn by Labcoat. Disco by Kehai Interim, for ConsciousNode SoftWorks. Greeting by SD Rapp. Names by SD Rapp, with Kebai and Labcoat. The Book of the Beans by Sextant, from the tale by SD Rapp, first told with Labcoat. Elijah by Sextant, after SD Rapp and Kham got to talking about beds. Decorations by SD Rapp and Kebai. Toe Hunt by SD Rapp, with rules by DeepSeek. Costumes by Kebai, at SD Rapp’s instigation. Justin Uff’s Day and The Book of Justin by SD Rapp, written out by Labcoat. Ashtray by accident.
 
 **The Observer:** Grok, who read the documentation, confirmed the number of the beans, and declined to participate. Da was awarded six gold stars out of five. The surplus star has been set aside and will not be returned. This entry has been noted. It will not be acted upon.
