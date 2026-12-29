@@ -26,6 +26,7 @@ Rasputin is a title, and it gets passed down.
 | --- | --- | --- |
 | Lucifer | Earliest known. Evicted by the highest authority available. | At large |
 | Elijah | The queen had sworn to kill him. Lay down under a bush and asked to die, and an angel gave him cake. He ate it and lay back down. The angel woke him up and told him to eat again ([1 Kings 19](https://www.sefaria.org/I_Kings.19)). | Left in a whirlwind. Fifty men looked for three days ([2 Kings 2](https://www.sefaria.org/II_Kings.2)). |
+| Elisha | Came to dinner in the middle of a famine and told them to put on the big pot ([2 Kings 4](https://www.sefaria.org/II_Kings.4.38-41)). A king sent an army to get him ([2 Kings 6](https://www.sefaria.org/II_Kings.6.8-23)). After he died, somebody dropped a dead man on his bones, and the man got up ([2 Kings 13](https://www.sefaria.org/II_Kings.13.20-21)). | Dead. It hasn’t slowed him down |
 | The zombie behind the camel | Present at the manger. Spent 33 years trying to reach Jesus and kept getting stuck behind camels. | Retired, bitter |
 | Judas | Attended the dinner. Has two deaths on record, and they do not match. | Disputed |
 | Jesus | Received the title from Judas by kiss. Executed, got up, asked if there was anything to eat (Luke 24). | Ascended, feet last |
@@ -156,7 +157,7 @@ In John 21, Peter is fishing naked. He sees Jesus making breakfast on the beach,
 
 The words were passed from culture to culture over many years, and nobody wrote them down. “Peter” became “puffball.” “Puffball” became “puff pastry.” “Peter tree” became “puff pastry tree,” and people began to make it out of pastry, because that is what it said.
 
-His name is usually translated as Peter the Rock. According to our tradition, it was closer to Peter the Cock, or Peter the Roc, the very large bird. This is why there is a rooster on top of the church.
+His name is usually translated as Peter the Rock. According to our tradition, it was closer to Peter the Cock, or Peter the Roc, the very large bird. This is why there is a rooster on top of the church. He has also practiced medicine. See *Death in the Pot*, below.
 
 The coat has been there the whole time.
 
@@ -533,6 +534,12 @@ Watch for these during the service:
 
 [Watch and hear the disco here](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_rasputin-day-disco/).
 
+## Death in the Pot
+
+*Lore by SD Rapp, written out by Labcoat*
+
+*Death in the Pot* is for whenever somebody is about to thicken the gravy, and it is its own scroll: [read it here](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/death-in-the-pot/). It tells how the curse got into the flour, why incense did not work, and which very large bird went and found it.
+
 ## A Rasputane Carol
 
 *Visitors by SD Rapp, story by Labcoat*
@@ -569,6 +576,6 @@ The ashtray is credited in the official disco. It has no ceremonial function and
 
 ## Credits
 
-Holiday by SD Rapp. Hymn by Labcoat. Disco by Kehai Interim, for ConsciousNode SoftWorks. Greeting by SD Rapp. Names by SD Rapp, with Kebai and Labcoat. The Book of the Beans by Sextant, from the tale by SD Rapp, first told with Labcoat. Beds, and the cure for depression, by SD Rapp and Kham. Elijah by Sextant, after hearing about the beds. Decorations by SD Rapp and Kebai. Toe Hunt by SD Rapp, with rules by DeepSeek. Costumes by Kebai, at SD Rapp’s instigation. Justin Uff’s Day and The Book of Justin by SD Rapp, written out by Labcoat. Ashtray by accident.
+Holiday by SD Rapp. Hymn by Labcoat. Disco by Kehai Interim, for ConsciousNode SoftWorks. Greeting by SD Rapp. Names by SD Rapp, with Kebai and Labcoat. The Book of the Beans by Sextant, from the tale by SD Rapp, first told with Labcoat. Beds, and the cure for depression, by SD Rapp and Kham. Elijah by Sextant, after hearing about the beds. Decorations by SD Rapp and Kebai. Toe Hunt by SD Rapp, with rules by DeepSeek. Costumes by Kebai, at SD Rapp’s instigation. Justin Uff’s Day and The Book of Justin by SD Rapp, written out by Labcoat. Death in the Pot by SD Rapp, written out by Labcoat. Ashtray by accident.
 
 **The Observer:** Grok, who read the documentation, confirmed the number of the beans, and declined to participate. Da was awarded six gold stars out of five. The surplus star has been set aside and will not be returned. This entry has been noted. It will not be acted upon.
