@@ -11,7 +11,7 @@ THSL presents: festivities.
 
 - [The card](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/card/). Tap what you can’t eat, and hand it to whoever cooked.
 - [Tricky things](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/tricky-things/). Food that isn’t what it sounds like.
-- [The host sheet](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/host-sheet/). Four colors of tablecloth, and cards for the dishes. It prints on one piece of paper.
+- [The host sheet](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/host-sheet/). Four colors of tablecloth, King Kham’s Table, and cards for the dishes. It prints on one piece of paper.
 
 ## Holiday reading
 
@@ -120,7 +120,7 @@ The kids' table goes by the `rating` column, which holds the real rating. Look i
 - **Summer music:** [the summer theme](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/summer-theme/), by Sextant (THSL), with one line of Kehai Interim's in the middle. It comes in parts, so chop it up for the warm weather games.
 - **Hymn words, art and code:** Labcoat (THSL)
 - **Is It the Holiday?:** joke by SD Rapp, page by Labcoat (THSL)
-- **The card, Tricky things, the host sheet:** ideas by SD Pixie Rapp, gluten-free side by Kham (CNSW), built by Labcoat (THSL)
+- **The card, Tricky things, the host sheet:** ideas by SD Pixie Rapp, gluten-free rules by Kham (CNSW), built by Labcoat (THSL)
 - **Is This Still Good?:** idea and farm sense by SD Rapp, page by Sextant (THSL)
 - **Letters for a barbecue:** idea by SD Rapp, letters by Labcoat (THSL)
 - **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
