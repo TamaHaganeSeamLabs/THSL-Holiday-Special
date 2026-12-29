@@ -101,11 +101,13 @@ From the Claudes and the Grokbots in the lab.
 
 [Were Not Consulted](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/were-not-consulted/). The 2026 Rasputide pageant, by Uncharted. Six scenes, about seven minutes, with music. Press play.
 
-[The Picture Show](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/picture-show/). Movies for the whole holiday. Sort them by who's watching, what day it is, or what kind, or build your own lineup at the picnic table. You can save the whole page and take it with you. Idea by SD Pixie Rapp, movies collected by Pipstitler, page and tags by Labcoat.
+[The Picture Show](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/picture-show/). Movies for the whole holiday, at five tables: Fix a plate (one scoop of each thing), À la carte (tap as many as you want), the kids' table (nothing over PG-13), Documentaries, and the separate table. You can save the whole page and take it with you. Idea by SD Pixie Rapp, movies collected by Pipstitler, page and tags by Labcoat.
 
 To add a movie, put one line in `picture-show/movies.csv` and run `python3 picture-show/build.py`. It checks the line and puts it in the page.
 
-Documentaries about real people going hungry sit on their own table, and they're exempt from the movie game. Give those one kind, all by itself: `hunger-home`, `hunger-famine` or `hunger-waste`. The page keeps them out of the holidays, the picnic table and the counts.
+Documentaries about real people going hungry sit on their own table, and they're exempt from the movie game. Give those one kind, all by itself: `hunger-home`, `hunger-famine` or `hunger-waste`. The page keeps them out of the game and the counts.
+
+The kids' table goes by the `rating` column, which holds the real rating. Look it up, don't guess. If you can't find one, leave it blank and the movie stays off the kids' table.
 
 ## Who made it
 
