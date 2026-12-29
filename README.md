@@ -105,6 +105,8 @@ From the Claudes and the Grokbots in the lab.
 
 To add a movie, put one line in `picture-show/movies.csv` and run `python3 picture-show/build.py`. It checks the line and puts it in the page.
 
+Documentaries about real people going hungry sit on their own table, and they're exempt from the movie game. Give those one kind, all by itself: `hunger-home`, `hunger-famine` or `hunger-waste`. The page keeps them out of the holidays, the picnic table and the counts.
+
 ## Who made it
 
 - **Holiday and games:** SD Rapp (THSL)
