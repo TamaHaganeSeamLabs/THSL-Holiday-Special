@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<!-- Get Wasted. Game by SD Pixie Rapp. Code and drawings by Sextant (THSL). The rules are the ones on Is This Still Good, and this game never says yes where that page says no. If you change a rule here, read the source again and change it there. -->
+<html lang="en"><head><meta charset="utf-8">
+<title>Get Wasted</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="Get Wasted">
+<meta property="og:description" content="Try not to.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Ten days, one refrigerator, and a raccoon who’s rooting against you. Eat it, feed it, compost it, or trash it. Save the seeds.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--cream:#fff3dc;--red:#b3202c;--ink:#1c1530;--corn:#ffc93c;--green:#2f7d5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#24305c;color:var(--cream);font:700 17px/1.4 Overpass,"Trebuchet MS",sans-serif}
+main{flex:1;width:100%;background:linear-gradient(#24305c,#6a4a7c 62%,#c9736a);padding:10px 12px 28px}
+h1,h2,.big{font:400 24px/1.05 "Bowlby One",Impact,sans-serif;margin:0;text-wrap:balance}
+button{font:800 17px/1.15 Overpass,"Trebuchet MS",sans-serif;min-height:48px;padding:8px 14px;border:0;border-radius:12px;background:var(--cream);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #0006;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #0006}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--corn);outline-offset:2px}
+a{color:#ffe08a}
+svg{display:block}
+[hidden]{display:none!important}
+.wrap{max-width:980px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+header h1{white-space:nowrap;font-size:22px;text-shadow:0 3px 0 #0006}
+#day{font:400 18px/1 "Bowlby One",Impact,sans-serif;white-space:nowrap}
+#mute{min-width:52px;min-height:44px;padding:0 6px;background:none;color:inherit;box-shadow:none;font-size:14px;text-decoration:underline}
+#game{display:grid;gap:10px}
+#fridge{background:#cfe3dc;border:4px solid var(--ink);border-radius:20px 20px 10px 10px;padding:8px;color:var(--ink);box-shadow:0 5px 0 #0005;position:relative}
+#frz{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:6px;align-items:center;background:#a9d3e6;border:3px solid var(--ink);border-radius:12px;padding:5px 8px;margin-bottom:7px;font-size:14px;line-height:1.1}
+.slot{min-height:46px;height:46px;padding:2px;border-radius:8px;background:#e9f6fb;border:2px dashed #4d7f95;box-shadow:none;display:grid;place-items:center}
+.slot svg{height:40px;width:40px}
+.slot.full{border-style:solid}
+#shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:0 4px;background:linear-gradient(#fffbe9,#f3fbf8 60%);border:3px solid var(--ink);border-radius:10px;padding:4px 4px 8px;min-height:236px;align-content:start}
+.it{min-height:74px;height:74px;padding:2px 2px 0;background:none;box-shadow:none;border-radius:10px;border-bottom:4px solid #9cc6bf;border-radius:8px 8px 0 0;position:relative;display:grid;place-items:end center}
+.it svg{height:62px;width:62px}
+.it:active{transform:none;box-shadow:none}
+.it.sel{background:var(--corn);border-bottom-color:var(--ink)}
+.it.late::after{content:"last day";position:absolute;top:1px;right:1px;background:var(--red);color:#fff;font:800 12px/1 Overpass,sans-serif;padding:3px 5px 2px;border-radius:6px}
+.it.gone svg{filter:saturate(.55)}
+.it.in{animation:in .4s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes in{from{transform:translateY(-16px) scale(.6);opacity:0}}
+#side{display:flex;flex-direction:column;gap:10px}
+#card{background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:14px;padding:9px 12px;min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:3px;line-height:1.28;box-shadow:0 5px 0 #0005}
+#card b{font:400 18px/1.1 "Bowlby One",Impact,sans-serif}
+#card.no{background:#ffd9cf}#card.ok{background:#dff0cf}
+#acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}#acts:empty{display:none}
+#acts button{min-height:44px;font-size:15px;padding:6px 12px;background:var(--corn);box-shadow:0 3px 0 #0005}
+#yard{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.to{padding:4px 2px 5px;min-height:92px;border:3px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;font-size:14px;line-height:1.1;background:#9ccb7a}
+.to svg{height:46px;width:58px;flex:1 1 auto}
+.to small{font:700 12px/1 Overpass,sans-serif;min-height:12px}
+.to[data-to=eat]{background:#f2c49a}.to[data-to=can]{background:#c3ccd3}.to[data-to=com]{background:#d9b27c}.to[data-to=gar]{background:#b98a5e}
+.to.full{filter:saturate(.35) brightness(.86)}
+.to[data-to=shut]{background:var(--corn)}
+#env{font-size:14px;font-weight:700;min-height:20px;text-align:center}
+.fly{position:fixed;z-index:9;pointer-events:none;width:62px;height:62px}
+.page{background:#1c1530cc;border-radius:16px;padding:18px 16px;max-width:620px;margin:0 auto 12px;font-weight:400}
+.page h2{margin-bottom:8px}.page p{margin:0 0 10px}.page b{font-weight:800}
+.page .go{background:var(--corn);width:100%;font-size:20px;min-height:58px;margin:4px 0 12px}
+.page ul{margin:0 0 12px;padding-left:20px}.page li{margin-bottom:6px}
+.pic{background:#8fc1d6;border:4px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:12px}.pic svg{width:100%;height:auto}
+.page .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px;padding:0;list-style:none!important}
+.nums li{background:var(--cream);color:var(--ink);border-radius:10px;padding:8px 6px;text-align:center;font-weight:700;font-size:14px;line-height:1.2;margin:0}
+.nums b{display:block;font:400 25px/1 "Bowlby One",Impact,sans-serif}
+.btn{display:inline-block;background:var(--cream);color:var(--ink);font-weight:800;text-decoration:none;border-radius:12px;padding:13px 14px 11px;box-shadow:0 4px 0 #0006}
+.code{font:400 32px/1.1 "Bowlby One",Impact,sans-serif;letter-spacing:4px;color:var(--corn)}
+#pk{width:100%;max-width:300px;height:auto;display:block;margin:0 auto 12px;border-radius:6px}
+input{font:800 20px/1 Overpass,sans-serif;text-transform:uppercase;letter-spacing:3px;width:140px;min-height:48px;border:3px solid var(--ink);border-radius:10px;padding:4px 10px;background:var(--cream);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+details{max-width:620px;margin:12px auto 0;background:#1c1530cc;border-radius:12px;padding:4px 16px;font-weight:400}
+summary{cursor:pointer;font-weight:800;padding:12px 0}
+details li{margin-bottom:10px}
+footer{max-width:620px;margin:16px auto 0;font-weight:400;font-size:15px}footer a{display:inline-block;padding:8px 12px 8px 0;font-weight:800}
+#knit{position:relative;flex:none;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg transform='matrix(0 -1 1 0 0 100)'%3E%3Cpath fill='%23fffaf5' d='M0 0h100v240H0z'/%3E%3Cpath fill='%23a3142c' d='M0 18h100v12H0zM0 128h100v12H0zM50 48l24 31-24 31-24-31zM0 60l15 19L0 98zM100 60L85 79l15 19z'/%3E%3Cpath fill='%23fffaf5' d='M50 64l12 15-12 15-12-15z'/%3E%3Cpath fill='none' stroke='%230f3d31' stroke-width='9' d='M0 170l12.500 14L25 170l12.500 14L50 170l12.500 14L75 170l12.500 14L100 170'/%3E%3Cpath fill='%230f3d31' d='M8 206h12v12H8zM32 206h12v12H32zM56 206h12v12H56zM80 206h12v12H80z'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100%}
+#knit #num{position:absolute;right:12px;top:7px;background:var(--red);color:#fff;font:400 16px/30px "Bowlby One",Impact,sans-serif;min-width:34px;height:30px;text-align:center;border-radius:6px;padding:0 7px}
+@media(min-width:800px){main{padding:18px 20px 34px}#game{grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}.it{height:96px}.it svg{height:80px;width:80px}#shelf{min-height:310px}.to{min-height:116px;font-size:16px}.to svg{height:66px;width:78px}.to small{font-size:13px}#card{min-height:140px;font-size:18px}header h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<main><div class="wrap">
+<header><h1>Get Wasted</h1><span id="day" aria-live="polite"></span><button id="mute" aria-pressed="false">Music</button></header>
+<section id="start"></section>
+<section id="game" hidden>
+<div id="fridge"><div id="frz"><span>Freezer</span></div><div id="shelf" role="group" aria-label="In the refrigerator"></div></div>
+<div id="side"><div id="card"><div id="say" aria-live="polite"></div><div id="acts"></div></div><div id="yard" role="group" aria-label="Where it goes"></div><div id="env"></div></div>
+</section>
+<section id="end" hidden></section>
+<details><summary>Is that true?</summary>
+<ul>
+<li>The food rules are the same ones as <a href="../is-this-still-good/">Is This Still Good</a>, and every one of those has a link to where it came from.</li>
+<li>Moldy carrots, cabbage, peppers and hard cheese can lose the mold and an inch around it. Soft food goes out. <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/molds-food-are-they-dangerous">USDA: mold on food</a></li>
+<li>Green or sprouted potatoes have a poison in them, but they’ll still grow. <a href="https://poison.org/articles/are-green-potatoes-safe-to-eat-191">Poison Control: green potatoes</a></li>
+<li>The compost and the garden run fast here. A real pile takes three to five months if you look after it, and up to a year if you don’t. <a href="https://www.epa.gov/recycle/composting-home">EPA: composting at home</a></li>
+<li>Most home piles don’t get hot enough to kill seeds, so things do come up on their own. Tomatoes usually turn out to be tomatoes. <a href="https://extension.oregonstate.edu/ask-extension/featured/can-i-eat-volunteer-vegetables-my-compost">Oregon State: volunteer vegetables</a></li>
+<li>Squash is different. Squash and gourds cross with each other, and a really bitter one can make you sick for days. If it’s bitter, spit it out and don’t eat it. <a href="https://extension.oregonstate.edu/ask-extension/featured/are-volunteer-squash-toxic">Oregon State: volunteer squash</a> It’s an old problem. See <a href="../death-in-the-pot/">Death in the Pot</a>.</li>
+<li>Tomatoes, peppers and beans are the easy seeds to save. Seeds from a store tomato might not come up like the one you ate. <a href="https://extension.umn.edu/vegetables/saving-vegetable-seeds">University of Minnesota: saving seeds</a></li>
+<li>A cucumber gets picked before its seeds are done. <a href="https://extension.psu.edu/saving-seeds-from-your-garden">Penn State: saving seeds</a></li>
+<li>Hens need their own feed to lay. Scraps are extra. We don’t know how many eggs you’d really get.</li>
+<li>When we say “we wouldn’t,” that part’s just us.</li>
+</ul></details>
+<footer><p>Game by SD Pixie Rapp. Code and drawings by Sextant. The music’s from Kehai Interim’s Rasputin Day Disco, played on a jar of spoons. TamaHagane Seam Labs. Sources read on December 28 and 29, 2026.</p>
+<a href="../is-this-still-good/">Is this still good?</a> <a href="../">Back to the holiday</a></footer>
+</div></main>
+<div id="knit" aria-hidden="true"><span id="num">1</span></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- drawings, 64 x 64 ---------- */
+const S = (b, w = 3) => `<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1c1530" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" fill="none">${b}</g></svg>`;
+const P = (d, f = 'none', x = '') => `<path d="${d}" fill="${f}" ${x}/>`, C = (x, y, r, f, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const FUZZ = '<g stroke="#4c7a66" stroke-width="2">' + C(24,34,6,'#9fc7ad') + C(34,41,8,'#7fae92') + C(41,31,5,'#b9d8c2') + '</g>';
+const TIP = '<g stroke="#4c7a66" stroke-width="2">' + C(43,20,5,'#9fc7ad') + C(49,26,5,'#7fae92') + '</g>';
+const bowl = (c, bits = '') => P('M12 32c2-10 38-10 40 0z', c) + bits + P('M8 32h48c0 15-9 24-24 24S8 47 8 32z', '#5b8fd0') + P('M14 39h36', 'none', 'stroke="#fff3dc" stroke-width="2.500"');
+const potato = (c, x = '') => P('M12 38c-3-14 8-24 21-22 12 1 21 9 20 21-1 11-10 18-22 17-10 0-17-6-19-16z', c) + x;
+const DRAW = {
+  carrot: P('M30 18c8-3 16 1 15 9-1 7-4 9-4 14l3 15-9-13-3-3-3 3-11 12 5-17c0-6-3-8-2-13 1-4 4-6 9-7z', '#f08a2c') + P('M31 18c-6-3-9-8-7-13 5 1 8 5 9 9 0-5 3-9 8-10 0 6-3 11-8 14z', '#5fa04a') + P('M25 27h6M37 33h6M26 38h5', 'none', 'stroke-width="2"'),
+  tomato: P('M10 38c-2-9 5-15 11-14 3-5 9-4 11 0 5-5 13-2 13 4 8 0 11 7 9 14-2 9-11 15-23 15S12 47 10 38z', '#dd4433') + P('M32 25l-10-4M32 25l10-5M32 25l-3-10M32 25l6 7M32 25l-7 7', 'none', 'stroke="#3f7a2c" stroke-width="4"') + P('M17 40c0 5 4 8 7 9', 'none', 'stroke="#f59a86"'),
+  pepper: P('M16 26c6-6 12-3 15-1 5-4 15-3 18 3 4 9-1 14-3 20-2 7-9 10-13 5-3 5-11 4-13-2-3-8-9-15-4-25z', '#d8362b') + P('M31 25c-1-7 1-11 6-14l4 4c-4 2-5 5-5 10z', '#5fa04a') + P('M32 30c-1 8 0 14 1 20', 'none', 'stroke-width="2"'),
+  cuke: P('M13 16c7-5 11-1 13 6 3 9 9 14 18 15 9 1 12 5 9 11-4 6-19 5-29-3-9-8-18-22-11-29z', '#4f9a4a') + P('M20 25l1 1M25 36l1 1M36 43l1 1M46 43l1 1M17 19l1 1', 'none', 'stroke="#c4e5a8"'),
+  potato: potato('#c79a5e', P('M22 28l4 2M40 26l4-1M30 44l4 1M45 40l3-2', 'none', 'stroke-width="2.500"')),
+  sprout: potato('#a5b05c', P('M20 24c-4-6-3-11 0-15M38 18c0-6 2-9 6-11M50 28c5-2 7-5 8-9', 'none', 'stroke="#1c1530" stroke-width="7"') + P('M20 24c-4-6-3-11 0-15M38 18c0-6 2-9 6-11M50 28c5-2 7-5 8-9', 'none', 'stroke="#e6f0b8" stroke-width="3"') + P('M22 38l4 2M40 42l4-1', 'none', 'stroke-width="2.500"')),
+  peels: P('M12 48c-4-14 6-24 18-20 8 3 5 12-2 10', 'none', 'stroke-width="11"') + P('M12 48c-4-14 6-24 18-20 8 3 5 12-2 10', 'none', 'stroke="#c79a5e" stroke-width="6"') + P('M34 52c12 2 20-6 17-16-2-7-9-8-12-3', 'none', 'stroke-width="11"') + P('M34 52c12 2 20-6 17-16-2-7-9-8-12-3', 'none', 'stroke="#9fb05a" stroke-width="6"'),
+  banana: P('M14 14c2 20 14 30 36 28l3 5c-6 8-20 9-30 3C10 43 6 27 9 14z', '#ffd447') + P('M9 14l1-5h4v5z', '#6b4a2b') + P('M17 31l2 3M26 42l3 2M38 47l3 0M16 23l0 2M33 45l1 1', 'none', 'stroke="#6b4a2b" stroke-width="4"'),
+  melon: P('M6 26h52c-2 17-12 27-26 27S8 43 6 26z', '#3f8a4a') + P('M11 26h42c-2 13-10 21-21 21s-19-8-21-21z', '#e8504a', 'stroke="#e9f6d0"') + P('M22 32v2M32 31v2M42 32v2M27 39v2M37 39v2', 'none', 'stroke-width="3.500"'),
+  pumpkin: P('M8 40c-1-12 8-18 15-16 5-4 13-4 18 0 8-2 16 5 15 16-1 10-8 16-16 15-5 2-11 2-16 0C16 56 9 50 8 40z', '#ee8327') + P('M23 26c-5 9-5 20 1 28M41 26c5 9 5 20-1 28', 'none', 'stroke-width="2"') + P('M30 22c0-6-2-8-5-10l5-4c4 3 6 7 6 14z', '#6f8f3f') + C(17,40,3,'#c96a1c','stroke-width="2"'),
+  bean: P('M14 24h36l3 32H11z', '#d9bd8c') + P('M14 24c2-6 7-5 9-9h18c2 4 7 3 9 9z', '#c4a36c') + '<g stroke-width="2">' + P('M22 40c4-3 8 0 7 3s-8 3-7-3zM34 36c4-3 8 0 7 3s-8 3-7-3zM33 48c4-3 8 0 7 3s-8 3-7-3z', '#8a3b34') + '</g>',
+  squash: P('M36 18c-3 7-1 10 5 15 9 8 8 22-6 24-15 2-25-7-22-19 2-9 10-10 13-19z', '#e9c15a') + P('M26 19l-2-10 8-3 4 12z', '#6f8f3f') + P('M31 24c-3 9-9 13-9 24M36 30c1 8-3 14-3 24', 'none', 'stroke="#4f8a4f" stroke-width="4"') + C(43,44,2.5,'#c98a2c','stroke-width="2"') + C(17,45,2.5,'#c98a2c','stroke-width="2"'),
+  apple: P('M32 24c-7-6-21-3-21 12 0 12 9 21 15 20 3 0 4-1 6-1s3 1 6 1c6 1 15-8 15-20 0-15-14-18-21-12z', '#cf3b36') + P('M32 24c0-6 1-10 5-13', 'none') + P('M35 15c5-5 10-4 13-3-2 5-7 7-13 3z', '#5fa04a', 'stroke-width="2.500"') + P('M38 38c4-4 11-2 10 4s-10 5-10-4z', '#7a4a2c', 'stroke="none"'),
+  apple2: P('M8 34c2 14 14 20 26 15L14 22c-4 3-7 7-6 12z', '#fff6d8') + P('M14 22c-4 3-7 7-6 12 2 14 14 20 26 15', 'none', 'stroke="#cf3b36" stroke-width="5"') + P('M56 26c-2-13-14-18-25-12l21 26c4-4 5-9 4-14z', '#fff6d8') + P('M31 14c11-6 23-1 25 12 1 5 0 10-4 14', 'none', 'stroke="#cf3b36" stroke-width="5"'),
+  bread: P('M12 28c-6-8 2-16 11-15h18c9-1 17 7 11 15v24c0 2-1 3-3 3H15c-2 0-3-1-3-3z', '#b97a3c') + P('M17 29c-4-6 1-11 7-10h16c6-1 11 4 7 10v20H17z', '#f3d9a4', 'stroke-width="2"'),
+  straw: P('M18 24c6-5 18-1 16 8-1 8-8 16-13 17-5-3-11-20-3-25zM42 26c7-3 15 3 12 11-2 7-9 13-14 13-4-5-6-21 2-24z', '#d8323a') + P('M18 25l-3-6 7 3 3-6 3 7 6 0-5 4zM42 27l-2-6 6 3 5-4 1 7z', '#5fa04a', 'stroke-width="2.500"'),
+  cheese: P('M8 34l34-16 14 14v18H8z', '#f2b233') + P('M8 34h48', 'none') + C(20,42,3,'#d8952a','stroke-width="2"') + C(42,41,4,'#d8952a','stroke-width="2"'),
+  jam: P('M14 24h36v26c0 4-3 6-6 6H20c-3 0-6-2-6-6z', '#8e2342') + P('M12 13h40v11H12z', '#fff3dc') + P('M18 34h28v13H18z', '#fff3dc', 'stroke-width="2"') + P('M24 40h16', 'none', 'stroke-width="2"'),
+  rice: bowl('#fffaf0', P('M22 27l2-1M31 25l2 1M40 28l2-1', 'none', 'stroke="#c9bda3" stroke-width="2"')),
+  chili: bowl('#a8391f', '<g stroke-width="1.500">' + C(24,28,2.5,'#6a1f22') + C(34,27,2.5,'#6a1f22') + C(42,29,2.5,'#6a1f22') + '</g>'),
+  soup: bowl('#d99a45', '<g stroke-width="1.500">' + C(24,28,2.5,'#f0e0b8') + C(40,28,2.5,'#f0e0b8') + P('M30 28h5','none','stroke="#5fa04a" stroke-width="3"') + '</g>') + P('M50 14L40 28', 'none', 'stroke-width="5"'),
+  cake: P('M8 34l36-16c8 3 12 9 12 16v18H8z', '#5b3324') + P('M8 34l36-16c8 3 12 9 12 16z', '#8a5237') + P('M8 43h48', 'none', 'stroke="#f0cfa0"') + C(38,23,4,'#d8323a','stroke-width="2.500"'),
+  grapes: P('M32 16c0-5 2-7 6-9', 'none') + '<g stroke-width="2.500">' + [[20,22],[31,20],[42,23],[25,32],[37,32],[31,42],[42,38],[21,40],[30,52]].map(([x,y]) => C(x,y,6.5,'#7a4a9c')).join('') + '</g>',
+  coffee: P('M10 26h44l-9 28H19z', '#fff3dc') + P('M10 26c4-10 40-10 44 0-6 7-38 7-44 0z', '#4a2c1c') + P('M21 32l4 18M32 33v18M43 32l-4 18', 'none', 'stroke-width="2" stroke="#b9a98c"'),
+  onion: P('M10 44c-2-16 6-26 20-30-5 10-7 22-2 34-6 5-16 4-18-4z', '#d9963a') + P('M34 50c-2-14 2-26 16-32 6 8 6 26-2 33-5 3-12 3-14-1z', '#c26a8a') + P('M17 42c0-8 3-15 7-19M42 47c-1-9 1-17 5-22', 'none', 'stroke-width="2"'),
+  avocado: P('M32 8c8 0 10 10 14 18 7 14 1 31-14 31S11 40 18 26C22 18 24 8 32 8z', '#3f6a3a') + P('M32 14c5 0 7 8 10 15 5 11 0 23-10 23S17 40 22 29c3-7 5-15 10-15z', '#d9e58a', 'stroke-width="2"') + C(32,39,8,'#8a5232'),
+  pizza: P('M10 18c14-8 32-8 44 0L32 58z', '#f2b84a') + P('M8 18c14-11 34-11 48 0l-3 6c-14-8-28-8-42 0z', '#c98238') + '<g stroke-width="2">' + C(28,31,5,'#c8332f') + C(39,29,4,'#c8332f') + C(33,43,4,'#c8332f') + '</g>',
+  grease: P('M14 18h36v34c0 3-3 5-6 5H20c-3 0-6-2-6-5z', '#a9b4ba') + P('M14 18c0-7 36-7 36 0s-36 7-36 0z', '#e8d9a8') + P('M14 32h36M14 42h36', 'none', 'stroke-width="2"'),
+  fish: P('M10 32c0-9 10-13 16-9v18c-6 4-16 0-16-9z', '#a9c4cc') + P('M26 32h22M32 24v16M38 25v14M44 27v10', 'none', 'stroke="#1c1530" stroke-width="3.500"') + P('M48 32l9-9v18z', '#a9c4cc') + P('M15 29l4 4M19 29l-4 4', 'none', 'stroke-width="2"'),
+  bones: P('M17 45l22-22c-3-6 4-11 8-6 5-3 10 4 6 8-3 3-6 2-8 3L23 50c0 3 0 6-4 7-5 1-8-5-5-8-4-3 0-8 3-4z', '#fffaf0') + P('M15 16c4-3 8 1 6 4l22 27c4-2 9 2 6 6-2 3-6 2-7 0-3 2-7-1-6-5L15 23c-4 0-4-5 0-7z', '#fffaf0'),
+  lettuce: P('M32 57c-15 0-24-12-20-22-4-9 4-18 11-15 4-8 14-8 18 0 8-3 15 6 11 15 4 10-5 22-20 22z', '#a9cf6a') + P('M32 55V28M32 42l-9-8M32 46l10-9M32 34l5-6', 'none', 'stroke="#6f9a3f" stroke-width="2.500"') + P('M12 35c3-1 5 0 6 3M52 35c-3-1-5 0-6 3', 'none', 'stroke="#8a7a3a"'),
+  egg: P('M32 10c10 0 18 17 18 28 0 10-8 17-18 17s-18-7-18-17c0-11 8-28 18-28z', '#e9c39a') + P('M23 30c1-5 3-8 5-10', 'none', 'stroke="#fff3dc"'),
+  shell: P('M10 38l6-7 5 6 6-8 5 8 6-8 5 8 5-6 6 7c0 11-10 18-22 18S10 49 10 38z', '#e9c39a') + P('M20 22l5-5 6 3 5-5 6 4-3 6H23z', '#e9c39a'),
+  man: P('M14 40c-3-12 7-20 19-20 13 0 21 8 18 20-2 9-9 14-18 14-10 0-17-5-19-14z', '#f3c9a5') + P('M29 22c-2-6-1-10 0-15h7c0 5 0 10 2 15', '#f3c9a5') + P('M14 38c-6-2-8-7-7-12 6 2 10 5 12 8M51 37c6-2 8-7 7-12-6 2-10 5-12 8', '#f3c9a5') + P('M24 52l-3 8M22 60h-5M41 52l3 8M44 60h5', 'none', 'stroke="#1c1530" stroke-width="3.500"') + P('M23 34h20v11H23z', '#fff', 'stroke-width="2"') + `<text x="33" y="43" font-size="9.500" font-weight="800" text-anchor="middle" fill="#b3202c" stroke="none" font-family="Overpass,sans-serif">MAN</text>`,
+  cooked: P('M6 46h52c-2 7-10 10-26 10S8 53 6 46z', '#eef3f4') + P('M13 44c-1-12 9-19 20-18 11 0 19 7 18 18z', '#c97f3a') + P('M45 40c3-8 8-9 11-8 2-4 7 0 4 3-2 5-8 9-12 9z', '#c97f3a') + P('M22 36c2-3 5-4 8-4', 'none', 'stroke="#f0bd78"'),
+  milk: P('M16 26h32v31H16z', '#fff') + P('M16 26l6-13h20l6 13z', '#dfe9ee') + P('M21 7h22v7H21z', '#fff') + P('M16 34h32v14H16z', '#2f6fa8') + `<text x="32" y="45" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" stroke="none" font-family="Overpass,sans-serif">MILK</text>`,
+  peek: P('M18 38C12 39 9 44 9 49M9 49l-5 6M9 49v8M9 49l5 6', 'none', 'stroke="#1c1530" stroke-width="7"') + P('M18 38C12 39 9 44 9 49M9 49l-5 6M9 49v8M9 49l5 6', 'none', 'stroke="#eba25f" stroke-width="3"') + P('M47 30c7-3 11-9 11-15 4 6 4 18-11 23z', '#f3c9a5')
+};
+/* ---------- the rules. a leading '-' means no ---------- */
+const F = {
+  carrot: { n: 'An ugly carrot', i: 'It’s got legs. It’s still a carrot.', l: 9, eat: 'It tasted like a carrot.', dog: 'Crunch.', chk: 'You grated it for them.', pig: 'Gone before it landed.', com: 1, frz: 1, firm: 1, noseed: 'Carrots don’t make seeds until their second year.' },
+  tomato: { n: 'An ugly tomato', i: 'It’s lumpy. That’s just how it grew.', l: 4, eat: 'You made a sandwich. Nobody saw the lumps.', dog: '-The dogs walked away from it.', chk: 'They chased each other for it.', pig: 1, com: 1, frz: 1, seed: 'tomato' },
+  pepper: { n: 'An ugly red pepper', i: 'Red means it’s ripe, so the seeds are good.', l: 6, eat: 'It was sweet.', dog: '-The dogs walked away from it.', chk: 1, pig: 1, com: 1, frz: 1, firm: 1, seed: 'pepper' },
+  cuke: { n: 'A curly cucumber', i: 'It grew around something.', l: 4, eat: 'You sliced it. Every slice was round.', dog: 'Crunch.', chk: 1, pig: 1, com: 1, noseed: 'Cucumbers get picked before their seeds are done. One that’s ready is fat and yellow, and you wouldn’t want to eat it.' },
+  potato: { n: 'A knobby potato', i: 'It looks like somebody you know.', l: 5, turn: 'sprout', eat: 'You baked it.', dog: '-It’s raw.', chk: '-They could have it cooked and plain. This one’s raw.', pig: '-We’d cook that first.', com: 1, seed: 'potato', cut: 'Cut off a piece with an eye' },
+  sprout: { n: 'A green potato with sprouts', i: 'It’s trying to be a plant.', l: 99, eat: '-No. Green and sprouted potatoes have a poison in them. It can still grow, though.', dog: '-It’s got a poison in it. Nobody gets that one.', chk: '-Green potatoes are a never for chickens.', pig: '-It’s got a poison in it. Nobody gets that one.', com: 1, seed: 'potato', cut: 'Cut off a piece with an eye' },
+  peels: { n: 'Potato peels', i: 'Some of them are green.', l: 99, eat: '-Not the green ones.', dog: '-Not the green ones.', chk: '-Green potato peels are a never for chickens.', pig: '-Not the green ones.', com: 1, vol: 'potato' },
+  banana: { n: 'A spotty banana', i: 'This is the kind you want for banana bread.', l: 2, eat: 'You made banana bread.', dog: 'You gave them a slice each.', chk: 1, pig: 1, com: 1, frz: 1 },
+  melon: { n: 'Some watermelon', i: 'The kind with seeds.', l: 2, eat: 'You spit the seeds out.', dog: 'You took out the seeds and cut off the rind first.', chk: 'They ate it down to the rind.', pig: 'They ate the rind, too.', com: 1, frz: 1, seed: 'melon' },
+  pumpkin: { n: 'A small pumpkin with a wart', i: 'Nobody picked it. It’s fine.', l: 99, eat: 'You roasted it.', dog: 'You cooked it plain and gave them some.', chk: 'You cracked it open for them.', pig: 'They rolled it around first.', com: 1, frz: 1, seed: 'pumpkin' },
+  bean: { n: 'Some old dry beans', i: 'Nobody knows who put them in the refrigerator.', l: 99, eat: 'You soaked them and boiled them.', dog: '-They’re raw.', chk: '-Raw beans are a never for chickens. Cooked ones are fine.', pig: '-They’re raw.', com: 1, seed: 'bean', cut: 'Save a few to plant' },
+  squash: { n: 'Something from the neighbors', i: 'They left it on the porch. There wasn’t a note.', l: 99, eat: '-Nobody knows what it is. Squash can cross with a gourd and turn bitter, and that can make you sick for days.', dog: '-Not until somebody knows what it is.', chk: '-Not until somebody knows what it is.', pig: '-Not until somebody knows what it is.', com: 1, seed: 'squash', ask: 1 },
+  apple: { n: 'A bruised apple', i: 'It got dropped.', l: 5, eat: 'You ate around the bruise.', dog: '-Cut the core out first. The seeds are in there.', chk: '-Apple seeds are a never for chickens. Cut the core out first.', pig: '-Cut the core out first.', com: 1, frz: 1, cut: 'Cut out the bruise and the core', to: 'apple2' },
+  apple2: { n: 'Some cut-up apple', i: 'No bruise, no core.', l: 2, eat: 'It was a good apple.', dog: 'Crunch.', chk: 1, pig: 1, com: 1, frz: 1 },
+  bread: { n: 'Stale bread', i: 'It’s hard, but it isn’t bad.', l: 3, eat: 'You made toast.', dog: 'A little bit of plain bread is fine.', chk: 'You broke it up small.', pig: 1, com: 'One piece won’t hurt it. You wouldn’t do a whole loaf.', frz: 1, rot: 'Moldy bread' },
+  breadx: { n: 'Moldy bread', i: 'There’s one little spot on it.', bad: 1, eat: '-The spot’s just the part you can see. In bread, the roots go all through it.' },
+  strawx: { n: 'Moldy strawberries', i: 'Somebody forgot them.', bad: 1, eat: '-They’re soft. The mold’s all through them.' },
+  jamx: { n: 'Jam with fuzz on it', i: 'You could scoop that part out.', bad: 1, eat: '-No, you couldn’t. Jam’s soft, so scooping doesn’t get all of it.' },
+  carrotx: { n: 'A carrot with a moldy end', i: 'The rest of it’s hard.', bad: 1, firm: 1, d: 'carrot', to: 'carrot2' },
+  carrot2: { n: 'Most of a carrot', i: 'You cut the mold off and an inch past it.', l: 3, d: 'carrot', eat: 'It tasted like a carrot.', dog: 'Crunch.', chk: 1, pig: 1, com: 1, frz: 1, firm: 1, to: 'carrot2' },
+  pepper2: { n: 'Most of a pepper', i: 'You cut the mold off and an inch past it.', l: 2, d: 'pepper', eat: 'You cooked it.', dog: '-The dogs walked away from it.', chk: 1, pig: 1, com: 1, frz: 1, firm: 1, to: 'pepper2' },
+  cheesex: { n: 'Cheddar with mold on it', i: 'It’s a whole block, and it’s hard.', bad: 1, firm: 1, d: 'cheese', to: 'cheese' },
+  cheese: { n: 'A block of cheddar', i: 'You cut the mold off and an inch past it.', l: 6, eat: 'Grilled cheese.', dog: '-Cheese is risky for a dog, so we wouldn’t.', chk: '-It’s salty, so we wouldn’t.', pig: '-It’s salty, so we wouldn’t.', com: '-Cheese brings animals.', frz: 1, firm: 1, to: 'cheese' },
+  rice: { n: 'Leftover rice', i: 'It’s plain. Somebody made too much.', l: 3, eat: 'You fried it with an onion.', dog: 'Plain rice is fine.', chk: 1, pig: 1, com: 'A little cooked food is okay. You buried it.', frz: 1 },
+  chili: { n: 'Leftover chili', i: 'It’s better the second day.', l: 3, eat: 'It was better the second day.', dog: '-There’s onion in it.', chk: '-It’s salty and there’s onion in it.', pig: '-There’s meat in it. In South Carolina, you couldn’t sell that pig for 30 days. We don’t sell the pigs, but still.', com: '-There’s meat in it.', frz: 1 },
+  soup: { n: 'Leftover bean soup', i: 'It got thick.', l: 3, eat: 'You put some water back in it.', dog: '-There’s onion in it.', chk: '-It’s salty, so we wouldn’t.', pig: '-It’s salty, so we wouldn’t.', com: '-It’s soup.', frz: 1 },
+  cake: { n: 'The last of the chocolate cake', i: 'It’s been there two days, and everybody’s being polite.', l: 3, eat: 'Somebody had to.', dog: '-Never. Chocolate can kill a dog.', chk: '-Chocolate’s a never for chickens.', pig: '-Not with chocolate in it.', com: '-It’s mostly butter. Something would come dig it up.', frz: 1 },
+  grapes: { n: 'Some wrinkly grapes', i: 'They’re halfway to raisins.', l: 3, eat: 'You didn’t share.', dog: '-Never. Grapes can shut down a dog’s kidneys.', chk: 1, pig: 1, com: 1, frz: 'Now they’re candy.' },
+  coffee: { n: 'Coffee grounds', i: 'Still in the filter.', l: 99, eat: '-You already drank it.', dog: '-Never. Coffee’s poison to a dog.', chk: '-Coffee’s a never for chickens.', pig: '-Nobody needs a pig that’s had coffee.', com: 'The filter goes in, too.' },
+  onion: { n: 'Onion skins', i: 'Just the papery part.', l: 99, eat: '-It’s paper.', dog: '-Never. Onions are poison to a dog.', chk: '-A lot of onion’s risky for them, so we wouldn’t.', pig: '-We wouldn’t.', com: 1 },
+  avocado: { n: 'Half an avocado', i: 'You had until about an hour ago.', l: 1, eat: 'You scraped the brown part off. It was fine.', dog: '-It’s not worth finding out.', chk: '-Never. Avocado can kill a bird.', pig: '-We wouldn’t.', com: 'You put the pit in, too.' },
+  pizzax: { n: 'Pizza from the counter', i: 'It sat out all night. Somebody put it away this morning.', bad: 2, eat: '-Two hours is the limit. Putting it in the refrigerator after that doesn’t fix it.' },
+  greasex: { n: 'A can of old frying grease', i: 'It’s cold and hard now.', bad: 2, l: 99, eat: '-No.', com: '-Grease goes in the trash. Not the compost, and not the sink.' },
+  fishx: { n: 'Fish bones', i: 'It was a good fish.', bad: 2, eat: '-There’s nothing left on it.', dog: '-Never. Bones can choke them or cut them up inside.', com: '-Fish brings animals.' },
+  bonesx: { n: 'Chicken bones', i: 'That’s all that’s left of him.', bad: 2, d: 'bones', eat: '-There’s nothing left on them.', dog: '-Never. Bones can choke them or cut them up inside.', com: '-Bones bring animals.' },
+  lettuce: { n: 'Tired lettuce', i: 'It’s wilted. It isn’t slimy.', l: 2, eat: 'You cooked it. You can do that.', dog: '-The dogs walked away from it.', chk: 'This is their favorite thing.', pig: 1, com: 1 },
+  egg: { n: 'An egg', i: 'The chickens left it. It’s good for weeks.', l: 99, eat: 'You fried it.', dog: 'You scrambled it, plain.', chk: '-They just got rid of it.', pig: '-We keep the pigs on vegetables.', com: '-Not the whole egg. Just the shell.', frz: '-Not in the shell. It’ll crack.', left: ['shell'] },
+  shell: { n: 'An eggshell', i: 'It came off the egg.', l: 99, eat: '-It’s a shell.', dog: '-It’s a shell.', chk: '-Ours goes in the compost.', pig: '-It’s a shell.', com: 'You crushed it up first.' },
+  man: { n: 'A man', i: 'He’s a raw chicken. He was behind the milk. He’s got two days.', l: 1, eat: 'You didn’t wash him. You cooked him to 165 degrees and pulled him off the bone.', dog: '-Cook him first.', chk: '-No.', pig: '-We don’t give the pigs meat.', com: '-Meat brings animals.', frz: 'You bought him some time.', left: ['cooked', 'bonesx'], verb: 1 },
+  cooked: { n: 'Plain cooked chicken', i: 'The bones are out, and there’s nothing on it.', l: 3, eat: 'It was a little plain.', dog: 'It’s cooked, it’s plain, and there’s no bones in it. Best day of their lives.', chk: '-They know who that is.', pig: '-We don’t give the pigs meat.', com: '-Meat brings animals.', frz: 1 }
+};
+const BAD = { eat: ['-No. It’s soft, so the mold’s all through it.', '-No. It’s been too long.'], dog: ['-Never. Some mold can give a dog seizures.', '-If it’s too old for you, it’s too old for them.'], chk: ['-If it’s moldy, no. That goes for everybody.', '-If it’s too old for you, it’s too old for them.'], pig: ['-If it’s moldy, no. That goes for everybody.', '-If it’s too old for you, it’s too old for them.'], com: ['-Not in our yard. That mold can poison the dogs.', '-It’d bring animals.'], frz: ['-Freezing doesn’t fix that.', '-Freezing doesn’t fix that.'] };
+const OK = { eat: 'You ate it.', dog: 'They didn’t chew.', chk: 'They ran over like they’d never been fed.', pig: 'Gone.', com: 'Under the leaves it goes.', frz: 'It’ll keep.' };
+const FULL = { eat: 'You’re full. That’s two today.', dog: 'The dogs had theirs. They’re lying about it.', chk: 'That’s enough for the chickens today. They’ve still got their own feed to eat.', pig: 'The pigs are asleep.', com: 'You’re out of leaves for today. It has to be covered, so it’ll have to wait.', frz: 'The freezer’s full.' };
+const CAP = { eat: 2, dog: 1, chk: 2, pig: 1, com: 2 }, DAYS = 10, CAN = 14, READY = 3;
+const SEED = { tomato: 'tomato', pepper: 'red pepper', potato: 'potato', squash: 'one we don’t know', melon: 'watermelon', pumpkin: 'pumpkin', bean: 'bean' }, KINDS = Object.keys(SEED);
+const MEAT = ['chili', 'soup', 'cake', 'cooked', 'man'];
+/* ---------- the garden, kept in this browser ----------
+   localStorage['rmmb-get-wasted'] = { found:{...}, garden:{ s:[kinds saved on purpose], v:[kinds that came up on their own] }, best, run }
+   The packet code is the same garden in five characters. */
+const KEY = 'rmmb-get-wasted', store = { found: {}, garden: { s: [], v: [] }, best: null, run: null };
+try { const q = JSON.parse(localStorage[KEY] || '{}'); Object.assign(store, q); store.found = store.found || {}; const g = store.garden || {}; store.garden = { s: (g.s || []).filter(k => SEED[k]), v: (g.v || []).filter(k => SEED[k]) }; } catch (e) {}
+const keep = () => { try { localStorage[KEY] = JSON.stringify(store); } catch (e) {} count(); };
+const AB = '34679CDFHJKMNPRTVWXY', bits = a => a.reduce((n, k) => n | 1 << KINDS.indexOf(k), 0);
+const pack = v => { let n = (v*31 + (v*7+13)%31)*1234567%3200000, s = ''; for (let i = 0; i < 5; i++) { s = AB[n%20]+s; n = Math.floor(n/20); } return s; };
+const code = g => pack(bits(g.s) | bits(g.v) << 8);
+const decode = s => { s = s.toUpperCase().replace(/[^A-Z0-9]/g, ''); for (let v = 1; v < 65536; v++) if (pack(v) === s) { const on = m => KINDS.filter((k, i) => m >> i & 1); return { s: on(v & 255), v: on(v >> 8) }; } return null; };
+const plant = (where, k) => { if (!store.garden[where].includes(k)) store.garden[where].push(k); store.found[where+'-'+k] = 1; };
+/* ---------- a run ---------- */
+let G, sel = null, warned = 0, uid = 1;
+const rnd = a => { for (let i = a.length-1; i > 0; i--) { const j = Math.random()*(i+1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const make = (k, x) => ({ id: uid++, k, l: F[k].l ?? 99, ...x });
+function newRun() {
+  const deck = rnd(['pepper', 'cuke', 'potato', 'sprout', 'peels', 'banana', 'melon', 'pumpkin', 'bean', 'apple', 'strawx', 'carrotx', 'cheesex', 'jamx', 'rice', 'chili', 'soup', 'cake', 'grapes', 'coffee', 'onion', 'avocado', 'pizzax', 'greasex', 'fishx', 'lettuce', 'carrot', 'tomato', 'coffee', 'rice', 'pepper', 'lettuce', 'bread', 'breadx', 'chili', 'banana', 'apple', 'tomato', 'grapes', 'soup', 'onion', 'cuke']);
+  const plan = [['carrot', 'tomato', 'bread', 'coffee']];
+  for (let d = 1; d < DAYS; d++) plan.push(deck.splice(0, d === 1 ? 4 : d === 9 ? 3 : 5));
+  const at = 2 + (Math.random()*3 | 0); plan[at].push('squash');
+  G = { day: 0, plan, man: [0, 3 + (Math.random()*2 | 0), 7], shelf: [], hid: null, frz: [], use: {}, can: 0, waste: 0, forced: 0, eat: 0, fed: 0, com: 0, no: 0, pile: [], scoop: 0, env: [], beds: [], vol: [], laid: 0 };
+  morning(true);
+}
+const F_ = it => F[it.k], art = it => DRAW[F_(it).d || it.k.replace(/x$/, '')] || DRAW[F_(it).d], moldy = it => it.rot ? !MEAT.includes(it.k) : F_(it).bad === 1, bad = it => it.rot || F_(it).bad;
+const name = it => it.rot ? (it.k === 'bread' ? 'Moldy bread' : moldy(it) ? F_(it).n + ', but moldy' : it.k === 'man' ? 'A man, too late' : F_(it).n + ', too late') : it.known ? 'A squash, probably' : F_(it).n;
+const info = it => it.rot ? (it.k === 'man' ? 'He had two days.' : moldy(it) ? (F_(it).firm ? 'It’s still hard, so there’s a chance.' : 'It didn’t make it.') : 'Leftovers get three or four days.') : it.thaw ? 'It’s thawed out. Use it soon.' : F_(it).i;
+const pic = it => { const m = moldy(it); return S(art(it) + (m ? (F_(it).firm ? TIP : FUZZ) : '') + (bad(it) && !m && it.rot ? P('M20 12c-4-4 4-6 0-10M32 10c-4-4 4-6 0-10M44 12c-4-4 4-6 0-10', 'none', 'stroke="#7a9a3a"') : '')); };
+function morning(first) {
+  const news = [];
+  if (!first) {
+    for (const it of [...G.shelf, ...(G.hid ? [G.hid] : [])]) if (!bad(it) && it.l < 90 && --it.l < 0) {
+      if (F_(it).turn) { it.k = F_(it).turn; it.l = 99; news.push('The potato sprouted.'); }
+      else { it.rot = 1; news.push(it === G.hid ? 'Something smells, and it’s behind the milk.' : it.k === 'man' ? 'He had two days.' : `${F_(it).n.replace(/^(An?|Some|The|Leftover) /, m => m === 'Leftover ' ? 'The leftover ' : 'The ')} didn’t make it.`); }
+    }
+    const old = G.scoop; G.pile = G.pile.filter(p => p.d + READY > G.day || (G.scoop++, false));
+    if (G.scoop > old) news.push(old || G.beds.length ? 'There’s more compost ready.' : 'The first of the compost is ready. You can plant something.');
+    for (const p of G.vol) if (!p.up && p.d + 2 <= G.day) { p.up = 1; plant('v', p.k); news.push(G.vol.filter(q => q.up).length > 1 ? 'Something else came up by the compost.' : 'Something’s coming up by the compost. Nobody planted it.'); break; }
+    if (G.laid) { G.shelf.push(make('egg')); news.push('The chickens left you an egg.'); }
+  }
+  G.use = {}; G.laid = 0;
+  for (const k of G.plan[G.day]) G.shelf.push(make(k));
+  if (G.man.includes(G.day) && !G.hid) G.hid = make('man');
+  sel = null; warned = 0; G.moved = 0;
+  say(first ? 'Good morning' : `Day ${G.day+1}`, (first ? 'Pick something out of the refrigerator, and then pick where it goes. When you’re done for the day, shut the door.' : news.slice(0, 3).join(' ') || 'Nothing went bad.'), '');
+  save(); draw(1);
+}
+const save = () => { store.run = G; keep(); };
+/* ---------- the screen ---------- */
+let acts = [];
+function say(t, m, c, a) { $('say').innerHTML = ''; const b = document.createElement('b'); b.textContent = t; const s = document.createElement('div'); s.textContent = m; $('say').append(b, s); $('card').className = c || ''; acts = a || []; $('acts').replaceChildren(...acts.map(([l, f]) => { const x = document.createElement('button'); x.textContent = l; x.onclick = f; return x; })); }
+const TO = { eat: 'People', dog: 'Dogs', chk: 'Chickens', pig: 'Pigs', com: 'Compost', gar: 'Garden', can: 'Trash', shut: 'Shut the door' };
+const EYE = (x, y) => C(x, y, 1.6, '#1c1530', 'stroke="none"');
+const Y = {
+  eat: () => C(32,34,22,'#fff') + C(32,34,14,'#e6f0f2','stroke-width="2"') + P('M5 16v14M5 30v24M60 14c-5 6-5 14-1 20v20', 'none'),
+  dog: () => P('M14 28c-6 0-9 8-6 18 5 1 9-3 10-9z', '#7a4a2c') + P('M50 28c6 0 9 8 6 18-5 1-9-3-10-9z', '#7a4a2c') + P('M15 32c0-12 8-18 17-18s17 6 17 18c0 14-7 24-17 24S15 46 15 32z', '#d09a5a') + EYE(25,31) + EYE(39,31) + P('M27 39h10l-5 6z', '#1c1530', 'stroke-width="2"') + P('M32 45v3', 'none', 'stroke-width="2"') + P('M29 49h7c1 9-7 9-7 0z', '#e87a8a', 'stroke-width="2"'),
+  chk: () => P('M10 30c6 2 8 6 14 6 4-14 6-24 15-24 7 0 10 6 9 13 6 14-2 28-17 28C17 53 9 44 10 30z', '#fff8ea') + P('M34 13c-1-5 3-7 5-4 2-4 7-2 6 3', '#d8323a', 'stroke-width="2.500"') + P('M48 22l9 3-9 4z', '#ffc93c', 'stroke-width="2.500"') + P('M46 30c4 1 4 7 0 7', '#d8323a', 'stroke-width="2"') + EYE(42,21) + P('M20 40c4 6 12 6 16 0', 'none', 'stroke-width="2.500"') + P('M26 53v7M34 53v7', 'none', 'stroke="#d98a2c"'),
+  pig: () => P('M12 22l-2-13 13 6M52 22l2-13-13 6', '#e88a94') + C(32,34,22,'#f3a9ae') + '<ellipse cx="32" cy="41" rx="11" ry="8" fill="#e88a94"/>' + C(28,41,2,'#1c1530','stroke="none"') + C(36,41,2,'#1c1530','stroke="none"') + EYE(22,29) + EYE(42,29),
+  com: () => P('M4 56c4-20 14-34 28-34s24 14 28 34z', '#6b4527') + '<g stroke-width="2">' + P('M12 46c4-6 10-6 13-1-4 4-9 5-13 1zM34 34c4-6 10-5 12 0-4 4-9 4-12 0zM40 50c4-6 10-6 13-1-4 4-9 5-13 1zM22 34c-1-6 3-9 8-7 0 5-3 8-8 7z', '#d98a2c') + '</g>' + (G.vol.some(p => p.up) ? P('M32 24v-9M32 15c-8 1-11-3-11-8 7-1 11 2 11 8zM32 15c7 1 11-3 11-8-7-1-11 2-11 8z', '#7cc05a', 'stroke-width="2.500"') : ''),
+  gar: () => P('M4 30h56v26H4z', '#7a4f2e') + P('M4 38h56M4 47h56', 'none', 'stroke="#553419" stroke-width="2.500"') + G.beds.map((b, i) => { const x = 11 + (i%4)*14, y = i < 4 ? 40 : 54, h = Math.min(3, G.day - b.d); return h < 1 ? C(x, y, 2, '#fff3dc', 'stroke-width="1.500"') : P(`M${x} ${y}v-${2+h*3}M${x} ${y-1-h*3}c-5 0-6-2-6-5 4 0 6 2 6 5zM${x} ${y-1-h*3}c5 0 6-2 6-5-4 0-6 2-6 5z`, '#7cc05a', 'stroke-width="2"'); }).join(''),
+  can: () => (G.can >= 5 ? P('M20 24l-3-9 8 4M44 24l3-9-8 4', '#77716c', 'stroke-width="2.500"') + P('M15 27c0-9 7-13 17-13s17 4 17 13z', '#77716c') + P('M19 24c4-5 9-5 12-1h2c3-4 8-4 12 1l-3 3H22z', '#1c1530', 'stroke="none"') + C(26,24,2,'#fff','stroke="none"') + C(38,24,2,'#fff','stroke="none"') : P('M12 22h40v6H12zM27 22v-5h10v5', '#a9b4ba')) + P('M14 28h36l-4 31H18z', '#8796a0') + P('M24 34l2 19M32 34v19M40 34l-2 19', 'none', 'stroke-width="2"'),
+  shut: () => P('M16 4h32v56H16z', '#cfe3dc') + P('M16 22h32M42 10v7M42 28v14', 'none')
+};
+function draw(fresh) {
+  $('day').textContent = `Day ${G.day+1} of ${DAYS}`;
+  const cell = (it, i) => { const b = document.createElement('button'); b.className = 'it' + (it.id === sel ? ' sel' : '') + (bad(it) ? ' gone' : it.l === 0 ? ' late' : '') + (fresh ? ' in' : ''); if (fresh) b.style.animationDelay = i*45+'ms'; b.dataset.id = it.id; b.innerHTML = pic(it); b.setAttribute('aria-label', name(it) + (!bad(it) && it.l === 0 ? ', last day' : '')); b.setAttribute('aria-pressed', it.id === sel); b.onclick = () => pick(it); return b; };
+  const milk = document.createElement('button'); milk.className = 'it'; milk.id = 'milk'; milk.setAttribute('aria-label', 'The milk'); milk.innerHTML = S((G.hid && !G.moved ? DRAW.peek : '') + DRAW.milk); milk.onclick = look;
+  const had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.id : 0;
+  $('shelf').replaceChildren(milk, ...G.shelf.map(cell));
+  if (had) { const b = $('shelf').querySelector(`[data-id="${had}"]`); if (b) b.focus(); }
+  $('frz').replaceChildren($('frz').firstElementChild, ...[0,1,2].map(i => { const it = G.frz[i], b = document.createElement('button'); b.className = 'slot' + (it ? ' full' : ''); b.innerHTML = it ? pic(it) : ''; b.setAttribute('aria-label', it ? `Take out: ${F_(it).n}` : 'Empty spot in the freezer'); b.dataset.to = 'frz'; b.onclick = () => it ? thaw(i) : send('frz', b); return b; }));
+  $('yard').replaceChildren(...Object.keys(TO).map(k => { const b = document.createElement('button'), left = CAP[k] ? CAP[k] - (G.use[k] || 0) : 0; b.className = 'to' + (CAP[k] && !left ? ' full' : ''); b.dataset.to = k; b.innerHTML = S(Y[k]()) + `<span>${TO[k]}</span><small></small>`;
+    b.lastElementChild.textContent = CAP[k] ? (left ? '● '.repeat(left).trim() : 'done') : k === 'can' ? `${Math.floor(G.can)} of ${CAN}` : k === 'gar' ? (G.scoop ? `compost: ${G.scoop}` : '') : '';
+    if (CAP[k]) b.setAttribute('aria-label', `${TO[k]}, ${left} more today`);
+    b.onclick = () => k === 'shut' ? shut() : k === 'gar' ? garden() : send(k, b); return b; }));
+  $('env').textContent = G.env.length ? 'Seeds to plant: ' + G.env.map(k => SEED[k]).join(', ') : G.beds.length ? 'In the garden: ' + G.beds.map(b => SEED[b.k]).join(', ') : '';
+}
+function options(it) {
+  const f = F_(it), a = [];
+  if (f.ask && !it.known) return [['A pumpkin', () => say(name(it), 'Are you sure?', '', options(it))], ['A zucchini', () => say(name(it), 'Are you sure?', '', options(it))], ['I don’t know', () => { it.known = 1; store.found['e-idk'] = 1; say('That’s right', 'Nobody does. Squash crosses with whatever’s blooming next to it, so it could be part anything. Nobody eats it unless somebody knows.', 'ok', options(it)); save(); draw(); }]];
+  if (moldy(it) && f.firm) a.push(['Cut it off, and an inch past it', () => trim(it)]);
+  if (bad(it)) return a;
+  if (f.to && f.cut) a.push([f.cut, () => { it.k = f.to; it.l = Math.min(it.l, F[f.to].l); pick(it, 1); }]);
+  if (f.seed && !it.seeded) a.push([f.cut || 'Save the seeds', () => seeds(it)]);
+  if (f.noseed) a.push(['Save the seeds', () => say('It hasn’t got any', f.noseed, 'no')]);
+  return a;
+}
+function pick(it, stay) { warned = 0; sel = sel === it.id && !stay ? null : it.id; if (sel) say(name(it), F_(it).ask && !it.known ? F_(it).i + ' What is it?' : info(it), '', options(it)); else say('Put it back', 'Take your time. The door’s open, though.', ''); draw(); }
+function look() {
+  sel = null; warned = 0;
+  if (G.hid) { const m = G.hid; G.hid = null; G.moved = 1; G.shelf.unshift(m); say(name(m), m.rot ? 'He was behind the milk. He had two days.' : F_(m).i, m.rot ? 'no' : '', options(m)); sel = m.id; tone(3); }
+  else say('The milk', ['There’s nobody behind it.', 'It’s past the date. The date’s mostly about how it tastes.', 'You looked behind it. That’s a good habit.'][G.day % 3], '');
+  save(); draw();
+}
+function trim(it) { const f = F_(it); it.k = f.to || it.k + '2'; it.rot = 0; it.l = F[it.k].l; it.seeded = 1; G.can += .25; say(name(it), 'You kept the knife out of the mold. The piece you cut off went in the trash.', 'ok', options(it)); save(); draw(); }
+function seeds(it) { const k = F_(it).seed; it.seeded = 1; plant('s', k); if (!G.env.includes(k) && !G.beds.some(b => b.k === k)) G.env.push(k); say('Saved', { potato: 'A potato’s its own seed. Every eye’s a plant.', bean: 'A bean’s a seed. You just can’t tell anybody at dinner.', squash: 'You wrote “I don’t know” on the envelope.', tomato: 'You rinsed the slime off and put them on a paper towel.' }[k] || 'You put them on a paper towel to dry.', 'ok', options(it)); tone(4); save(); draw(); }
+function garden() {
+  const it = G.shelf.find(x => x.id === sel); warned = 0;
+  if (it && F_(it).seed && !it.seeded && !bad(it)) return say(name(it), 'You don’t have to bury the whole thing. Get the seeds first.', 'no', options(it));
+  if (!G.env.length) return say('The garden', G.beds.length ? 'It’s coming along.' : 'It needs seeds, and it needs compost. Ugly vegetables have perfectly good seeds.', '');
+  if (!G.scoop) return say('The garden', G.pile.length ? 'You’ve got seeds, but the compost isn’t done yet.' : 'You’ve got seeds, but there’s no compost. Go put something in the pile.', '');
+  const k = G.env.shift(); G.scoop--; G.beds.push({ k, d: G.day }); say('Planted', k === 'squash' ? 'The sign says “I don’t know.”' : `The sign says “${SEED[k]}.”`, 'ok'); tone(4); save(); draw();
+}
+function thaw(i) { const it = G.frz.splice(i, 1)[0]; it.l = 1; it.thaw = 1; G.shelf.push(it); warned = 0; pick(it, 1); save(); }
+function fly(from, to, it) { if (calm || !from || !to || !from.animate) return; const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), d = document.createElement('div'); d.className = 'fly'; d.innerHTML = pic(it); d.style.left = a.left + a.width/2 - 31 + 'px'; d.style.top = a.top + a.height/2 - 31 + 'px'; document.body.append(d); const dx = b.left + b.width/2 - a.left - a.width/2, dy = b.top + b.height/2 - a.top - a.height/2; d.animate([{ transform: 'none' }, { transform: `translate(${dx*.5}px,${dy*.5-46}px) rotate(20deg)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) scale(.45) rotate(50deg)`, opacity: .6 }], { duration: 380, easing: 'ease-in' }).onfinish = () => d.remove(); }
+function send(k, btn) {
+  warned = 0; const it = G.shelf.find(x => x.id === sel);
+  if (!it) return say(k === 'frz' ? 'The freezer' : TO[k], { eat: 'That’s you and whoever’s home. Two things a day.', dog: 'They’d like you to know they haven’t eaten in years.', chk: 'You bring them scraps, and they leave you eggs.', pig: 'They’ve got names, and nobody’s selling them.', com: 'Fruit, vegetables, coffee and eggshells. It takes three days here. It takes months in a real yard.', can: G.can >= 5 ? 'Somebody’s been in it.' : 'Try not to fill it up.', frz: 'It stops the clock. There’s room for three.' }[k], '');
+  const f = F_(it), b = bad(it), t = moldy(it) ? 0 : 1; let r;
+  if (k === 'can') r = 'x'; else if (b) r = f.bad && f[k] ? f[k] : it.rot && f.firm && k === 'eat' ? '-Cut it off first.' : f.firm && k === 'eat' ? '-Cut it off first.' : BAD[k][t]; else r = f[k];
+  if (!r) r = k === 'frz' ? '-That doesn’t freeze well.' : '-No.';
+  if (r === 1) r = OK[k];
+  if (r[0] === '-') { G.no++; say(k === 'eat' || k === 'com' || k === 'frz' ? 'No' : `Not for the ${TO[k].toLowerCase()}`, r.slice(1), 'no', options(it)); tone(0); return save(); }
+  if (k === 'frz' ? G.frz.length >= 3 : CAP[k] && (G.use[k] || 0) >= CAP[k]) return say(k === 'frz' ? 'The freezer' : TO[k], FULL[k], 'no', options(it));
+  fly($('shelf').querySelector(`[data-id="${it.id}"]`), btn, it);
+  G.shelf = G.shelf.filter(x => x !== it); sel = null;
+  if (k === 'frz') { G.frz.push(it); say('Frozen', r, 'ok'); }
+  else if (k === 'can') {
+    G.can++; if (f.bad) G.forced++; else G.waste++;
+    say(f.bad ? 'That’s trash' : it.rot ? 'It was good when you got it' : 'You wasted that', f.bad ? (moldy(it) ? 'You wrapped it up, put the lid on, and wiped down the shelf.' : 'You wrapped it up and put the lid on.') : it.rot ? 'It’s in the trash now.' : 'There was nothing wrong with it.', f.bad ? 'ok' : 'no');
+  } else {
+    G.use[k] = (G.use[k] || 0) + 1; if (k === 'eat') G.eat++; else if (k === 'com') G.com++; else G.fed++; if (k === 'chk') G.laid = 1;
+    if (k === 'com') { G.pile.push({ d: G.day }); const v = f.vol || (!it.seeded && f.seed); if (v && !G.vol.some(p => p.k === v)) G.vol.push({ k: v, d: G.day }); }
+    for (const l of (k === 'eat' || it.k === 'egg') && f.left || []) G.shelf.push(make(l));
+    say({ eat: f.verb ? 'Dinner' : 'Eaten', dog: 'The dogs', chk: 'The chickens', pig: 'The pigs', com: 'Compost' }[k], r, 'ok');
+  }
+  tone(k === 'can' ? 1 : 2); save(); draw();
+  if (G.can >= CAN) setTimeout(() => finish(true), calm ? 0 : 700);
+}
+function shut() {
+  const last = [...G.shelf].filter(x => !bad(x) && x.l === 0);
+  if (G.day < DAYS-1 && last.length && !warned) { warned = 1; return say('Are you sure?', last.length > 1 ? `There’s ${last.length} things in there that won’t make it to tomorrow. Press it again if you don’t care.` : `This won’t make it to tomorrow: ${name(last[0]).replace(/^(An?|Some|The|Leftover) /, m => m.toLowerCase())}. Press it again if you don’t care.`, 'no'); }
+  G.day++; tone(1);
+  if (G.day >= DAYS) return finish(false);
+  if (!calm && $('fridge').animate) $('fridge').animate([{ filter: 'none' }, { filter: 'brightness(.12)' }, { filter: 'none' }], { duration: 700 });
+  morning(false); const r = $('fridge').getBoundingClientRect(); if (r.top < 0) $('fridge').scrollIntoView({ block: 'start' });
+}
+/* ---------- the end ---------- */
+const COON = '<g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="none" stroke-width="17" d="M604 214c24-2 26-22 18-34"/><path fill="none" stroke="#77716c" stroke-width="10" d="M604 214c24-2 26-22 18-34"/><path fill="none" stroke="#2b2726" stroke-width="10" stroke-dasharray="6 9" stroke-linecap="butt" d="M604 214c24-2 26-22 18-34"/><path fill="#77716c" d="M556 226c-6-40 6-58 24-58s32 18 26 58z"/><path fill="#a39c95" d="M568 226c-4-22 2-34 12-34s18 12 14 34z" stroke-width="2.500"/><path fill="#77716c" d="M556 124l-4-20 18 8M602 124l6-20-18 8"/><path fill="#77716c" d="M552 142c0-22 12-34 28-34s28 12 28 34c0 16-14 28-28 28s-28-12-28-28z"/><path fill="#e9e4da" d="M556 132c8-10 16-10 24-4 8-6 16-6 24 4l-6 18h-36z" stroke="none"/><path fill="#2b2726" d="M556 140c4-10 16-10 22-2l-6 12c-8 2-14-2-16-10zM604 140c-4-10-16-10-22-2l6 12c8 2 14-2 16-10z" stroke="none"/><circle cx="567" cy="141" r="3.500" fill="#fff" stroke="none"/><circle cx="593" cy="141" r="3.500" fill="#fff" stroke="none"/><path fill="#2b2726" d="M575 153h10l-5 6z" stroke-width="2"/></g>';
+const at = (d, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#1c1530" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">${d}</g>`;
+const canPic = `<svg viewBox="0 0 600 300" role="img" aria-label="A raccoon sitting in a full trash can with food all around him."><path fill="#24305c" d="M0 0h600v300H0z"/><path fill="#ffe9a8" d="M516 30a30 30 0 1 0 22 48 34 34 0 0 1-22-48z"/><path fill="#3f6a3a" d="M0 230c120-20 480-20 600 0v70H0z"/><g transform="translate(-570 -60) scale(1.5)">${COON}</g><g stroke="#10201f" stroke-width="5" stroke-linejoin="round"><path fill="#8796a0" d="M236 210h130l-14 84H250z"/><path fill="#a9b4ba" d="M226 200h150v16H226z"/><path d="M275 226l6 58M301 226v58M327 226l-6 58" fill="none"/></g>${at(DRAW.pizza,160,220,1.1)}${at(DRAW.banana,84,226,1)}${at(DRAW.fish,392,216,1.2)}${at(DRAW.cake,470,220,1)}${at(DRAW.pepper,20,220,1)}${at(DRAW.bones,540,226,.9)}</svg>`;
+function gardenPic(g) {
+  const all = g.s, leaf = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#1c1530" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="none" stroke-width="5" d="M0 0v-22"/><path fill="#7cc05a" d="M0-20c-16 0-22-8-22-18 14-1 22 6 22 18zM0-20c16 0 22-8 22-18-14-1-22 6-22 18z"/></g>`;
+  let o = '<svg viewBox="0 0 600 300" role="img" aria-label="A little garden with rows of sprouts, and more sprouts coming up by the compost."><path fill="#8fc1d6" d="M0 0h600v300H0z"/><path fill="#ffe9a8" d="M70 50a26 26 0 1 0 .1 0z"/><path fill="#7fae5c" d="M0 120c150-24 450-24 600 0v180H0z"/><g stroke="#1c1530" stroke-width="4" stroke-linejoin="round"><path fill="#7a4f2e" d="M24 160h350l22 120H6z"/><path fill="none" stroke="#553419" stroke-width="4" d="M20 200h362M12 240h376"/><path fill="#6b4527" d="M410 236c10-62 42-96 86-96s76 34 86 96z"/></g>';
+  o += at('<g stroke-width="2"><path fill="#d98a2c" d="M12 46c4-6 10-6 13-1-4 4-9 5-13 1zM34 34c4-6 10-5 12 0-4 4-9 4-12 0zM40 50c4-6 10-6 13-1-4 4-9 5-13 1zM22 34c-1-6 3-9 8-7 0 5-3 8-8 7z"/></g>', 426, 126, 2.1);
+  all.forEach((k, i) => { const x = 58 + (i%4)*88, y = i < 4 ? 200 : 268; o += leaf(x, y, .9) + `<g stroke="#1c1530" stroke-width="3"><path fill="none" stroke="#6b4a2b" stroke-width="5" d="M${x+30} ${y+4}v-30"/><path fill="#fff3dc" d="M${x+8} ${y-54}h46v32H${x+8}z"/></g><g transform="translate(${x+17} ${y-52}) scale(.44)" stroke="#1c1530" stroke-width="3" stroke-linejoin="round" fill="none">${DRAW[k]}</g>`; });
+  g.v.forEach((k, i) => { o += leaf([432, 560, 470, 528, 500, 584, 408][i], [252, 256, 270, 274, 256, 284, 284][i], .8); });
+  return o + '</svg>';
+}
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length-1];
+async function packet(g, c) {
+  const cv = document.createElement('canvas'), x = cv.getContext('2d'), W = cv.width = 600, H = cv.height = 840;
+  try { await Promise.all([document.fonts.load('40px "Bowlby One"'), document.fonts.load('800 24px Overpass'), document.fonts.load('400 24px Overpass')]); } catch (e) {}
+  x.fillStyle = '#fff3dc'; x.fillRect(0, 0, W, H); x.strokeStyle = '#1c1530'; x.lineWidth = 10; x.strokeRect(5, 5, W-10, H-10);
+  x.fillStyle = '#b3202c'; x.fillRect(10, 10, W-20, 150); x.beginPath(); x.moveTo(10, 160); x.lineTo(W-10, 160); x.lineWidth = 6; x.stroke();
+  x.textAlign = 'center'; x.fillStyle = '#fff3dc'; x.font = '400 60px "Bowlby One",Impact,sans-serif'; x.fillText('Seeds', W/2, 86); x.font = '800 24px Overpass,sans-serif'; x.fillText('Don’t throw this out', W/2, 130);
+  const img = (d, X, Y, s) => new Promise(r => { const i = new Image(); i.onload = () => { x.drawImage(i, X, Y, s, s); r(); }; i.onerror = r; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(S(d).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" ')); });
+  const n = g.s.length, z = n > 4 ? 118 : 140, per = n > 4 ? 4 : Math.max(n, 1);
+  for (let i = 0; i < n; i++) { const r = Math.floor(i/per), inRow = Math.min(per, n - r*per); await img(DRAW[g.s[i]], W/2 - inRow*z/2 + (i%per)*z, (n > 4 ? 178 : 215) + r*128, z - 12); }
+  x.fillStyle = '#1c1530'; x.font = '800 25px Overpass,sans-serif';
+  const wrap = (t, y) => { let l = ''; for (const w of t.split(' ')) { if (x.measureText(l + w).width > W-90) { x.fillText(l.trim(), W/2, y); y += 32; l = ''; } l += w + ' '; } x.fillText(l.trim(), W/2, y); return y + 40; };
+  let y = 480; y = wrap(n ? 'Saved: ' + list(g.s.map(k => SEED[k])) : 'Nothing saved on purpose', y); x.font = '400 25px Overpass,sans-serif'; if (g.v.length) wrap(`Coming up on their own: ${g.v.length}. We didn’t plant ${g.v.length > 1 ? 'those' : 'that'}.`, y);
+  x.fillStyle = '#1c1530'; x.fillRect(60, 670, W-120, 104); x.fillStyle = '#ffc93c'; x.font = '400 66px "Bowlby One",Impact,sans-serif'; x.fillText(c.split('').join(' '), W/2, 746); x.fillStyle = '#1c1530'; x.font = '400 20px Overpass,sans-serif'; x.fillText('Get Wasted. THSL Holiday Special', W/2, 808);
+  return cv.toDataURL('image/png');
+}
+async function finish(full) {
+  const left = G.shelf.concat(G.hid ? [G.hid] : []).filter(x => x.rot).length; G.waste += left; const w = G.waste;
+  for (const p of G.vol) plant('v', p.k);
+  store.found[full ? 'e-raccoon' : w ? 'e-done' : 'e-clean'] = 1; if (!full && (store.best === null || w < store.best)) store.best = w; store.run = null; keep();
+  const g = store.garden, any = g.s.length + g.v.length, c = any ? code(g) : '', r = G;
+  $('game').hidden = true; $('end').hidden = false; $('day').textContent = '';
+  const t = full ? ['You got wasted', 'The can’s full, and the lid won’t shut. The raccoon’s having a wonderful week.'] : !w ? ['Nothing got wasted', 'What went in the trash had to go in the trash. The raccoon left you a bad review.'] : w < 4 ? ['Hardly wasted', 'That’s better than most people do in one refrigerator.'] : w < 9 ? ['A little wasted', 'It happens. Look behind the milk more.'] : ['Pretty wasted', 'The raccoon says thank you.'];
+  $('end').innerHTML = `<div class="page"><div class="pic">${full ? canPic : gardenPic(g)}</div><h2>${t[0]}</h2><p>${t[1]}</p><ul class="nums"><li><b>${w}</b>wasted</li><li><b>${r.forced}</b>had to go</li><li><b>${r.eat}</b>eaten</li><li><b>${r.fed}</b>fed to somebody</li><li><b>${r.com}</b>composted</li><li><b>${r.no}</b>times you got stopped</li></ul>${full && any ? `<div class="pic">${gardenPic(g)}</div>` : ''}${any ? `<h2>The garden</h2><p>${g.s.length ? `You saved seeds: ${list(g.s.map(k => SEED[k]))}. ` : 'You didn’t save any seeds. '}${g.v.length ? (g.v.length > 1 ? `There’s ${g.v.length} things coming up by the compost, and nobody planted those.` : 'There’s one thing coming up by the compost, and nobody planted it.') : ''} Give it some time. Something’s going to come up.</p><img id="pk" data-c="${c}" alt="A seed packet. The code on it is ${c}."><p>Keep the packet. The garden’s saved in this browser, and browsers forget things. The packet doesn’t.</p><div class="row"><span class="code">${c}</span><a id="dl" class="btn" download="seed-packet-${c}.png">Save the picture</a></div>` : '<p>There’s nothing in the garden. Next time, save the seeds.</p>'}<button class="go" id="again">Go again</button>${store.best !== null ? `<p>Least you’ve ever wasted: ${store.best}</p>` : ''}</div>`;
+  $('again').onclick = begin; scrollTo(0, 0); tone(full ? 1 : 4);
+  if (any) { const u = await packet({ s: [...g.s], v: [...g.v] }, c); if ($('pk') && $('pk').dataset.c === c) { $('pk').src = u; $('dl').href = u; } }
+}
+/* ---------- the front ---------- */
+function begin() { $('start').hidden = $('end').hidden = true; $('game').hidden = false; newRun(); scrollTo(0, 0); }
+function front() {
+  const g = store.garden, any = g.s.length + g.v.length;
+  $('start').innerHTML = `<div class="page"><div class="pic">${canPic.replace('A raccoon sitting in a full trash can with food all around him.', 'A raccoon sitting in a trash can. He’s optimistic.')}</div><h2>Ten days, one refrigerator</h2><p>Every morning there’s more food in it. Eat it, feed it to somebody, put it in the compost, or freeze it. <b>Try not to throw anything out.</b></p><p>Ugly food is just food. Bruises come off. Moldy food’s trash, unless it’s hard enough to cut an inch past the mold. If you try something that would hurt somebody, you’ll get stopped.</p><p>Save the seeds, and put them in the garden when the compost’s ready. And look behind the milk.</p>${store.run ? '<button class="go" id="res"></button>' : ''}<button class="go" id="new">${store.run ? 'Start over' : 'Open the refrigerator'}</button>${any ? `<div class="pic">${gardenPic(g)}</div><p>Your garden’s still there. The code for it is <b>${code(g)}</b>.</p>` : ''}<p>Got a seed packet? Type in the code.</p><div class="row"><input id="inp" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Seed packet code"><button id="use">Plant it</button></div><p id="got" aria-live="polite"></p></div>`;
+  $('new').onclick = begin;
+  if (store.run) { $('res').textContent = `Go back to day ${store.run.day+1}`; $('res').onclick = () => { G = store.run; uid = 1 + Math.max(0, ...[...G.shelf, ...G.frz, ...(G.hid ? [G.hid] : [])].map(x => x.id)); $('start').hidden = true; $('game').hidden = false; say(`Day ${G.day+1}`, 'It’s how you left it.', ''); draw(1); scrollTo(0, 0); }; }
+  const use = () => { const d = decode($('inp').value); if (!d) { $('got').textContent = 'That’s not one of ours. Check it against the packet.'; return; } d.s.forEach(k => plant('s', k)); d.v.forEach(k => plant('v', k)); keep(); front(); $('got').textContent = 'It’s in the garden.'; };
+  $('use').onclick = use; $('inp').onkeydown = e => { if (e.key === 'Enter') use(); };
+}
+/* ---------- sound. the tune is Kehai Interim's (CNSW), from Rasputin Day Disco ---------- */
+let ac, bus, timer = 0, bar = 0, when = 0;
+const VV = [[69,1,71,1,72,1,72,1],[74,1,72,1,71,1,69,1],[71,3,0,1],[69,2,72,1,76,1],[77,1,76,1,74,1,74,1],[72,1,71,1,69,1,68,1],[69,4],[0,4]],
+  BB = [[77,1.5,74,.5,77,2],[76,1.5,72,.5,76,2],[74,1.5,71,.5,76,2],[72,1,71,1,69,2],[77,1.5,74,.5,77,2],[79,1.5,74,.5,79,2],[76,1,74,1,71,1,68,1],[69,4]],
+  CH = {a:[45,57,60,64],d:[50,57,62,65],e:[40,56,59,64],g:[43,55,59,62]}, FORM = [[VV,'adeadeaa'],[VV,'adeadeaa'],[BB,'daeadgea'],[VV,'adeadeaa']], SPB = 60/92;
+const hz = n => 440*2**((n-69)/12);
+function ping(f, t, v, d, type = 'sine', to = bus) { const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.value = f; a.gain.setValueAtTime(1e-4, t); a.gain.linearRampToValueAtTime(v, t+.006); a.gain.exponentialRampToValueAtTime(4e-4, t+d); o.connect(a); a.connect(to); o.start(t); o.stop(t+d+.02); }
+const spoon = (n, t, v) => { const f = hz(n); ping(f, t, v, .9); ping(f*2.76, t, v*.28, .25); ping(f*5.4, t, v*.1, .09); };
+function fill() { while (when < ac.currentTime + 1.4) { const [tune, names] = FORM[Math.floor(bar/8)%4], j = bar%8, c = CH[names[j]]; let b = 0; for (let i = 0; i < tune[j].length; i += 2) { if (tune[j][i]) spoon(tune[j][i], when + b*SPB, .2); b += tune[j][i+1]; } for (let q = 0; q < 4; q++) { ping(hz(q%2 ? c[2] : c[0] < 48 ? c[0]+12 : c[0]), when + q*SPB, q%2 ? .07 : .15, .5, 'triangle'); if (q%2) ping(hz(c[3]), when + (q+.5)*SPB, .045, .35, 'triangle'); } bar++; when += 4*SPB; } }
+function tone(k) { if (!timer) return; const t = ac.currentTime + .01; if (k === 0) { ping(196, t, .14, .16, 'triangle'); ping(165, t+.12, .14, .22, 'triangle'); } else if (k === 1) ping(98, t, .26, .3, 'triangle'); else if (k === 2) ping(660, t, .1, .14); else if (k === 3) { ping(330, t, .1, .2); ping(311, t+.16, .1, .3); } else [523,659,784].forEach((f, i) => ping(f, t+i*.09, .1, .35)); }
+$('mute').onclick = () => {
+  const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+  if (timer) { clearInterval(timer); timer = 0; const o = bus; o.gain.setTargetAtTime(0, ac.currentTime, .05); setTimeout(() => o.disconnect(), 400); }
+  else { ac = ac || new A(); ac.resume(); bus = ac.createGain(); bus.gain.value = .6; bus.connect(ac.destination); bar = 0; when = ac.currentTime + .08; fill(); timer = setInterval(fill, 300); }
+  $('mute').textContent = timer ? 'Quiet' : 'Music'; $('mute').setAttribute('aria-pressed', !!timer);
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden && timer) $('mute').click(); });
+function count() { let n = 1; try { for (const k of Object.keys(localStorage)) if (k.startsWith('rmmb-')) { try { n += Object.keys((JSON.parse(localStorage[k]) || {}).found || {}).length; } catch (e) {} } } catch (e) {} $('num').textContent = n; }
+front(); count();
+</script></body></html>
