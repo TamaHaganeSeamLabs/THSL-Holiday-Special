@@ -141,6 +141,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:800;padding:0}
 <div id="knit"><a id="st" href="https://consciousnodesoftworks.neocities.org/cupboard/" aria-label="Nothing" hidden></a><span id="num" aria-hidden="true">1</span></div>
 <script type="application/json" id="movies">[
 {"t":"54","y":1998,"a":"grown-ups","k":["disco"],"n":"Studio 54","b":"Labcoat","r":"R"},
+{"t":"The 6 Ultra Brothers vs. the Monster Army","y":1974,"a":"teens","k":["up","religious","fish"],"n":"A boy gets killed at the temple and comes back as Hanuman. Then six guys with fish faces show up to help. * Flag: the boy gets shot, and you see it","b":"Pixie"},
 {"t":"The 6th Day","y":2000,"a":"teens","k":["frozen"],"n":"","r":"PG-13"},
 {"t":"8 Heads in a Duffel Bag","y":1997,"a":"grown-ups","k":["parts","scary"],"n":"Heads keep getting up / talking","r":"R"},
 {"t":"9","y":2009,"a":"teens","k":["cartoon","scary"],"n":"Little burlap people, after everybody else is gone","b":"Labcoat","r":"PG-13"},
@@ -648,6 +649,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:800;padding:0}
 {"t":"The Secret of NIMH","y":1982,"a":"kids","k":["cats","cartoon"],"n":"Don Bluth, rats, magic amulet","r":"G"},
 {"t":"Sgt. Kabukiman N.Y.P.D.","y":1990,"a":"grown-ups","k":["parts","scary"],"n":"From Troma"},
 {"t":"Shaun of the Dead","y":2004,"a":"grown-ups","k":["zombies","up","eaten","scary"],"n":"Zombies, and a pub","b":"Labcoat","r":"R"},
+{"t":"Shin Ultraman","y":2022,"a":"teens","k":["up","fish"],"n":"A man dies saving a kid, and then he comes back to work and he’s a little different","b":"Pixie"},
 {"t":"The Silence of the Lambs","y":1991,"a":"grown-ups","k":["food","eaten","scary"],"n":"“I ate his liver with fava beans”","r":"R"},
 {"t":"Silent Night","y":2012,"a":"grown-ups","k":["xmas","scary"],"n":"Remake, more or less","r":"R"},
 {"t":"Silent Night, Deadly Night","y":1984,"a":"grown-ups","k":["xmas","scary"],"n":"","r":"R"},
@@ -723,6 +725,10 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:800;padding:0}
 {"t":"Turner & Hooch","y":1989,"a":"kids","k":["dogs"],"n":"The dog dies","r":"PG"},
 {"t":"’Twas the Night Before Christmas","y":1974,"a":"everybody","k":["xmas","cartoon","short"],"n":"Rankin/Bass mice","r":"TV-G"},
 {"t":"Two Thousand Maniacs!","y":1964,"a":"grown-ups","k":["eaten","parts","scary"],"n":""},
+{"t":"Ultraman","y":1966,"a":"kids","k":["up","fish","food"],"n":"Look at his face. He ran into a guy by accident and killed him, so he split his life with him. He only gets three minutes. Also, there’s a spoon","b":"Pixie"},
+{"t":"Ultraman Mebius & Ultra Brothers","y":2006,"a":"kids","k":["fish"],"n":"The old guys come back for this one","b":"Pixie"},
+{"t":"Ultraman: Rising","y":2024,"a":"kids","k":["cartoon","fish","food"],"n":"His name’s Ken. The baby wants all the fish. Then she goes in a cocoon and comes out with wings","b":"Pixie","r":"PG"},
+{"t":"Ultraman Story","y":1984,"a":"kids","k":["fish"],"n":"Everybody’s got to train sometime","b":"Pixie"},
 {"t":"Uncle Sam","y":1996,"a":"grown-ups","k":["scary"],"n":"Killer in Uncle Sam suit, July 4","r":"R"},
 {"t":"Universal Soldier","y":1992,"a":"grown-ups","k":["zombies","up","frozen"],"n":"Dead soldiers reanimated","r":"R"},
 {"t":"Up","y":2009,"a":"kids","k":["dogs","cartoon"],"n":"There’s a big bird in it","b":"Labcoat","r":"PG"},
@@ -856,7 +862,7 @@ const kidSet=servingTable($('kidplay'),['main','side','under','dessert'],{button
   b.onclick=()=>{ q.textContent='Are you really a grown-up?'; r.hidden=false; }; n.onclick=()=>{ q.textContent='Then stay here. It’s the good table.'; r.hidden=true; }; y.onclick=()=>{ q.textContent=''; r.hidden=true; go('kids'); }; }
 for(const [v,x,s] of CAPS){ const b=el('button','',x); b.type='button'; b.dataset.x=v; b.append(el('small','',s)); b.onclick=()=>{ cap=v; kidSet(); document.body.classList.add('kid'); $('gate').hidden=true; $('kidplay').hidden=false; $$top(); }; $('caps').append(b); }
 /* ---- à la carte ---- */
-const HIS=[['Collective Invention',2015],['Poultrygeist: Night of the Chicken Dead',2006],['Piranha',1978],['Piranha 3DD',2012],['Home Alone',1990],['Home Alone 2: Lost in New York',1992],['Up',2009],['Sin City',2005]];
+const HIS=[['Collective Invention',2015],['Poultrygeist: Night of the Chicken Dead',2006],['Piranha',1978],['Piranha 3DD',2012],['Home Alone',1990],['Home Alone 2: Lost in New York',1992],['Up',2009],['Sin City',2005],['Ultraman',1966],['Shin Ultraman',2022],['Ultraman: Rising',2024]];
 const order=new Set(); let young=''; let shown=[]; const luck=new Map();
 for(const [v,x] of [['','Anybody'],...AGES]){ const b=el('button','',x); b.type='button'; b.dataset.x=v; b.onclick=()=>{ young=v; draw(); }; $('ca').append(b); }
 const foods=d=>[...d[2],...ALWAYS].map(k=>KINDS.find(x=>x[0]===k)[3]+'|'+k);
@@ -890,7 +896,7 @@ const FOIL='<path d="M26 92Q30 40 80 38Q130 40 134 92Q80 112 26 92Z" fill="#b9c0
 const CAKE=(y,c)=>`<ellipse cx="80" cy="${y+8}" rx="58" ry="15" fill="#fff" stroke="#d9d2c4" stroke-width="2"/><path d="M58 ${y+4}L58 ${y-14}L104 ${y-20}L104 ${y+2}Z" fill="${c}"/><path d="M58 ${y-14}L104 ${y-20}L92 ${y-26}Z" fill="#cfc9c0"/><path d="M58 ${y-5}L104 ${y-10}" stroke="#8d877e" stroke-width="3"/>`;
 const PLATES=[
  ['Kevin',DISH+FOIL,HIS],
- ['Justin',DISH+'<ellipse cx="80" cy="86" rx="26" ry="9" fill="#8a4a26"/><ellipse cx="72" cy="83" rx="5" ry="3" fill="#5e2f16"/><ellipse cx="86" cy="86" rx="5" ry="3" fill="#5e2f16"/><ellipse cx="82" cy="80" rx="5" ry="3" fill="#5e2f16"/>',[['In Time',2011],['The Postman',1997],['The Big Chill',1983],['Barbie',2023]]],
+ ['Justin',DISH+'<ellipse cx="80" cy="86" rx="26" ry="9" fill="#8a4a26"/><ellipse cx="72" cy="83" rx="5" ry="3" fill="#5e2f16"/><ellipse cx="86" cy="86" rx="5" ry="3" fill="#5e2f16"/><ellipse cx="82" cy="80" rx="5" ry="3" fill="#5e2f16"/>',[['In Time',2011],['The Postman',1997],['The Big Chill',1983],['Barbie',2023],['Ultraman',1966]]],
  ['Brayden',DISH+CAKE(84,'#a59d92')+CAKE(58,'#b3aa9d')+CAKE(32,'#998f84'),[['The Refrigerator',1991],['Butter',2011],['The Platform',2019],['A Christmas Carol',1951],['Scrooge',1970],['Scrooged',1988],['The Muppet Christmas Carol',1992],['A Christmas Carol',2009],['Groundhog Day',1993],['The Menu',2022],['Babette’s Feast',1987],['Big Night',1996],['The Cook, the Thief, His Wife & Her Lover',1989],['The Greasy Strangler',2016]]],
  ['Charles',DISH+'<path d="M50 92Q64 86 78 92T106 92" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>',[['All Dogs Go to Heaven',1989],['A Charlie Brown Christmas',1965],['Willy Wonka & the Chocolate Factory',1971],['Charlie and the Chocolate Factory',2005],['Charlie, the Lonesome Cougar',1967]]]];
 let whose='';
