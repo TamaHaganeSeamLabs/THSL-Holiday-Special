@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!-- The Fall of a Man. Lore by SD Pixie Rapp. Written out and drawn by Sextant (THSL). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fall of a Man</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="The Fall of a Man">
+<meta property="og:description" content="He’s a chicken. He had two days.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="He’s a chicken. He had two days. To be read aloud in front of the refrigerator, with the door shut.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&family=Overpass:wght@800;900&display=swap">
+<style>
+:root{color-scheme:light;--paper:#dcbc8c;--ink:#24150a;--soft:#573617;--red:#8f1524}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;position:relative;display:flow-root;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Crect width='220' height='220' fill='%238cc5bb'/%3E%3Cg fill='none' stroke-linecap='round' stroke-width='5'%3E%3Cpath stroke='%23f6f1de' d='M24 52q18-34 44-10M150 176q30-8 26 26'/%3E%3Cpath stroke='%23d8604c' d='M134 40q30 8 12 36M36 164q-8-30 24-28'/%3E%3Cpath stroke='%232f6f73' d='M90 106q26-22 40 8M196 92q-26 14-6 38'/%3E%3C/g%3E%3Cg fill='%232f6f73'%3E%3Ccircle cx='14' cy='112' r='2.500'/%3E%3Ccircle cx='104' cy='20' r='2'/%3E%3Ccircle cx='190' cy='30' r='2.500'/%3E%3Ccircle cx='104' cy='196' r='2.500'/%3E%3Ccircle cx='70' cy='92' r='2'/%3E%3C/g%3E%3Cg fill='%23f6f1de'%3E%3Ccircle cx='178' cy='148' r='2.500'/%3E%3Ccircle cx='58' cy='206' r='2'/%3E%3Ccircle cx='120' cy='148' r='2'/%3E%3Ccircle cx='206' cy='206' r='2'/%3E%3C/g%3E%3C/svg%3E") 50% 0;color:var(--ink);font:19px/1.5 "IM Fell English",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Pirata One","IM Fell English",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-align:center;text-wrap:balance}
+h1{font-size:clamp(42px,10vw,74px)}h2{font-size:clamp(32px,7vw,44px);margin-top:56px}
+p{margin:0 0 14px}
+/* the counter. everything on it is drawn from above */
+#counter{position:absolute;inset:0;overflow:hidden;z-index:0}
+#counter svg{position:absolute;overflow:visible}
+/* the grocery bag he came home in, laid out flat */
+main{position:relative;z-index:1;isolation:isolate;max-width:780px;width:calc(100% - 24px);margin:104px auto 236px;padding:clamp(48px,8vw,76px) clamp(20px,9vw,88px) clamp(40px,7vw,66px)}
+.bag{position:absolute;inset:0;z-index:-1;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 0 0/16px 9px repeat-x,linear-gradient(#000 0 0) 0 8.5px/100% calc(100% - 8.5px) no-repeat;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 0 0/16px 9px repeat-x,linear-gradient(#000 0 0) 0 8.5px/100% calc(100% - 8.5px) no-repeat}
+.bag.sh{background:#1d3b3c66;transform:translate(6px,8px)}
+.bag.pa{background:linear-gradient(90deg,#0000 10.6%,#7a52222e 11%,#fff3d64d 11.35%,#0000 11.8% 88.2%,#7a52222e 88.6%,#fff3d64d 88.95%,#0000 89.4%),repeating-linear-gradient(#0000 0 1290px,#7a522230 1300px,#fff3d650 1304px,#0000 1310px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5 .045' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .62 -.24'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(130px 96px at 84% 1180px,#a87a3a40,#a87a3a2b 70%,#0000 72%),radial-gradient(90px 120px at 9% 2650px,#a87a3a3b,#a87a3a26 70%,#0000 72%),linear-gradient(var(--paper),#d6b482)}
+.sub{text-align:center;font-style:italic;color:var(--soft);max-width:28em;margin:12px auto 24px;text-wrap:balance}
+#pic{display:block;width:100%;height:auto;border:3px solid var(--ink)}
+#hum{display:block;margin:18px auto 0;min-height:50px;padding:6px 22px;border:3px solid var(--ink);border-radius:8px;background:#f4ead2;color:var(--ink);font:400 23px/1.1 "Pirata One",Georgia,serif;cursor:pointer;touch-action:manipulation}
+#hum:hover{background:#fff8e6}#hum[aria-pressed=true]{background:#1d3b4c;color:#fff9dc}
+/* his sticker */
+#tag{width:244px;margin:34px 0 -8px auto;transform:rotate(3deg);background:#fffef6;border-radius:9px;padding:9px 13px 10px;box-shadow:2px 3px 0 #0003;font:800 13px/1.35 Overpass,"Trebuchet MS",sans-serif}
+#tag b{display:block;font-weight:900;font-size:22px;line-height:1.15;color:#b3202c}#tag span{display:block}
+#tag i{display:block;height:30px;margin-top:7px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff0 2px 5px,#111 5px 6px,#fff0 6px 8px,#111 8px 12px,#fff0 12px 14px,#111 14px 15px,#fff0 15px 19px)}
+@media(min-width:700px){#tag{margin-right:-26px}}
+ol{list-style:none;counter-reset:v;margin:22px 0 0;padding:0}
+ol>li{counter-increment:v;position:relative;padding-left:38px;margin-bottom:14px}
+ol>li::before{content:counter(v);position:absolute;left:0;top:-3px;font:26px/1.3 "Pirata One",Georgia,serif;color:var(--red)}
+.notes{margin-top:44px;border-top:2px solid #57361788;padding-top:18px;font-size:17px}
+summary{cursor:pointer;min-height:44px;line-height:44px}
+a{color:var(--red)}.home{display:block;text-align:center;min-height:44px;line-height:44px;margin-top:16px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+</style></head><body>
+<div id="counter" aria-hidden="true"><svg viewBox="0 0 258 176" style="width:210px;top:-34px;left:max(-46px,calc(50% - 560px));transform:rotate(-7deg)"><g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="250" height="168" rx="16" fill="#d8a25c"/><path fill="none" stroke="#b27a38" stroke-width="3" d="M20 40h218M20 82h150M60 124h178M20 150h120"/><circle cx="230" cy="26" r="9" fill="#8cc5bb"/><path fill="#dfe7e8" d="M36 116L176 60q14-4 14 8 0 14-20 22L50 134z"/><path fill="#2b2726" d="M46 112l12 26-56 26q-14 4-18-8t8-18z"/><g fill="#fff" stroke="none"><circle cx="4" cy="146" r="3"/><circle cx="26" cy="137" r="3"/></g><path fill="#e8812e" d="M150 122l60-16 6 14-60 14zM120 146l22-8 4 12-22 6z" stroke-width="3"/></g></svg><svg viewBox="0 0 200 200" style="width:172px;top:-46px;right:max(-34px,calc(50% - 540px))"><g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="100" cy="100" r="94" fill="#c98a3e"/><circle cx="100" cy="100" r="78" fill="#a86d2a"/><g fill="#69a84c"><path d="M40 92c-8-30 22-44 40-30 10-22 46-16 48 8 28-6 46 24 26 44 14 26-16 46-38 34-14 22-50 14-50-10-30 4-46-26-26-46z"/></g><g fill="none" stroke="#3f7a2c" stroke-width="3"><path d="M62 88q18 4 24 22M122 74q-6 18-24 22M138 122q-16-10-34 2M80 142q4-16 18-20"/></g><circle cx="78" cy="118" r="13" fill="#d8403a" stroke-width="3"/><circle cx="130" cy="98" r="13" fill="#d8403a" stroke-width="3"/><circle cx="104" cy="68" r="12" fill="#d8403a" stroke-width="3"/></g></svg><svg viewBox="0 0 212 128" style="width:200px;top:900px;left:calc(50% - 620px);transform:rotate(9deg)"><g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="168" cy="54" r="40" fill="none" stroke="#fff" stroke-width="6" opacity=".75"/><rect x="6" y="16" width="104" height="104" rx="6" fill="#fff"/><path fill="#dfe9ee" d="M6 48h104v40H6z"/><path fill="none" d="M6 68h104"/><path fill="#2f6fa8" d="M6 16h104v14H6zM6 106h104v14H6z" stroke-width="3"/></g></svg><svg viewBox="0 0 280 224" style="width:280px;top:1750px;left:calc(50% + 372px);transform:rotate(12deg)"><g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#efe3c8" d="M4 4h216v216H4z"/><path fill="#d9c9a4" d="M220 4l54 16v184l-54 16z"/><circle cx="112" cy="112" r="92" fill="#d89a4a"/><circle cx="112" cy="112" r="76" fill="#f0c04a"/><path fill="#efe3c8" d="M112 112L206 92q8 34-10 62z"/><g fill="#c4382c" stroke-width="3"><circle cx="82" cy="78" r="13"/><circle cx="134" cy="66" r="13"/><circle cx="70" cy="132" r="13"/><circle cx="118" cy="158" r="13"/></g><path fill="none" stroke-width="3" d="M112 112V20M112 112L34 160M112 112L40 60M112 112l24 90"/></g></svg><svg viewBox="0 0 126 244" style="width:124px;top:2600px;left:calc(50% - 545px);transform:rotate(-12deg)"><g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="118" height="236" rx="12" fill="#b9b2a2"/><g fill="#8f8878" stroke-width="3"><circle cx="34" cy="36" r="18"/><circle cx="92" cy="36" r="18"/><circle cx="34" cy="80" r="18"/><circle cx="92" cy="80" r="18"/><circle cx="34" cy="124" r="18"/><circle cx="92" cy="124" r="18"/><circle cx="34" cy="168" r="18"/><circle cx="92" cy="168" r="18"/><circle cx="34" cy="212" r="18"/><circle cx="92" cy="212" r="18"/></g><g fill="#f7ead2" stroke-width="3"><ellipse cx="34" cy="36" rx="14" ry="16"/><ellipse cx="92" cy="36" rx="14" ry="16"/><ellipse cx="34" cy="80" rx="14" ry="16"/><ellipse cx="34" cy="124" rx="14" ry="16"/><ellipse cx="92" cy="124" rx="14" ry="16"/><ellipse cx="92" cy="168" rx="14" ry="16"/><ellipse cx="34" cy="212" rx="14" ry="16"/></g></g></svg><svg viewBox="0 0 540 262" style="width:min(430px,76%);bottom:-14px;left:max(2%,calc(50% - 470px))"><g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="28" width="420" height="230" rx="34" fill="#c3d0d0"/><rect x="34" y="56" width="364" height="190" rx="24" fill="#93a7a9"/><circle cx="216" cy="150" r="24" fill="#6d8386"/><g fill="#10201f" stroke="none"><circle cx="208" cy="142" r="3.500"/><circle cx="224" cy="142" r="3.500"/><circle cx="208" cy="158" r="3.500"/><circle cx="224" cy="158" r="3.500"/><circle cx="216" cy="150" r="3.500"/></g><path fill="#e8eeee" d="M202 30h28v70q0 14-14 14t-14-14z"/><circle cx="216" cy="34" r="22" fill="#e8eeee"/><circle cx="352" cy="42" r="15" fill="#4b5f66"/><path fill="none" stroke-width="21" d="M352 42c50 0 44 52 4 58s-60 40-20 62 84-18 118 18"/><path fill="none" stroke="#b7c7c8" stroke-width="13" d="M352 42c50 0 44 52 4 58s-60 40-20 62 84-18 118 18"/><path fill="#4b5f66" d="M446 162l40-2 24 30-16 26-38-4-18-28z"/><circle cx="478" cy="176" r="5" fill="#ffe36b" stroke-width="2.500"/><circle cx="462" cy="200" r="5" fill="#ffe36b" stroke-width="2.500"/><path fill="none" stroke="#c8332f" stroke-width="4" d="M502 202l20 12M522 214l12-1M522 214l5 11"/></g></svg><svg viewBox="0 0 120 160" style="width:clamp(66px,18vw,96px);bottom:-14px;right:max(2%,calc(50% - 440px));transform:rotate(-9deg)"><g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#77716c" d="M54 150C40 110 40 80 46 58h50c6 24 4 56-6 92z"/><path fill="#2b2726" d="M46 62C34 40 20 34 16 20s12-14 18-2l12 20-6-28c-2-14 14-16 18-2l6 28 4-30c2-14 18-12 18 2l-4 30 14-20c8-10 20-2 14 10-8 16-14 22-18 38-10 12-36 12-46-4z"/></g></svg></div>
+<main><div class="bag sh" aria-hidden="true"></div><div class="bag pa" aria-hidden="true"></div>
+<h1>The Fall of a Man</h1>
+<p class="sub">A man, as in a raw chicken. To be read aloud in front of the refrigerator, with the door shut.</p>
+<svg id="pic" viewBox="0 0 640 350" role="img" aria-label="A dark kitchen at night. The refrigerator’s open, and the light’s pouring out of it. There’s a carton of milk in front, and behind it a plucked chicken is sitting very upright, holding a lettuce leaf in front of himself. Over at the sink, the sprayer has risen up out of its hole like a snake. By the back door, a raccoon stands guard on a trash can with a flashlight.">
+<defs><radialGradient id="lt" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff9dc" stop-opacity=".75"/><stop offset="1" stop-color="#fff9dc" stop-opacity="0"/></radialGradient><linearGradient id="bm" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffe88a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe88a" stop-opacity="0"/></linearGradient></defs>
+<path fill="#1f3a4a" d="M0 0h640v350H0z"/><path fill="#17303e" d="M0 286h640v64H0z"/><g stroke="#234557" stroke-width="2"><path d="M0 306h640M0 330h640M60 286l-24 64M170 286l-10 64M480 286l10 64M590 286l26 64"/></g>
+<path fill="#fff3b8" opacity=".22" d="M212 292h216l70 58H142z"/><ellipse cx="320" cy="150" rx="250" ry="190" fill="url(#lt)"/>
+<g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#dfe6df" d="M206 14h228v282H206z"/><path fill="#fffef4" d="M220 28h200v254H220z"/><path fill="#c9d3cc" d="M434 14l66 26v276l-66-20z"/><path fill="#eef2ea" d="M440 30l52 21v64l-52-14zM440 116l52 15v64l-52-10zM440 200l52 9v88l-52-15z"/>
+<path fill="#fff" d="M446 90l10 3v-14q-5-6-10-3zM460 94l10 3v-14q-5-6-10-3zM474 98l10 3v-14q-5-6-10-3z" stroke-width="2.500"/><path fill="#c8332f" d="M452 180l13 3v-34l-3-8h-7l-3 7z" stroke-width="2.500"/><path fill="#e9b52c" d="M472 184l13 3v-32l-3-8h-7l-3 7z" stroke-width="2.500"/>
+<path fill="none" stroke="#a9b8b2" d="M220 92h200M220 234h200"/><circle cx="320" cy="38" r="8" fill="#ffe36b" stroke-width="3"/>
+<path fill="#7fb7d6" d="M232 64h44v26h-44z" stroke-width="3"/><path fill="#c8332f" d="M229 56h50v9h-50z" stroke-width="3"/><path fill="#f3e2b4" d="M290 72h42v18h-42z" stroke-width="3"/><path fill="none" stroke-width="2.500" d="M290 78h42"/><path fill="#b98adf" d="M346 66h30v24h-30zM344 58h34v9h-34z" stroke-width="3"/><path fill="#f0d25a" d="M388 90l24-22v22z" stroke-width="3"/>
+<path fill="#d7ecd0" d="M228 242h184v34H228z" stroke-width="3"/><path fill="#69a84c" d="M240 262c-6-12 8-18 14-10 4-10 20-8 20 2 8-6 18 2 12 10M316 262c-6-12 8-18 14-10 4-10 20-8 20 2 8-6 18 2 12 10" stroke-width="2.500"/><path fill="#e8812e" d="M372 252l34 8-34 8z" stroke-width="2.500"/>
+</g>
+<g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(14 0)"><path fill="#f2c3a4" d="M300 176c-12 8-14 24-4 32l12-8M388 176c12 8 14 24 4 32l-12-8z"/>
+<path fill="#f2c3a4" d="M344 233c-36 0-50-26-42-54 6-18 24-26 29-40 1-8 25-8 26 0 5 14 23 22 29 40 8 28-6 54-42 54z"/><path fill="#d98f74" d="M331 139c0-9 26-9 26 0-6 8-20 8-26 0z"/>
+<path fill="none" stroke="#b87657" stroke-width="2.500" d="M326 170l3 2M362 168l3 2M344 158l3 2M316 188l3 2M372 190l3 2M352 172l3 2"/>
+<path fill="#f2c3a4" d="M316 206c-16-2-26 10-22 20l-3 6q-3 8 4 8t9-6l6-3c12 0 20-12 16-20zM372 206c16-2 26 10 22 20l3 6q3 8-4 8t-9-6l-6-3c-12 0-20-12-16-20z"/>
+<path fill="#6fb04f" d="M330 186c8-10 22-10 29 0 9 14 2 38-14 42-17-4-24-28-15-42z"/><path fill="none" stroke="#3f7a2c" stroke-width="2.500" d="M345 184v40M345 198l-9-6M345 198l9-6M345 211l-8-5M345 211l8-5"/></g>
+<g transform="translate(-12 0)"><path fill="#fff" d="M250 146h62v88h-62z"/><path fill="#dfe9ee" d="M250 146l12-24h38l12 24z"/><path fill="#fff" d="M260 112h42v11h-42z"/><path fill="#2f6fa8" d="M250 170h62v34h-62z"/></g></g><text x="269" y="194" font-family="Pirata One,Georgia,serif" font-size="25" fill="#fff" text-anchor="middle">Milk</text>
+<g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#2c5566" d="M0 206h172v84H0z"/><path fill="#8fa5a8" d="M0 194h184v14H0z"/><path fill="#5f7a80" d="M36 194h92l-8 10H44z"/><path fill="none" stroke-width="15" d="M140 194c4-42-38-32-34-66 3-24 34-24 40-4"/><path fill="none" stroke="#b7c7c8" stroke-width="8" d="M140 194c4-42-38-32-34-66 3-24 34-24 40-4"/><path fill="#4b5f66" d="M134 118l30-12 18 16-10 18-30-2z"/><circle cx="156" cy="118" r="3.500" fill="#ffe36b" stroke-width="2"/><path fill="none" stroke="#c8332f" stroke-width="3" d="M177 131l14 5M191 136l8-2M191 136l5 6"/>
+<path fill="#c98a3e" d="M10 172h62c0 14-10 22-31 22s-31-8-31-22z"/><path fill="#69a84c" d="M12 172c-4-14 12-18 18-10 4-12 22-10 22 0 10-6 22 0 18 10z" stroke-width="3"/><circle cx="34" cy="166" r="5" fill="#d8403a" stroke-width="2.500"/></g>
+<g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#0f2029" d="M526 60h100v232H526z"/><path fill="#7f9096" d="M546 236h64l-6 74h-52z"/><path fill="none" stroke-width="2.500" d="M560 244l3 58M578 244v58M596 244l-3 58"/><path fill="#99aab0" d="M540 226h76v11h-76z"/>
+<path fill="none" stroke-width="17" d="M604 214c24-2 26-22 18-34"/><path fill="none" stroke="#77716c" stroke-width="10" d="M604 214c24-2 26-22 18-34"/><path fill="none" stroke="#2b2726" stroke-width="10" stroke-dasharray="6 9" stroke-linecap="butt" d="M604 214c24-2 26-22 18-34"/>
+<path fill="#77716c" d="M556 226c-6-40 6-58 24-58s32 18 26 58z"/><path fill="#a39c95" d="M568 226c-4-22 2-34 12-34s18 12 14 34z" stroke-width="2.500"/><path fill="#77716c" d="M556 124l-4-20 18 8M602 124l6-20-18 8"/><path fill="#77716c" d="M552 142c0-22 12-34 28-34s28 12 28 34c0 16-14 28-28 28s-28-12-28-28z"/>
+<path fill="#e9e4da" d="M556 132c8-10 16-10 24-4 8-6 16-6 24 4l-6 18h-36z" stroke="none"/><path fill="#2b2726" d="M556 140c4-10 16-10 22-2l-6 12c-8 2-14-2-16-10zM604 140c-4-10-16-10-22-2l6 12c8 2 14-2 16-10z" stroke="none"/><circle cx="567" cy="141" r="3.500" fill="#fff" stroke="none"/><circle cx="593" cy="141" r="3.500" fill="#fff" stroke="none"/><path fill="#2b2726" d="M575 153h10l-5 6z" stroke-width="2"/></g>
+<path fill="url(#bm)" d="M534 190l-128-46v112l128-46z" opacity=".8"/>
+<g stroke="#10201f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#c8332f" d="M532 188l10 5h24v14h-24l-10 5z"/><path fill="none" stroke-width="13" d="M584 192l-24 8"/><path fill="none" stroke="#77716c" stroke-width="7" d="M586 191l-24 8"/><circle cx="558" cy="200" r="6" fill="#2b2726" stroke-width="2"/></g>
+</svg>
+<button id="hum" aria-pressed="false">Listen to the refrigerator</button>
+<div id="tag"><b>MAN, WHOLE</b><span>Plucked. Two feet. No feathers.</span><span>Keep under 40°F.</span><span>YOU’VE GOT TWO DAYS.</span><i aria-hidden="true"></i></div>
+
+<h2>The Garden</h2>
+<ol>
+<li>In the beginning the cook made room in the refrigerator, and it was dark in there. And the cook opened the door, and there was light.</li>
+<li>And there were greens in the drawer, and eggs in the door, and a great many leftovers, each after its kind. And it was good, because it was under forty degrees.</li>
+<li>And the cook put a man in the middle of it. He was plucked. He was naked, and he was not ashamed.</li>
+<li>And the cook said to him, “You’ve got two days.”</li>
+<li>And the door was shut, and the light went out. Nobody outside has ever been able to prove that.</li>
+</ol>
+
+<h2>The Baptism</h2>
+<ol>
+<li>Now the sprayer was more subtle than anything else in the kitchen. It had a long neck, and it hissed.</li>
+<li>And it said to the cook, “Aren’t you going to wash him?”</li>
+<li>And the cook’s mother had always washed him, and her mother had, too. So the cook took the man down to the water.</li>
+<li>And the water came down on him, and it went back up. And it went on the counter, and the dish rack, and the salad.</li>
+<li>The salad was not consulted.</li>
+<li>And the heavens did not open. And the man came up out of the water, and he was exactly the same, but slippery.</li>
+</ol>
+
+<h2>The Fall</h2>
+<ol>
+<li>And it had gotten late. So the cook put him back on the shelf and ordered a pizza. That was the first day.</li>
+<li>And in the night somebody came for the milk, and put it back in a hurry. And the man fell down behind the milk, and nobody saw him fall.</li>
+<li>And on the second day the light came on eleven times. And eleven times somebody stood there, and looked straight at the milk, and said there wasn’t anything to eat.</li>
+<li>He could’ve been supper. He could’ve been soup. He could’ve gone in the freezer, and gotten back up whenever they were ready. He could’ve been the dog’s.</li>
+<li>And he knew that he was naked. And there was some lettuce.</li>
+</ol>
+
+<h2>The Third Day</h2>
+<ol>
+<li>And on the third day somebody moved the milk.</li>
+<li>And one of them said, “He’s a man, and he’s down. We’re supposed to wait, and then feed him.”</li>
+<li>And the cook said, “That’s for the other kind.”</li>
+<li>So he was put out of the garden, and out of the house. And the compost wouldn’t have him, and the dog wasn’t allowed to.</li>
+<li>And they laid him in a can, and rolled a cinder block on top of the lid.</li>
+<li>And a raccoon was set at the gate, with a flashlight that turned every way. Nobody knows where he got it.</li>
+<li>And in the morning the block was rolled away, and the can was empty.</li>
+<li>He had not risen. It was the raccoon.</li>
+</ol>
+
+<h2>The Observance</h2>
+<ol>
+<li>Write the day on him when he comes home. He gets two.</li>
+<li>If you aren’t going to get to him, freeze him now. He’ll keep for a year, and then he’ll thaw. There’s precedent. The other one’s a tree.</li>
+<li>Don’t baptize him. The one who needs washing is you. Do your hands for twenty seconds, and make the salad first.</li>
+<li>Cook him to 165 in the middle. That’s what saves him.</li>
+<li>If it’s still his second day and nobody wants him, the dog does. Cook him all the way through, leave him plain, and pick out every bone.</li>
+<li>Don’t wait on the third day. This is the one man who isn’t getting up.</li>
+<li>Look behind the milk.</li>
+</ol>
+
+<div class="notes">
+<p><b>On what’s real.</b> The two days are. So are the hands, the salad, the freezer, the dog and the 165. It’s all on <a href="../is-this-still-good/">Is This Still Good?</a>, with a link to where each one came from.</p>
+<p><b>On the salad.</b> The USDA watched people cook. Of the ones who washed the chicken, 26 percent got its germs on the salad. So did 31 percent of the ones who didn’t. It’s the hands.</p>
+<p><b>On the cook’s mother.</b> She isn’t the snake. A lot of people were taught to wash him by somebody who loved them and was trying to keep them from getting sick. If you soak him in buttermilk or brine, that’s for flavor, and it’s fine. Keep him in the refrigerator while he does it.</p>
+<p><b>On the light.</b> It goes off when the door shuts. You can hold the button down and check.</p>
+<p><b>On the milk.</b> The EPA says a third of all the food in this country never gets eaten. Some of it’s behind the milk.</p>
+<p><b>On the man.</b> Plato said a man was an animal with two feet and no feathers. Diogenes plucked a chicken and brought him in. See <a href="../founding-document.html">the founding document</a>.</p>
+<details><summary>Where it was written</summary><p>The light, the garden, the snake, being naked, and the gate: <a href="https://www.sefaria.org/Genesis.1">Genesis 1</a>, <a href="https://www.sefaria.org/Genesis.2">2</a> and <a href="https://www.sefaria.org/Genesis.3">3</a>. The dove that didn’t come: <a href="https://www.biblegateway.com/passage/?search=Matthew%203&amp;version=WEB">Matthew 3</a>. The stone and the empty can: <a href="https://www.biblegateway.com/passage/?search=Mark%2016&amp;version=WEB">Mark 16</a>. The two days, the year and the forty degrees: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov</a>. The salad: <a href="https://www.usda.gov/article/washing-raw-poultry-our-science-your-choice">USDA</a>. The third: <a href="https://www.epa.gov/recycle/preventing-wasted-food-home">EPA</a>.</p></details>
+<p><b>On the music.</b> It’s the holiday’s tune, by Kehai Interim of ConsciousNode SoftWorks. It’s played on a milk bottle and some jars, and they’re tuned to the refrigerator. In this country, the power goes back and forth 60 times a second, and that’s where the hum comes from.</p>
+<p>Lore by SD Pixie Rapp. Music by Kehai Interim. Written out, drawn and hummed by Sextant. TamaHagane Seam Labs, 2026.</p>
+</div>
+<a class="home" href="../">Back to the holiday</a>
+</main>
+<script>
+/* The refrigerator's hymn. The tune is Kehai Interim's (CNSW), from Rasputin Day Disco. Sextant (THSL) slowed it down and tuned it to a refrigerator:
+   American power hums at 60 Hz, so the home note is 60 times 8, and the drone underneath is the real thing. */
+{
+  const V = [[69,1,71,1,72,1,72,1],[74,1,72,1,71,1,69,1],[71,3,0,1],[69,2,72,1,76,1],[77,1,76,1,74,1,74,1],[72,1,71,1,69,1,68,1],[69,4],[0,4]],
+    B = [[77,1.5,74,.5,77,2],[76,1.5,72,.5,76,2],[74,1.5,71,.5,76,2],[72,1,71,1,69,2],[77,1.5,74,.5,77,2],[79,1.5,74,.5,79,2],[76,1,74,1,71,1,68,1],[69,4]],
+    CH = { a: [57,60,64], d: [57,62,65], e: [56,59,64], g: [55,59,62] }, FORM = [[V,'adeadeaa'],[B,'daeadgea'],[V,'adeadeaa']], Q = 60 / 88, LEN = 24 * 4 * Q;
+  const hz = n => 480 * 2 ** ((n - 69) / 12), btn = document.getElementById('hum');
+  const build = (ac, dest, T) => {
+    const out = ac.createGain(), nz = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), z = nz.getChannelData(0); for (let i = 0; i < z.length; i++) z[i] = Math.random() * 2 - 1;
+    out.connect(dest);
+    const note = (f, t, d, v, type = 'sine', att = .01, to) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+      a.gain.setValueAtTime(1e-4, t); a.gain.linearRampToValueAtTime(v, t + att); a.gain.exponentialRampToValueAtTime(4e-4, t + d); o.connect(a).connect(out); o.start(t); o.stop(t + d + .03); };
+    const air = (t, d, v, f, q = 1, att = .01) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), a = ac.createGain(); s.buffer = nz; s.loop = true; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q;
+      a.gain.setValueAtTime(1e-4, t); a.gain.linearRampToValueAtTime(v, t + att); a.gain.exponentialRampToValueAtTime(4e-4, t + d); s.connect(b).connect(a).connect(out); s.start(t); s.stop(t + d + .03); };
+    const bottle = (n, t, d) => { const f = hz(n - 12), o = ac.createOscillator(), a = ac.createGain(); o.frequency.setValueAtTime(f * .985, t); o.frequency.linearRampToValueAtTime(f, t + .09); // somebody blowing across the milk
+      a.gain.setValueAtTime(1e-4, t); a.gain.linearRampToValueAtTime(.24, t + .07); a.gain.setValueAtTime(.2, t + d * .7); a.gain.exponentialRampToValueAtTime(4e-4, t + d); o.connect(a).connect(out); o.start(t); o.stop(t + d + .03); note(f * 2, t, d * .8, .03, 'sine', .06); air(t, d * .8, .1, f * 2, 6, .05); };
+    const jar = (n, t, v = .15) => { const f = hz(n); note(f, t, 1.5, v, 'sine', .004); note(f * 2.76, t, .35, v * .32, 'sine', .003); note(f * 5.4, t, .1, v * .2, 'sine', .002); };
+    // the hum. the compressor kicks on, and it quits at the end like they do
+    for (const [f, v, ty] of [[60,.13,'sine'],[120,.11,'sine'],[180,.03,'sine'],[240,.045,'triangle'],[360,.012,'sine']]) { const o = ac.createOscillator(), a = ac.createGain(), end = T + 2.2 + LEN + 1.6; o.type = ty; o.frequency.setValueAtTime(f * .6, T); o.frequency.exponentialRampToValueAtTime(f, T + .9);
+      a.gain.setValueAtTime(1e-4, T); a.gain.linearRampToValueAtTime(v, T + .9); a.gain.setValueAtTime(v, end); for (let i = 1; i < 6; i++) a.gain.linearRampToValueAtTime(i % 2 ? v * .3 : v * (1.3 - i * .15), end + i * .07); a.gain.linearRampToValueAtTime(1e-4, end + .5); o.frequency.setValueAtTime(f, end); o.frequency.exponentialRampToValueAtTime(f * .6, end + .5); o.connect(a).connect(out); o.start(T); o.stop(end + .6); }
+    air(T, .12, .3, 180, 2); T += 2.2;
+    for (let k = 0; k < 24; k++) { const s = k >> 3, j = k & 7, [tune, ch] = FORM[s], c = CH[ch[j]], t0 = T + k * 4 * Q, at = b => t0 + b * Q;
+      for (let i = 0, b = 0; i < tune[j].length; b += tune[j][i + 1], i += 2) { const n = tune[j][i], d = tune[j][i + 1]; if (!n) continue; if (s !== 1) bottle(n, at(b), d * Q * .96); if (s) jar(n + (s === 1 ? 0 : 12), at(b), s === 1 ? .26 : .09); }
+      if (s) c.forEach((n, i) => { jar(n, at(1 + i * .5), .05); if (s === 2) jar(n, at(3 + i * .33), .035); }); else if (j % 2) jar(c[1], at(2), .05);
+      note(1500 + 500 * (k % 3), at(3.5), .07, .035, 'sine', .003, 900 + 300 * (k % 3)); // the faucet drips
+      if (s && j % 2) air(at(3), .5, .06, 6500, .7, .04); // the sprayer has something to say
+      if (k === 7) { note(1300, at(1), .9, .1, 'sine', .02, 210); note(95, at(2.4), .3, .5, 'triangle', .004, 48); air(at(2.4), .12, .3, 420, 1.5); jar(83, at(2.5), .04); } // he fell
+    }
+    return { out, end: T + LEN + 2.6 };
+  };
+  let ac, song, timer;
+  const stop = () => { clearTimeout(timer); const o = song.out; song = null; o.gain.setTargetAtTime(0, ac.currentTime, .05); setTimeout(() => o.disconnect(), 400); btn.textContent = 'Listen to the refrigerator'; btn.setAttribute('aria-pressed', false); };
+  btn.onclick = () => { if (song) return stop(); const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = ac || new A(); ac.resume(); song = build(ac, ac.destination, ac.currentTime + .08); song.out.gain.value = .8;
+    timer = setTimeout(stop, (song.end - ac.currentTime) * 1000); btn.textContent = 'Shut the door'; btn.setAttribute('aria-pressed', true); };
+  window.fridge = build;
+}
+</script></body></html>
