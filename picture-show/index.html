@@ -46,7 +46,7 @@ input[type=text],input[type=search],select{width:100%;min-height:48px;padding:10
 #n{font:400 22px/1.2 "Bowlby One",Impact,sans-serif;margin-top:22px}
 ul.list{list-style:none;margin:10px 0 0;padding:0}
 ul.list li{padding:13px 0 12px;border-top:1px solid #1c153026;content-visibility:auto;contain-intrinsic-size:auto 90px}
-.t{font-weight:800}.y{font-weight:400;color:#4d4258}.note{display:block;font-size:16px}
+.t{font-weight:800}.y{font-weight:400;color:#4d4258}.note{display:block;font-size:16px}.flag{font-weight:800;color:#a3142c}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:15px;color:#4d4258}
 .age{font-weight:800;padding:2px 8px 1px;border-radius:6px;color:#fff;background:#1c5b34}.age.kids{background:#1f4f86}.age.teens{background:#7a4a00}.age.grown-ups{background:#8f1622}
 .meta a{color:#8f1622;font-weight:700;padding:6px 0;text-underline-offset:3px}
@@ -396,7 +396,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:800;padding:0}
 {"t":"Hocus Pocus","y":1993,"a":"kids","k":["zombies","up","cats"],"n":"Witches back, hungry for children","r":"PG"},
 {"t":"Hocus Pocus 2","y":2022,"a":"kids","k":["zombies","up","cats"],"n":"","r":"PG"},
 {"t":"The Holdovers","y":2023,"a":"grown-ups","k":["xmas","food"],"n":"Christmas break, food, found family"},
-{"t":"Holiday Inn","y":1942,"a":"kids","k":["xmas","musical"],"n":"Has a blackface number in it"},
+{"t":"Holiday Inn","y":1942,"a":"kids","k":["xmas","musical"],"n":"* Flag: blackface. There’s a whole number in it"},
 {"t":"Home Alone","y":1990,"a":"kids","k":["xmas"],"n":"","r":"PG"},
 {"t":"Home Alone 2: Lost in New York","y":1992,"a":"kids","k":["xmas"],"n":"","r":"PG"},
 {"t":"Homeward Bound: The Incredible Journey","y":1993,"a":"everybody","k":["cats","dogs","bears"],"n":"","r":"G"},
@@ -526,7 +526,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:800;padding:0}
 {"t":"Norma Rae","y":1979,"a":"teens","k":["hungry"],"n":""},
 {"t":"Oblivion","y":2013,"a":"teens","k":["frozen"],"n":"","r":"PG-13"},
 {"t":"October: Ten Days That Shook the World","y":1928,"a":"teens","k":["raspu","silent"],"n":"Eisenstein"},
-{"t":"Odds and Evens","y":1978,"a":"teens","k":["beans","food"],"n":"Bud Spencer’s got a pot of beans and onions on the stove, and Terence Hill wants some. Has blackface in it","b":"Labcoat","r":"PG"},
+{"t":"Odds and Evens","y":1978,"a":"teens","k":["beans","food"],"n":"Bud Spencer’s got a pot of beans and onions on the stove, and Terence Hill wants some. * Flag: blackface","b":"Labcoat","r":"PG"},
 {"t":"Of Mice and Men","y":1992,"a":"teens","k":["hungry"],"n":"","r":"PG-13"},
 {"t":"Oh! Heavenly Dog","y":1980,"a":"kids","k":["up","dogs"],"n":"","r":"PG"},
 {"t":"Okja","y":2017,"a":"grown-ups","k":["hungry"],"n":"","r":"TV-MA"},
@@ -646,7 +646,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:800;padding:0}
 {"t":"Sounder","y":1972,"a":"kids","k":["dogs"],"n":"","r":"G"},
 {"t":"Soylent Green","y":1973,"a":"teens","k":["food","eaten","hungry"],"n":"Food is people","r":"PG"},
 {"t":"Spirited","y":2022,"a":"teens","k":["xmas","musical"],"n":"","r":"PG-13"},
-{"t":"The Star Wars Holiday Special","y":1978,"a":"teens","k":["xmas","food","musical"],"n":"Chewbacca’s wife watches a cooking show. It aired once. The chef’s in blackface","b":"Labcoat","r":"TV-PG"},
+{"t":"The Star Wars Holiday Special","y":1978,"a":"teens","k":["xmas","food","musical"],"n":"Chewbacca’s wife watches a cooking show. It aired once. * Flag: blackface. It’s the chef","b":"Labcoat","r":"TV-PG"},
 {"t":"Street Trash","y":1987,"a":"grown-ups","k":["parts","scary"],"n":"Bad liquor, everybody melts"},
 {"t":"Strike","y":1925,"a":"teens","k":["raspu","silent"],"n":""},
 {"t":"The Stuff","y":1985,"a":"grown-ups","k":["food","eaten","scary"],"n":"Addictive dessert that eats you from inside; Larry Cohen"},
@@ -682,7 +682,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:800;padding:0}
 {"t":"The Toxic Avenger","y":2023,"a":"grown-ups","k":["parts","scary"],"n":"The remake"},
 {"t":"The Toxic Avenger Part II","y":1989,"a":"grown-ups","k":["parts","scary"],"n":"From Troma","r":"R"},
 {"t":"The Toxic Avenger Part III: The Last Temptation of Toxie","y":1989,"a":"grown-ups","k":["parts","scary"],"n":"From Troma","r":"R"},
-{"t":"Trading Places","y":1983,"a":"grown-ups","k":["xmas"],"n":"Christmas, Santa suit, salmon in beard","r":"R"},
+{"t":"Trading Places","y":1983,"a":"grown-ups","k":["xmas"],"n":"Christmas, Santa suit, salmon in beard. * Flag: blackface. It’s Dan Aykroyd, on the train","r":"R"},
 {"t":"Trancers","y":1984,"a":"grown-ups","k":["parts","scary"],"n":"Full Moon, Jack Deth"},
 {"t":"Triangle of Sadness","y":2022,"a":"grown-ups","k":["hungry"],"n":"Rich people, vomiting, hierarchy flips","r":"R"},
 {"t":"Trick ’r Treat","y":2007,"a":"grown-ups","k":["food","scary"],"n":"Halloween rules, candy","r":"R"},
@@ -787,7 +787,7 @@ const sk = m => m.t.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/^(the|a|an)
 function item(m, top, after, kid) {
   const li=el('li'); if(top) li.append(el('span','for',top));
   li.append(el('span','t',m.t)); if(m.y) li.append(el('span','y',' ('+m.y+')'));
-  if(m.n) li.append(el('span','note',m.n));
+  if(m.n){ const [n,f]=m.n.split(/\s*(?=\* Flag:)/).length>1?m.n.split(/\s*(?=\* Flag:)/):m.n.startsWith('* Flag:')?['',m.n]:[m.n]; if(n) li.append(el('span','note',n)); if(f) li.append(el('span','note flag',f)); }
   const d=el('div','meta'); if(!kid) d.append(el('span','age '+m.a,TAGS[m.a])); if(m.r) d.append(el('b','','Rated '+m.r)); if(!apart(m)) d.append(el('span','',m.k.map(k=>LAB[k]).filter(Boolean).join(', ')));
   if(m.b) d.append(el('span','','Brought by '+m.b));
   if(!kid){ const a=el('a','','Look it up'); a.href=/^https:\/\//.test(m.l||'')?m.l:'https://www.imdb.com/find/?q='+encodeURIComponent(m.t+' '+(m.y||'')); a.target='_blank'; a.rel='noopener'; a.setAttribute('aria-label','Look up '+m.t); d.append(a); }

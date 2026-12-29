@@ -9,6 +9,9 @@ Documentaries about real people going hungry get one of these kinds and nothing 
   hunger-home, hunger-famine, hunger-waste
 That puts them on the separate table. They stay out of the game, the holidays and the counts.
 
+If there's something people should know before they put it on, end the note with * Flag: and say what it is.
+The page puts that on its own line in red.
+
 The rating is the real one: G, PG, PG-13, R, NC-17, X, TV-Y, TV-G, TV-PG, TV-14, TV-MA. Look it up, don't guess.
 Only movies with a real rating of PG-13 or lower, and not marked grown-ups, can get on the kids' table.
 No rating means it stays off, so leave it blank if you can't find one."""
