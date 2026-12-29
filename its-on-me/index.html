@@ -167,6 +167,11 @@ const music = () => {
   while (song.t < ac.currentTime + .5) { song.bar(song.k++, song.t); song.t += song.len; }
 };
 
+/* ---- who's out walking: Pixie's idea. They keep to the yards, they aren't thirsty, and it depends on the month. Add ?month=4 to the address to see somebody else's ---- */
+const MONTH = +new URLSearchParams(location.search).get('month') || new Date().getMonth() + 1;
+const OUT = [ , [ 'ras santa', 'ras jesus', 'ras' ], [ 'bear', 'ras jesus', 'ras bear' ], ...Array(3).fill([ 'zombie', 'zombie zombie', 'zombie', 'ras jesus' ]), ...Array(3).fill([ 'ras peter', 'jesus ras', 'bear', 'peter' ]),
+  [ 'ras turkey', 'bear', 'ras jesus' ], [ 'ghost', 'ghost ras', 'ghost ghost' ], [ 'turkey', 'ras turkey', 'turkey turkey' ], [ 'ras santa', 'ras jesus', 'santa' ] ][MONTH] || [];
+
 /* ---- street ---- */
 const xc = D => { const b = RULES.levels[S.lv].bend; return b * Math.sin(D / 520) + b * .35 * Math.sin(D / 230); };
 const carY = () => H * (RULES.levels[S.lv].cop ? .6 : .68);
@@ -187,6 +192,11 @@ const person = (D, side, k, still) => {
     skin: pick([ '#f3c9a2', '#d99b6c', '#a5683f', '#70432a' ]), top: pick([ '#e8604c', '#3e7cb1', '#e9b44c', '#5e8c61', '#b86fb0' ]), t: 0, talk: '', talkT: 0 });
 };
 const spawn = () => {
+  while (OUT.length && S.nextOut < S.d + H + 200) {
+    const side = R() < .5 ? -1 : 1, dir = R() < .5 ? -1 : 1; let who = pick(OUT); if (who === S.lastOut) who = pick(OUT); S.lastOut = who;
+    who.split(' ').forEach((k, i) => S.out.push({ k, side, dir, D: S.nextOut + i * 70, x: side * (148 + i % 2 * 9), w: R() * 9, up: k === 'zombie' ? 0 : 1, at: H * (.25 + R() * .3) }));
+    S.nextOut += 800 + R() * 700;
+  }
   while (S.next < S.d + H + 200) {
     if (S.next > S.nextLight - 330) { // a light, with people waiting on the corners
       const D = S.nextLight;
@@ -211,7 +221,7 @@ const start = lv => {
   for (let i = 0; i < (L.race ? 12 : 6 * L.colors); i++) bag.push(i % L.colors);
   bag.sort(() => R() - .5);
   S = { mode: 'play', lv, L, d: 0, x: 0, vx: 0, mph: 18, bag, all: bag.length, hand: null, look: 0, dir: 1, dig: 0, digK: 0, ppl: [], cones: [], fly: [], pop: [],
-    next: 420, nextLight: 1700, light: null, sw: 0, rise: 0, eyes: 0, why: [ 0, 0 ], ice: L.ice, gave: 0, handed: 0, right: 0, stopT: 0, sayT: 0, copX: 0, curbT: 0, bust: null, total: S.total || [ 0, 0, 0 ] };
+    next: 420, nextOut: 500, out: [], nextLight: 1700, light: null, sw: 0, rise: 0, eyes: 0, why: [ 0, 0 ], ice: L.ice, gave: 0, handed: 0, right: 0, stopT: 0, sayT: 0, copX: 0, curbT: 0, bust: null, total: S.total || [ 0, 0, 0 ] };
   if (!L.race) S.total[lv] = 0; keys = {}; wantX = null; $('bar').hidden = !!L.race; $('clock').hidden = !L.race; $('lab').textContent = L.race ? 'people' : 'bottles left';
   $('end').hidden = true; for (const i of [ 'hud', 'pads', 'snd' ]) $(i).hidden = false; $('cool').hidden = true;
   say(L.race ? 'The ice is the clock.' : L.cop ? 'Don’t look now. There’s a cop behind you.' : lv ? 'They’re picky now. Check the color.' : 'Somebody’s thirsty.', 3);
@@ -346,10 +356,14 @@ const step = dt => {
     p.t += dt; p.talkT -= dt; p.w += dt * (p.ok ? 9 : p.still ? 0 : p.k === 'jogger' ? 6 : 3.200);
     if (!p.still && !p.pend && !p.hit) p.D += p.dir * (p.k === 'jogger' ? 15 : 6) * dt * (p.ok ? 2.5 : 1);
   }
+  for (const o of S.out) {
+    if (o.up < 1) { if (o.D - S.d < o.at) o.up = Math.min(1, o.up + dt * 1.1); } // out of the dirt
+    else { o.w += dt * 3; o.D += o.dir * 6 * dt; }
+  }
   for (const f of S.fly) if ((f.t += dt) >= f.len) { f.done = 1; land(f); }
   for (const b of S.pop) { b.t += dt; b.x += b.vx * dt; b.D += b.vD * dt; }
   S.fly = S.fly.filter(f => !f.done); S.pop = S.pop.filter(b => b.t < .7);
-  const back = S.d - H * .5 - 60; S.ppl = S.ppl.filter(p => p.D > back); S.cones = S.cones.filter(c => c.D > back);
+  const back = S.d - H * .5 - 60; S.ppl = S.ppl.filter(p => p.D > back); S.cones = S.cones.filter(c => c.D > back); S.out = S.out.filter(o => o.D > back);
   if (S.look) slosh();
   hud();
 };
@@ -487,6 +501,56 @@ const ped = p => {
     const d = (now * 1.1 + p.w) % 1; g.fillStyle = '#58c4f2'; g.beginPath(); g.ellipse(hx + 13, hy - 6 + d * 16, 2, 3.200, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(hx - 13, hy - 6 + (d + .5) % 1 * 16, 2, 3.200, 0, 0, TAU); g.fill(); }
   g.restore(); g.restore(); g.lineCap = 'butt';
 };
+const HAIR = '#4a2c1a', seg = line;
+const stroll = o => {
+  const line = (...a) => { seg(...a); g.lineWidth = 2; };
+  const x = sx(o.x, o.D), y = sy(o.D), k = o.k; if (y < -80 || y > H + 90) return;
+  const s = Math.sin(o.w * 2), bob = calm ? 0 : Math.abs(s) * 2;
+  g.save(); g.translate(x, y);
+  g.fillStyle = '#0003'; g.beginPath(); g.ellipse(2, 1, 17, 6, 0, 0, TAU); g.fill();
+  if (k === 'zombie') { g.fillStyle = '#7a5230'; g.beginPath(); g.ellipse(0, 1, 24, 9, 0, 0, TAU); g.fill(); g.fillStyle = '#4d321d'; g.beginPath(); g.ellipse(0, 0, 18, 6, 0, 0, TAU); g.fill();
+    if (o.up < 1) { g.beginPath(); g.rect(-60, -140, 120, 142); g.clip(); g.translate(0, (1 - o.up) * 84); } }
+  g.translate(0, -bob); g.scale(1.18, 1.18); g.lineCap = 'round'; g.lineWidth = 2;
+  const eyes = (hy, wide) => { for (const e of [ -4, 4 ]) { if (wide) dot(e, hy, 3, '#fff'); dot(e, hy, 1.500, INK); } };
+  const shape = (f, ...c) => { g.beginPath(); g.moveTo(c[0], c[1]); for (let i = 2; i < c.length; i += 4) g.quadraticCurveTo(c[i], c[i + 1], c[i + 2], c[i + 3]); g.closePath(); g.fillStyle = f; g.fill(); g.strokeStyle = INK; g.stroke(); };
+  const legs = (c, shoe) => { for (const e of [ -1, 1 ]) { line(c, 6, e * 4, -16, e * 5 + e * s * 3, -2); line(shoe, 5, e * 5 + e * s * 3 - 2, -1, e * 5 + e * s * 3 + 3, -1); } };
+  const arms = (sleeve, skin) => { for (const e of [ -1, 1 ]) { line(sleeve, 6, e * 10, -34, e * 14, -20 - e * s * 2); dot(e * 14.500, -17 - e * s * 2, 3, skin); } };
+  if (k === 'ras' || k === 'jesus' || k === 'santa') {
+    const c = k === 'ras' ? '#2a2333' : k === 'santa' ? '#c8202f' : '#fbf6ea', skin = '#e9b98f';
+    legs(k === 'jesus' ? skin : c, k === 'jesus' ? '#8a5a30' : INK);
+    if (k === 'santa') { rr(-14, -40, 28, 28, 11, c, INK); rr(-14, -21, 28, 6, 2, INK); rr(-4, -22, 8, 8, 2, '#ffc93c', INK); }
+    else { shape(c, -10, -38, 0, -44, 10, -38, 13, -20, 14, -7, 0, -3, -14, -7, -13, -20, -10, -38); if (k === 'ras') { for (const b of [ -29, -21, -13 ]) dot(0, b, 1.500, '#ffc93c'); } else line('#3e6cb1', 5, -8, -37, 9, -12); }
+    arms(c, skin);
+    if (k === 'jesus') { shape('#e0a552', 11, -20, 14, -29, 25, -26, 28, -20, 24, -15, 14, -13, 11, -20); line('#a8702c', 1.500, 16, -23, 18, -18); line('#a8702c', 1.500, 21, -23, 22, -18); } // he brought bread
+    const h = k === 'santa' ? '#fff' : k === 'ras' ? '#2f1c12' : HAIR;
+    if (k !== 'santa') rr(-12.500, -61, 25, 27, 10, h, INK);
+    dot(0, -49, 10, skin, INK);
+    k === 'santa' ? shape(h, -11, -49, -14, -30, 0, -27, 14, -30, 11, -49, 0, -40, -11, -49) : shape(h, -9.500, -46, -9, -31, 0, k === 'ras' ? -21 : -31, 9, -31, 9.500, -46, 0, -41, -9.500, -46);
+    if (k === 'santa') { shape(c, -11, -53, -7, -70, 5, -69, 16, -66, 17, -54, 11, -60, 10, -53); rr(-12, -56, 24, 6, 3, '#fff', INK); dot(17, -53, 3.500, '#fff', INK); }
+    else { g.beginPath(); g.arc(0, -51, 10, Math.PI * 1.05, Math.PI * 1.95); g.quadraticCurveTo(0, -56, -9.500, -53); g.fillStyle = h; g.fill(); }
+    eyes(-49, k === 'ras');
+  } else if (k === 'zombie') {
+    const skin = '#9cc27a'; legs('#4a4560', '#6a5a48'); shape('#8c7aa8', -10, -39, 0, -43, 10, -39, 12, -26, 11, -15, 7, -19, 4, -13, 0, -19, -4, -13, -8, -18, -11, -15, -12, -26, -10, -39);
+    for (const e of [ -1, 1 ]) { line('#8c7aa8', 6, e * 9, -35, e * 15, -39); line(skin, 5, e * 15, -39, e * 20, -46 - e * s * 3); }
+    dot(0, -50, 10.500, skin, INK); line('#5b7a44', 3, -5, -59, -3, -63); line('#5b7a44', 3, 1, -60, 3, -64); dot(-4, -51, 3.600, '#fff', INK); dot(4, -50, 2.400, '#fff', INK); dot(-4, -51, 1.300, INK); dot(4, -50, 1, INK); line(INK, 1.800, -4, -43, 0, -44.500, 4, -43); line('#a34a55', 1.800, 5, -57, 8, -53);
+  } else if (k === 'bear') {
+    legs('#6b4226', '#4a2c1a'); rr(-15, -42, 30, 32, 13, '#7d4e2d', INK); g.beginPath(); g.ellipse(0, -24, 9, 11, 0, 0, TAU); g.fillStyle = '#b98657'; g.fill();
+    for (const e of [ -1, 1 ]) { line('#7d4e2d', 7, e * 13, -35, e * 17, -21 - e * s * 2); dot(e * 8, -61, 4.500, '#7d4e2d', INK); }
+    if (MONTH < 5) { shape('#7fb6d6', 11, -20, 18, -28, 27, -20, 32, -26, 33, -14, 27, -19, 27, -20, 18, -12, 11, -20); dot(15, -21, 1.300, INK); } // it's Lent
+    dot(0, -52, 12, '#7d4e2d', INK); g.beginPath(); g.ellipse(0, -47, 6, 4.500, 0, 0, TAU); g.fillStyle = '#d9ae80'; g.fill(); dot(0, -49, 2.200, INK); eyes(-54);
+  } else if (k === 'peter' || k === 'turkey') {
+    const tk = k === 'turkey'; if (tk) for (let i = -3; i <= 3; i++) { g.save(); g.translate(0, -24); g.rotate(i * .42); g.beginPath(); g.ellipse(0, -24, 6, 15, 0, 0, TAU); g.fillStyle = i & 1 ? '#c86b2a' : '#8a3d1d'; g.fill(); g.stroke(); g.restore(); }
+    else for (let i = 0; i < 3; i++) shape([ '#1f6b52', '#2d6fa8', '#8f1622' ][i], -8, -24, -26, -48 + i * 8, -27, -30 + i * 7, -18, -26 + i * 3, -8, -18);
+    for (const e of [ -1, 1 ]) { line('#e8a020', 3, e * 5, -12, e * 5 + e * s * 3, -1); line('#e8a020', 2.500, e * 5 + e * s * 3 - 3, 0, e * 5 + e * s * 3 + 4, 0); }
+    const c = tk ? '#6e4022' : '#fff'; g.beginPath(); g.ellipse(0, -23, 14, 14, 0, 0, TAU); g.fillStyle = c; g.fill(); g.strokeStyle = INK; g.stroke();
+    line(INK, 13, 2, -34, 3, -46); line(tk ? '#8fb3c9' : '#fff', 9.500, 2, -32, 3, -46); if (!tk) { dot(-3, -58, 4, '#d3202f'); dot(3, -60, 4.500, '#d3202f'); dot(8, -57, 3.500, '#d3202f'); }
+    dot(3, -49, 8.500, tk ? '#8fb3c9' : '#fff', INK); shape('#ffb52e', 10, -51, 16, -49, 20, -47, 14, -45, 10, -45, 10, -48, 10, -51); shape('#d3202f', 9, -44, 13, -40, 10, -35, 6, -38, 9, -44); dot(5, -51, 1.600, INK);
+  } else if (k === 'ghost') { // somebody's sheet
+    shape('#fffdf7', -13, -44, -13, -63, 0, -63, 13, -63, 13, -44, 15, -20, 16, -5, 11, -10, 7, -4, 3, -9, -1, -4, -6, -10, -9, -4, -13, -8, -16, -5, -15, -20, -13, -44);
+    for (const e of [ -4.500, 4.500 ]) { g.beginPath(); g.ellipse(e, -48, 2.600, 4, 0, 0, TAU); g.fillStyle = INK; g.fill(); } line(INK, 4, -5, -2, -1, -2); line(INK, 4, 4, -2, 8, -2);
+  }
+  g.restore(); g.lineCap = 'butt';
+};
 const bubbles = p => {
   const y = sy(p.D), x = sx(p.x, p.D); if (y < 60 || y > H + 40) return;
   if (!p.ok && !p.hit) { const bx = x + p.side * 31, by = y - 82; if (S.hand !== null && reach() === p) { g.setLineDash([ 6, 5 ]); g.lineWidth = 3; g.strokeStyle = '#fff'; g.beginPath(); g.ellipse(x, y - 30, 30, 48, 0, 0, TAU); g.stroke(); g.setLineDash([]); }
@@ -525,7 +589,7 @@ const draw = () => {
   g.save(); if (S.shake && !calm) g.translate(R() * 6 - 3, R() * 6 - 3); street();
   if (S.mode === 'play' || S.ppl) {
     for (const c of S.cones) { const x = sx(c.side * 62, c.D), y = sy(c.D); g.lineWidth = 2; rr(x - 9, y - 4, 18, 6, 2, '#e0651a', INK); g.beginPath(); g.moveTo(x - 6, y - 4); g.lineTo(x, y - 22); g.lineTo(x + 6, y - 4); g.closePath(); g.fillStyle = '#ff8a1f'; g.fill(); g.stroke(); line('#fff', 4, x - 4, y - 11, x + 4, y - 11); }
-    S.ppl.sort((a, b) => b.D - a.D); S.ppl.forEach(ped); cop(); car(); S.ppl.forEach(bubbles); lights();
+    S.out.sort((a, b) => b.D - a.D); S.out.forEach(stroll); S.ppl.sort((a, b) => b.D - a.D); S.ppl.forEach(ped); cop(); car(); S.ppl.forEach(bubbles); lights();
     for (const f of S.fly) { const t = f.t / f.len, x0 = sx(f.x, S.d), y0 = carY() - 8, x1 = sx(f.p.x, f.p.D), y1 = sy(f.p.D) - 48; bottle(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t - Math.sin(t * Math.PI) * (f.stop ? 4 : 46), f.k, 1.1, f.stop ? 0 : t * 9 * f.p.side); }
     for (const b of S.pop) dot(sx(b.x, b.D), sy(b.D), 4 * (1 - b.t), '#8fe0ff');
     if (S.look) { g.fillStyle = 'rgba(28,21,48,' + Math.min(.62, S.look * 3) + ')'; g.fillRect(0, 0, W, H); car(); }
