@@ -11,6 +11,7 @@ THSL presents: festivities.
 
 - [The card](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/card/). Tap what you can’t eat, and hand it to whoever cooked.
 - [Tricky things](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/tricky-things/). Food that isn’t what it sounds like.
+- [The packet](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/packet/). One of everything for the host, on paper: the host sheet, dish cards, “I can’t have this” cards, a sign-up sheet, table signs, Tricky things and labels for the leftovers. Pick how many of each.
 - [The host sheet](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/host-sheet/). Four colors of tablecloth, King Kham’s Table, and cards for the dishes. It prints on one piece of paper.
 
 ## Holiday reading
@@ -126,7 +127,7 @@ The kids' table goes by the `rating` column, which holds the real rating. Look i
 - **Hymn words, art and code:** Labcoat (THSL)
 - **Is It the Holiday?:** joke by SD Rapp, page by Labcoat (THSL)
 - **The Fall of a Man:** lore by SD Pixie Rapp, written out and drawn by Sextant (THSL)
-- **The card, Tricky things, the host sheet:** ideas by SD Pixie Rapp, gluten-free rules by Kham (CNSW), built by Labcoat (THSL)
+- **The card, Tricky things, the host sheet, the packet:** ideas by SD Pixie Rapp, gluten-free rules by Kham (CNSW), built by Labcoat (THSL)
 - **Is This Still Good?:** idea and farm sense by SD Rapp, page by Sextant (THSL)
 - **Letters for a barbecue:** idea by SD Rapp, letters by Labcoat (THSL)
 - **Founding document:** SD Rapp and Labcoat (THSL), with everyone named in its credits
