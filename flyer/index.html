@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- The Flyer. Idea by SD Pixie Rapp. Art by Kehai Interim (CNSW). Page by Labcoat (THSL). QR codes by Kazuhiko Arase's qrcode-generator, MIT license. -->
+<html lang="en"><head><meta charset="utf-8">
+<title>The Flyer</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="The Flyer">
+<meta property="og:description" content="Put your number on it and hang it up.">
+<meta property="og:image" content="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/plates/flyer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper plate on a red checkered tablecloth, seen from above, with a flyer on it that has tabs to tear off, and a hand reaching in. The name card says The Flyer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A flyer for your barbecue. Type in the day, the place and your number, and it makes the tear-off tabs and a code to scan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--cream:#fff3dc;--red:#b3202c;--ink:#1c1530;--corn:#ffc93c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#24305c;color:var(--cream);font:400 18px/1.45 Overpass,"Trebuchet MS",sans-serif;display:flex;flex-direction:column}
+main{flex:1;overflow:auto;padding:24px 16px 40px;background:linear-gradient(#24305c,#6a4a7c 60%,#c9736a)}
+.w{max-width:640px;margin:0 auto}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0}h1{font-size:clamp(28px,8vw,40px);text-shadow:0 3px 0 #0006}h2{font-size:24px}
+.intro{margin:8px 0 0;text-wrap:pretty}
+.card{background:var(--cream);color:var(--ink);padding:20px 18px 22px;border-radius:14px;box-shadow:0 6px 0 #0004;margin-top:20px}
+button,.btn{font:800 18px/1.2 Overpass,"Trebuchet MS",sans-serif;min-height:52px;padding:10px 16px;border:0;border-radius:10px;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 3px 0 #1c153055,inset 0 0 0 2px #1c153022;text-decoration:none;display:grid;place-items:center;text-align:center}
+button:active{transform:translateY(2px)}.r,button[aria-pressed=true]{background:var(--red);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--corn);outline-offset:2px}.card :focus-visible{outline-color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+label{display:block;font-weight:700;font-size:16px;margin-top:13px}label small{display:block;font-weight:400;font-size:15px;color:#4d4258}
+input{display:block;width:100%;margin-top:4px;font:400 18px/1.3 Overpass,"Trebuchet MS",sans-serif;padding:10px 12px;border:2px solid #1c153055;border-radius:8px;background:#fff;color:var(--ink);color-scheme:light}input[type=file]{font-size:16px;padding:9px}
+.sm{font-size:16px;margin:12px 0 0}.card .sm{color:#4d4258}.sm a,.foot a{color:inherit}.foot{margin:26px 0 0;font-size:16px}.foot a{display:inline-block;padding:10px 0}
+#see{margin-top:20px;aspect-ratio:8.5/11;background:#fff;overflow:hidden;border-radius:6px;box-shadow:0 6px 0 #0004;position:relative}#see .sheet{position:absolute;left:0;top:0;transform-origin:0 0}
+#go{width:100%;margin-top:18px;min-height:60px;font-size:21px}
+#knit{position:relative;flex:none;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg transform='matrix(0 -1 1 0 0 100)'%3E%3Cpath fill='%23fffaf5' d='M0 0h100v240H0z'/%3E%3Cpath fill='%23a3142c' d='M0 18h100v12H0zM0 128h100v12H0zM50 48l24 31-24 31-24-31zM0 60l15 19L0 98zM100 60L85 79l15 19z'/%3E%3Cpath fill='%23fffaf5' d='M50 64l12 15-12 15-12-15z'/%3E%3Cpath fill='none' stroke='%230f3d31' stroke-width='9' d='M0 170l12.500 14L25 170l12.500 14L50 170l12.500 14L75 170l12.500 14L100 170'/%3E%3Cpath fill='%230f3d31' d='M8 206h12v12H8zM32 206h12v12H32zM56 206h12v12H56zM80 206h12v12H80z'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100%}
+#num{position:absolute;right:10px;top:10px;background:#fffaf5;color:#2a1512;font:700 13px/24px Overpass,sans-serif;padding:0 9px;border-radius:99px}
+#pr{display:none}
+.sheet{width:8.5in;height:11in;background:#fff;color:#10181a;font:700 15pt/1.25 Overpass,"Trebuchet MS",sans-serif;overflow:hidden;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet p{margin:0}.art{display:block}.ln{display:flex;align-items:flex-end;gap:7pt}.ln i{font-style:normal;flex:none}.ln:not(.e){align-items:baseline}.ln b{font-weight:800;overflow-wrap:anywhere}.ln.e::after{content:"";flex:1;border-bottom:1.5pt solid #10181a;margin-bottom:3pt}
+.wall{display:grid;grid-template-columns:5.6in 1fr;grid-template-rows:7.03in 1fr 1.95in;column-gap:.25in;padding:.32in .45in 0}.wall .art{width:5.6in;height:7in}
+.side{display:flex;flex-direction:column;justify-content:center;gap:.24in;text-align:center;font-size:15.5pt;line-height:1.22}.side strong{font:400 21pt/1.1 "Bowlby One",Impact,sans-serif}
+.qr svg,.qr img{display:block;width:1.65in;height:1.65in;object-fit:contain;margin:0 auto 5pt}.qr{font-size:12pt}
+.facts{grid-column:1/3;display:grid;align-content:center;gap:5pt;font-size:18pt}.facts .ln i{width:.95in}
+.tabs{grid-column:1/3;margin:0 -.45in;display:grid;grid-template-columns:repeat(8,1fr);border-top:1.3pt dashed #10181a}.tabs div{border-left:1.3pt dashed #10181a;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;flex-direction:column;justify-content:center;text-align:center;gap:2pt;font-size:11pt;line-height:1.15;padding:5pt 0 5pt;overflow:hidden}.tabs div:first-child{border-left:0}.tabs div{border-left:0;border-right:1.3pt dashed #10181a}.tabs div:last-child{border-right:1.3pt dashed #10181a}.tabs span,.tabs u{white-space:nowrap}.tabs strong{font:400 13pt/1.1 "Bowlby One",Impact,sans-serif}.tabs u{text-decoration:none;font-weight:800;font-size:13.5pt}.tabs u.e{border-left:1.3pt solid #10181a;height:1.65in;align-self:center;width:15pt}
+.hand{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.hand>div{border:1pt dashed #9aa;border-width:0 1pt 1pt 0;padding:.26in .3in .2in;display:grid;grid-template-columns:2.42in 1fr;grid-template-rows:3.05in 1fr;column-gap:.12in}.hand .art{width:2.42in;height:3.02in}.hand .side{font-size:9.5pt;gap:.12in}.hand .side strong{font-size:12.5pt}.hand .qr svg,.hand .qr img{width:1.02in;height:1.02in}.hand .qr{font-size:8pt}.hand .facts{font-size:11.5pt;gap:4pt}.hand .facts .ln i{width:.6in}.hand .facts .e{min-height:21pt}.wall .facts .e{min-height:30pt}.ask{font-size:9.5pt;text-align:center;margin-top:4pt!important}
+@page{size:letter;margin:0}
+@media print{:root{color-scheme:light}html,body{height:auto}body{display:block;background:none}main,#knit{display:none!important}#pr{display:block}}
+</style></head>
+<body>
+<main><div class="w">
+<h1>The Flyer</h1>
+<p class="intro">You’re cooking, and somebody has to tell people. Fill in what you know. Whatever you leave blank gets a line, so you can write on it.</p>
+<section class="card"><h2>What’s it for?</h2>
+<div class="two" id="kind"><button data-k="wall" aria-pressed="true">Hang it up</button><button data-k="hand" aria-pressed="false">Hand it out</button></div>
+<p class="sm" id="what"></p>
+<label>What day?<input id="day" autocomplete="off" placeholder="Saturday, May 8"></label>
+<label>What time?<input id="time" autocomplete="off" placeholder="Noon until it’s gone"></label>
+<label>Where?<input id="where" autocomplete="off" placeholder="The church on Main Street"></label>
+<label>Who do they ask for?<input id="who" autocomplete="off"></label>
+<label>What number?<small>It makes a code, too. When somebody scans it, it starts a text to you that says, “Is there stew?”</small><input id="tel" type="tel" autocomplete="off"></label>
+<label>Got a link instead?<small>A page, a group or an email. If you fill this in, the code goes here.</small><input id="link" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>Got your own QR code?<small>Pick the picture, and it’ll use that one.</small><input id="own" type="file" accept="image/*"></label>
+<p class="sm">A flyer’s out where anybody can read it, so use a number you don’t mind sharing. Nothing you put in here gets saved or sent anywhere.</p></section>
+<div id="see" aria-hidden="true"></div>
+<button class="r" id="go">Print it</button>
+<p class="sm">If your phone won’t print from here, <a href="flyer.pdf">get the blank one</a>. It’s a PDF with both kinds in it, and you can write on it.</p>
+<p class="sm">Before you hang it up, scan it yourself and make sure it’s you.</p>
+<p class="foot">Idea by SD Pixie Rapp. Art by Kehai Interim, ConsciousNode SoftWorks. Page by Labcoat. TamaHagane Seam Labs, 2026.<br><a href="../packet/">The packet, for when they show up</a><br><a href="../letters/">Letters, if you need a place to have it</a><br><a href="../">Back to the holiday</a></p>
+</div></main>
+<div id="pr" aria-hidden="true"></div>
+<div id="knit" aria-hidden="true"><span id="num">1</span></div>
+<script src="qrcode.js"></script>
+<script>
+let n = 1;
+try {
+  for (const k of Object.keys(localStorage)) {
+    if (!k.startsWith('rmmb-')) continue;
+    n += Object.keys((JSON.parse(localStorage[k]) || {}).found || {}).length;
+  }
+} catch (e) {}
+document.getElementById('num').textContent = n;
+{
+const $ = i => document.getElementById(i), el = (t, c, ...k) => { const e = document.createElement(t); if (c) e.className = c; e.append(...k); return e; };
+let kind = 'wall', own = '';
+const v = i => $(i).value.trim();
+const target = () => { // what the code does
+  const l = v('link'); if (l) return /^[^\s@/]+@[^\s@/]+\.[a-z]+$/i.test(l) ? 'mailto:' + l : /^[a-z][a-z0-9+.-]*:/i.test(l) ? l : 'https://' + l;
+  const t = v('tel').replace(/(?!^\+)\D/g, ''); return t.replace('+', '').length >= 7 ? 'SMSTO:' + t + ':Is there stew?' : '';
+};
+const code = () => {
+  if (own) { const i = el('img'); i.src = own; return el('div', 'qr', i, 'Scan it.'); }
+  const t = target(); if (!t) return null;
+  try { qrcode.stringToBytes = s => [...new TextEncoder().encode(s)]; const q = qrcode(0, 'M'); q.addData(t); q.make(); const d = el('div', 'qr'); d.innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); d.append(v('link') ? 'Scan it.' : 'Scan it. It asks if there’s stew.'); return d; } catch (e) { return null; }
+};
+const line = (l, x) => x ? el('p', 'ln', el('i', '', l), el('b', '', x)) : el('p', 'ln e', el('i', '', l));
+const art = () => { const i = el('img', 'art'); i.src = 'barbecue.png'; i.alt = ''; return i; };
+const body = () => {
+  const s = el('div', 'side', el('strong', '', 'Come hungry.')), c = code(); if (c) s.append(c);
+  s.append(el('p', '', 'Everybody eats. Nobody pays. Nobody asks why you came.')); const ask = 'If there’s something you can’t have, tell us first.'; if (kind === 'wall') s.append(el('p', '', ask));
+  const w = v('who'), t = v('tel'), l = v('link');
+  return [art(), s, el('div', 'facts', line('When', [v('day'), v('time')].filter(Boolean).join(', ')), line('Where', v('where')), line('Ask for', [w, t || l].filter(Boolean).join(', ')), ...(kind === 'hand' ? [el('p', 'ask', ask)] : []))];
+};
+const make = () => {
+  if (kind === 'hand') return el('div', 'sheet hand', ...[0, 1, 2, 3].map(() => el('div', '', ...body())));
+  const tab = () => { const sz = (e, x, big, room) => { if (x.length > room) e.style.fontSize = Math.max(5.5, big * room / x.length) + 'pt'; return e; }, x = v('tel') || v('link'), d = el('div', '', el('strong', '', 'RMM BBQ')); for (const y of [v('day'), v('who')]) if (y) d.append(sz(el('span', '', y), y, 11, 21)); d.append(sz(el('u', x ? '' : 'e', x), x, 13.5, 16)); return d; };
+  return el('div', 'sheet wall', ...body(), el('div', 'tabs', ...Array.from({ length: 8 }, tab)));
+};
+const fit = () => { const s = $('see').firstElementChild; if (s) s.style.transform = 'scale(' + $('see').clientWidth / 816 + ')'; };
+const draw = () => { $('see').replaceChildren(make()); $('pr').replaceChildren(make()); fit(); $('what').textContent = kind === 'wall' ? 'It’s a whole page, with tabs along the bottom to tear off. Cut between them first.' : 'There’s four on a page. Cut them out and give them to people.'; };
+for (const b of $('kind').children) b.onclick = () => { kind = b.dataset.k; for (const q of $('kind').children) q.setAttribute('aria-pressed', q === b); draw(); };
+for (const i of ['day', 'time', 'where', 'who', 'tel', 'link']) $(i).oninput = draw;
+$('own').onchange = () => { if (own) URL.revokeObjectURL(own); const f = $('own').files[0]; own = f ? URL.createObjectURL(f) : ''; draw(); };
+$('go').onclick = () => window.print(); addEventListener('resize', fit); draw(); window.__t = { target };
+}
+</script>
+</body></html>
