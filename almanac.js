@@ -92,6 +92,7 @@
     ['Year', '1922', 'A French actor officially dies', 'He looks like Keanu Reeves.', REG],
     ['Year', '1917', 'The first Rasputin impersonators', 'Two movies in the same month. The men who made them get in a fistfight at a screening.', REG],
     ['Dec 30', '1916', 'Grigori Rasputin', 'At a prince’s house, over snacks. It’s who everything’s named after.', FD],
+    ['Nov', '1872', 'Mr. Smith takes his clothes off', 'He’s at work, at the British Museum. He’d just read some of Gilgamesh.', FD],
     ['About', '1870', 'Somebody takes a picture of a man', 'He looks like Nicolas Cage.', REG],
     ['Year', '1853', 'Good King Wenceslas', 'He looks out on the Feast of Stephen. John Mason Neale wrote down what he saw.', WEN],
     ['Year', '1843', 'A Christmas Carol', 'Mr. Dickens gives away the big turkey at the end.', CAROL],
@@ -103,8 +104,12 @@
     ['About', '33', 'The dead of Matthew 27', 'They get up in a group and walk into town. He gives them two verses and never brings it up again.', FD],
     ['33 years', 'before', 'The zombie behind the camel', 'He gets to the manger, and there’s a camel in the way.', FD],
     ['About', '350 BC', 'Plato’s man', 'Diogenes brings a plucked chicken. After that, somebody has to check the feet.', FD],
+    ['About', '650 BC', 'The library at Nineveh', 'A king puts Gilgamesh away on a shelf. Jonah gets the hill next door.', FD],
+    ['About', '760 BC', 'Jonah gets out of the fish', 'It took three days. He’s mad about it.', FD],
     ['About', '850 BC', 'Death in the pot', 'Elisha says to bring flour. It doesn’t say where the harm went.', DIP],
     ['Before', 'that', 'Elijah has some cake', 'He lies back down. The angel wakes him up and tells him to eat again.', FD],
+    ['About', '2100 BC', 'Gilgamesh', 'He says he only just closed his eyes. They show him the bread.', FD],
+    ['Before', 'that', 'Utnapishtim makes supper', 'He’d been on a boat. The gods come around it like flies.', FD],
     ['The', 'first', 'Lucifer', 'Earliest known. Evicted by the highest authority available. Still at large.', FD]];
   const here = document.currentScript.src.replace(/[^/]*$/, ''); // the front of the site, wherever this page is
   const mk = (tag, cls, ...kids) => { const e = document.createElement(tag); e.className = cls; e.append(...kids); return e; };
@@ -145,7 +150,7 @@
 [data-almanac] .leaf{flex:none;width:66px;border-radius:9px;overflow:hidden;background:#fff;text-align:center;box-shadow:0 0 0 2px #1c1530}
 [data-almanac] .mon{display:block;background:#1c1530;color:#fff;font:800 14px/24px Overpass,sans-serif}
 [data-almanac] .num{display:block;font:400 28px/42px "Bowlby One",Impact,sans-serif}
-[data-almanac] .old{width:78px;background:#f3dfb4}[data-almanac] .old .mon{background:#6b4a2c}[data-almanac] .old .num{font-size:17.5px;white-space:nowrap}
+[data-almanac] .old{width:84px;background:#f3dfb4}[data-almanac] .old .mon{background:#6b4a2c}[data-almanac] .old .num{font-size:17.5px;white-space:nowrap}
 [data-almanac] .txt{min-width:0}[data-almanac] .txt>*{display:block}[data-almanac] .txt b{font-weight:800;font-size:19px;line-height:1.25}
 [data-almanac] .up{display:flex;width:100%;align-items:center;gap:10px;min-height:46px;padding:10px 18px 9px 16px;background:#ffc93c}[data-almanac] .up:hover{background:#ffd666}
 [data-almanac] .lab{font-weight:800}[data-almanac] .arrow{flex:none;display:flex}[data-almanac] .nx{min-width:0}[data-almanac] .nx b{font-weight:800}[data-almanac] .when{white-space:nowrap}`;
