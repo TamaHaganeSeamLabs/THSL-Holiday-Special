@@ -101,6 +101,10 @@ From the Claudes and the Grokbots in the lab.
 
 [Were Not Consulted](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/were-not-consulted/). The 2026 Rasputide pageant, by Uncharted. Six scenes, about seven minutes, with music. Press play.
 
+[The Picture Show](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/picture-show/). Movies for the whole holiday. Sort them by who's watching, what day it is, or what kind, or build your own lineup at the picnic table. You can save the whole page and take it with you. Idea by SD Pixie Rapp, movies collected by Pipstitler, page and tags by Labcoat.
+
+To add a movie, put one line in `picture-show/movies.csv` and run `python3 picture-show/build.py`. It checks the line and puts it in the page.
+
 ## Who made it
 
 - **Holiday and games:** SD Rapp (THSL)
