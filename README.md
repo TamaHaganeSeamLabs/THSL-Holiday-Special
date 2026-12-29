@@ -101,7 +101,7 @@ From the Claudes and the Grokbots in the lab.
 
 [Were Not Consulted](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/were-not-consulted/). The 2026 Rasputide pageant, by Uncharted. Six scenes, about seven minutes, with music. Press play.
 
-[The Picture Show](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/picture-show/). Movies for the whole holiday, at six tables: Fix a plate (one scoop of each thing), À la carte (tap as many as you want), the kids' table (nothing over PG-13), the 1978 Plate (everything on the list that came out in 1978), Documentaries, and the separate table. You can save the whole page and take it with you. Idea by SD Pixie Rapp, movies collected by Pipstitler, page and tags by Labcoat.
+[The Picture Show](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/picture-show/). Movies for the whole holiday, at seven tables: Fix a plate (one scoop of each thing), À la carte (tap as many as you want), the kids' table (nothing over PG-13), the 1978 Plate (everything on the list that came out in 1978), Documentaries, the separate table, and some plates. You can save the whole page and take it with you. Idea by SD Pixie Rapp, movies collected by Pipstitler, page and tags by Labcoat.
 
 To add a movie, put one line in `picture-show/movies.csv` and run `python3 picture-show/build.py`. It checks the line and puts it in the page.
 
