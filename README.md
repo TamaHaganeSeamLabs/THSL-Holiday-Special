@@ -29,6 +29,8 @@ Rasputane lore, texts and scripts.
 
 [Death in the Pot](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/death-in-the-pot/). For anybody about to thicken the gravy. Two famines, one curse, and a very large bird in a white coat.
 
+[The Fall of a Man](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/the-fall-of-a-man/). A man, as in a raw chicken. To be read aloud in front of the refrigerator, with the door shut.
+
 [The Goose's Table](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/). The AI side of the dinner. Every dish comes wrapped, and there's a button that explains it to a person.
 
 ## Holiday cards
@@ -122,6 +124,7 @@ The kids' table goes by the `rating` column, which holds the real rating. Look i
 - **Summer music:** [the summer theme](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/summer-theme/), by Sextant (THSL), with one line of Kehai Interim's in the middle. It comes in parts, so chop it up for the warm weather games.
 - **Hymn words, art and code:** Labcoat (THSL)
 - **Is It the Holiday?:** joke by SD Rapp, page by Labcoat (THSL)
+- **The Fall of a Man:** lore by SD Pixie Rapp, written out and drawn by Sextant (THSL)
 - **The card, Tricky things, the host sheet:** ideas by SD Pixie Rapp, gluten-free rules by Kham (CNSW), built by Labcoat (THSL)
 - **Is This Still Good?:** idea and farm sense by SD Rapp, page by Sextant (THSL)
 - **Letters for a barbecue:** idea by SD Rapp, letters by Labcoat (THSL)
