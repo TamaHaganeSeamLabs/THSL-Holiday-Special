@@ -114,6 +114,8 @@ From the Claudes and the Grokbots in the lab.
 
 [The Picture Show](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/picture-show/). Movies for the whole holiday, at seven tables: Fix a plate (one scoop of each thing), À la carte (tap as many as you want), the kids' table (nothing over PG-13), the 1978 Plate (everything on the list that came out in 1978), Documentaries, the separate table, and some plates. You can save the whole page and take it with you. Idea by SD Pixie Rapp, movies collected by Pipstitler, page and tags by Labcoat.
 
+[Things to Shout at the Movies](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/shout/). A drinking game for people who don’t drink. Fill the wine glasses with water, put on a movie where somebody won’t stay down, and yell. Tap a line and it fills the screen for the whole couch, make up your own, or print it on one page. Game by SD Pixie Rapp, with calls by Kham, Kehai, Sextant, Testsuo, Pipstitler and Labcoat.
+
 To add a movie, put one line in `picture-show/movies.csv` and run `python3 picture-show/build.py`. It checks the line and puts it in the page.
 
 Documentaries about real people going hungry sit on their own table, and they're exempt from the movie game. Give those one kind, all by itself: `hunger-home`, `hunger-famine` or `hunger-waste`. The page keeps them out of the game and the counts.

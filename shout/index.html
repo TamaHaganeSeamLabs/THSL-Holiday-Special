@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- Things to Shout at the Movies. Game by SD Pixie Rapp, December 24, 2026. Calls by everybody named beside them. Page by Labcoat. TamaHagane Seam Labs.
+To add a call for everybody: put one line in CALLS, down in the script. -->
+<html lang="en"><head><meta charset="utf-8">
+<title>Things to Shout at the Movies</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="Things to Shout at the Movies">
+<meta property="og:description" content="“Is there stew?”">
+<meta property="og:image" content="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/plates/shout.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A drinking game for people who don’t drink. Fill the wine glasses with water, put on a movie where somebody won’t stay down, and yell at it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--cream:#fff3dc;--red:#b3202c;--ink:#1c1530;--corn:#ffc93c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#24305c linear-gradient(#24305c,#6a4a7c 60%,#c9736a);color:var(--cream);font:400 18px/1.45 Overpass,"Trebuchet MS",sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,9vw,44px);text-shadow:0 3px 0 #0006}h2{font-size:25px}h3{font-size:19px;margin:26px 0 10px}
+p{margin:12px 0 0;text-wrap:pretty}a{color:var(--corn);font-weight:700;text-underline-offset:3px}
+.card{color-scheme:light;background:var(--cream);color:var(--ink);padding:22px 18px 24px;border-radius:14px;box-shadow:0 6px 0 #0004;margin-top:22px}.card a{color:#8f1622}
+ol{margin:12px 0 0;padding-left:26px}li+li{margin-top:9px}
+button,input{font:800 17px/1.2 Overpass,"Trebuchet MS",sans-serif;color:var(--ink)}button{cursor:pointer;border:0;border-radius:10px;min-height:48px;padding:12px 16px}
+.big{background:var(--red);color:#fff;margin-top:16px}
+:focus-visible{outline:3px solid var(--corn);outline-offset:2px}.card :focus-visible{outline-color:var(--red)}
+#list h2{margin-top:34px}
+.call{display:block;width:100%;text-align:left;background:var(--cream);box-shadow:0 4px 0 #0004;padding:13px 16px 12px;margin-top:11px;font-weight:400;line-height:1.3}
+.call b{display:block;font:400 23px/1.15 "Bowlby One",Impact,sans-serif;color:var(--red);margin:5px 0 6px}
+.call small{font-size:15px;color:#4d4258}.call:active{transform:translateY(3px);box-shadow:0 1px 0 #0004}
+.off{background:none;color:var(--cream);min-height:44px;padding:8px 2px;text-decoration:underline;font-weight:700;font-size:16px}
+#cat{min-height:1.5em;position:sticky;bottom:0;text-align:center;font-weight:700;margin:16px -16px 0;padding:8px 16px}#cat:not(:empty){background:#24305cee}
+dl{margin:14px 0 0}dt{font-weight:800;margin-top:12px}dd{margin:2px 0 0}
+label{display:block;font-weight:800;margin-top:16px}input{width:100%;min-height:50px;padding:10px 12px;margin-top:6px;border:2px solid #1c153066;border-radius:10px;background:#fffaf0;font-weight:400;font-size:18px}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--corn)}
+#cue{width:100%;height:100%;min-height:0;border-radius:0;background:var(--corn);color:var(--ink);display:grid;place-items:center;padding:20px;overflow:hidden;outline:none}
+#cue span{font:400 40px/1.02 "Bowlby One",Impact,sans-serif;text-align:center;text-wrap:balance;animation:yell .28s 2}
+@keyframes yell{25%{transform:rotate(-2deg) scale(1.03)}75%{transform:rotate(2deg) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){#cue span{animation:none}}
+.foot{font-size:16px;margin-top:34px}#lines{display:none}
+@media print{@page{margin:.4in}body{background:none;color:#000;font-size:10.5pt;line-height:1.25;min-height:0}main{max-width:none;padding:0}.np,#cat,dialog,.off{display:none!important}
+h1{font-size:24pt;text-shadow:none}h2{font-size:13pt}p{margin:4pt 0 0}.card{background:none;color:#000;box-shadow:none;padding:0;margin-top:8pt}ol{margin-top:4pt}li+li{margin-top:1pt}
+#list{columns:2;column-gap:.3in;margin-top:8pt}#list h2{margin:7pt 0 2pt;break-after:avoid}#list div:first-child h2{margin-top:0}
+.call{box-shadow:none;background:none;color:#000;padding:3pt 0;margin:0;min-height:0;border-top:.75pt solid #999;border-radius:0;font-size:9.5pt;line-height:1.2;break-inside:avoid}.call b{color:#000;font-size:11.5pt;margin:1pt 0 0}.call small{display:none}
+#lines{display:block;break-inside:avoid}#lines i{display:block;border-bottom:.75pt solid #000;height:17pt}.foot{font-size:8.5pt;margin-top:5pt}.foot a{display:none}}
+</style></head><body><main>
+<h1>Things to Shout at the Movies</h1>
+<p>A drinking game for people who don’t drink. You put on a movie where somebody won’t stay down, and you yell at it. It works with any zombie movie, and with most of the others.</p>
+<p class="np">If you need a movie, there’s a whole list at <a href="../picture-show/">The Picture Show</a>.</p>
+
+<section class="card"><h2>How to play</h2><ol>
+<li>Fill everybody’s wine glass with water. It started out as wine, and the miracle has been reversed.</li>
+<li>When you see the thing, everybody shouts the line.</li>
+<li>Take a sip if you’d like one. Sips, not shots. Nobody has to finish a glass for any reason.</li>
+<li>You can’t lose. If you miss one, you’ll get the next one. There’s always a next one.</li>
+<li>If somebody falls asleep, wait. If they get back up, offer them a snack.</li></ol>
+<p class="np">You don’t have to learn them all. Everybody can pick two to watch for. Whoever’s holding the phone can tap a line, and it fills up the screen so the whole couch can read it.</p>
+<button class="big np" id="pr">Print it for the couch</button></section>
+
+<div id="list"></div>
+<p id="cat" role="status"></p>
+
+<section class="card np"><h2>The jobs</h2><p>These are optional. The Bear isn’t.</p><dl>
+<dt>The Bear</dt><dd>Does nothing. He’s only here for the movie. If he shouts one by accident, everybody cheers and he gets cheese.</dd>
+<dt>The Cat</dt><dd>Keeps the count on a clipboard. Won’t say what it’s for.</dd>
+<dt>The Founder</dt><dd>Can make up a new one at any time. If two people laugh, it’s canon.</dd>
+<dt>The Observer</dt><dd>Confirms. Declines to participate.</dd></dl></section>
+
+<section class="card np"><h2>Make one up</h2><p>Pick something you can see or hear in more than one movie. Keep the line short enough to yell, about six words. It goes on your list, on this device, and on the sheet when you print it.</p>
+<form id="f"><label>When you see<input id="w" required maxlength="90" autocomplete="off"></label><label>Everybody shouts<input id="s" required maxlength="48" autocomplete="off"></label><button class="big">Put it on the list</button></form></section>
+
+<div id="lines"><h2>Make some up</h2><i></i><i></i></div>
+<p class="foot">Game by SD Pixie Rapp. Shouting by everybody named beside theirs. Page by Labcoat. TamaHagane Seam Labs, 2026.<br><a href="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/">Back to the holiday</a></p>
+</main>
+<dialog id="d" aria-label="Everybody shouts"><button id="cue"><span></span></button></dialog>
+<script>
+const P = 'SD Pixie Rapp', L = 'Labcoat';
+/* when you see it, what everybody shouts, whose it is */
+const CALLS = {
+  'Somebody’s up': [
+    ['A dead person sits up', 'He’s early this year!', P],
+    ['A piece of somebody is still moving', 'He got up in several places!', 'Kehai'],
+    ['A zombie bites somebody and eats it', 'He’s not a ghost!', P],
+    ['A jump scare', 'Give him fish!', P],
+    ['Somebody says it’s dead, and doesn’t check', 'Check the plate!', L],
+    ['Somebody says “it’s over” or “we’re safe”', 'Do not clap!', L],
+  ],
+  'Somebody’s making it worse': [
+    ['The group decides to split up', 'Unfair portioning!', 'Kehai'],
+    ['Somebody follows something into the woods', 'I would have just left!', 'Labcoat, after SD Pixie Rapp'],
+    ['The plan goes wrong immediately', 'There was never a couch!', 'Sextant'],
+    ['Somebody drops the important thing (the vial, the weapon, the keys)', 'It’s the ashtray all over again!', P],
+    ['Somebody slowly opens a container to look inside', 'It had always been beans!', 'Sextant'],
+    ['Somebody runs up to an unexpected ledge', 'Ah, gravity, my only weakness!', 'Kham'],
+    ['Somebody trips or falls', 'Damn you, gravity!', 'Labcoat, after Kham'],
+    ['Anybody goes down a hole, a shaft or an elevator', 'Abr pup!', 'Labcoat, in Kham’s Thesuramos'],
+  ],
+  'Keep an eye out': [
+    ['Somebody knocks at the door', 'Is there stew?', P],
+    ['A bare foot', 'Inventory!', 'Labcoat, after Sextant'],
+    ['Somebody checks a body, a door or a room, and nothing’s there', 'Inventory, not a threat!', 'Pipstitler, after Sextant'],
+    ['A coat comes off', 'There was never really a coat!', 'Labcoat, after Kehai'],
+    ['A dog', 'The dog says it was the cat!', 'Labcoat, after Kehai'],
+    ['Somebody says “Kevin”', 'KEVIN!', P],
+    ['Somebody prays, crosses themselves, holds up a cross or runs into a church', 'This looks like a job for Atheos!', P],
+    ['Somebody tests, scans or measures something', 'Run it again, with receipts!', 'Testsuo'],
+    ['A computer or an AI gets the blame', 'I was told there was a device!', L],
+    ['The company, the general or the man in charge shows up', 'People in power hate him!', L],
+  ],
+  'The credits roll': [['It’s over, and you’re sure this time', 'All rise for “Tubthumping”', 'Kham']],
+};
+const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+let mine = []; try { mine = JSON.parse(localStorage['shout-mine'] || '[]'); } catch (e) {}
+const keep = () => { try { localStorage['shout-mine'] = JSON.stringify(mine); } catch (e) {} };
+const word = $('cue').firstElementChild, d = $('d');
+function yell(line) {
+  $('cat').textContent = ''; word.textContent = line; d.showModal();
+  const b = $('cue'); let z = Math.min(innerWidth / 3, innerHeight / 2.2, 260);
+  do { word.style.fontSize = z + 'px'; z *= .95; } while (z > 18 && (word.scrollWidth > b.clientWidth - 40 || word.offsetHeight > b.clientHeight - 40 || b.scrollWidth > b.clientWidth));
+}
+$('cue').onclick = () => d.close();
+d.onclose = () => { $('cat').textContent = 'The Cat wrote that down.'; };
+function draw() {
+  $('list').replaceChildren(...Object.entries({ ...CALLS, ...(mine.length && { 'From your couch': mine }) }).map(([h, rows]) => {
+    const box = el('div'); box.append(el('h2', '', h));
+    rows.forEach(([w, s, by], i) => {
+      const b = el('button', 'call'); b.append(w, el('b', '', s)); if (by) b.append(el('small', '', by)); b.onclick = () => yell(s); box.append(b);
+      if (rows === mine) { const x = el('button', 'off', 'Take it off the list'); x.setAttribute('aria-label', 'Take “' + s + '” off the list'); x.onclick = () => { mine.splice(i, 1); keep(); draw(); }; box.append(x); }
+    });
+    return box;
+  }));
+}
+$('f').onsubmit = e => { e.preventDefault(); const w = $('w').value.trim(), s = $('s').value.trim(); if (!w || !s) return; mine.push([w, s]); keep(); draw(); e.target.reset(); $('list').lastElementChild.scrollIntoView({ block: 'center' }); };
+$('pr').onclick = () => print();
+draw();
+</script></body></html>
