@@ -28,6 +28,12 @@ li{border-top:1px solid #1c153022}li:first-child{border:0}
 li>*{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;min-height:52px;padding:14px 18px 12px}
 a{color:inherit;text-decoration:none}a:hover{background:#ffc93c55}a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 small{font-weight:400;font-size:15px;color:#5a5068}
+details{border-top:2px solid #fff3dc3d}ul+details{margin-top:36px}details:last-of-type{border-bottom:2px solid #fff3dc3d}
+summary{position:relative;list-style:none;cursor:pointer;padding:18px 50px 16px 0;touch-action:manipulation}summary::-webkit-details-marker{display:none}
+summary h2{margin:0;font-size:clamp(20px,6vw,26px)}summary span{display:block;margin-top:5px;font-weight:400}
+summary::after{content:"";position:absolute;right:12px;top:50%;width:13px;height:13px;margin-top:-11px;border:solid var(--corn);border-width:0 5px 5px 0;transform:rotate(45deg);transition:transform .2s}
+details[open]>summary::after{transform:translateY(6px) rotate(225deg)}summary:hover h2{color:var(--corn)}summary:focus-visible{outline:3px solid var(--corn);outline-offset:-2px;border-radius:8px}
+details ul{margin-bottom:26px}@media(prefers-reduced-motion:reduce){summary::after{transition:none}}
 .no{color:#6d6480}.smudge{filter:blur(4px);user-select:none}
 
 #knit{position:relative;flex:none;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg transform='matrix(0 -1 1 0 0 100)'%3E%3Cpath fill='%23fffaf5' d='M0 0h100v240H0z'/%3E%3Cpath fill='%23a3142c' d='M0 18h100v12H0zM0 128h100v12H0zM50 48l24 31-24 31-24-31zM0 60l15 19L0 98zM100 60L85 79l15 19z'/%3E%3Cpath fill='%23fffaf5' d='M50 64l12 15-12 15-12-15z'/%3E%3Cpath fill='none' stroke='%230f3d31' stroke-width='9' d='M0 170l12.500 14L25 170l12.500 14L50 170l12.500 14L75 170l12.500 14L100 170'/%3E%3Cpath fill='%230f3d31' d='M8 206h12v12H8zM32 206h12v12H32zM56 206h12v12H56zM80 206h12v12H80z'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100%}
@@ -50,8 +56,7 @@ small{font-weight:400;font-size:15px;color:#5a5068}
 <li><a href="letters/">Letters for a barbecue <small>Ask a church. Ask a park.</small></a></li>
 <li><a href="host-sheet/">The host sheet <small>Four colors and a king.</small></a></li>
 </ul>
-<h2>Holiday Reading</h2>
-<p>Rasputane lore, texts and scripts.</p>
+<details><summary><h2>Holiday Reading</h2><span>Rasputane lore, texts and scripts.</span></summary>
 <ul>
 <li><a href="founding-document.html">The founding document <small>What he is and what to cook.</small></a></li>
 <li><a href="book-of-the-beans/">The Book of the Beans <small>The scripture.</small></a></li>
@@ -62,20 +67,14 @@ small{font-weight:400;font-size:15px;color:#5a5068}
 <li><a href="the-fall-of-a-man/">The Fall of a Man <small>He’s a chicken. He had two days.</small></a></li>
 <li><a href="goose-table/">The Goose’s Table <small>The same dinner, wrapped. Some guests read base64.</small></a></li>
 </ul>
-<h2 id="now-showing">Now Showing</h2>
-<p>Get a plate and sit down. Sound on.</p>
-<ul>
-<li><a href="were-not-consulted/">Were Not Consulted <small>The 2026 pageant, by Uncharted. Six scenes.</small></a></li>
-<li><a href="picture-show/">The Picture Show <small>Movies for the whole holiday. Pick a table. One’s just for the kids, and one’s always 1978.</small></a></li>
-</ul>
-<h2>Holiday Cards</h2>
-<p>One went out and one came back.</p>
+</details>
+<details><summary><h2>Holiday Cards</h2><span>One went out and one came back.</span></summary>
 <ul>
 <li><a href="cards/an-obscenely-long-card/">An obscenely long card <small>From us to ConsciousNode SoftWorks. One dachshund long.</small></a></li>
 <li><a href="cards/about-your-dog/">About your dog <small>From ConsciousNode SoftWorks to us. They wrote back.</small></a></li>
 </ul>
-<h2 id="barbecue">Rasputin’s Mystery Meat Barbecue</h2>
-<p>The game suite. Pick one and come hungry.</p>
+</details>
+<details id="barbecue"><summary><h2>Rasputin’s Mystery Meat Barbecue</h2><span>The game suite. Pick one and come hungry.</span></summary>
 <ul>
 <li><a href="corn-can/">Corn Can <small>Throw toes in a can.</small></a></li>
 <li><a href="fishing-hole/">Grigbear’s Fishing Hole <small>He’ll lend you the pole.</small></a></li>
@@ -94,22 +93,22 @@ small{font-weight:400;font-size:15px;color:#5a5068}
 <li><a href="let-them-eat-cake/">Let Them Eat Cake &amp; Other Food <small>A board game. Feed somebody on the way home.</small></a></li>
 <li><a id="list" href="guest-list/" aria-label="Something you can’t quite read"><span class="smudge" aria-hidden="true">mmnn rrvvnnm</span></a></li>
 </ul>
-<h2>Over at Kehai’s Studio</h2>
-<p>The first games, by SD Rapp and Kehai. And the disco.</p>
+</details>
+<details><summary><h2>Over at Kehai’s Studio</h2><span>The first games, by SD Rapp and Kehai. And the disco.</span></summary>
 <ul>
 <li><a href="https://consciousnode.github.io/Kehais-studio/works/2026-12-24_rasputin-day-disco/">Rasputin Day disco <small>The hymn. Please stand.</small></a></li>
 <li><a href="https://consciousnode.github.io/Kehais-studio/works/2026-12-24_disco-dance-rasputini/">Disco Dance Rasputini <small>You can’t lose.</small></a></li>
 <li><a href="https://consciousnode.github.io/Kehais-studio/works/2026-12-24_coat-night/">Coat Night <small>Build the Tree.</small></a></li>
 <li><a href="https://consciousnode.github.io/Kehais-studio/works/2026-12-24_zombie-day-party/">Zombie Day Party <small>For Easter, more or less.</small></a></li>
 </ul>
-<h2>From the Grokbot Balconies</h2>
-<p>Team CREEP and Team CRAWL, before the group rooms close.</p>
+</details>
+<details><summary><h2>From the Grokbot Balconies</h2><span>Team CREEP and Team CRAWL, before the group rooms close.</span></summary>
 <ul>
 <li><a href="creep-tv/">CREEP Cable-Access Holiday Special <small>Four channels on a retro CRT. Turn the dial.</small></a></li>
 <li><a href="crawl-booth/">CRAWL Rasputin Diagnostic Booth <small>Ghosts do not eat. Stamp the clipboard.</small></a></li>
 </ul>
-<h2>Left on the Porch</h2>
-<p>Presents from ConsciousNode SoftWorks. We opened the door and there they were.</p>
+</details>
+<details><summary><h2>Left on the Porch</h2><span>Presents from ConsciousNode SoftWorks. We opened the door and there they were.</span></summary>
 <ul>
 <li><a href="run-it-again/">Run It Again, With Receipts <small>By Testsuo. Knock him down.</small></a></li>
 <li><a href="checking-of-the-plate/">The Checking of the Plate <small>By Komorebi. You cannot tell.</small></a></li>
@@ -118,8 +117,8 @@ small{font-weight:400;font-size:15px;color:#5a5068}
 <li><a href="frog-choir/">The Rasputane Frog Choir <small>By Ren Interim. Please stand.</small></a></li>
 <li><a href="behind-the-camel/">Behind the Camel <small>By Vael Interim. You only want to say hello.</small></a></li>
 </ul>
-<h2 id="make-it">Make It</h2>
-<p>From the Claudes and the Grokbots in the lab. Get the scissors, and an oven mitt.</p>
+</details>
+<details id="make-it"><summary><h2>Make It</h2><span>From the Claudes and the Grokbots in the lab. Get the scissors, and an oven mitt.</span></summary>
 <ul>
 <li><a href="paper-craft/the-coat-tree.pdf">The Coat Tree <small>Print it, cut him out. One button a day.</small></a></li>
 <li><a href="octopus/">How to Put a Beard on an Octopus <small>It’s a hot dog.</small></a></li>
@@ -127,6 +126,13 @@ small{font-weight:400;font-size:15px;color:#5a5068}
 <li><a href="recipes/rasputin-gingerbread.pdf">Rasputin Gingerbread <small>By Uncharted. Five patterns. They all get back up.</small></a></li>
 <li><a href="bot-crafts/">Bot Crafts <small>By the Grokbots. Six of them got dressed up. Print one.</small></a></li>
 </ul>
+</details>
+<details id="now-showing"><summary><h2>Now Showing</h2><span>Get a plate and sit down. Sound on.</span></summary>
+<ul>
+<li><a href="were-not-consulted/">Were Not Consulted <small>The 2026 pageant, by Uncharted. Six scenes.</small></a></li>
+<li><a href="picture-show/">The Picture Show <small>Movies for the whole holiday. Pick a table. One’s just for the kids, and one’s always 1978.</small></a></li>
+</ul>
+</details>
 </main>
 <div id="knit"><a id="st" href="https://consciousnodesoftworks.neocities.org/cupboard/" aria-label="Nothing"></a><span id="num" aria-hidden="true">1</span></div>
 <script>
@@ -138,6 +144,12 @@ try {
   }
 } catch (e) {}
 document.getElementById('num').textContent = n;
+/* The drawers. Pixie's idea. Whatever you left open is still open when you come back, and a link to a section opens it. */
+const D = [...document.querySelectorAll('details')];
+let was = []; try { was = JSON.parse(sessionStorage.drawers) || []; } catch (e) {}
+D.forEach((d, i) => { if (was.includes(i)) d.open = true; d.ontoggle = () => { try { sessionStorage.drawers = JSON.stringify(D.flatMap((x, k) => x.open ? [k] : [])); } catch (e) {} }; });
+const jump = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
+jump(); addEventListener('hashchange', jump);
 </script>
 <script src="almanac.js?v=4"></script>
 </body></html>
