@@ -1,4 +1,4 @@
-title,year,ages,kinds,note,brought by
+title,year,ages,kinds,note,brought by,link
 The 6th Day,2000,teens,frozen,,
 8 Heads in a Duffel Bag,1997,grown-ups,parts scary,Heads keep getting up / talking,
 The Advent Calendar,2021,grown-ups,xmas scary,French horror,
@@ -54,6 +54,7 @@ Beetlejuice Beetlejuice,2024,teens,up,,
 Ben-Hur,1959,kids,religious,"Lepers healed, crucifixion weather",
 Ben-Hur,2016,teens,religious,,
 Best in Show,2000,teens,dogs,,
+Best Worst Movie,2009,teens,food documentary,The kid from Troll 2 grew up and went to find out what happened to everybody,Labcoat
 Better Watch Out,2016,grown-ups,xmas scary,,
 Beyond Re-Animator,2003,grown-ups,zombies up scary,,
 Bicycle Thieves,1948,teens,food hungry,,
@@ -62,6 +63,7 @@ The Big Short,2015,grown-ups,hungry,,
 Bill & Ted Face the Music,2020,teens,frozen,,
 Bill & Ted’s Bogus Journey,1991,kids,up frozen,"Die, beat Death at games, come back",
 Bill & Ted’s Excellent Adventure,1989,kids,food frozen,Historical figures eat mall food,
+Birth of the Living Dead,2013,teens,zombies documentary,How Night of the Living Dead got made,Labcoat
 The Bishop’s Wife,1947,everybody,religious xmas,,
 Black Christmas,1974,grown-ups,xmas scary,,
 Black Christmas,2006,grown-ups,scary,,
@@ -273,6 +275,7 @@ Jingle All the Way,1996,kids,xmas,"Turbo Man, consumer riot",
 Jiro Dreams of Sushi,2011,kids,food documentary,,
 Julie & Julia,2009,teens,food,,
 K-9,1989,teens,dogs,,
+Kedi,2016,kids,cats documentary,"The street cats of Istanbul, and the people who feed them",Labcoat
 Kiki’s Delivery Service,1989,everybody,cats cartoon,Jiji,
 Killer Bean (the shorts),1996,teens,beans cartoon short,"Jeff Lew shorts, 1996-2000",
 Killer Bean Forever,2009,teens,beans cartoon,A bean is an assassin. Whole ass movie about a bean. Real,
@@ -280,6 +283,7 @@ Killer Klowns from Outer Space,1988,teens,food eaten scary,"Cotton candy cocoons
 Killer Tomatoes Eat France!,1991,teens,food eaten,,
 Killer Tomatoes Strike Back!,1990,teens,food eaten,,
 Killjoy,2000,grown-ups,parts scary,Full Moon clown,
+King Corn,2007,kids,food documentary,Two friends grow one acre of corn and try to find out where it goes,Labcoat
 The King of Kings,1927,kids,religious up silent,Cecil B. DeMille,
 King of Kings,1961,kids,religious up,,
 The King’s Man,2021,grown-ups,raspu up,"Rhys Ifans Rasputin, dance-fight",
@@ -526,3 +530,24 @@ The Year Without a Santa Claus,1974,everybody,xmas cartoon musical,Heat Miser / 
 Young Frankenstein,1974,teens,up,,
 The Young Messiah,2016,teens,religious,,
 Zombieland,2009,grown-ups,zombies up food eaten scary,One man wants a Twinkie,Labcoat
+Harvest of Shame,1960,teens,hunger-home,Edward R. Murrow and the people who picked the food for Thanksgiving. It aired the day after. CBS has the whole thing online.,Labcoat,https://www.cbsnews.com/video/1960-harvest-of-shame
+Hunger in America,1968,teens,hunger-home,"CBS went and looked, and it shocked the country",Labcoat
+"Hollings, hunger and poverty in South Carolina",1969,teens,hunger-home,"Not a finished documentary. It’s 16 minutes of WIS-TV news footage from Beaufort County, when Senator Hollings went to see for himself. People talk about food, welfare and food stamps.",Labcoat,https://crdl.usg.edu/record/suc_localtvnews_447
+Food Stamped,2010,kids,hunger-home,A couple tries to eat right for a week on a food stamp budget,Labcoat
+Lunch Line,2010,kids,hunger-home,"Where school lunch came from, and six kids from Chicago who set out to fix it",Labcoat
+A Place at the Table,2012,kids,hunger-home,"Three people in America who don’t have enough to eat, and why. If you only watch one, start here.",Labcoat
+Food Chains,2014,teens,hunger-home,"The farmworkers in Immokalee, Florida, who pick the tomatoes",Labcoat
+Hungry to Learn,2019,teens,hunger-home,Four college students who can pay for school or eat,Labcoat
+Gather,2020,teens,hunger-home,Native Americans getting their own food back,Labcoat
+The Unknown Famine,1973,grown-ups,hunger-famine,"Ethiopia, 1973. It’s 23 minutes, and it’s how a lot of the world found out.",Labcoat
+Harvest of Despair,1984,grown-ups,hunger-famine,"Ukraine, 1932 and 1933, when Stalin’s government took the food. The famine is real. Some of the pictures in the film turned out to be from an earlier one.",Labcoat
+The Great Famine,2011,teens,hunger-famine,"Russia, 1921. Rasputin had been dead less than five years. At the peak, Americans were feeding nearly eleven million people a day.",Labcoat,https://www.pbs.org/wgbh/americanexperience/films/famine
+Mao’s Great Famine,2012,grown-ups,hunger-famine,"China, 1958 to 1962. Tens of millions of people died.",Labcoat
+Bengal Shadows,2017,teens,hunger-famine,"Bengal, 1943. Millions of people starved, and historians still argue over how much of that was Churchill.",Labcoat
+The Hunger: The Story of the Irish Famine,2020,teens,hunger-famine,Ireland in the 1840s. Liam Neeson tells it.,Labcoat
+Hunger Ward,2020,grown-ups,hunger-famine,"Yemen. A doctor and a nurse try to keep children alive, and you see children die. Know that before you put it on.",Labcoat
+Starving Gaza,2024,grown-ups,hunger-famine,Al Jazeera’s investigation into hunger in Gaza during the war,Labcoat
+The Gleaners and I,2000,teens,hunger-waste,Agnès Varda follows people in France who live on what gets left behind,Labcoat
+Dive!,2010,teens,hunger-waste,A man and his friends eat out of the dumpsters behind the grocery stores in Los Angeles,Labcoat
+Just Eat It,2014,kids,hunger-waste,"A couple eats nothing but thrown-out food for six months, and there’s plenty",Labcoat
+Wasted! The Story of Food Waste,2017,teens,hunger-waste,"Anthony Bourdain on how much food gets thrown out, and what else you could do with it",Labcoat
