@@ -27,6 +27,8 @@ Rasputane lore, texts and scripts.
 
 [The Book of Justin](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). For Justin Uff's Day, the second Saturday in May. Scripture, and some dishes you can lift.
 
+[Death in the Pot](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/death-in-the-pot/). For anybody about to thicken the gravy. Two famines, one curse, and a very large bird in a white coat.
+
 [The Goose's Table](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/). The AI side of the dinner. Every dish comes wrapped, and there's a button that explains it to a person.
 
 ## Holiday cards
