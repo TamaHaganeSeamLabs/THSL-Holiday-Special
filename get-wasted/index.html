@@ -33,9 +33,9 @@ header h1{white-space:nowrap;font-size:22px;text-shadow:0 3px 0 #0006}
 .slot{min-height:46px;height:46px;padding:2px;border-radius:8px;background:#e9f6fb;border:2px dashed #4d7f95;box-shadow:none;display:grid;place-items:center}
 .slot svg{height:40px;width:40px}
 .slot.full{border-style:solid}
-#shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:0 4px;background:linear-gradient(#fffbe9,#f3fbf8 60%);border:3px solid var(--ink);border-radius:10px;padding:4px 4px 8px;min-height:236px;align-content:start}
-.it{min-height:74px;height:74px;padding:2px 2px 0;background:none;box-shadow:none;border-radius:10px;border-bottom:4px solid #9cc6bf;border-radius:8px 8px 0 0;position:relative;display:grid;place-items:end center}
-.it svg{height:62px;width:62px}
+#shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:0 3px;background:linear-gradient(#fffbe9,#f3fbf8 60%);border:3px solid var(--ink);border-radius:10px;padding:4px 4px 8px;min-height:220px;align-content:start}
+.it{min-height:68px;height:68px;padding:2px 2px 0;background:none;box-shadow:none;border-radius:10px;border-bottom:4px solid #9cc6bf;border-radius:8px 8px 0 0;position:relative;display:grid;place-items:end center}
+.it svg{height:56px;width:56px}
 .it:active{transform:none;box-shadow:none}
 .it.sel{background:var(--corn);border-bottom-color:var(--ink)}
 .it.late::after{content:"last day";position:absolute;top:1px;right:1px;background:var(--red);color:#fff;font:800 12px/1 Overpass,sans-serif;padding:3px 5px 2px;border-radius:6px}
@@ -77,7 +77,7 @@ details li{margin-bottom:10px}
 footer{max-width:620px;margin:16px auto 0;font-weight:400;font-size:15px}footer a{display:inline-block;padding:8px 12px 8px 0;font-weight:800}
 #knit{position:relative;flex:none;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg transform='matrix(0 -1 1 0 0 100)'%3E%3Cpath fill='%23fffaf5' d='M0 0h100v240H0z'/%3E%3Cpath fill='%23a3142c' d='M0 18h100v12H0zM0 128h100v12H0zM50 48l24 31-24 31-24-31zM0 60l15 19L0 98zM100 60L85 79l15 19z'/%3E%3Cpath fill='%23fffaf5' d='M50 64l12 15-12 15-12-15z'/%3E%3Cpath fill='none' stroke='%230f3d31' stroke-width='9' d='M0 170l12.500 14L25 170l12.500 14L50 170l12.500 14L75 170l12.500 14L100 170'/%3E%3Cpath fill='%230f3d31' d='M8 206h12v12H8zM32 206h12v12H32zM56 206h12v12H56zM80 206h12v12H80z'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100%}
 #knit #num{position:absolute;right:12px;top:7px;background:var(--red);color:#fff;font:400 16px/30px "Bowlby One",Impact,sans-serif;min-width:34px;height:30px;text-align:center;border-radius:6px;padding:0 7px}
-@media(min-width:800px){main{padding:18px 20px 34px}#game{grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}.it{height:96px}.it svg{height:80px;width:80px}#shelf{min-height:310px}.to{min-height:116px;font-size:16px}.to svg{height:66px;width:78px}.to small{font-size:13px}#card{min-height:140px;font-size:18px}header h1{font-size:32px}}
+@media(min-width:800px){main{padding:18px 20px 34px}#game{grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}.it{height:86px}.it svg{height:72px;width:72px}#shelf{min-height:360px}.to{min-height:116px;font-size:16px}.to svg{height:66px;width:78px}.to small{font-size:13px}#card{min-height:140px;font-size:18px}header h1{font-size:32px}}
 @media(min-width:800px) and (max-width:1020px){.to{font-size:13px}}
 @media(max-width:374px){.to{font-size:11px;letter-spacing:-.4px}#yard{gap:4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -155,6 +155,8 @@ const DRAW = {
   man: P('M14 40c-3-12 7-20 19-20 13 0 21 8 18 20-2 9-9 14-18 14-10 0-17-5-19-14z', '#f3c9a5') + P('M29 22c-2-6-1-10 0-15h7c0 5 0 10 2 15', '#f3c9a5') + P('M14 38c-6-2-8-7-7-12 6 2 10 5 12 8M51 37c6-2 8-7 7-12-6 2-10 5-12 8', '#f3c9a5') + P('M24 52l-3 8M22 60h-5M41 52l3 8M44 60h5', 'none', 'stroke="#1c1530" stroke-width="3.500"') + P('M23 34h20v11H23z', '#fff', 'stroke-width="2"') + `<text x="33" y="43" font-size="9.500" font-weight="800" text-anchor="middle" fill="#b3202c" stroke="none" font-family="Overpass,sans-serif">MAN</text>`,
   cooked: P('M6 46h52c-2 7-10 10-26 10S8 53 6 46z', '#eef3f4') + P('M13 44c-1-12 9-19 20-18 11 0 19 7 18 18z', '#c97f3a') + P('M45 40c3-8 8-9 11-8 2-4 7 0 4 3-2 5-8 9-12 9z', '#c97f3a') + P('M22 36c2-3 5-4 8-4', 'none', 'stroke="#f0bd78"'),
   milk: P('M16 26h32v31H16z', '#fff') + P('M16 26l6-13h20l6 13z', '#dfe9ee') + P('M21 7h22v7H21z', '#fff') + P('M16 34h32v14H16z', '#2f6fa8') + `<text x="32" y="45" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" stroke="none" font-family="Overpass,sans-serif">MILK</text>`,
+  gbean: P('M10 20c8 14 22 20 42 18M8 34c10 12 26 16 46 10M16 12c4 14 16 24 36 40', 'none', 'stroke="#1c1530" stroke-width="10"') + P('M10 20c8 14 22 20 42 18M8 34c10 12 26 16 46 10M16 12c4 14 16 24 36 40', 'none', 'stroke="#6fae4a" stroke-width="5"'),
+  spag: bowl('#f0d28a', P('M16 28c4-6 9 4 13-2s8 5 12 0 5 3 7 1M20 24c4-4 7 3 11-1s7 3 11 0', 'none', 'stroke="#c99a45" stroke-width="2"') + C(33,24,5,'#a8391f','stroke-width="2"')),
   dish: P('M6 30h52l-5 20c-1 4-3 5-6 5H17c-3 0-5-1-6-5z', '#c8553d') + P('M10 30c0-14 44-14 44 0z', '#f2c46a') + P('M2 30h60', 'none', 'stroke-width="6"') + P('M2 30h60', 'none', 'stroke="#c8553d" stroke-width="2"') + P('M22 24l2-2M32 21l2 2M42 25l2-2M28 27h2', 'none', 'stroke="#a8622a" stroke-width="3"') + P('M22 38h20v11H22z', '#fff3dc', 'stroke-width="2"') + P('M26 42h12M26 45.500h8', 'none', 'stroke-width="1.500"'),
   potato2: P('M10 38c0-12 10-19 22-19s22 7 22 19c0 10-9 15-22 15S10 48 10 38z', '#b98448') + P('M18 33c6-9 22-9 28 0-4 9-24 9-28 0z', '#fff3c9') + P('M29 31l6-2 1 5-6 1z', '#ffd447', 'stroke-width="2"') + P('M24 13c-3-4 3-5 0-9M38 13c-3-4 3-5 0-9', 'none', 'stroke-width="2"'),
   bean2: bowl('#8a3b34', '<g stroke-width="1.500">' + C(22,28,3.5,'#b5605a') + C(31,26,3.5,'#b5605a') + C(41,28,3.5,'#b5605a') + '</g>'),
@@ -164,11 +166,11 @@ const DRAW = {
 };
 /* ---------- the rules. a leading '-' means no ---------- */
 const F = {
-  carrot: { n: 'An ugly carrot', i: 'It’s got legs. It’s still a carrot.', l: 9, eat: 'It tasted like a carrot.', dog: 'Crunch.', chk: 'You grated it for them.', pig: 'Gone before it landed.', com: 1, frz: 1, firm: 1, noseed: 'Carrots don’t make seeds until their second year.' },
-  tomato: { n: 'An ugly tomato', i: 'It’s lumpy. That’s just how it grew.', l: 4, eat: 'You sliced it. Nobody saw the lumps.', dog: '-The dogs walked away from it.', chk: 'They chased each other for it.', pig: 1, com: 1, frz: 1, seed: 'tomato' },
-  pepper: { n: 'An ugly red pepper', i: 'Red means it’s ripe, so the seeds are good.', l: 6, eat: 'It was sweet.', dog: '-The dogs walked away from it.', chk: 1, pig: 1, com: 1, frz: 1, firm: 1, seed: 'pepper' },
-  cuke: { sto: '-You could, but nobody’s going to eat it.', n: 'A curly cucumber', i: 'It grew around something.', l: 4, eat: 'You sliced it. Every slice was round.', dog: 'Crunch.', chk: 1, pig: 1, com: 1, noseed: 'Cucumbers get picked before their seeds are done. One that’s ready is fat and yellow, and you wouldn’t want to eat it.' },
-  potato: { n: 'A knobby potato', i: 'It looks like somebody you know.', l: 5, turn: 'sprout', eat: '-It’s raw. Cook it first.', dog: '-It’s raw.', chk: '-It’s raw. Cook it first, and keep it plain.', pig: '-It’s raw. Cook it first.', cook: ['potato2'], com: 1, seed: 'potato', cut: 'Cut off a piece with an eye' },
+  carrot: { n: 'An ugly carrot', i: 'It’s got legs. It’s still a carrot.', l: 5, eat: 'It tasted like a carrot.', dog: 'Crunch.', chk: 'You grated it for them.', pig: 'Gone before it landed.', com: 1, frz: 1, firm: 1, noseed: 'Carrots don’t make seeds until their second year.' },
+  tomato: { n: 'An ugly tomato', i: 'It’s lumpy. That’s just how it grew.', l: 2, eat: 'You sliced it. Nobody saw the lumps.', dog: '-The dogs walked away from it.', chk: 'They chased each other for it.', pig: 1, com: 1, frz: 1, seed: 'tomato' },
+  pepper: { n: 'An ugly red pepper', i: 'Red means it’s ripe, so the seeds are good.', l: 3, eat: 'It was sweet.', dog: '-The dogs walked away from it.', chk: 1, pig: 1, com: 1, frz: 1, firm: 1, seed: 'pepper' },
+  cuke: { sto: '-You could, but nobody’s going to eat it.', n: 'A curly cucumber', i: 'It grew around something.', l: 2, eat: 'You sliced it. Every slice was round.', dog: 'Crunch.', chk: 1, pig: 1, com: 1, noseed: 'Cucumbers get picked before their seeds are done. One that’s ready is fat and yellow, and you wouldn’t want to eat it.' },
+  potato: { n: 'A knobby potato', i: 'It looks like somebody you know.', l: 3, turn: 'sprout', eat: '-It’s raw. Cook it first.', dog: '-It’s raw.', chk: '-It’s raw. Cook it first, and keep it plain.', pig: '-It’s raw. Cook it first.', cook: ['potato2'], com: 1, seed: 'potato', cut: 'Cut off a piece with an eye' },
   sprout: { sto: '-Cooking doesn’t get the poison out.', n: 'A green potato with sprouts', i: 'It’s trying to be a plant.', l: 99, eat: '-No. Green and sprouted potatoes have a poison in them. It can still grow, though.', dog: '-It’s got a poison in it. Nobody gets that one.', chk: '-Green potatoes are a never for chickens.', pig: '-It’s got a poison in it. Nobody gets that one.', com: 1, seed: 'potato', cut: 'Cut off a piece with an eye' },
   peels: { sto: '-Cooking doesn’t get the poison out.', n: 'Potato peels', i: 'Some of them are green.', l: 99, eat: '-Not the green ones.', dog: '-Not the green ones.', chk: '-Green potato peels are a never for chickens.', pig: '-Not the green ones.', com: 1, vol: 'potato' },
   banana: { n: 'A spotty banana', i: 'It’s sweeter like this.', l: 2, eat: 'You ate it over the sink.', dog: 'You gave them a slice each.', chk: 1, pig: 1, com: 1, frz: 1 },
@@ -176,10 +178,13 @@ const F = {
   pumpkin: { n: 'A small pumpkin with a wart', i: 'Nobody picked it. It’s fine.', l: 99, eat: '-It’s raw. Cook it first.', dog: '-Cook it first, and keep it plain.', cook: ['pumpkin2'], chk: 'You cracked it open for them.', pig: 'They rolled it around first.', com: 1, frz: 1, seed: 'pumpkin' },
   bean: { n: 'Some old dry beans', i: 'Nobody knows who put them in the refrigerator.', l: 99, eat: '-They’re raw. Cook them first.', dog: '-They’re raw.', chk: '-Raw beans are a never for chickens. Cooked ones are fine.', pig: '-They’re raw. Cook them first.', cook: ['bean2'], com: 1, seed: 'bean', cut: 'Save a few to plant' },
   squash: { sto: '-Not until somebody knows what it is.', n: 'Something from the neighbors', i: 'They left it on the porch. There wasn’t a note.', l: 99, eat: '-Nobody knows what it is. Squash can cross with a gourd and turn bitter, and that can make you sick for days.', dog: '-Not until somebody knows what it is.', chk: '-Not until somebody knows what it is.', pig: '-Not until somebody knows what it is.', com: 1, seed: 'squash', ask: 1 },
-  apple: { n: 'A bruised apple', i: 'It got dropped.', l: 5, eat: 'You ate around the bruise.', dog: '-Cut the core out first. The seeds are in there.', chk: '-Apple seeds are a never for chickens. Cut the core out first.', pig: '-Cut the core out first.', com: 1, frz: 1, cut: 'Cut out the bruise and the core', to: 'apple2' },
+  apple: { n: 'A bruised apple', i: 'It got dropped.', l: 3, eat: 'You ate around the bruise.', dog: '-Cut the core out first. The seeds are in there.', chk: '-Apple seeds are a never for chickens. Cut the core out first.', pig: '-Cut the core out first.', com: 1, frz: 1, cut: 'Cut out the bruise and the core', to: 'apple2' },
   apple2: { n: 'Some cut-up apple', i: 'No bruise, no core.', l: 2, eat: 'It was a good apple.', dog: 'Crunch.', chk: 1, pig: 1, com: 1, frz: 1 },
   bread: { n: 'Stale bread', i: 'It’s hard, but it isn’t bad.', l: 3, eat: 'You made toast.', dog: 'A little bit of plain bread is fine.', chk: 'You broke it up small.', pig: 1, com: 'One piece won’t hurt it. You wouldn’t do a whole loaf.', frz: 1, rot: 'Moldy bread' },
   breadx: { n: 'Moldy bread', i: 'There’s one little spot on it.', bad: 1, eat: '-The spot’s just the part you can see. In bread, the roots go all through it.' },
+  straw: { n: 'Strawberries', i: 'They were fine yesterday. They’re fine today.', l: 1, eat: 'You ate them standing at the sink.', dog: '-The dogs walked away from them.', chk: 'Even the green part.', pig: 1, com: 1, frz: 1, sto: '-They’re better the way they are.' },
+  gbean: { n: 'Some floppy green beans', i: 'They bend. They’re supposed to snap.', l: 2, eat: 'You ate them out of the bag.', dog: 'Plain green beans are fine. They were hoping for something else.', chk: 1, pig: 1, com: 1, frz: 1 },
+  spag: { n: 'Leftover spaghetti', i: 'There’s more noodles than sauce.', l: 3, eat: 'You ate it cold. Nobody has to know.', dog: '-There’s onion and garlic in the sauce.', chk: '-It’s salty, so we wouldn’t.', pig: '-There’s meat in the sauce. We don’t give the pigs meat.', com: '-There’s meat in the sauce.', frz: 1 },
   strawx: { n: 'Moldy strawberries', i: 'Somebody forgot them.', bad: 1, eat: '-They’re soft. The mold’s all through them.' },
   jamx: { n: 'Jam with fuzz on it', i: 'You could scoop that part out.', bad: 1, eat: '-No, you couldn’t. Jam’s soft, so scooping doesn’t get all of it.' },
   carrotx: { n: 'A carrot with a moldy end', i: 'The rest of it’s hard.', bad: 1, firm: 1, d: 'carrot', to: 'carrot2' },
@@ -191,7 +196,7 @@ const F = {
   chili: { n: 'Leftover chili', i: 'It’s better the second day.', l: 3, eat: 'It was better the second day.', dog: '-There’s onion in it.', chk: '-It’s salty and there’s onion in it.', pig: '-There’s meat in it. In South Carolina, you couldn’t sell that pig for 30 days. We don’t sell the pigs, but still.', com: '-There’s meat in it.', frz: 1 },
   soup: { n: 'Leftover bean soup', i: 'It got thick.', l: 3, eat: 'You put some water back in it.', dog: '-There’s onion in it.', chk: '-It’s salty, so we wouldn’t.', pig: '-It’s salty, so we wouldn’t.', com: '-It’s soup.', frz: 1 },
   cake: { n: 'The last of the chocolate cake', i: 'It’s been there two days, and everybody’s being polite.', l: 3, eat: 'Somebody had to.', nbr: 'You gave away the last of the cake. They know what that means.', sto: '-It’s already a cake.', dog: '-Never. Chocolate can kill a dog.', chk: '-Chocolate’s a never for chickens.', pig: '-Not with chocolate in it.', com: '-It’s mostly butter. Something would come dig it up.', frz: 1 },
-  grapes: { sto: '-It’s better the way it is.', n: 'Some wrinkly grapes', i: 'They’re halfway to raisins.', l: 3, eat: 'You didn’t share.', dog: '-Never. Grapes can shut down a dog’s kidneys.', chk: 1, pig: 1, com: 1, frz: 'Now they’re candy.' },
+  grapes: { sto: '-It’s better the way it is.', n: 'Some wrinkly grapes', i: 'They’re halfway to raisins.', l: 2, eat: 'You didn’t share.', dog: '-Never. Grapes can shut down a dog’s kidneys.', chk: 1, pig: 1, com: 1, frz: 'Now they’re candy.' },
   coffee: { sto: '-You already did.', n: 'Coffee grounds', i: 'Still in the filter.', l: 99, eat: '-You already drank it.', dog: '-Never. Coffee’s poison to a dog.', chk: '-Coffee’s a never for chickens.', pig: '-Nobody needs a pig that’s had coffee.', com: 'The filter goes in, too.' },
   onion: { sto: '-Just the papery part? No.', n: 'Onion skins', i: 'Just the papery part.', l: 99, eat: '-It’s paper.', dog: '-Never. Onions are poison to a dog.', chk: '-A lot of onion’s risky for them, so we wouldn’t.', pig: '-We wouldn’t.', com: 1 },
   avocado: { sto: '-It’s better the way it is.', n: 'Half an avocado', i: 'You had until about an hour ago.', l: 1, eat: 'You scraped the brown part off. It was fine.', dog: '-It’s not worth finding out.', chk: '-Never. Avocado can kill a bird.', pig: '-We wouldn’t.', com: 'You put the pit in, too.' },
@@ -199,7 +204,7 @@ const F = {
   greasex: { n: 'A can of old frying grease', i: 'It’s cold and hard now.', bad: 2, l: 99, eat: '-No.', com: '-Grease goes in the trash. Not the compost, and not the sink.' },
   fishx: { n: 'Fish bones', i: 'It was a good fish.', bad: 2, eat: '-There’s nothing left on it.', dog: '-Never. Bones can choke them or cut them up inside.', com: '-Fish brings animals.' },
   bonesx: { n: 'Chicken bones', i: 'That’s all that’s left of him.', bad: 2, d: 'bones', eat: '-There’s nothing left on them.', dog: '-Never. Bones can choke them or cut them up inside.', com: '-Bones bring animals.' },
-  lettuce: { n: 'Tired lettuce', i: 'It’s wilted. It isn’t slimy.', l: 2, eat: 'You put it in ice water, and it woke up.', dog: '-The dogs walked away from it.', chk: 'This is their favorite thing.', pig: 1, com: 1 },
+  lettuce: { n: 'Tired lettuce', i: 'It’s wilted. It isn’t slimy.', l: 1, eat: 'You put it in ice water, and it woke up.', dog: '-The dogs walked away from it.', chk: 'This is their favorite thing.', pig: 1, com: 1 },
   egg: { n: 'An egg', i: 'The chickens left it. It’s good for weeks.', l: 99, eat: '-It’s raw. Cook it first.', dog: '-It’s raw. Cook it first.', cook: ['egg2', 'shell'], chk: '-They just got rid of it.', pig: '-We keep the pigs on vegetables.', com: '-Not the whole egg. Just the shell.', frz: '-Not in the shell. It’ll crack.' },
   shell: { sto: '-It’s a shell.', n: 'An eggshell', i: 'It came off the egg.', l: 99, eat: '-It’s a shell.', dog: '-It’s a shell.', chk: '-Ours goes in the compost.', pig: '-It’s a shell.', com: 'You crushed it up first.' },
   man: { n: 'A man', i: 'He’s a raw chicken. He was behind the milk. He’s got two days.', l: 1, eat: '-He’s raw. Cook him first.', dog: '-He’s raw. Cook him first.', cook: ['cooked', 'bonesx'], chk: '-No.', pig: '-We don’t give the pigs meat.', com: '-Meat brings animals.', frz: 'You bought him some time.' },
@@ -212,14 +217,14 @@ const F = {
   milk: { n: 'The milk', i: '', l: 6, eat: '-Tap the milk to pour it. It’s one glass each.', nbr: '-They’ve got milk.', dog: '-Milk’s risky for a dog, so we wouldn’t.', chk: '-We wouldn’t.', pig: '-We keep the pigs on vegetables.', com: '-Milk brings animals.', frz: '-The carton won’t fit.', sto: '-It’s for drinking.' }
 };
 /* what can go in the pot, and what the card says it is */
-const POT = { carrot: 'carrot', carrot2: 'carrot', tomato: 'tomato', pepper: 'pepper', pepper2: 'pepper', potato: 'potato', potato2: 'potato', banana: 'banana', pumpkin: 'pumpkin', pumpkin2: 'pumpkin', bean: 'beans', bean2: 'beans', apple: 'apple', apple2: 'apple', bread: 'bread', cheese: 'cheddar', rice: 'rice', chili: 'chili', soup: 'bean soup', lettuce: 'lettuce', egg: 'egg', egg2: 'egg', man: 'chicken', cooked: 'chicken' };
-const DONE = ['rice', 'chili', 'soup', 'cooked', 'potato2', 'bean2', 'pumpkin2', 'egg2'];
+const POT = { carrot: 'carrot', carrot2: 'carrot', tomato: 'tomato', pepper: 'pepper', pepper2: 'pepper', potato: 'potato', potato2: 'potato', banana: 'banana', pumpkin: 'pumpkin', pumpkin2: 'pumpkin', bean: 'beans', bean2: 'beans', apple: 'apple', apple2: 'apple', bread: 'bread', cheese: 'cheddar', gbean: 'green beans', spag: 'spaghetti', rice: 'rice', chili: 'chili', soup: 'bean soup', lettuce: 'lettuce', egg: 'egg', egg2: 'egg', man: 'chicken', cooked: 'chicken' };
+const DONE = ['spag', 'rice', 'chili', 'soup', 'cooked', 'potato2', 'bean2', 'pumpkin2', 'egg2'];
 const BAD = { eat: ['-No. It’s soft, so the mold’s all through it.', '-No. It’s been too long.'], dog: ['-Never. Some mold can give a dog seizures.', '-If it’s too old for you, it’s too old for them.'], chk: ['-If it’s moldy, no. That goes for everybody.', '-If it’s too old for you, it’s too old for them.'], pig: ['-If it’s moldy, no. That goes for everybody.', '-If it’s too old for you, it’s too old for them.'], com: ['-Not in our yard. That mold can poison the dogs.', '-It’d bring animals.'], frz: ['-Freezing doesn’t fix that.', '-Freezing doesn’t fix that.'], sto: ['-Cooking doesn’t fix that.', '-Cooking doesn’t fix that.'], nbr: ['-What did they ever do to you?', '-What did they ever do to you?'] };
 const OK = { eat: 'You ate it.', sto: 'In it goes.', nbr: 'You took it over.', dog: 'They didn’t chew.', chk: 'They ran over like they’d never been fed.', pig: 'Gone.', com: 'Under the leaves it goes.', frz: 'It’ll keep.' };
 const FULL = { eat: 'You’ve both eaten.', nbr: 'They’ve already got dinner. Try tomorrow.', sto: 'You’ve cooked twice today. The pot’s soaking.', dog: 'The dogs had theirs. They’re lying about it.', chk: 'That’s enough for the chickens today. They’ve still got their own feed to eat.', pig: 'The pigs are asleep.', com: 'You’re out of leaves for today. It has to be covered, so it’ll have to wait.', frz: 'The freezer’s full.' };
-const CAP = { eat: 2, nbr: 1, sto: 2, dog: 1, chk: 2, pig: 1, com: 2 }, DAYS = 10, CAN = 14, READY = 3;
+const CAP = { eat: 2, nbr: 1, sto: 2, dog: 1, chk: 2, pig: 1, com: 2 }, DAYS = 10, MIX = [0, [2,3,1], [2,5,1], [2,5,1], [3,5,1], [2,6,1], [3,5,1], [2,6,1], [3,5,1], [2,4,0]], CAN = 18, HOLDS = 15, READY = 3;
 const SEED = { tomato: 'tomato', pepper: 'red pepper', potato: 'potato', squash: 'one we don’t know', melon: 'watermelon', pumpkin: 'pumpkin', bean: 'bean' }, KINDS = Object.keys(SEED);
-const MEAT = ['milk', 'dish', 'egg2', 'chili', 'soup', 'cake', 'cooked', 'man'];
+const MEAT = ['spag', 'milk', 'dish', 'egg2', 'chili', 'soup', 'cake', 'cooked', 'man'];
 /* ---------- the garden, kept in this browser ----------
    localStorage['rmmb-get-wasted'] = { found:{...}, garden:{ s:[kinds saved on purpose], v:[kinds that came up on their own] }, best, run }
    The packet code is the same garden in five characters. */
@@ -236,11 +241,13 @@ let G, sel = null, warned = 0, uid = 1;
 const rnd = a => { for (let i = a.length-1; i > 0; i--) { const j = Math.random()*(i+1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const make = (k, x) => ({ id: uid++, k, l: F[k].l ?? 99, ...x });
 function newRun() {
-  const deck = rnd(['pepper', 'cuke', 'potato', 'sprout', 'peels', 'banana', 'melon', 'pumpkin', 'bean', 'apple', 'strawx', 'carrotx', 'cheesex', 'jamx', 'rice', 'chili', 'soup', 'cake', 'grapes', 'coffee', 'onion', 'avocado', 'pizzax', 'greasex', 'fishx', 'lettuce', 'carrot', 'tomato', 'coffee', 'rice', 'pepper', 'lettuce', 'bread', 'breadx', 'chili', 'banana', 'apple', 'tomato', 'grapes', 'soup', 'onion', 'cuke']);
-  const plan = [['carrot', 'tomato', 'bread', 'coffee']];
-  for (let d = 1; d < DAYS; d++) plan.push(deck.splice(0, d === 9 ? 3 : 5));
+  /* every day gets some food only people can have, some that anybody can, a scrap, and maybe something that's already gone */
+  const bag = a => { let q = []; return n => { const o = []; while (o.length < n) { if (!q.length) q = rnd([...a]); const k = q.pop(); if (o.includes(k)) { q.unshift(k); if (q.every(x => o.includes(x))) q = rnd([...a]); } else o.push(k); } return o; }; };
+  const ours = bag(['chili', 'soup', 'spag', 'cake', 'avocado', 'chili', 'spag', 'soup']), any = bag(['pepper', 'cuke', 'potato', 'banana', 'melon', 'pumpkin', 'bean', 'apple', 'rice', 'grapes', 'lettuce', 'carrot', 'tomato', 'bread', 'straw', 'gbean']), scrap = bag(['coffee', 'onion', 'peels', 'coffee', 'sprout']), gone = rnd(['strawx', 'carrotx', 'cheesex', 'jamx', 'breadx', 'pizzax', 'greasex', 'fishx']);
+  const plan = [['carrot', 'tomato', 'bread', 'coffee', 'spag', 'rice']];
+  for (let d = 1; d < DAYS; d++) plan.push(rnd([...ours(MIX[d][0]), ...any(MIX[d][1]), ...scrap(MIX[d][2]), ...(gone.length && d < 9 ? [gone.pop()] : [])]));
   const at = 2 + (Math.random()*3 | 0); plan[at].push('squash');
-  G = { v: 2, milk: null, pot: [], gave: 0, glass: 0, back: 0, day: 0, plan, man: [0, 3 + (Math.random()*2 | 0), 7], shelf: [], hid: null, frz: [], use: {}, can: 0, waste: 0, forced: 0, eat: 0, fed: 0, com: 0, no: 0, pile: [], scoop: 0, env: [], beds: [], vol: [], laid: 0 };
+  G = { v: 3, milk: null, pot: [], gave: 0, glass: 0, back: 0, day: 0, plan, man: [0, 3 + (Math.random()*2 | 0), 7], shelf: [], hid: null, frz: [], use: {}, can: 0, waste: 0, forced: 0, eat: 0, fed: 0, com: 0, no: 0, pile: [], scoop: 0, env: [], beds: [], vol: [], laid: 0 };
   morning(true);
 }
 const F_ = it => F[it.k], art = it => DRAW[it.k === 'milk' ? 'milk' : F_(it).d || it.k.replace(/x$/, '')] || DRAW[F_(it).d], moldy = it => it.rot ? !MEAT.includes(it.k) : F_(it).bad === 1, bad = it => it.rot || F_(it).bad;
@@ -248,12 +255,14 @@ const name = it => it.rot ? (it.k === 'bread' ? 'Moldy bread' : moldy(it) ? F_(i
 const info = it => it.k === 'dish' && !it.rot ? `It’s got ${list(it.has)} in it.` : it.rot ? (it.k === 'milk' ? 'It’s been a week.' : it.k === 'man' ? 'He had two days.' : moldy(it) ? (F_(it).firm ? 'It’s still hard, so there’s a chance.' : 'It didn’t make it.') : 'Leftovers get three or four days.') : it.thaw ? 'It’s thawed out. Use it soon.' : F_(it).i;
 const pic = it => { const m = moldy(it); return S(art(it) + (m ? (F_(it).firm ? TIP : FUZZ) : '') + (bad(it) && !m && it.rot ? P('M20 12c-4-4 4-6 0-10M32 10c-4-4 4-6 0-10M44 12c-4-4 4-6 0-10', 'none', 'stroke="#7a9a3a"') : '')); };
 function morning(first) {
-  const news = [];
+  const news = [], lost = [];
   if (!first) {
     for (const it of [...G.shelf, ...(G.hid ? [G.hid] : []), ...(G.milk ? [G.milk] : [])]) if (!bad(it) && it.l < 90 && --it.l < 0) {
       if (F_(it).turn) { it.k = F_(it).turn; it.l = 99; news.push('The potato sprouted.'); }
-      else { it.rot = 1; news.push(it === G.hid ? 'Something smells, and it’s behind the milk.' : it.k === 'man' ? 'He had two days.' : `${F_(it).n.replace(/^(An?|Some|The|Leftover) /, m => m === 'Leftover ' ? 'The leftover ' : 'The ')} didn’t make it.`); }
+      else if (it.rot = 1, it !== G.hid && it.k !== 'man' && it.k !== 'milk') lost.push(it.k === 'dish' ? 'the dish' : F_(it).n.replace(/^(An?|Some|The|Leftover) /, m => m === 'Leftover ' ? 'the leftover ' : 'the ').replace(/^[A-Z]/, m => 'the ' + m.toLowerCase()));
+      else news.push(it === G.hid ? 'Something smells, and it’s behind the milk.' : it.k === 'man' ? 'He had two days.' : 'The milk didn’t make it.');
     }
+    if (lost.length) { const s = list(lost.slice(0, 3)) + (lost.length > 3 ? `, and ${lost.length-3} more` : ''); news.unshift((lost.length > 3 ? 'These didn’t make it: ' + lost.slice(0, 3).join(', ') + `, and ${lost.length-3} more` : s[0].toUpperCase() + s.slice(1) + ' didn’t make it') + '.'); }
     const old = G.scoop; G.pile = G.pile.filter(p => p.d + READY > G.day || (G.scoop++, false));
     if (G.scoop > old) news.push(old || G.beds.length ? 'There’s more compost ready.' : 'The first of the compost is ready. You can plant something.');
     for (const p of G.vol) if (!p.up && p.d + 2 <= G.day) { p.up = 1; plant('v', p.k); news.push(G.vol.filter(q => q.up).length > 1 ? 'Something else came up by the compost.' : 'Something’s coming up by the compost. Nobody planted it.'); break; }
@@ -265,7 +274,7 @@ function morning(first) {
   for (const k of G.plan[G.day]) G.shelf.push(make(k));
   if (G.man.includes(G.day) && !G.hid) G.hid = make('man');
   sel = null; warned = 0; G.moved = 0;
-  say(first ? 'Good morning' : `Day ${G.day+1}`, (first ? 'Pick something out of the refrigerator, and then pick where it goes. Tap the milk twice, so you both get a glass. When you’re done for the day, shut the door.' : news.slice(0, 4).join(' ') || 'Nothing went bad.'), '');
+  say(first ? 'Good morning' : `Day ${G.day+1}`, (first ? 'Pick something out of the refrigerator, and then pick where it goes. Tap the milk twice, so you both get a glass. When you’re done for the day, shut the door. It won’t shut on more than 15 things.' : news.slice(0, 4).join(' ') || 'Nothing went bad.'), '');
   save(); draw(1);
 }
 const save = () => { store.run = G; keep(); };
@@ -383,6 +392,8 @@ function send(k, btn) {
 }
 function shut() {
   if (G.pot.length) return pot('You can’t leave that out all night. ');
+  const n = G.shelf.length + (G.milk ? 1 : 0);
+  if (G.day < DAYS-1 && n > HOLDS) { tone(0); return say('It won’t shut', `It’s too full. It holds ${HOLDS} things overnight, and there’s ${n} in there. Find somewhere for ${n-HOLDS === 1 ? 'one more' : `${n-HOLDS} more`}.`, 'no'); }
   const last = [...G.shelf, ...(G.milk ? [G.milk] : [])].filter(x => !bad(x) && x.l === 0);
   if (G.day < DAYS-1 && last.length && !warned) { warned = 1; return say('Are you sure?', last.length > 1 ? `There’s ${last.length} things in there that won’t make it to tomorrow. Press it again if you don’t care.` : `This won’t make it to tomorrow: ${name(last[0]).replace(/^(An?|Some|The|Leftover|Plain) /, m => m.toLowerCase())}. Press it again if you don’t care.`, 'no'); }
   G.day++; tone(1);
@@ -430,11 +441,11 @@ async function finish(full) {
   if (any) { const u = await packet({ s: [...g.s], v: [...g.v] }, c); if ($('pk') && $('pk').dataset.c === c) { $('pk').src = u; $('dl').href = u; } }
 }
 /* ---------- the front ---------- */
-if (store.run && store.run.v !== 2) store.run = null;
+if (store.run && store.run.v !== 3) store.run = null;
 function begin() { $('start').hidden = $('end').hidden = true; $('game').hidden = false; newRun(); scrollTo(0, 0); }
 function front() {
   const g = store.garden, any = g.s.length + g.v.length;
-  $('start').innerHTML = `<div class="page"><div class="pic">${canPic.replace('A raccoon sitting in a full trash can with food all around him.', 'A raccoon sitting in a trash can. He’s optimistic.')}</div><h2>Ten days, one refrigerator</h2><p>Every morning there’s more food in it. Eat it, cook it, feed it to somebody, take it to the neighbors, put it in the compost, or freeze it. <b>Try not to throw anything out.</b></p><p>Ugly food is just food. Bruises come off. Moldy food’s trash, unless it’s hard enough to cut an inch past the mold. If you try something that would hurt somebody, you’ll get stopped.</p><p>Save the seeds, and put them in the garden when the compost’s ready. And drink your milk. It’s only good for a week.</p>${store.run ? '<button class="go" id="res"></button>' : ''}<button class="go" id="new">${store.run ? 'Start over' : 'Open the refrigerator'}</button>${any ? `<div class="pic">${gardenPic(g)}</div><p>Your garden’s still there. The code for it is <b>${code(g)}</b>.</p>` : ''}<p>Got a seed packet? Type in the code.</p><div class="row"><input id="inp" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Seed packet code"><button id="use">Plant it</button></div><p id="got" aria-live="polite"></p></div>`;
+  $('start').innerHTML = `<div class="page"><div class="pic">${canPic.replace('A raccoon sitting in a full trash can with food all around him.', 'A raccoon sitting in a trash can. He’s optimistic.')}</div><h2>Ten days, one refrigerator</h2><p>Every morning there’s more food in it. Eat it, cook it, feed it to somebody, take it to the neighbors, put it in the compost, or freeze it. <b>Try not to throw anything out.</b></p><p>Ugly food is just food. Bruises come off. Moldy food’s trash, unless it’s hard enough to cut an inch past the mold. If you try something that would hurt somebody, you’ll get stopped.</p><p>Save the seeds, and put them in the garden when the compost’s ready. And drink your milk. It’s only good for a week.</p><p>There’s going to be more food than you can eat, so use what’s going bad first.</p>${store.run ? '<button class="go" id="res"></button>' : ''}<button class="go" id="new">${store.run ? 'Start over' : 'Open the refrigerator'}</button>${any ? `<div class="pic">${gardenPic(g)}</div><p>Your garden’s still there. The code for it is <b>${code(g)}</b>.</p>` : ''}<p>Got a seed packet? Type in the code.</p><div class="row"><input id="inp" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Seed packet code"><button id="use">Plant it</button></div><p id="got" aria-live="polite"></p></div>`;
   $('new').onclick = begin;
   if (store.run) { $('res').textContent = `Go back to day ${store.run.day+1}`; $('res').onclick = () => { G = store.run; uid = 1 + Math.max(0, ...[...G.shelf, ...G.frz, ...G.pot, ...(G.hid ? [G.hid] : []), ...(G.milk ? [G.milk] : [])].map(x => x.id)); $('start').hidden = true; $('game').hidden = false; say(`Day ${G.day+1}`, 'It’s how you left it.', ''); draw(1); scrollTo(0, 0); }; }
   const use = () => { const d = decode($('inp').value); if (!d) { $('got').textContent = 'That’s not one of ours. Check it against the packet.'; return; } d.s.forEach(k => plant('s', k)); d.v.forEach(k => plant('v', k)); keep(); front(); $('got').textContent = 'It’s in the garden.'; };
