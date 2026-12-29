@@ -86,9 +86,10 @@ The holiday season is just, while people are hungry.
 
 | Date | Observance | What to do |
 | --- | --- | --- |
-| December 24 | Sock Deadline | Put on something new before the Cat checks. |
+| December 22 | King Kham’s Day | Donate unopened packages of brand new socks to whoever is collecting. [The CNSW PI’s birthday. Confirmed “Capricorn,” is a man, dresses as a bird, gets back up for beans.](https://suno.com/s/LDaWaBe8caObHYol) |
+| December 24 | Sock Deadline | Put on something new before the Cat checks. (Socks donated after the deadline will continue to be accepted and will be applied toward the following year.) |
 | December 25 | That other Rasputin’s birthday | Celebrate as usual, or don’t. |
-| December 29 | Coat Night | Build the Tree, coat it and freeze it. |
+| December 29 | Coat Night | Build the Tree, coat it and freeze it. Or flip him over. |
 | December 30 | **Rasputane** | Thaw the Tree. Sing the hymn. Set out pastries and wine at bedtime. |
 | December 31 | The Checking of the Plate | See whether he lived. Accept that you cannot tell. |
 | January 1 to February 2 | Rasputintide continues | For those still celebrating. Rolls may be served at any time. |
@@ -125,6 +126,18 @@ The coat has been there the whole time.
 3. When it happens, maintain eye contact with the Tree.
 4. Say, “He’s early this year.”
 5. Serve him.
+
+### The Flip
+
+*By SD Rapp and Kham*
+
+This is the Tree for anyone who can’t get cream puffs. Use a Christmas tree cake, the white kind that comes in a box. If somebody gave you the box, that counts extra.
+
+1. Keep him right side up through Christmas. From the front, he is a tree.
+2. On Coat Night, flip him over. The decorations are only on the front. The back is solid white.
+3. That is the coat. He has had it on the whole time.
+4. This coat does not fall off at room temperature. It does not fall off in the cold, or in your mouth. He is shy.
+5. Read the box, in case somebody at the table can’t have him. Then serve him.
 
 ## Official foods
 
@@ -388,7 +401,7 @@ One plate, *The Ascension of the Rasputin*, is reserved for the Founder’s own 
 
 Justin Uff’s Day is the second Saturday in May. It is the third holy day, and it falls on the day letter carriers across the country pick up food for people who need it.
 
-Its scripture is *The Book of Justin*, which is its own scroll: [read it here](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). It tells of a man with a great many beans and no beef, the first MYSTERY MEAT BBQ, and what he did the next day. It also shows how to put a beard on an octopus.
+Its scripture is *The Book of Justin*, which is its own scroll: [read it here](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/book-of-justin/). It tells of a man with a great many beans and no beef, the first MYSTERY MEAT BBQ, and what he did the next day. There are octopuses at the BBQ, and [they have beards](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/octopus/).
 
 ### How to keep it
 
@@ -478,6 +491,12 @@ Watch for these during the service:
 - After the last chord there is a silence. Do not clap. It isn’t over.
 
 [Watch and hear the disco here](https://consciousnode.github.io/Kehais-studio/works/2026-12-24_rasputin-day-disco/).
+
+## A Rasputane Carol
+
+*Visitors by SD Rapp, story by Labcoat*
+
+*A Rasputane Carol* is for the night of December 29, and it is its own scroll: [read it here](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/rasputane-carol/). Three formats visit a man named Brayden Butter about his refrigerator. It has a carol in it, one verse to a format, to the tune of the hymn.
 
 ## The games
 

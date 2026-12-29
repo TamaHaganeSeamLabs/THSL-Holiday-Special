@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<!-- The Picture Show. Idea by SD Pixie Rapp. Movies collected by Pipstitler. Page and tags by Labcoat. TamaHagane Seam Labs, 2026.
+To add a movie for everybody: put one line in movies.csv, then run build.py. -->
+<html lang="en"><head><meta charset="utf-8">
+<title>The Picture Show</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THSL Holiday Special">
+<meta property="og:title" content="The Picture Show">
+<meta property="og:description" content="He gets back up. Bring a chair.">
+<meta property="og:image" content="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/plates/picture-show.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Movies for the whole holiday. Pick a table. Fix a plate, order à la carte, or hand the phone to the kids.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--cream:#fff3dc;--red:#b3202c;--ink:#1c1530;--corn:#ffc93c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#24305c;color:var(--cream);font:400 18px/1.45 Overpass,"Trebuchet MS",sans-serif;display:flex;flex-direction:column}
+main{flex:1;overflow:auto;padding:24px 16px 40px;background:linear-gradient(#24305c,#6a4a7c 60%,#c9736a)}
+.w{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,9vw,44px);text-shadow:0 3px 0 #0006}h2{font-size:25px}h3{font-size:19px;margin:22px 0 8px}
+p{margin:0;text-wrap:pretty}
+button,input,select{font:800 16px/1.2 Overpass,"Trebuchet MS",sans-serif;color:var(--ink)}
+button{cursor:pointer;border:0;border-radius:10px;min-height:46px;padding:11px 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}#tabs button{background:var(--cream);box-shadow:0 3px 0 #0004}#tabs button:focus-visible{outline-color:var(--corn)}
+#tabs button[aria-pressed=true]{background:var(--corn)}
+.card,.cloth{color-scheme:light}#tables{display:grid;gap:8px;margin-top:18px}#tables button{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:0 10px;text-align:left;background:var(--cream);box-shadow:0 3px 0 #0004;padding:9px 14px}#tables i{grid-row:1/3;font-style:normal;font-size:26px;line-height:1;text-align:center}#tables small{font-weight:400;font-size:15px;color:#4d4258}#tables button[aria-pressed=true]{background:var(--corn)}#tables button[aria-pressed=true] small{color:#3b2c10}#tables button:focus-visible{outline-color:var(--corn)}@media(min-width:620px){#tables{grid-template-columns:1fr 1fr}}#tables button[data-v=disc][aria-pressed=false]{background:linear-gradient(100deg,#ffe3ee,#fff1cf 35%,#dff6e4 65%,#dcecff)}
+.disc{color-scheme:light;color:var(--ink);background:conic-gradient(from 20deg at 78% 12%,#ff9ec4,#ffd36e,#a6f0b4,#8ad4ff,#c3a6ff,#ff9ec4,#ffd36e,#a6f0b4,#8ad4ff,#c3a6ff,#ff9ec4);padding:14px;border-radius:14px;box-shadow:0 6px 0 #0004;margin-top:20px}.disc .sign+.sign{margin-top:14px}#wait{font:400 24px/1.2 "Bowlby One",Impact,sans-serif;padding:34px 0;text-align:center}
+.cloth.green{background-image:repeating-conic-gradient(#3f8a5b 0 25%,#f4fbef 0 50%)}.cloth.blue{background-image:repeating-conic-gradient(#3b78c4 0 25%,#f2f8ff 0 50%)}
+.cloth.plain{background:repeating-linear-gradient(90deg,#efe2c8 0 26px,#e6d6b6 26px 28px)}#tp{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin:22px 0 8px}#tp button{background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;border-radius:14px}#tp svg{width:100%;max-width:170px;height:auto;display:block}#tp span{font:400 21px/1 "Bowlby One",Impact,sans-serif;background:#fffaf0;color:var(--ink);padding:9px 16px 8px;border-radius:4px;box-shadow:0 2px 0 #0003;transform:rotate(-2deg)}#tp button:nth-child(even) span{transform:rotate(1.5deg)}#tp button[aria-expanded=true] span{background:var(--corn)}#tl2{margin-top:18px}#tn:focus{outline:none}
+.caps{display:grid;gap:10px;margin-top:14px}.caps button{background:var(--red);color:#fff;font-size:19px;min-height:58px}.caps button small{display:block;font-weight:400;font-size:15px;margin-top:2px}
+#kids .dish i{width:84px;height:84px;font-size:40px}#kids .dish{font-size:16px}#kids .dishes{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+body.kid #tables,body.kid #tabs,body.kid #intro,body.kid .foot{display:none}
+ul.list.pick{border:3px solid var(--corn);border-radius:12px;padding:4px 14px;margin-top:14px;background:#fff8e6}.pick li{border:0!important}
+.card{background:var(--cream);color:var(--ink);padding:22px 18px 24px;border-radius:14px;box-shadow:0 6px 0 #0004;margin-top:20px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button,.chips label{background:#1c153014}.row button:hover{background:#1c153026}
+.row button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.sm{font-size:16px;color:#4d4258}.gap{margin-top:10px}
+input[type=text],input[type=search],select{width:100%;min-height:48px;padding:10px 12px;border:2px solid #1c153055;border-radius:10px;background:#fffaf0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}@media(max-width:480px){.two{grid-template-columns:1fr}}
+#n{font:400 22px/1.2 "Bowlby One",Impact,sans-serif;margin-top:22px}
+ul.list{list-style:none;margin:10px 0 0;padding:0}
+ul.list li{padding:13px 0 12px;border-top:1px solid #1c153026;content-visibility:auto;contain-intrinsic-size:auto 90px}
+.t{font-weight:800}.y{font-weight:400;color:#4d4258}.note{display:block;font-size:16px}.flag{font-weight:800;color:#a3142c}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:15px;color:#4d4258}
+.age{font-weight:800;padding:2px 8px 1px;border-radius:6px;color:#fff;background:#1c5b34}.age.kids{background:#1f4f86}.age.teens{background:#7a4a00}.age.grown-ups{background:#8f1622}
+.meta a{color:#8f1622;font-weight:700;padding:6px 0;text-underline-offset:3px}
+.cloth{color:var(--ink);background:repeating-conic-gradient(#d9414d 0 25%,#fff6ea 0 50%) 0 0/44px 44px;padding:14px;border-radius:14px;box-shadow:0 6px 0 #0004;margin-top:20px}
+.sign{background:var(--cream);border-radius:12px;padding:16px 16px 18px;box-shadow:0 3px 0 #0003}.course{margin-top:16px}.course .sign{display:inline-block;padding:9px 14px 8px}.course h3{margin:0}#plate{margin-top:20px}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 8px;margin-top:10px}
+.dish{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 2px;background:none;font-size:15px;line-height:1.15;justify-content:flex-start;text-align:center}
+.dish i{font-style:normal;font-size:30px;line-height:1;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 7px #ece3d2,0 3px 0 #0005}.dish span{background:var(--cream);border-radius:7px;padding:4px 8px 3px;box-shadow:0 2px 0 #0003}
+.dish[aria-pressed=true] span{background:var(--ink);color:var(--cream)}.dish[aria-pressed=true] i{background:var(--corn);box-shadow:inset 0 0 0 7px var(--ink),0 3px 0 #0005}
+.linen{color-scheme:light;background:#e8edf2;color:var(--ink);border-radius:14px;padding:22px 18px 24px;margin-top:20px;box-shadow:0 6px 0 #0004}.linen:focus{outline:none}.linen h3{margin-top:28px}.linen .sm,.linen .y,.linen .meta{color:#3f4456}.help{margin-top:26px;padding:2px 16px 14px;background:#fff;border-radius:10px}.help h3{margin-top:14px}.help a{color:#8f1622;font-weight:700}
+.big{background:var(--red);color:#fff;font-size:18px;min-height:54px;padding:14px 20px}.row .big,.row .big:hover{background:var(--red)}.plain{background:#1c153014}
+.swap{background:#1c153014;font-size:15px;min-height:44px;margin-top:8px}
+.for{display:block;font-size:15px;font-weight:700;color:#8f1622}
+form label.f{display:block;font-weight:800;margin-top:16px}form label.f input,form label.f select{margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips label{display:flex;align-items:center;gap:7px;font-weight:700;font-size:16px;padding:10px 12px;border-radius:10px;min-height:46px;cursor:pointer}.chips input{width:19px;height:19px;accent-color:var(--red)}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:800;padding:0}
+#msg{margin-top:14px;font-weight:700}
+.foot{margin-top:26px;font-size:16px}.foot a{color:inherit;display:inline-block;padding:10px 0}.foot a:focus-visible{outline-color:var(--corn)}
+#ph{display:none}[hidden]{display:none!important}
+#knit{position:relative;flex:none;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg transform='matrix(0 -1 1 0 0 100)'%3E%3Cpath fill='%23fffaf5' d='M0 0h100v240H0z'/%3E%3Cpath fill='%23a3142c' d='M0 18h100v12H0zM0 128h100v12H0zM50 48l24 31-24 31-24-31zM0 60l15 19L0 98zM100 60L85 79l15 19z'/%3E%3Cpath fill='%23fffaf5' d='M50 64l12 15-12 15-12-15z'/%3E%3Cpath fill='none' stroke='%230f3d31' stroke-width='9' d='M0 170l12.500 14L25 170l12.500 14L50 170l12.500 14L75 170l12.500 14L100 170'/%3E%3Cpath fill='%230f3d31' d='M8 206h12v12H8zM32 206h12v12H32zM56 206h12v12H56zM80 206h12v12H80z'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100%}
+#st{position:absolute;left:224px;top:0;width:44px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -.5 15 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fffaf5' d='M-1-.5h15v16H-1z'/%3E%3Cpath fill='%23a3142c' d='M2 0h1v1H2z'/%3E%3Cpath fill='%23a3142c' d='M5 0h1v1H5z'/%3E%3Cpath fill='%23a3142c' d='M8 0h1v1H8z'/%3E%3Cpath fill='%23a3142c' d='M2 1h2v1H2z'/%3E%3Cpath fill='%23a3142c' d='M5 1h1v1H5z'/%3E%3Cpath fill='%23a3142c' d='M7 1h2v1H7z'/%3E%3Cpath fill='%23a3142c' d='M2 2h7v1H2z'/%3E%3Cpath fill='%231d6b4f' d='M0 3h1v1H0z'/%3E%3Cpath fill='%231d6b4f' d='M2 3h7v1H2z'/%3E%3Cpath fill='%231d6b4f' d='M0 4h6v1H0z'/%3E%3Cpath fill='%23ffffff' d='M6 4h3v1H6z'/%3E%3Cpath fill='%231d6b4f' d='M9 4h1v1H9z'/%3E%3Cpath fill='%231d6b4f' d='M0 5h6v1H0z'/%3E%3Cpath fill='%23ffffff' d='M6 5h1v1H6z'/%3E%3Cpath fill='%231a1015' d='M7 5h1v1H7z'/%3E%3Cpath fill='%23ffffff' d='M8 5h1v1H8z'/%3E%3Cpath fill='%231d6b4f' d='M9 5h3v1H9z'/%3E%3Cpath fill='%231d6b4f' d='M0 6h1v1H0z'/%3E%3Cpath fill='%231d6b4f' d='M2 6h4v1H2z'/%3E%3Cpath fill='%23ffffff' d='M6 6h3v1H6z'/%3E%3Cpath fill='%231d6b4f' d='M9 6h2v1H9z'/%3E%3Cpath fill='%230f3d31' d='M11 6h2v1H11z'/%3E%3Cpath fill='%231d6b4f' d='M2 7h9v1H2z'/%3E%3Cpath fill='%23eda9a4' d='M2 8h8v1H2z'/%3E%3Cpath fill='%23eda9a4' d='M1 9h10v1H1z'/%3E%3Cpath fill='%23eda9a4' d='M1 10h1v1H1z'/%3E%3Cpath fill='%23eda9a4' d='M3 10h6v1H3z'/%3E%3Cpath fill='%23eda9a4' d='M10 10h1v1H10z'/%3E%3Cpath fill='%23eda9a4' d='M2 11h8v1H2z'/%3E%3Cpath fill='%23eda9a4' d='M3 12h6v1H3z'/%3E%3Cpath fill='%23eda9a4' d='M3 13h2v1H3z'/%3E%3Cpath fill='%23eda9a4' d='M7 13h2v1H7z'/%3E%3Cpath fill='%23ffffff' d='M3 14h2v1H3z'/%3E%3Cpath fill='%23ffffff' d='M7 14h2v1H7z'/%3E%3C/svg%3E") center/auto 100% no-repeat}body.kid #st{display:none}.disc .sign p a{color:#8f1622;font-weight:700;text-underline-offset:3px}
+#num{position:absolute;right:10px;top:10px;background:#fffaf5;color:#2a1512;font-size:13px;line-height:24px;padding:0 9px;border-radius:99px}
+@media print{html,body{height:auto}body,main{background:none;color:#000;display:block;padding:0;overflow:visible;font-size:10pt}#tables,#tabs,#knit,.nop,.foot,.meta a,.swap,#intro{display:none!important}.card,.sign,.cloth,.linen,.help{box-shadow:none;padding:0;background:none;margin:0}h1{text-shadow:none;font-size:22pt}#ph{display:block}ul.list li{content-visibility:visible;break-inside:avoid;padding:4pt 0}#carte .long{columns:2;column-gap:20pt}#carte .courses,#carte .top{display:none!important}.note,.meta{font-size:8.5pt}.age{color:#000;background:none;border:1px solid #000}}
+</style></head>
+<body>
+<main><div class="w">
+<h1>The Picture Show</h1>
+<p id="intro" style="margin-top:8px">Movies for the whole holiday. Mostly people who won’t stay down, people who are hungry, and beans. Pick a table.</p>
+<div id="tables" class="nop"></div>
+<div id="tabs" class="nop"><button data-v="add" aria-pressed="false">Add a movie</button><button data-v="take" aria-pressed="false">Take it with you</button></div>
+
+<p id="ph"></p>
+<section class="cloth" id="plate"><div class="sign"><h2>Fix a plate</h2><p class="gap">You get one scoop of each thing, like you’re going down the line at a church potluck. Take a scoop from every row, or skip what you don’t like. Then hit <b>Fix my plate</b>, and you get one movie for every scoop.</p></div></section>
+
+<section class="cloth green" id="carte" hidden><div class="sign top"><h2>À la carte</h2><p class="gap">Tap as many as you want, as often as you want. Santa Claus and zombies? Go ahead. The movies that have <b>everything</b> you tapped come first, and then everything that’s got <b>any</b> of it.</p>
+<h3>Is it a holiday?</h3><p class="sm">Tap one and it’ll tap the right food for you. Add more, or take some off.</p><div class="row gap" id="cd"></div>
+<h3>Who’s the youngest one watching?</h3><div class="row" id="ca"></div></div>
+<div class="courses" id="cc"></div>
+<div class="sign" style="margin-top:20px"><h2>Your order</h2><p class="gap" id="cs" aria-live="polite"></p><div class="row gap nop"><button class="big" id="cp1">Just pick one for me</button><button class="plain" id="cx">Start over</button></div>
+<div id="cpick" aria-live="polite"></div>
+<div class="two nop"><input type="search" id="q" placeholder="Look for a word" aria-label="Look for a word"><select id="so" aria-label="Put them in order"><option value="az">A to Z</option><option value="old">Oldest first</option><option value="new">Newest first</option><option value="mix">Shuffle them</option></select></div>
+<p class="gap nop" id="else" hidden><button class="plain" id="ebtn"></button></p>
+<p class="sm gap">Where it says Rated, that’s the real rating. The ages are our best guess, so look a movie up before you put it on for somebody’s kid.</p>
+<h3 id="n" aria-live="polite"></h3><ul class="list long" id="l"></ul><h3 id="n2"></h3><ul class="list long" id="l2"></ul></div></section>
+
+<section class="cloth blue" id="kids" hidden>
+<div class="sign" id="gate"><h2>The kids’ table</h2><p class="gap"><b>Nothing over PG-13 gets on this table.</b> It goes by the real rating, not our guess. If we couldn’t find a movie’s rating, it isn’t here, and that includes some nice old ones.</p>
+<p class="gap">Tap how high it can go. Then hand over the phone, and they can scroll down and tap the pictures.</p>
+<div class="caps" id="caps"></div>
+<p class="sm gap">The other tables go away while they’re here, and so do the links that leave the page. It isn’t a lock, though, so stay close. Ratings miss things, too, so look at what they picked before you press play.</p></div>
+<div id="kidplay" hidden><div class="sign"><h2>You’re at the kids’ table!</h2><p class="gap">Tap everything you like. Then go all the way down and press the big red button.</p></div></div>
+</section>
+
+<section class="disc" id="disc" hidden><div class="sign"><h2>The 1978 Plate</h2><p class="gap"><b>HE ALREADY CAME. HE’S COMING BACK. IT’S 1978.</b></p><p class="gap">Everything on this plate came out in 1978, the same year as the song. There’s Rasputin, there’s zombies, there’s a cat, there’s dancing, and there’s beans. Nobody planned it. It was just like that in there.</p><p class="gap">It’s on LaserDisc, so somebody has to turn it over. If you don’t know why it’s always 1978, read <a href="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/rasputane-carol/">A Rasputane Carol</a>.</p></div>
+<div class="sign"><h2 id="sd" aria-live="polite"></h2><p id="wait" hidden>Hang on. Somebody’s turning it over.</p><ul class="list" id="sl"></ul><button class="big gap nop" id="flip">Turn the disc over</button></div></section>
+
+<section class="card" id="docs" hidden><h2>Documentaries</h2><p class="gap">These all really happened, including the man with the beans. They’re in the game like everybody else, so they can end up on your plate.</p><p class="gap">The ones about real hunger aren’t here. They’re on <b>the separate table</b>.</p><p class="gap nop"><button class="plain" id="over">Go to the separate table</button></p><p id="dn" class="sm gap"></p><ul class="list" id="dl"></ul></section>
+
+<section class="linen" id="apart" hidden><h2>The separate table</h2>
+<p class="gap">These documentaries are about real people who didn’t have enough to eat. They get their own table for the same reason the peanut butter does: you don’t want it getting in everything else by accident. Somebody who came for a cartoon zombie shouldn’t bite into a famine.</p>
+<p class="gap"><b>None of the movie rules count over here.</b> These aren’t in the game. They won’t turn up on your plate, in your order, or at the kids’ table, and you never have to watch one to play. They’re just here for anybody who wants to know.</p>
+<p class="gap">This table has its own spoon.</p>
+<div id="hl"></div>
+<div class="help"><h3>If you’re the one who’s hungry</h3><p>You don’t have to watch anything. <a href="https://www.feedingamerica.org/find-your-local-foodbank">Find your food bank</a> with your ZIP code, or call <a href="tel:211">211</a>. In the United States you can also call the National Hunger Hotline on weekdays, at <a href="tel:18663486479">1-866-348-6479</a>.</p></div>
+<p class="gap nop"><button class="plain" id="hp">Print this table</button></p></section>
+
+<section class="cloth plain" id="theirs" hidden><div class="sign"><h2>Some plates</h2><p class="gap">They’re coming back for these.</p></div>
+<div id="tp"></div><div class="sign" id="tl2" hidden><h2 id="tn" tabindex="-1"></h2><ul class="list" id="tm"></ul></div></section>
+
+<section class="card" id="add" hidden>
+<h2>Add a movie</h2><p class="gap">It goes on your list right away, on this device. If you want it on everybody’s, copy the line afterward and send it to us.</p>
+<form id="af"><label class="f">What’s it called?<input type="text" id="at" required maxlength="120" autocomplete="off"></label>
+<div class="two" style="margin-top:0"><label class="f">What year?<input type="text" id="ay" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label><label class="f">Who can watch it?<select id="aa"></select></label></div>
+<label class="f">What’s it rated?<select id="ar"><option value="">I don’t know</option><option>G</option><option>PG</option><option>PG-13</option><option>R</option><option>NC-17</option><option>TV-Y</option><option>TV-G</option><option>TV-PG</option><option>TV-14</option><option>TV-MA</option></select></label><p class="sm" style="margin-top:6px">If you don’t know, it stays off the kids’ table.</p>
+<fieldset><legend>What’s in it? Pick as many as you want.</legend><div class="chips" id="ak"></div></fieldset>
+<fieldset><legend>Is it a documentary about real people going hungry?</legend><p class="sm">Then pick one of these. It goes on the separate table, and it stays out of the game.</p><div class="chips" id="hk"></div></fieldset>
+<label class="f">Anything people should know?<input type="text" id="an" maxlength="160" autocomplete="off"></label>
+<label class="f">Who’s bringing it?<input type="text" id="ab" maxlength="40" autocomplete="off"></label>
+<button class="big" style="margin-top:20px">Put it on the list</button></form>
+<p id="msg" aria-live="polite"></p>
+<div id="mine" hidden><h3>What you’ve added</h3><ul class="list" id="ml"></ul><button class="big gap" id="cp">Copy the lines to send</button></div>
+</section>
+
+<section class="card" id="take" hidden>
+<h2>Take it with you</h2>
+<h3>The whole thing</h3><p>This saves the page as one file, with every movie, all the tables, and anything you’ve added. It works without the internet. You can send it to somebody.</p><button class="big gap" id="dh">Save the Picture Show</button>
+<h3>Just the list</h3><p id="tl"></p><div class="row gap"><button id="dc">Save it as a spreadsheet</button><button id="dp">Print it</button></div>
+</section>
+
+<p class="foot">Idea by SD Pixie Rapp. Movies collected by Pipstitler. Page and tags by Labcoat. TamaHagane Seam Labs, 2026.<br><a href="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/">Back to the holiday</a></p>
+</div></main>
+<div id="knit"><a id="st" href="https://consciousnodesoftworks.neocities.org/cupboard/" aria-label="Nothing" hidden></a><span id="num" aria-hidden="true">1</span></div>
+<script type="application/json" id="movies">[
+{"t":"54","y":1998,"a":"grown-ups","k":["disco"],"n":"Studio 54","b":"Labcoat","r":"R"},
+{"t":"The 6 Ultra Brothers vs. the Monster Army","y":1974,"a":"teens","k":["up","religious","fish"],"n":"A boy gets killed at the temple and comes back as Hanuman. Then six guys with fish faces show up to help. * Flag: the boy gets shot, and you see it","b":"Pixie"},
+{"t":"The 6th Day","y":2000,"a":"teens","k":["frozen"],"n":"","r":"PG-13"},
+{"t":"8 Heads in a Duffel Bag","y":1997,"a":"grown-ups","k":["parts","scary"],"n":"Heads keep getting up / talking","r":"R"},
+{"t":"9","y":2009,"a":"teens","k":["cartoon","scary"],"n":"Little burlap people, after everybody else is gone","b":"Labcoat","r":"PG-13"},
+{"t":"The Advent Calendar","y":2021,"a":"grown-ups","k":["xmas","scary"],"n":"French horror"},
+{"t":"The Adventures of Milo and Otis","y":1986,"a":"everybody","k":["cats","dogs","bears"],"n":"","r":"G"},
+{"t":"Agony (Agoniya)","y":1975,"a":"grown-ups","k":["raspu","up"],"n":"Elem Klimov, Soviet; released 1981"},
+{"t":"Air Bud","y":1997,"a":"everybody","k":["dogs"],"n":"","r":"PG"},
+{"t":"Airplane!","y":1980,"a":"grown-ups","k":["food","disco"],"n":"There’s a disco scene, and don’t eat the fish","b":"Labcoat","r":"PG"},
+{"t":"Alexander Nevsky","y":1938,"a":"kids","k":["raspu"],"n":""},
+{"t":"All Dogs Go to Heaven","y":1989,"a":"kids","k":["up","dogs","cartoon","musical"],"n":"Don Bluth, dog comes back from heaven","r":"G"},
+{"t":"Always","y":1989,"a":"kids","k":["up"],"n":"","r":"PG"},
+{"t":"Amadeus","y":1984,"a":"grown-ups","k":["raspu"],"n":"","r":"R"},
+{"t":"An American Tail","y":1986,"a":"everybody","k":["cats","cartoon","musical"],"n":"Mouse, cats, immigration","r":"G"},
+{"t":"An American Tail: Fievel Goes West","y":1991,"a":"everybody","k":["cats","western","cartoon"],"n":"","r":"G"},
+{"t":"An American Werewolf in London","y":1981,"a":"grown-ups","k":["eaten","scary"],"n":"","r":"R"},
+{"t":"Anastasia","y":1956,"a":"kids","k":["raspu"],"n":"Ingrid Bergman"},
+{"t":"Anastasia","y":1997,"a":"kids","k":["raspu","up","cartoon","musical"],"n":"Rasputin resurrected sorcerer, Bartok","r":"G"},
+{"t":"Anastasia: The Mystery of Anna","y":1986,"a":"teens","k":["raspu"],"n":""},
+{"t":"Anna and the Apocalypse","y":2017,"a":"grown-ups","k":["xmas","zombies","up","scary","musical"],"n":"Christmas zombie musical","r":"R"},
+{"t":"Arctic","y":2018,"a":"teens","k":["bears"],"n":"","r":"PG-13"},
+{"t":"The Aristocats","y":1970,"a":"everybody","k":["cats","cartoon","musical"],"n":"","r":"G"},
+{"t":"Army of Darkness","y":1992,"a":"grown-ups","k":["zombies","up","parts","scary"],"n":"","r":"R"},
+{"t":"The Art of Racing in the Rain","y":2019,"a":"kids","k":["dogs"],"n":"","r":"PG"},
+{"t":"Arthur Christmas","y":2011,"a":"everybody","k":["xmas","cartoon"],"n":"","r":"PG"},
+{"t":"Ash Wednesday","y":2002,"a":"grown-ups","k":["religious","up"],"n":"He’s been dead for three years. Then it’s Ash Wednesday, and people start seeing him around","b":"Labcoat","r":"R"},
+{"t":"Attack of the Killer Tomatoes!","y":1978,"a":"kids","k":["food","eaten"],"n":""},
+{"t":"Austin Powers: International Man of Mystery","y":1997,"a":"teens","k":["frozen"],"n":"Cryofreeze","r":"PG-13"},
+{"t":"Avalon","y":1990,"a":"kids","k":["food"],"n":"They cut the turkey without him","b":"Labcoat","r":"PG"},
+{"t":"Babette’s Feast","y":1987,"a":"kids","k":["food"],"n":"One meal changes a village","r":"G"},
+{"t":"Back to the Future","y":1985,"a":"kids","k":["frozen"],"n":"","r":"PG"},
+{"t":"Back to the Future Part II","y":1989,"a":"kids","k":["frozen"],"n":"","r":"PG"},
+{"t":"Back to the Future Part III","y":1990,"a":"kids","k":["frozen","western"],"n":"","r":"PG"},
+{"t":"Bad Biology","y":2008,"a":"grown-ups","k":["parts","scary"],"n":""},
+{"t":"Bad Santa","y":2003,"a":"grown-ups","k":["xmas"],"n":"","r":"R"},
+{"t":"Bad Santa 2","y":2016,"a":"grown-ups","k":["xmas"],"n":"","r":"R"},
+{"t":"Balto","y":1995,"a":"everybody","k":["dogs","bears","cartoon"],"n":"","r":"G"},
+{"t":"Barabbas","y":1961,"a":"teens","k":["religious"],"n":"The man released instead; cannot die properly afterward"},
+{"t":"Barbie","y":2023,"a":"teens","k":["musical"],"n":"Ken finds out he’s Kenough. It’s on the hoodie","b":"Pixie","r":"PG-13"},
+{"t":"Barry Lyndon","y":1975,"a":"teens","k":["raspu"],"n":"","r":"PG"},
+{"t":"Bartok the Magnificent","y":1999,"a":"everybody","k":["raspu","cartoon","musical"],"n":"Direct-to-video spinoff"},
+{"t":"Basket Case","y":1982,"a":"grown-ups","k":["parts","scary"],"n":"Henenlotter, brother in basket","r":"R"},
+{"t":"Basket Case 2","y":1990,"a":"grown-ups","k":["parts","scary"],"n":""},
+{"t":"Basket Case 3: The Progeny","y":1991,"a":"grown-ups","k":["parts","scary"],"n":""},
+{"t":"Batman Returns","y":1992,"a":"teens","k":["xmas"],"n":"Christmas Gotham, Penguin","r":"PG-13"},
+{"t":"The Battle of Algiers","y":1966,"a":"grown-ups","k":["hungry"],"n":""},
+{"t":"Battleship Potemkin","y":1925,"a":"teens","k":["raspu","silent"],"n":"Maggoty meat, Odessa steps"},
+{"t":"Bean","y":1997,"a":"teens","k":["beans"],"n":"Not legumes; pun section, under protest","r":"PG-13"},
+{"t":"Beanpole","y":2019,"a":"grown-ups","k":["beans"],"n":"Russian. No beans in it. It’s the title"},
+{"t":"Beans","y":2010,"a":"everybody","k":["beans","documentary"],"n":"CHS soybean documentary, field to refinery, billions of soybeans into oils/flour/meal. The corporate bean film. Boring in the correct way"},
+{"t":"Beans","y":2020,"a":"teens","k":["beans"],"n":"Tracey Deer, Mohawk coming-of-age during Oka Crisis; “Beans” is the girl’s nickname, not legumes, but title earns its place and film is excellent"},
+{"t":"Beans and Belief","y":2026,"a":"kids","k":["beans","food","documentary","short"],"n":"17 minutes, the last traders of black beans"},
+{"t":"The Bear","y":1988,"a":"kids","k":["bears"],"n":"L’Ours","r":"PG"},
+{"t":"Bears and Man","y":1978,"a":"kids","k":["bears","documentary","short"],"n":"How to act around a bear, from Canada","b":"Labcoat"},
+{"t":"The Beast with Five Fingers","y":1946,"a":"teens","k":["parts","scary"],"n":"Peter Lorre hand"},
+{"t":"Because of Winn-Dixie","y":2005,"a":"kids","k":["dogs"],"n":"","r":"PG"},
+{"t":"Beethoven","y":1992,"a":"kids","k":["dogs"],"n":"","r":"PG"},
+{"t":"Beetlejuice","y":1988,"a":"teens","k":["up","food"],"n":"Dead, won’t leave, eats shrimp cocktail scene","r":"PG"},
+{"t":"Beetlejuice Beetlejuice","y":2024,"a":"teens","k":["up"],"n":"","r":"PG-13"},
+{"t":"Ben-Hur","y":1959,"a":"kids","k":["religious"],"n":"Lepers healed, crucifixion weather","r":"G"},
+{"t":"Ben-Hur","y":2016,"a":"teens","k":["religious"],"n":"","r":"PG-13"},
+{"t":"Benji’s Very Own Christmas Story","y":1978,"a":"everybody","k":["xmas","dogs","short"],"n":"","b":"Labcoat","r":"TV-G"},
+{"t":"Best in Show","y":2000,"a":"teens","k":["dogs"],"n":"","r":"PG-13"},
+{"t":"Best Worst Movie","y":2009,"a":"teens","k":["food","documentary"],"n":"The kid from Troll 2 grew up and went to find out what happened to everybody","b":"Labcoat"},
+{"t":"Better Watch Out","y":2016,"a":"grown-ups","k":["xmas","scary"],"n":"","r":"R"},
+{"t":"Beyond Re-Animator","y":2003,"a":"grown-ups","k":["zombies","up","scary"],"n":"","r":"R"},
+{"t":"Bicycle Thieves","y":1948,"a":"teens","k":["food","hungry"],"n":""},
+{"t":"The Big Chill","y":1983,"a":"grown-ups","k":["food"],"n":"One letter short of a big chili","b":"Labcoat","r":"R"},
+{"t":"Big Night","y":1996,"a":"grown-ups","k":["food"],"n":"","r":"R"},
+{"t":"The Big Short","y":2015,"a":"grown-ups","k":["hungry"],"n":"","r":"R"},
+{"t":"Bill & Ted Face the Music","y":2020,"a":"teens","k":["frozen"],"n":"","r":"PG-13"},
+{"t":"Bill & Ted’s Bogus Journey","y":1991,"a":"kids","k":["up","frozen"],"n":"Die, beat Death at games, come back","r":"PG"},
+{"t":"Bill & Ted’s Excellent Adventure","y":1989,"a":"kids","k":["food","frozen"],"n":"Historical figures eat mall food","r":"PG"},
+{"t":"Birth of the Living Dead","y":2013,"a":"teens","k":["zombies","documentary"],"n":"How Night of the Living Dead got made","b":"Labcoat"},
+{"t":"The Bishop’s Wife","y":1947,"a":"everybody","k":["religious","xmas"],"n":""},
+{"t":"Black Christmas","y":1974,"a":"grown-ups","k":["xmas","scary"],"n":"","r":"R"},
+{"t":"Black Christmas","y":2006,"a":"grown-ups","k":["scary"],"n":"","r":"R"},
+{"t":"Blades","y":1989,"a":"grown-ups","k":["parts","scary"],"n":"Killer lawnmower, Troma"},
+{"t":"Blast from the Past","y":1999,"a":"teens","k":["frozen"],"n":"","r":"PG-13"},
+{"t":"Blazing Saddles","y":1974,"a":"grown-ups","k":["beans","western"],"n":"Campfire bean scene, the most famous beans in cinema","r":"R"},
+{"t":"Blood Dolls","y":1999,"a":"grown-ups","k":["parts","scary"],"n":"","r":"R"},
+{"t":"Blood Feast","y":1963,"a":"grown-ups","k":["food","eaten","parts","scary"],"n":"Herschell Gordon Lewis, Egyptian feast"},
+{"t":"Bloody Beans / Red Beans","y":2013,"a":"teens","k":["beans"],"n":"Narimane Mari, Algerian children tired of red bean diet, war reverie, 83 min. Beans as colonial staple"},
+{"t":"Bones and All","y":2022,"a":"grown-ups","k":["food","eaten","scary"],"n":"Cannibal road movie","r":"R"},
+{"t":"Boney M.: Disco. Macht. Legende.","y":2026,"a":"teens","k":["disco","documentary"],"n":"How the band got made, and who got paid. In German","b":"Labcoat"},
+{"t":"Boney M.: Rasputin","y":1978,"a":"everybody","k":["raspu","up","musical","disco","short"],"n":"The song itself. It came out that August, and here’s the band doing it.","b":"Labcoat","l":"https://www.imdb.com/title/tt9592712/"},
+{"t":"The Book of Life","y":2014,"a":"kids","k":["up","cartoon","musical"],"n":"","r":"PG"},
+{"t":"Bookworm","y":2024,"a":"kids","k":["cats"],"n":"They go looking for a big black cat nobody can prove","b":"Labcoat"},
+{"t":"A Boy Called Christmas","y":2021,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"Brain Damage","y":1988,"a":"grown-ups","k":["eaten","parts","scary"],"n":"Henenlotter, brain-eating parasite Aylmer"},
+{"t":"Brave","y":2012,"a":"kids","k":["bears","cartoon"],"n":"Mother becomes bear","r":"PG"},
+{"t":"Bride of Frankenstein","y":1935,"a":"teens","k":["up","scary"],"n":""},
+{"t":"Bride of Re-Animator","y":1990,"a":"grown-ups","k":["zombies","up","cats","scary"],"n":"","r":"R"},
+{"t":"Brother Bear","y":2003,"a":"everybody","k":["bears","cartoon"],"n":"","r":"G"},
+{"t":"A Bucket of Blood","y":1959,"a":"grown-ups","k":["scary"],"n":"Roger Corman"},
+{"t":"Burnt","y":2015,"a":"grown-ups","k":["food"],"n":"","r":"R"},
+{"t":"Butter","y":2011,"a":"grown-ups","k":["food"],"n":"People carve butter, and they get mean about it","b":"Labcoat","r":"R"},
+{"t":"The Call of the Wild","y":1935,"a":"kids","k":["dogs","bears"],"n":""},
+{"t":"Call of the Wild","y":2020,"a":"kids","k":["dogs"],"n":"","r":"PG"},
+{"t":"Candy Cane Lane","y":2023,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"Candy Corn","y":2019,"a":"grown-ups","k":["food","scary"],"n":""},
+{"t":"Cannibal! The Musical","y":1993,"a":"grown-ups","k":["food","eaten","western","musical"],"n":"Trey Parker, singing cannibals"},
+{"t":"Can’t Stop the Music","y":1980,"a":"teens","k":["musical","disco"],"n":"The Village People get their own movie","b":"Labcoat","r":"PG"},
+{"t":"Captain America: The First Avenger","y":2011,"a":"teens","k":["up","frozen"],"n":"Frozen, thawed, still good","r":"PG-13"},
+{"t":"Carol","y":2015,"a":"grown-ups","k":["xmas"],"n":"It’s Christmas in there","r":"R"},
+{"t":"Case Closed: The Last Wizard of the Century","y":1999,"a":"teens","k":["raspu","cartoon"],"n":"Anime, Rasputin element"},
+{"t":"Castle Freak","y":1995,"a":"grown-ups","k":["parts","scary"],"n":"Stuart Gordon","r":"R"},
+{"t":"Cat and the Pinkstalk","y":1978,"a":"everybody","k":["beans","cats","cartoon","short"],"n":"The Pink Panther trades his cow for beans. 7 minutes","b":"Labcoat"},
+{"t":"The Cat from Outer Space","y":1978,"a":"everybody","k":["cats"],"n":"","r":"G"},
+{"t":"The Cat Returns","y":2002,"a":"everybody","k":["cats","cartoon"],"n":"Ghibli","r":"G"},
+{"t":"Charlie and the Chocolate Factory","y":2005,"a":"kids","k":["food","musical","hungry"],"n":"","b":"Labcoat","r":"PG"},
+{"t":"A Charlie Brown Christmas","y":1965,"a":"everybody","k":["xmas","dogs","cartoon","short"],"n":"","b":"Labcoat","r":"TV-G"},
+{"t":"Charlie, the Lonesome Cougar","y":1967,"a":"everybody","k":["cats"],"n":"","b":"Labcoat"},
+{"t":"Chef","y":2014,"a":"grown-ups","k":["food"],"n":"","r":"R"},
+{"t":"The Children","y":2008,"a":"grown-ups","k":["xmas","scary"],"n":"Christmas, kids turn"},
+{"t":"Chocolat","y":2000,"a":"teens","k":["food"],"n":"","r":"PG-13"},
+{"t":"Christmas Bloody Christmas","y":2022,"a":"grown-ups","k":["xmas","scary"],"n":"Robot Santa"},
+{"t":"A Christmas Carol","y":1951,"a":"kids","k":["xmas","hungry"],"n":"Alastair Sim"},
+{"t":"A Christmas Carol","y":2009,"a":"kids","k":["xmas","hungry","cartoon"],"n":"Zemeckis","r":"PG"},
+{"t":"The Christmas Chronicles","y":2018,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"The Christmas Chronicles 2","y":2020,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"Christmas Evil / You Better Watch Out","y":1980,"a":"grown-ups","k":["xmas","scary"],"n":""},
+{"t":"A Christmas Horror Story","y":2015,"a":"grown-ups","k":["xmas","scary"],"n":"Anthology, Santa vs Krampus"},
+{"t":"A Christmas Story","y":1983,"a":"kids","k":["xmas"],"n":"Leg lamp, tongue on pole","r":"PG"},
+{"t":"A Christmas Story Christmas","y":2022,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"The Christmas That Almost Wasn’t","y":1966,"a":"everybody","k":["xmas"],"n":""},
+{"t":"Christmas with the Kranks","y":2004,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"Christopher Robin","y":2018,"a":"everybody","k":["bears"],"n":"","r":"PG"},
+{"t":"Citizen Toxie: The Toxic Avenger IV","y":2000,"a":"grown-ups","k":["parts","scary"],"n":"From Troma","r":"R"},
+{"t":"City Lights","y":1931,"a":"kids","k":["hungry","silent"],"n":"","r":"G"},
+{"t":"Class of Nuke ’Em High","y":1986,"a":"grown-ups","k":["parts","scary"],"n":"From Troma"},
+{"t":"Cloudy with a Chance of Meatballs","y":2009,"a":"everybody","k":["food","cartoon"],"n":"","r":"PG"},
+{"t":"Cloudy with a Chance of Meatballs 2","y":2013,"a":"everybody","k":["food","cartoon"],"n":"","r":"PG"},
+{"t":"Cocaine Bear","y":2023,"a":"grown-ups","k":["up","eaten","bears"],"n":"Bear eats cocaine, won’t stay down","r":"R"},
+{"t":"Coco","y":2017,"a":"kids","k":["up","cartoon","musical"],"n":"Dead who are remembered vs forgotten","r":"PG"},
+{"t":"Collective Invention","y":2015,"a":"grown-ups","k":["fish","hungry","parts"],"n":"Korean. A man with no money does a drug trial, and it gives him a fish’s head","b":"Pixie"},
+{"t":"Color Me Blood Red","y":1965,"a":"grown-ups","k":["parts","scary"],"n":""},
+{"t":"Color Out of Space","y":2019,"a":"grown-ups","k":["food","parts","scary"],"n":"Something lands by the well. Don’t eat the tomatoes","b":"Labcoat"},
+{"t":"Come to Daddy","y":2019,"a":"grown-ups","k":["scary"],"n":"His dad finally invites him over","b":"Labcoat","r":"R"},
+{"t":"The Company of Wolves","y":1984,"a":"grown-ups","k":["eaten","scary"],"n":"","r":"R"},
+{"t":"The Cook, the Thief, His Wife & Her Lover","y":1989,"a":"grown-ups","k":["food","eaten","hungry"],"n":"","r":"X"},
+{"t":"Cooties","y":2014,"a":"grown-ups","k":["zombies","food","scary"],"n":"The school lunch had bad chicken nuggets in it. The kids got them first","b":"Pixie","r":"R"},
+{"t":"Corpse Bride","y":2005,"a":"kids","k":["zombies","up","cartoon","musical"],"n":"","r":"PG"},
+{"t":"The Corpse Grinders","y":1971,"a":"grown-ups","k":["eaten","parts","cats","scary"],"n":"Cat food from corpses"},
+{"t":"The Corpse Grinders 2","y":2000,"a":"grown-ups","k":["eaten","parts","cats","scary"],"n":""},
+{"t":"The Craft","y":1996,"a":"grown-ups","k":["scary"],"n":"","r":"R"},
+{"t":"The Creeps","y":1997,"a":"grown-ups","k":["parts","scary"],"n":"Full Moon, tiny monsters","r":"PG-13"},
+{"t":"Critters","y":1986,"a":"teens","k":["eaten","scary"],"n":"","r":"PG-13"},
+{"t":"The Crow","y":1994,"a":"grown-ups","k":["up","scary"],"n":"Comes back, cannot be kept down","r":"R"},
+{"t":"The Crow","y":2024,"a":"grown-ups","k":["up","scary"],"n":""},
+{"t":"Curse of the Puppet Master","y":1998,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon","r":"R"},
+{"t":"Dagon","y":2001,"a":"grown-ups","k":["parts","scary"],"n":"Stuart Gordon","r":"R"},
+{"t":"Dances with Wolves","y":1990,"a":"teens","k":["dogs","western"],"n":"","r":"PG-13"},
+{"t":"Dark Waters","y":2019,"a":"teens","k":["hungry"],"n":"","r":"PG-13"},
+{"t":"Dawn of the Dead","y":1978,"a":"grown-ups","k":["zombies","up","eaten","scary"],"n":"They get up and go to the mall","b":"Labcoat"},
+{"t":"Dead End","y":2003,"a":"grown-ups","k":["xmas","scary"],"n":"Christmas Eve road"},
+{"t":"Dear Santa","y":2024,"a":"teens","k":["xmas"],"n":"Jack Black Satan typo"},
+{"t":"Death Becomes Her","y":1992,"a":"teens","k":["zombies","up"],"n":"Will not stay down, literally reassembled","r":"PG-13"},
+{"t":"The Death of Stalin","y":2017,"a":"grown-ups","k":["raspu"],"n":"Power, corpse, nobody knows what to do","r":"R"},
+{"t":"Deck the Halls","y":2006,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"Defending Your Life","y":1991,"a":"kids","k":["up"],"n":"","r":"PG"},
+{"t":"Delicatessen","y":1991,"a":"grown-ups","k":["food","eaten","hungry","scary"],"n":"Post-apocalyptic butcher, tenants as meat","r":"R"},
+{"t":"Demolition Man","y":1993,"a":"grown-ups","k":["up","food","frozen"],"n":"Frozen cop, future Taco Bell","r":"R"},
+{"t":"Demonic Toys","y":1992,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Die Hard","y":1988,"a":"grown-ups","k":["xmas"],"n":"Christmas movie, definitely","r":"R"},
+{"t":"Die Hard 2","y":1990,"a":"grown-ups","k":["xmas"],"n":"Also Christmas","r":"R"},
+{"t":"Disco Fever","y":1979,"a":"grown-ups","k":["disco"],"n":"German. Boney M. are in it as themselves","b":"Labcoat"},
+{"t":"Disco Godfather","y":1979,"a":"grown-ups","k":["disco"],"n":"Rudy Ray Moore","b":"Labcoat"},
+{"t":"Disco Worms","y":2008,"a":"kids","k":["musical","disco","cartoon"],"n":"Worms start a disco band","b":"Labcoat","r":"PG"},
+{"t":"Doctor Zhivago","y":1965,"a":"teens","k":["raspu"],"n":"Revolution backdrop","r":"PG-13"},
+{"t":"Dog Soldiers","y":2002,"a":"grown-ups","k":["eaten","dogs","scary"],"n":"","r":"R"},
+{"t":"A Dog’s Journey","y":2019,"a":"kids","k":["up","dogs"],"n":"","r":"PG"},
+{"t":"A Dog’s Purpose","y":2017,"a":"kids","k":["up","dogs"],"n":"Dog reincarnates repeatedly, does not stay down","r":"PG"},
+{"t":"Dollman","y":1991,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Dolls","y":1987,"a":"grown-ups","k":["parts","scary"],"n":"Stuart Gordon"},
+{"t":"Dr. Terror’s House of Horrors","y":1965,"a":"teens","k":["parts","scary"],"n":"Crawling hand segment"},
+{"t":"Dumplings","y":2004,"a":"grown-ups","k":["food","eaten","scary"],"n":"Hong Kong horror"},
+{"t":"Eat Drink Man Woman","y":1994,"a":"teens","k":["food"],"n":""},
+{"t":"Eating Raoul","y":1982,"a":"grown-ups","k":["food","eaten"],"n":"Couple kills swingers, sells meat","r":"R"},
+{"t":"Edge of Tomorrow","y":2014,"a":"teens","k":["up"],"n":"Die, reset, learn","r":"PG-13"},
+{"t":"Edward Scissorhands","y":1990,"a":"teens","k":["xmas","up"],"n":"Christmas frame","r":"PG-13"},
+{"t":"Elf","y":2003,"a":"everybody","k":["xmas"],"n":"","r":"PG"},
+{"t":"Elves","y":1989,"a":"grown-ups","k":["xmas","scary"],"n":"Dan Haggerty, Nazi elves, Santa-adjacent"},
+{"t":"Encino Man","y":1992,"a":"teens","k":["up","frozen"],"n":"Thawed caveman, eats everything","r":"PG"},
+{"t":"Erin Brockovich","y":2000,"a":"grown-ups","k":["hungry"],"n":"","r":"R"},
+{"t":"Everything Is Illuminated","y":2005,"a":"teens","k":["food","dogs"],"n":"They bring the vegetarian a potato. One","b":"Labcoat","r":"PG-13"},
+{"t":"Evil Bong","y":2006,"a":"grown-ups","k":["food","scary"],"n":"From Full Moon"},
+{"t":"The Evil Dead","y":1981,"a":"grown-ups","k":["zombies","up","parts","scary"],"n":"","r":"NC-17"},
+{"t":"Evil Dead II","y":1987,"a":"grown-ups","k":["zombies","up","parts","scary"],"n":"“who’s laughing now,” hand chainsaw","r":"X"},
+{"t":"Evil Dead Rise","y":2023,"a":"grown-ups","k":["zombies","up","parts","scary"],"n":"","r":"R"},
+{"t":"Eyes Wide Shut","y":1999,"a":"grown-ups","k":["xmas"],"n":"Christmas lights everywhere","r":"R"},
+{"t":"A Face in the Crowd","y":1957,"a":"teens","k":["hungry"],"n":""},
+{"t":"The Faculty","y":1998,"a":"grown-ups","k":["parts","scary"],"n":"The teachers can’t get enough water, and somebody’s head leaves without her","b":"Labcoat","r":"R"},
+{"t":"The Fall of the Romanoffs","y":1917,"a":"teens","k":["raspu","up","silent"],"n":"Iliodor plays himself"},
+{"t":"Fantastic Mr. Fox","y":2009,"a":"kids","k":["food","cartoon"],"n":"Wes Anderson, food theft","r":"PG"},
+{"t":"Fatman","y":2020,"a":"grown-ups","k":["xmas","scary"],"n":"Mel Gibson Santa, hitman","r":"R"},
+{"t":"The Favourite","y":2018,"a":"grown-ups","k":["raspu"],"n":"Court, rabbits, power","r":"R"},
+{"t":"Feeders / Feeders 2: Slay Bells","y":1998,"a":"grown-ups","k":["xmas","scary"],"n":"The Polonia brothers, aliens at Christmas"},
+{"t":"Finding Nemo","y":2003,"a":"everybody","k":["fish","cartoon"],"n":"","b":"Labcoat","r":"G"},
+{"t":"A Fish Called Wanda","y":1988,"a":"grown-ups","k":["fish"],"n":"The fish get eaten. Not by a bigger fish","b":"Labcoat","r":"R"},
+{"t":"Fist of Jesus","y":2012,"a":"grown-ups","k":["religious","zombies","up","short"],"n":"Jesus vs zombies"},
+{"t":"A Fistful of Dollars","y":1964,"a":"grown-ups","k":["beans","western"],"n":"","r":"R"},
+{"t":"Flatliners","y":1990,"a":"grown-ups","k":["up","scary"],"n":"Die, come back, bring something with you","r":"R"},
+{"t":"Flatliners","y":2017,"a":"teens","k":["up","scary"],"n":"","r":"PG-13"},
+{"t":"Flow","y":2024,"a":"kids","k":["cats","dogs","cartoon"],"n":"Cat, flood, no dialogue","r":"PG"},
+{"t":"Fluke","y":1995,"a":"kids","k":["up","dogs"],"n":"Man reincarnates as dog","r":"PG"},
+{"t":"The Fly","y":1958,"a":"teens","k":["parts","scary"],"n":""},
+{"t":"The Fly","y":1986,"a":"grown-ups","k":["parts","scary"],"n":"Cronenberg","r":"R"},
+{"t":"Foodfight!","y":2012,"a":"teens","k":["food","cartoon"],"n":"Infamous animated grocery war","r":"PG"},
+{"t":"For a Few Dollars More","y":1965,"a":"grown-ups","k":["beans","western"],"n":""},
+{"t":"Forever Young","y":1992,"a":"kids","k":["up","frozen"],"n":"","r":"PG"},
+{"t":"Frankenhooker","y":1990,"a":"grown-ups","k":["up","parts","scary"],"n":"Frank Henenlotter, rebuilt girlfriend","r":"R"},
+{"t":"Frankenstein","y":1931,"a":"teens","k":["up","scary"],"n":""},
+{"t":"Frankenweenie","y":2012,"a":"kids","k":["zombies","up","dogs","scary","cartoon"],"n":"Bring the dog back","r":"PG"},
+{"t":"Fred Claus","y":2007,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"Fresh","y":2022,"a":"grown-ups","k":["food","eaten","scary"],"n":"Dating, meat","r":"R"},
+{"t":"Fried Green Tomatoes","y":1991,"a":"teens","k":["food","eaten"],"n":"Barbecue secret","r":"PG-13"},
+{"t":"From Beyond","y":1986,"a":"grown-ups","k":["parts","scary"],"n":"","r":"R"},
+{"t":"Frostbiter: Wrath of the Wendigo","y":1995,"a":"grown-ups","k":["parts","scary"],"n":"From Troma"},
+{"t":"Frosty the Snowman","y":1969,"a":"everybody","k":["xmas","up","cartoon","short"],"n":"","r":"G"},
+{"t":"The Gate","y":1987,"a":"teens","k":["scary"],"n":"","r":"PG-13"},
+{"t":"Get Santa","y":2014,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"Ghost","y":1990,"a":"teens","k":["up"],"n":"","r":"PG-13"},
+{"t":"Ghoulies","y":1985,"a":"teens","k":["eaten","scary"],"n":"","r":"PG-13"},
+{"t":"Ginger Snaps","y":2000,"a":"grown-ups","k":["eaten","scary"],"n":"Werewolf, name pun"},
+{"t":"Ginger Snaps 2: Unleashed","y":2004,"a":"grown-ups","k":["eaten","scary"],"n":""},
+{"t":"The Gingerdead Man","y":2005,"a":"grown-ups","k":["xmas","food","scary"],"n":"Gary Busey is a cookie"},
+{"t":"Gingerdead Man 2: Passion of the Crust","y":2008,"a":"grown-ups","k":["food","scary"],"n":"Gingerdead Man sequel"},
+{"t":"Gingerdead Man 3: Saturday Night Cleaver","y":2011,"a":"grown-ups","k":["food","scary"],"n":"Gingerdead Man sequel"},
+{"t":"Gingerdead Man vs. Evil Bong","y":2013,"a":"grown-ups","k":["food","scary"],"n":"From Full Moon"},
+{"t":"A Girl Walks Home Alone at Night","y":2014,"a":"grown-ups","k":["scary","cats"],"n":"There’s a very big cat. He sees everything","b":"Labcoat"},
+{"t":"Godspell","y":1973,"a":"kids","k":["religious","up","musical"],"n":"","r":"G"},
+{"t":"The Gold Rush","y":1925,"a":"kids","k":["food","hungry","silent"],"n":"Eating the shoe, Thanksgiving dinner of boot"},
+{"t":"The Good, the Bad and the Ugly","y":1966,"a":"grown-ups","k":["beans","western"],"n":""},
+{"t":"The Gore Gore Girls","y":1972,"a":"grown-ups","k":["parts","scary"],"n":""},
+{"t":"The Gospel According to St. Matthew","y":1964,"a":"kids","k":["religious","up"],"n":"Pasolini"},
+{"t":"The Grand Budapest Hotel","y":2014,"a":"grown-ups","k":["food","cats"],"n":"Wes Anderson, concierge, pastries","r":"R"},
+{"t":"The Grapes of Wrath","y":1940,"a":"teens","k":["hungry"],"n":""},
+{"t":"Grease","y":1978,"a":"teens","k":["musical"],"n":"","b":"Labcoat","r":"PG-13"},
+{"t":"The Greasy Strangler","y":2016,"a":"grown-ups","k":["food","disco","scary"],"n":"Brayden’s dad runs the disco tour. Brayden does the cooking, and it’s never greasy enough","b":"Labcoat"},
+{"t":"The Great Dictator","y":1940,"a":"kids","k":["hungry"],"n":""},
+{"t":"The Greatest Story Ever Told","y":1965,"a":"kids","k":["religious","up"],"n":"Includes Lazarus raising","r":"G"},
+{"t":"The Green Butchers","y":2003,"a":"grown-ups","k":["food","eaten"],"n":"Danish, human meat sells","r":"R"},
+{"t":"Gremlins","y":1984,"a":"teens","k":["xmas","food","eaten","scary"],"n":"Don’t feed after midnight. Also Christmas","r":"PG"},
+{"t":"Gremlins 2: The New Batch","y":1990,"a":"teens","k":["food","eaten"],"n":"","r":"PG-13"},
+{"t":"The Grey","y":2011,"a":"grown-ups","k":["eaten","dogs"],"n":"Wolves","r":"R"},
+{"t":"The Grinch","y":2018,"a":"everybody","k":["xmas","dogs","cartoon"],"n":"","r":"PG"},
+{"t":"Grizzly Man","y":2005,"a":"grown-ups","k":["bears","documentary"],"n":"","r":"R"},
+{"t":"Groundhog Day","y":1993,"a":"teens","k":["up","bears"],"n":"Dies repeatedly, gets back up, Feb 2 Bear energy","r":"PG"},
+{"t":"A Guy Named Joe","y":1943,"a":"kids","k":["up"],"n":""},
+{"t":"Hachi: A Dog’s Tale","y":2009,"a":"kids","k":["dogs"],"n":"He waits. The dog dies","r":"G"},
+{"t":"Halloween","y":1978,"a":"grown-ups","k":["up","scary"],"n":"He gets back up","b":"Labcoat","r":"R"},
+{"t":"The Hand","y":1981,"a":"grown-ups","k":["parts","scary"],"n":"Oliver Stone, Michael Caine","r":"R"},
+{"t":"The Hands of Orlac","y":1924,"a":"teens","k":["parts","scary","silent"],"n":""},
+{"t":"Hannibal","y":2001,"a":"grown-ups","k":["food","eaten","scary"],"n":"","r":"R"},
+{"t":"Happiest Season","y":2020,"a":"teens","k":["xmas"],"n":"","r":"PG-13"},
+{"t":"Happy Death Day","y":2017,"a":"teens","k":["up","scary"],"n":"","r":"PG-13"},
+{"t":"Happy Death Day 2U","y":2019,"a":"teens","k":["up","scary"],"n":"","r":"PG-13"},
+{"t":"Happy Feet","y":2006,"a":"everybody","k":["cartoon","musical","fish","hungry"],"n":"The fish are gone, and somebody has to go ask why","b":"Labcoat","r":"PG"},
+{"t":"Happy Feet Two","y":2011,"a":"everybody","k":["cartoon","musical","fish"],"n":"Two krill quit the swarm","b":"Labcoat","r":"PG"},
+{"t":"Harlequin / Dark Forces","y":1980,"a":"teens","k":["raspu"],"n":"Australian Rasputin retelling, Robert Powell"},
+{"t":"Has Beans","y":1998,"a":"everybody","k":["beans","cartoon","short"],"n":"Australian animated short, 8 min, kidney bean bullied by lima beans who grow legs"},
+{"t":"Head of the Family","y":1996,"a":"grown-ups","k":["parts","scary"],"n":"Full Moon, giant head","r":"R"},
+{"t":"Heaven Can Wait","y":1978,"a":"kids","k":["up"],"n":"","r":"PG"},
+{"t":"Hellboy","y":2004,"a":"teens","k":["raspu","up","scary"],"n":"Rasputin repeatedly resurrected villain, Karel Roden","r":"PG-13"},
+{"t":"Hideous!","y":1997,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon","r":"R"},
+{"t":"The Hobbit: An Unexpected Journey","y":2012,"a":"teens","k":["food","musical"],"n":"Thirteen dwarves show up, eat everything in the house, and sing about the dishes","b":"Labcoat","r":"PG-13"},
+{"t":"Hobgoblins","y":1988,"a":"grown-ups","k":["scary"],"n":""},
+{"t":"Hocus Pocus","y":1993,"a":"kids","k":["zombies","up","cats"],"n":"Witches back, hungry for children","r":"PG"},
+{"t":"Hocus Pocus 2","y":2022,"a":"kids","k":["zombies","up","cats"],"n":"","r":"PG"},
+{"t":"The Holdovers","y":2023,"a":"grown-ups","k":["xmas","food"],"n":"Christmas break, food, found family"},
+{"t":"Holiday Inn","y":1942,"a":"kids","k":["xmas","musical"],"n":"* Flag: blackface. There’s a whole number in it"},
+{"t":"Home Alone","y":1990,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"Home Alone 2: Lost in New York","y":1992,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"Homeward Bound: The Incredible Journey","y":1993,"a":"everybody","k":["cats","dogs","bears"],"n":"","r":"G"},
+{"t":"How the Grinch Stole Christmas","y":2000,"a":"kids","k":["xmas","dogs"],"n":"","r":"PG"},
+{"t":"How the Grinch Stole Christmas!","y":1966,"a":"everybody","k":["xmas","dogs","cartoon","short"],"n":"","r":"TV-G"},
+{"t":"The Human Bean","y":"","a":"kids","k":["beans","food","documentary"],"n":"Patagonia film, Beau Miles eating 191 tins of beans, only beans, for 40 days; free on YouTube via Patagonia"},
+{"t":"The Hundred-Foot Journey","y":2014,"a":"kids","k":["food"],"n":"","r":"PG"},
+{"t":"The Hunger Games","y":2012,"a":"teens","k":["hungry"],"n":"Bread, districts, spectacle","r":"PG-13"},
+{"t":"The Hunger Games: Catching Fire","y":2013,"a":"teens","k":["hungry"],"n":"","r":"PG-13"},
+{"t":"I Killed Rasputin","y":1967,"a":"teens","k":["raspu","up"],"n":"Gert Fröbe, real Yusupov interview"},
+{"t":"Ice Cream Man","y":1995,"a":"grown-ups","k":["food","scary"],"n":"Clint Howard","r":"R"},
+{"t":"The Ice Cream Truck","y":2017,"a":"grown-ups","k":["food","scary"],"n":""},
+{"t":"The Ice Storm","y":1997,"a":"grown-ups","k":["food"],"n":"It’s Thanksgiving, and they let the daughter say grace","b":"Labcoat","r":"R"},
+{"t":"Iceman","y":1984,"a":"teens","k":["up","frozen"],"n":"","r":"PG"},
+{"t":"The Iceman Cometh","y":1973,"a":"teens","k":["frozen"],"n":"Film of the play"},
+{"t":"Idiocracy","y":2006,"a":"grown-ups","k":["frozen"],"n":"Frozen, wakes to stupid future","r":"R"},
+{"t":"Idle Hands","y":1999,"a":"grown-ups","k":["zombies","up","parts","scary"],"n":"Possessed hand, kills, Devon Sawa","r":"R"},
+{"t":"In Bruges","y":2008,"a":"grown-ups","k":["xmas"],"n":"Christmas Bruges, hitmen","r":"R"},
+{"t":"In Time","y":2011,"a":"teens","k":["hungry"],"n":"Justin Timberlake. The rich have all the time, and everybody else gets about a day","b":"Labcoat","r":"PG-13"},
+{"t":"The Incredible Journey","y":1963,"a":"everybody","k":["cats","dogs"],"n":"","r":"G"},
+{"t":"Inside","y":2007,"a":"grown-ups","k":["xmas","scary"],"n":"Christmas Eve, and it is extreme","r":"R"},
+{"t":"Isle of Dogs","y":2018,"a":"teens","k":["dogs","cartoon"],"n":"Wes Anderson, trash island dogs","r":"PG-13"},
+{"t":"It’s a Wonderful Life","y":1946,"a":"kids","k":["xmas","up"],"n":"Christmas, shown the world without him","r":"PG"},
+{"t":"Ivan the Terrible","y":1944,"a":"teens","k":["raspu"],"n":""},
+{"t":"Jack and the Beanstalk","y":1952,"a":"everybody","k":["beans"],"n":"Abbott & Costello; beans traded for cow"},
+{"t":"Jack and the Beanstalk","y":1974,"a":"everybody","k":["beans","cartoon"],"n":"Japanese anime"},
+{"t":"Jack and the Beanstalk","y":1978,"a":"kids","k":["beans","cartoon","short"],"n":"Nick Park made it as a teenager, before Wallace & Gromit. Good luck finding it","b":"Labcoat","l":"https://letterboxd.com/film/jack-and-the-beanstalk-1978"},
+{"t":"Jack and the Beanstalk: The Real Story","y":2001,"a":"kids","k":["beans"],"n":""},
+{"t":"Jack Frost","y":1997,"a":"grown-ups","k":["xmas","up","scary"],"n":"Killer snowman, not the Michael Keaton one","r":"R"},
+{"t":"Jack Frost","y":1998,"a":"kids","k":["xmas","up"],"n":"Dad comes back as a snowman, not the killer one","r":"PG"},
+{"t":"Jack Frost 2: Revenge of the Mutant Killer Snowman","y":2000,"a":"grown-ups","k":["up","scary"],"n":"He goes to the tropics","r":"R"},
+{"t":"Jack the Giant Killer","y":1962,"a":"kids","k":["beans"],"n":""},
+{"t":"Jack the Giant Slayer","y":2013,"a":"teens","k":["beans","eaten"],"n":"Giant eats people","r":"PG-13"},
+{"t":"Jacob’s Ladder","y":1990,"a":"grown-ups","k":["up","scary"],"n":"","r":"R"},
+{"t":"Jaws","y":1975,"a":"teens","k":["fish","eaten","scary"],"n":"","b":"Labcoat","r":"PG"},
+{"t":"Jeremiah Johnson","y":1972,"a":"teens","k":["bears","western"],"n":""},
+{"t":"Jesus","y":1979,"a":"kids","k":["religious","up"],"n":""},
+{"t":"Jesus Christ Superstar","y":1973,"a":"teens","k":["religious","up","musical"],"n":"The rock opera; Lazarus-adjacent, resurrection as finale","r":"G"},
+{"t":"Jesus Christ Superstar Live in Concert","y":2018,"a":"kids","k":["religious","up","musical"],"n":"NBC stage version"},
+{"t":"Jesus Christ Vampire Hunter","y":2001,"a":"grown-ups","k":["religious","up","musical"],"n":"Canadian microbudget, exactly what it says"},
+{"t":"Jesus of Nazareth","y":1977,"a":"kids","k":["religious","up"],"n":"With a Lazarus episode"},
+{"t":"Jingle All the Way","y":1996,"a":"kids","k":["xmas"],"n":"Turbo Man, consumer riot","r":"PG"},
+{"t":"Jiro Dreams of Sushi","y":2011,"a":"kids","k":["food","documentary"],"n":"","r":"PG"},
+{"t":"Jonah: A VeggieTales Movie","y":2002,"a":"everybody","k":["religious","up","fish","cartoon","musical"],"n":"He gets swallowed, and he gets back up","b":"Labcoat","r":"G"},
+{"t":"Julie & Julia","y":2009,"a":"teens","k":["food"],"n":"","r":"PG-13"},
+{"t":"K-9","y":1989,"a":"teens","k":["dogs"],"n":"","r":"PG-13"},
+{"t":"Kedi","y":2016,"a":"kids","k":["cats","documentary"],"n":"The street cats of Istanbul, and the people who feed them","b":"Labcoat"},
+{"t":"Kiki’s Delivery Service","y":1989,"a":"everybody","k":["cats","cartoon"],"n":"Jiji","r":"G"},
+{"t":"Killer Bean (the shorts)","y":1996,"a":"teens","k":["beans","cartoon","short"],"n":"Jeff Lew shorts, 1996-2000"},
+{"t":"Killer Bean Forever","y":2009,"a":"teens","k":["beans","cartoon"],"n":"A bean is an assassin. Whole ass movie about a bean. Real"},
+{"t":"Killer Klowns from Outer Space","y":1988,"a":"teens","k":["food","eaten","scary"],"n":"Cotton candy cocoons, popcorn guns","r":"PG-13"},
+{"t":"Killer Tomatoes Eat France!","y":1991,"a":"teens","k":["food","eaten"],"n":""},
+{"t":"Killer Tomatoes Strike Back!","y":1990,"a":"teens","k":["food","eaten"],"n":""},
+{"t":"Killjoy","y":2000,"a":"grown-ups","k":["parts","scary"],"n":"Full Moon clown"},
+{"t":"King Corn","y":2007,"a":"kids","k":["food","documentary"],"n":"Two friends grow one acre of corn and try to find out where it goes","b":"Labcoat"},
+{"t":"The King of Kings","y":1927,"a":"kids","k":["religious","up","silent"],"n":"Cecil B. DeMille"},
+{"t":"King of Kings","y":1961,"a":"teens","k":["religious","up"],"n":"","r":"PG-13"},
+{"t":"The King’s Man","y":2021,"a":"grown-ups","k":["raspu","up"],"n":"Rhys Ifans Rasputin, dance-fight","r":"R"},
+{"t":"Kiss Kiss Bang Bang","y":2005,"a":"grown-ups","k":["xmas"],"n":"Christmas LA noir","r":"R"},
+{"t":"Klaus","y":2019,"a":"everybody","k":["xmas","cartoon"],"n":"Netflix, Santa origin, postman","r":"PG"},
+{"t":"Krampus","y":2015,"a":"teens","k":["xmas","food","eaten","scary"],"n":"Gingerbread men attack","r":"PG-13"},
+{"t":"Krampus: The Reckoning","y":2015,"a":"grown-ups","k":["xmas","scary"],"n":""},
+{"t":"The Land Before Time","y":1988,"a":"everybody","k":["cartoon"],"n":"","r":"G"},
+{"t":"Last Christmas","y":2019,"a":"teens","k":["xmas"],"n":"","r":"PG-13"},
+{"t":"The Last Days of Disco","y":1998,"a":"grown-ups","k":["disco"],"n":"It wasn’t","b":"Labcoat","r":"R"},
+{"t":"The Last Temptation of Christ","y":1988,"a":"grown-ups","k":["religious","up"],"n":"","r":"R"},
+{"t":"The Last Witch Hunter","y":2015,"a":"teens","k":["up","scary"],"n":"They can’t kill him, and he’s had 800 years to be tired about it","b":"Labcoat","r":"PG-13"},
+{"t":"Late for Dinner","y":1991,"a":"kids","k":["up","frozen"],"n":"Frozen 29 years, wake up hungry for life","r":"PG"},
+{"t":"Lazarus","y":2015,"a":"grown-ups","k":["up","scary"],"n":"Horror, man returns from dead wrong"},
+{"t":"The Lazarus Effect","y":2015,"a":"teens","k":["zombies","up","scary"],"n":"","r":"PG-13"},
+{"t":"Les Misérables","y":1935,"a":"teens","k":["hungry"],"n":""},
+{"t":"Les Misérables","y":1952,"a":"teens","k":["hungry"],"n":""},
+{"t":"Les Misérables","y":1982,"a":"teens","k":["hungry"],"n":"French"},
+{"t":"Les Misérables","y":1998,"a":"teens","k":["hungry"],"n":"Liam Neeson","r":"PG-13"},
+{"t":"Les Misérables","y":2012,"a":"teens","k":["hungry","musical"],"n":"Bread theft, barricades, “do you hear the people sing”","r":"PG-13"},
+{"t":"Les Misérables in Concert: The 25th Anniversary","y":2010,"a":"teens","k":["hungry","musical"],"n":""},
+{"t":"Les Misérables: The Dream Cast in Concert","y":1995,"a":"teens","k":["hungry","musical"],"n":""},
+{"t":"Lethal Weapon","y":1987,"a":"grown-ups","k":["xmas"],"n":"Christmas opening","r":"R"},
+{"t":"The Life & Adventures of Santa Claus","y":2000,"a":"everybody","k":["xmas","cartoon"],"n":""},
+{"t":"The Life and Adventures of Santa Claus","y":1985,"a":"everybody","k":["xmas","cartoon"],"n":"Rankin/Bass, L. Frank Baum"},
+{"t":"The Life Aquatic with Steve Zissou","y":2004,"a":"grown-ups","k":["dogs","fish"],"n":"","r":"R"},
+{"t":"Life of Brian","y":1979,"a":"grown-ups","k":["religious"],"n":"Monty Python; “he’s not the Messiah”","r":"R"},
+{"t":"Like Water for Chocolate","y":1992,"a":"grown-ups","k":["food"],"n":"","r":"R"},
+{"t":"Lisa Frankenstein","y":2024,"a":"teens","k":["zombies","up"],"n":""},
+{"t":"The Little Shop of Horrors","y":1960,"a":"teens","k":["food","eaten"],"n":"Roger Corman, feed me"},
+{"t":"Little Shop of Horrors","y":1986,"a":"teens","k":["food","eaten","musical"],"n":"Audrey II","r":"PG-13"},
+{"t":"The Lobster","y":2015,"a":"grown-ups","k":["hungry"],"n":"","r":"R"},
+{"t":"The Long Kiss Goodnight","y":1996,"a":"grown-ups","k":["xmas"],"n":"Christmas amnesia assassin","r":"R"},
+{"t":"The Lord of the Rings: The Fellowship of the Ring","y":2001,"a":"teens","k":["beans","food"],"n":"There’s a second breakfast. Later, Aragorn says something in Elvish to Legolas. It roughly translates to “have some beans”","b":"Labcoat","r":"PG-13"},
+{"t":"The Lord of the Rings: The Return of the King","y":2003,"a":"teens","k":["up","eaten"],"n":"The big green army is ghosts. Ghosts can’t eat, so they don’t count. It’s the little guy who gets back up. Also, a finger gets bitten off","b":"Labcoat","r":"PG-13"},
+{"t":"The Lord of the Rings: The Two Towers","y":2002,"a":"teens","k":["up","beans","food","fish"],"n":"Somebody went down a hole with a monster in the last one. He got back up. Also, there are potatoes, and lembas, which is elven taiyaki","b":"Labcoat","r":"PG-13"},
+{"t":"Love at First Bite","y":1979,"a":"teens","k":["up","scary","disco"],"n":"Dracula moves to New York and goes dancing","b":"Labcoat"},
+{"t":"Luther the Geek","y":1990,"a":"grown-ups","k":["parts","scary"],"n":"From Troma"},
+{"t":"Mad Love","y":1935,"a":"teens","k":["parts","scary"],"n":"Peter Lorre, transplanted hands"},
+{"t":"The Magic Bean","y":1966,"a":"everybody","k":["beans","documentary","short"],"n":"Archive educational film, 34 min, coffee bean history"},
+{"t":"Mamma Mia!","y":2008,"a":"teens","k":["musical","disco"],"n":"ABBA, on an island","b":"Labcoat","r":"PG-13"},
+{"t":"The Man Who Could Cheat Death","y":1959,"a":"teens","k":["up","scary"],"n":"Hammer"},
+{"t":"Mandy","y":2018,"a":"grown-ups","k":["religious","food","scary"],"n":"There’s a cult, a chainsaw, and a goblin that throws up macaroni","b":"Labcoat"},
+{"t":"Maniac","y":2012,"a":"grown-ups","k":["parts","scary"],"n":"He fixes up old mannequins. He shouldn’t be doing it like that","b":"Labcoat"},
+{"t":"The Manitou","y":1978,"a":"teens","k":["up","parts","scary"],"n":"A 400-year-old man comes back. On a lady’s neck","b":"Labcoat","r":"PG"},
+{"t":"The Many Adventures of Winnie the Pooh","y":1977,"a":"everybody","k":["bears","cartoon"],"n":"","r":"TV-Y"},
+{"t":"Margin Call","y":2011,"a":"grown-ups","k":["hungry"],"n":"","r":"R"},
+{"t":"Marley & Me","y":2008,"a":"kids","k":["dogs"],"n":"The dog dies","r":"PG"},
+{"t":"Mary Magdalene","y":2018,"a":"grown-ups","k":["religious","up"],"n":"","r":"R"},
+{"t":"Mary Shelley’s Frankenstein","y":1994,"a":"grown-ups","k":["up","scary"],"n":"","r":"R"},
+{"t":"Matewan","y":1987,"a":"teens","k":["hungry"],"n":"","r":"PG-13"},
+{"t":"The Mean One","y":2022,"a":"grown-ups","k":["xmas","scary"],"n":"Grinch horror parody"},
+{"t":"The Menu","y":2022,"a":"grown-ups","k":["food","hungry","scary"],"n":"","r":"R"},
+{"t":"The Milagro Beanfield War","y":1988,"a":"grown-ups","k":["beans"],"n":"Robert Redford, beanfield vs developers, water rights. Actual beanfield movie","r":"R"},
+{"t":"The Miracle Maker","y":2000,"a":"kids","k":["religious","up","cartoon"],"n":"Stop-motion Jesus"},
+{"t":"Miracle on 34th Street","y":1947,"a":"everybody","k":["xmas"],"n":""},
+{"t":"Miracle on 34th Street","y":1994,"a":"everybody","k":["xmas"],"n":"","r":"PG"},
+{"t":"Modern Times","y":1936,"a":"kids","k":["hungry","silent"],"n":"Fed by machine","r":"G"},
+{"t":"The Monkey","y":2025,"a":"grown-ups","k":["food","parts","scary"],"n":"Don’t let it play the drum. Also, don’t go get hibachi","b":"Labcoat","r":"R"},
+{"t":"Moon","y":2009,"a":"grown-ups","k":["frozen"],"n":"","r":"R"},
+{"t":"Moonrise Kingdom","y":2012,"a":"teens","k":["dogs"],"n":"","r":"PG-13"},
+{"t":"Motel Hell","y":1980,"a":"grown-ups","k":["food","eaten","scary"],"n":"“it takes all kinds of critters to make Farmer Vincent’s fritters”","r":"R"},
+{"t":"Mr. Bean’s Holiday","y":2007,"a":"everybody","k":["beans"],"n":"Not legumes; pun section, under protest","r":"G"},
+{"t":"Mr. Smith Goes to Washington","y":1939,"a":"kids","k":["hungry"],"n":""},
+{"t":"Munchies","y":1987,"a":"teens","k":["eaten"],"n":""},
+{"t":"The Muppet Christmas Carol","y":1992,"a":"everybody","k":["xmas","hungry","musical"],"n":"","r":"G"},
+{"t":"My Dog Skip","y":2000,"a":"kids","k":["dogs"],"n":"The dog dies","r":"PG"},
+{"t":"My Name Is Nobody","y":1973,"a":"teens","k":["beans","western"],"n":""},
+{"t":"My Neighbor Totoro","y":1988,"a":"everybody","k":["cats","cartoon"],"n":"Catbus","r":"G"},
+{"t":"Mystery Science Theater 3000: The Movie","y":1996,"a":"teens","k":["hungry"],"n":"Big men with screwdrivers. They make him watch","b":"Labcoat","r":"PG-13"},
+{"t":"National Lampoon’s Christmas Vacation","y":1989,"a":"teens","k":["xmas"],"n":"","r":"PG-13"},
+{"t":"The Neon Demon","y":2016,"a":"grown-ups","k":["eaten","scary"],"n":"","r":"R"},
+{"t":"Nestor, the Long-Eared Christmas Donkey","y":1977,"a":"everybody","k":["religious","xmas","cartoon","short"],"n":"","r":"TV-G"},
+{"t":"Network","y":1976,"a":"grown-ups","k":["hungry"],"n":"","r":"R"},
+{"t":"Nicholas and Alexandra","y":1971,"a":"teens","k":["raspu"],"n":"Tom Baker as Rasputin"},
+{"t":"Night of the Living Dead","y":1968,"a":"grown-ups","k":["zombies","up","eaten","scary"],"n":"They get up and they are hungry","b":"Labcoat","r":"TV-MA"},
+{"t":"The Night They Killed Rasputin","y":1960,"a":"teens","k":["raspu","up"],"n":"Edmund Purdom"},
+{"t":"The Nightmare Before Christmas","y":1993,"a":"kids","k":["xmas","cartoon","musical"],"n":"","r":"PG"},
+{"t":"Noelle","y":2019,"a":"everybody","k":["xmas"],"n":"","r":"G"},
+{"t":"Norma Rae","y":1979,"a":"teens","k":["hungry"],"n":""},
+{"t":"Oblivion","y":2013,"a":"teens","k":["frozen"],"n":"","r":"PG-13"},
+{"t":"October: Ten Days That Shook the World","y":1928,"a":"teens","k":["raspu","silent"],"n":"Eisenstein"},
+{"t":"Odds and Evens","y":1978,"a":"teens","k":["beans","food"],"n":"Bud Spencer’s got a pot of beans and onions on the stove, and Terence Hill wants some. * Flag: blackface","b":"Labcoat","r":"PG"},
+{"t":"Of Mice and Men","y":1992,"a":"teens","k":["hungry"],"n":"","r":"PG-13"},
+{"t":"Oh! Heavenly Dog","y":1980,"a":"kids","k":["up","dogs"],"n":"","r":"PG"},
+{"t":"Okja","y":2017,"a":"grown-ups","k":["hungry"],"n":"","r":"TV-MA"},
+{"t":"Old Yeller","y":1957,"a":"kids","k":["dogs"],"n":"The dog dies","r":"G"},
+{"t":"Oliver & Company","y":1988,"a":"everybody","k":["cats","dogs","cartoon","musical"],"n":"","r":"G"},
+{"t":"Oliver Twist","y":1948,"a":"kids","k":["hungry"],"n":"David Lean"},
+{"t":"Oliver Twist","y":2005,"a":"teens","k":["hungry"],"n":"Polanski","r":"PG-13"},
+{"t":"Oliver!","y":1968,"a":"kids","k":["food","hungry","musical"],"n":"“please sir, I want some more”","r":"G"},
+{"t":"Oliver Twist","y":1997,"a":"kids","k":["hungry","food"],"n":"He asks for more. This is the one from TV","b":"Labcoat"},
+{"t":"Once Upon a Time in the West","y":1968,"a":"teens","k":["beans","western"],"n":"Beans, coffee, Harmonica","r":"PG-13"},
+{"t":"Over the Garden Wall","y":2014,"a":"kids","k":["cartoon","musical","scary","food"],"n":"The frog sings. It comes in ten little pieces","b":"Labcoat"},
+{"t":"P2","y":2007,"a":"grown-ups","k":["xmas","scary"],"n":"Christmas Eve parking garage","r":"R"},
+{"t":"Paddington","y":2014,"a":"everybody","k":["food","bears"],"n":"Bear, marmalade sandwiches under hat","r":"PG"},
+{"t":"Paddington 2","y":2017,"a":"everybody","k":["food","bears"],"n":"Prison marmalade, best sequel","r":"PG"},
+{"t":"Paddington in Peru","y":2024,"a":"everybody","k":["bears"],"n":"","r":"PG"},
+{"t":"Paint Your Wagon","y":1969,"a":"teens","k":["beans","western","musical"],"n":"Beans, and Clint Eastwood sings","r":"PG-13"},
+{"t":"Palm Springs","y":2020,"a":"grown-ups","k":["up"],"n":"","r":"R"},
+{"t":"ParaNorman","y":2012,"a":"kids","k":["zombies","up","scary","cartoon"],"n":"Dead who won’t stay down because nobody listened","r":"PG"},
+{"t":"Parasite","y":2019,"a":"grown-ups","k":["hungry"],"n":"Who eats, who is eaten, house above house","r":"R"},
+{"t":"Parents","y":1989,"a":"grown-ups","k":["food","eaten","scary"],"n":"1950s parents, leftovers","r":"R"},
+{"t":"The Passion of the Christ","y":2004,"a":"grown-ups","k":["religious","up"],"n":"","r":"R"},
+{"t":"Pawn Shop Chronicles","y":2013,"a":"grown-ups","k":["musical"],"n":"An Elvis impersonator pawns his medallion for gas money. We take impersonators very seriously. * Flag: white supremacists and kidnapped women. It gets ugly in there","b":"Pixie"},
+{"t":"Pet Sematary","y":1989,"a":"grown-ups","k":["zombies","up","eaten","cats","scary"],"n":"Sometimes dead is better; they come back hungry","r":"R"},
+{"t":"Pet Sematary","y":2019,"a":"grown-ups","k":["zombies","up","eaten","cats","scary"],"n":"","r":"R"},
+{"t":"The Picture of Dorian Gray","y":1945,"a":"teens","k":["scary"],"n":""},
+{"t":"Pig","y":2021,"a":"grown-ups","k":["food"],"n":"Truffle pig, grief, food as memory","r":"R"},
+{"t":"Piranha","y":1978,"a":"grown-ups","k":["fish","eaten","scary"],"n":"","b":"Pixie","r":"R"},
+{"t":"Piranha 3DD","y":2012,"a":"grown-ups","k":["fish","eaten","scary"],"n":"Oh God, no","b":"Kham and Pixie","r":"R"},
+{"t":"The Platform","y":2019,"a":"grown-ups","k":["food","hungry","scary"],"n":"Food descends, levels eat or starve"},
+{"t":"The Polar Express","y":2004,"a":"everybody","k":["xmas","cartoon"],"n":"Uncanny valley train","r":"G"},
+{"t":"Ponyo","y":2008,"a":"everybody","k":["fish","cartoon"],"n":"A fish wants to be a girl, and she really likes ham","b":"Labcoat","r":"G"},
+{"t":"Poor Things","y":2023,"a":"grown-ups","k":["up"],"n":"Brought back, eats everything, power hates her"},
+{"t":"The Postman","y":1997,"a":"grown-ups","k":["hungry"],"n":"Everything’s fallen apart, and here comes the mail","b":"Labcoat","r":"R"},
+{"t":"Poultrygeist: Night of the Chicken Dead","y":2006,"a":"grown-ups","k":["zombies","up","food","eaten","parts","scary","musical"],"n":"Troma, fast-food chicken zombies, songs"},
+{"t":"Practical Magic","y":1998,"a":"teens","k":["up"],"n":"They bring the boyfriend back. They should not have","r":"PG-13"},
+{"t":"The Preacher’s Wife","y":1996,"a":"kids","k":["religious","xmas"],"n":"","r":"PG"},
+{"t":"Prom Night","y":1980,"a":"grown-ups","k":["scary","disco"],"n":"A slasher movie that stops for a disco number","b":"Labcoat","r":"R"},
+{"t":"Puppet Master","y":1989,"a":"grown-ups","k":["up","parts","scary"],"n":"From Full Moon"},
+{"t":"Puppet Master 4","y":1993,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Puppet Master 5","y":1994,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Puppet Master II","y":1990,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Puppet Master III","y":1991,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Puppet Master: Axis of Evil","y":2010,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Puppet Master: Axis Rising","y":2012,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Puppet Master: Axis Termination","y":2017,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Puppet Master: Legacy","y":2004,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Puppet Master: The Littlest Reich","y":2018,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Quo Vadis","y":1951,"a":"teens","k":["religious"],"n":""},
+{"t":"Rabid Grannies","y":1988,"a":"grown-ups","k":["eaten","parts","scary"],"n":"Troma, grannies eat family"},
+{"t":"Rare Exports: A Christmas Tale","y":2010,"a":"grown-ups","k":["xmas","food","scary"],"n":"Santa as monster, gingerbread","r":"R"},
+{"t":"Raspoutine","y":2011,"a":"grown-ups","k":["raspu","up"],"n":"Gérard Depardieu. It’s not poutine"},
+{"t":"Rasputin","y":2011,"a":"grown-ups","k":["raspu","up"],"n":"Italian"},
+{"t":"Rasputin and the Empress","y":1932,"a":"teens","k":["raspu","up"],"n":"Barrymores"},
+{"t":"Rasputin the Mad Monk","y":1966,"a":"teens","k":["raspu","up","scary"],"n":"Hammer, Christopher Lee"},
+{"t":"Rasputin, Dämon der Frauen","y":1932,"a":"teens","k":["raspu","up"],"n":"Conrad Veidt"},
+{"t":"Rasputin, the Black Monk","y":1917,"a":"teens","k":["raspu","up","silent"],"n":""},
+{"t":"Rasputin: Dark Servant of Destiny","y":1996,"a":"grown-ups","k":["raspu","up"],"n":"Alan Rickman"},
+{"t":"Ratatouille","y":2007,"a":"everybody","k":["food","cartoon"],"n":"Rat cooks, critic remembers","r":"G"},
+{"t":"Ravenous","y":1999,"a":"grown-ups","k":["food","eaten","western","scary"],"n":"Cannibalism as strength","r":"R"},
+{"t":"Raw","y":2016,"a":"grown-ups","k":["food","eaten","scary"],"n":"Veterinary school, appetite","r":"R"},
+{"t":"Ready or Not 2: Here I Come","y":2026,"a":"grown-ups","k":["scary"],"n":"She already won once. They want to play again","b":"Labcoat"},
+{"t":"Re-Animator","y":1985,"a":"grown-ups","k":["zombies","up","parts","cats","scary"],"n":"Herbert West will not accept death; head in tray talks"},
+{"t":"Red One","y":2024,"a":"teens","k":["xmas"],"n":"Santa kidnapped, action","r":"PG-13"},
+{"t":"Redneck Zombies","y":1989,"a":"grown-ups","k":["zombies","up","parts","scary"],"n":"From Troma"},
+{"t":"Reds","y":1981,"a":"teens","k":["raspu"],"n":"","r":"PG"},
+{"t":"The Refrigerator","y":1991,"a":"grown-ups","k":["food","eaten","scary"],"n":"The refrigerator eats people","b":"Labcoat"},
+{"t":"Retro Puppet Master","y":1999,"a":"grown-ups","k":["parts","scary"],"n":"From Full Moon"},
+{"t":"Return of the Killer Tomatoes!","y":1988,"a":"teens","k":["food","eaten"],"n":"George Clooney","r":"PG"},
+{"t":"Return to Nuke ’Em High","y":2013,"a":"grown-ups","k":["parts","scary"],"n":"From Troma"},
+{"t":"The Revenant","y":2015,"a":"grown-ups","k":["up","bears","western"],"n":"Bear attack, crawls back","r":"R"},
+{"t":"Rise of the Guardians","y":2012,"a":"kids","k":["xmas","cartoon"],"n":"Santa with tattoos, Russian","r":"PG"},
+{"t":"Risen","y":2016,"a":"teens","k":["religious","up"],"n":"Roman soldier investigates the empty tomb","r":"PG-13"},
+{"t":"The Robe","y":1953,"a":"kids","k":["religious"],"n":""},
+{"t":"RoboCop","y":1987,"a":"grown-ups","k":["up","frozen"],"n":"Dead man rebuilt, baby food scene","r":"R"},
+{"t":"RoboCop","y":2014,"a":"teens","k":["up","frozen"],"n":"","r":"PG-13"},
+{"t":"Rock-A-Doodle","y":1991,"a":"everybody","k":["cats","dogs","cartoon","musical"],"n":"Don Bluth","r":"G"},
+{"t":"Roll Bounce","y":2005,"a":"teens","k":["disco"],"n":"Roller skating, and it’s 1978 in there","b":"Labcoat","r":"PG-13"},
+{"t":"Roller Boogie","y":1979,"a":"teens","k":["disco"],"n":"Linda Blair and her friends save the roller rink","b":"Labcoat","r":"PG"},
+{"t":"Rome, Open City","y":1945,"a":"teens","k":["hungry"],"n":""},
+{"t":"Rudolph the Red-Nosed Reindeer","y":1964,"a":"everybody","k":["xmas","cartoon","musical"],"n":"Rankin/Bass, Island of Misfit Toys","r":"TV-G"},
+{"t":"Santa and the Ice Cream Bunny","y":1972,"a":"everybody","k":["xmas"],"n":"Rifftrax famous"},
+{"t":"Santa Claus","y":1959,"a":"kids","k":["xmas"],"n":"Mexican, Santa vs Pitch the devil, MST3K famous"},
+{"t":"Santa Claus Conquers the Martians","y":1964,"a":"everybody","k":["xmas"],"n":"The gold standard of weird Santa"},
+{"t":"Santa Claus Is Comin’ to Town","y":1970,"a":"everybody","k":["xmas","cartoon","musical"],"n":"Rankin/Bass origin","r":"TV-G"},
+{"t":"The Santa Clause","y":1994,"a":"kids","k":["xmas"],"n":"","r":"PG"},
+{"t":"The Santa Clause 2","y":2002,"a":"kids","k":["xmas"],"n":"","r":"G"},
+{"t":"The Santa Clause 3: The Escape Clause","y":2006,"a":"kids","k":["xmas"],"n":"","r":"G"},
+{"t":"Santa Claws","y":1996,"a":"grown-ups","k":["xmas","scary"],"n":"John Russo, obsessive fan in a Santa suit with claws","r":"R"},
+{"t":"Santa’s Slay","y":2005,"a":"grown-ups","k":["xmas","scary"],"n":"Goldberg as demon Santa","r":"R"},
+{"t":"Saturday Night Fever","y":1977,"a":"grown-ups","k":["musical","disco"],"n":"A lot sadder than people remember","b":"Labcoat","r":"R"},
+{"t":"Sausage Party","y":2016,"a":"grown-ups","k":["food","cartoon"],"n":"","r":"R"},
+{"t":"Scanners","y":1981,"a":"grown-ups","k":["parts","scary"],"n":"Head explode","r":"R"},
+{"t":"Scrooge","y":1970,"a":"kids","k":["xmas","hungry","musical"],"n":"","r":"G"},
+{"t":"Scrooged","y":1988,"a":"teens","k":["xmas","hungry"],"n":"","r":"PG-13"},
+{"t":"The Secret Life of Pets","y":2016,"a":"everybody","k":["cats","dogs","cartoon"],"n":"","r":"PG"},
+{"t":"The Secret of NIMH","y":1982,"a":"kids","k":["cats","cartoon"],"n":"Don Bluth, rats, magic amulet","r":"G"},
+{"t":"Sgt. Kabukiman N.Y.P.D.","y":1990,"a":"grown-ups","k":["parts","scary"],"n":"From Troma"},
+{"t":"Shaun of the Dead","y":2004,"a":"grown-ups","k":["zombies","up","eaten","scary"],"n":"Zombies, and a pub","b":"Labcoat","r":"R"},
+{"t":"Shin Ultraman","y":2022,"a":"teens","k":["up","fish"],"n":"A man dies saving a kid, and then he comes back to work and he’s a little different","b":"Pixie"},
+{"t":"The Silence of the Lambs","y":1991,"a":"grown-ups","k":["food","eaten","scary"],"n":"“I ate his liver with fava beans”","r":"R"},
+{"t":"Silent Night","y":2012,"a":"grown-ups","k":["xmas","scary"],"n":"Remake, more or less","r":"R"},
+{"t":"Silent Night, Deadly Night","y":1984,"a":"grown-ups","k":["xmas","scary"],"n":"","r":"R"},
+{"t":"Silent Night, Deadly Night 3: Better Watch Out!","y":1989,"a":"grown-ups","k":["xmas","scary"],"n":""},
+{"t":"Silent Night, Deadly Night 4: Initiation","y":1990,"a":"grown-ups","k":["xmas","scary"],"n":""},
+{"t":"Silent Night, Deadly Night 5: The Toy Maker","y":1991,"a":"grown-ups","k":["xmas","scary"],"n":""},
+{"t":"Silent Night, Deadly Night Part 2","y":1987,"a":"grown-ups","k":["xmas","scary"],"n":"“garbage day”","r":"R"},
+{"t":"Silkwood","y":1983,"a":"grown-ups","k":["hungry"],"n":"","r":"R"},
+{"t":"Sin City","y":2005,"a":"grown-ups","k":["eaten","scary"],"n":"He never says a word. He’s eating, though","b":"Pixie","r":"R"},
+{"t":"Single All the Way","y":2021,"a":"teens","k":["xmas"],"n":""},
+{"t":"Sint / Saint","y":2010,"a":"grown-ups","k":["xmas","scary"],"n":"Dutch murderous Sinterklaas"},
+{"t":"Skatetown, U.S.A.","y":1979,"a":"teens","k":["disco"],"n":"Roller disco. It’s Patrick Swayze’s first movie","b":"Labcoat","r":"PG"},
+{"t":"Sleeper","y":1973,"a":"teens","k":["frozen"],"n":"Woody Allen frozen 200 years","r":"PG"},
+{"t":"The Small One","y":1978,"a":"kids","k":["religious","xmas","cartoon","musical","short"],"n":"A boy has to sell his donkey. Don Bluth","b":"Labcoat","r":"G"},
+{"t":"Snowpiercer","y":2013,"a":"grown-ups","k":["food","eaten","hungry"],"n":"Train as class system, protein blocks","r":"R"},
+{"t":"Society","y":1989,"a":"grown-ups","k":["parts","scary"],"n":"Brian Yuzna, body horror rich people"},
+{"t":"Soldier","y":1998,"a":"grown-ups","k":["frozen"],"n":"","r":"R"},
+{"t":"Somewhere in Time","y":1980,"a":"kids","k":["frozen"],"n":"","r":"PG"},
+{"t":"Son of God","y":2014,"a":"teens","k":["religious","up"],"n":"","r":"PG-13"},
+{"t":"Sorry to Bother You","y":2018,"a":"grown-ups","k":["hungry"],"n":"","r":"R"},
+{"t":"Soul","y":2020,"a":"kids","k":["up","cartoon"],"n":"","r":"PG"},
+{"t":"Soul Food","y":1997,"a":"grown-ups","k":["food"],"n":"","r":"R"},
+{"t":"Sounder","y":1972,"a":"kids","k":["dogs"],"n":"","r":"G"},
+{"t":"Soylent Green","y":1973,"a":"teens","k":["food","eaten","hungry"],"n":"Food is people","r":"PG"},
+{"t":"Spirited","y":2022,"a":"teens","k":["xmas","musical"],"n":"","r":"PG-13"},
+{"t":"The Star Wars Holiday Special","y":1978,"a":"teens","k":["xmas","food","musical"],"n":"Chewbacca’s wife watches a cooking show. It aired once. * Flag: blackface. It’s the chef","b":"Labcoat","r":"TV-PG"},
+{"t":"Street Trash","y":1987,"a":"grown-ups","k":["parts","scary"],"n":"Bad liquor, everybody melts"},
+{"t":"Strike","y":1925,"a":"teens","k":["raspu","silent"],"n":""},
+{"t":"The Stuff","y":1985,"a":"grown-ups","k":["food","eaten","scary"],"n":"Addictive dessert that eats you from inside; Larry Cohen"},
+{"t":"Subspecies","y":1991,"a":"grown-ups","k":["parts","scary"],"n":"Full Moon vampires"},
+{"t":"Sweeney Todd: The Demon Barber of Fleet Street","y":2007,"a":"grown-ups","k":["food","eaten","scary","musical"],"n":"Meat pies","r":"R"},
+{"t":"Tales from the Crypt","y":1972,"a":"grown-ups","k":["xmas","scary"],"n":"“...And All Through the House” segment"},
+{"t":"Tampopo","y":1985,"a":"grown-ups","k":["food"],"n":"Ramen western"},
+{"t":"Tangerine","y":2015,"a":"grown-ups","k":["xmas"],"n":"Christmas Eve LA, shot on iPhone","r":"R"},
+{"t":"The Terminator","y":1984,"a":"grown-ups","k":["up","frozen","scary"],"n":"Will not stay down, the original","r":"R"},
+{"t":"Terminator 2: Judgment Day","y":1991,"a":"grown-ups","k":["up","frozen"],"n":"","r":"R"},
+{"t":"Terrifier 3","y":2024,"a":"grown-ups","k":["xmas","scary"],"n":"Art the Clown Santa"},
+{"t":"Terror Firmer","y":1999,"a":"grown-ups","k":["parts","scary"],"n":"From Troma","r":"R"},
+{"t":"The Texas Chain Saw Massacre","y":1974,"a":"grown-ups","k":["food","eaten","scary"],"n":"Dinner scene","r":"R"},
+{"t":"The Texas Chainsaw Massacre 2","y":1986,"a":"grown-ups","k":["food","eaten","scary"],"n":"Chili cook-off","r":"X"},
+{"t":"Thank God It’s Friday","y":1978,"a":"teens","k":["musical","disco"],"n":"One night at a disco. Donna Summer’s in it","b":"Labcoat","r":"PG"},
+{"t":"ThanksKilling","y":2009,"a":"grown-ups","k":["food","eaten","scary"],"n":"Killer turkey"},
+{"t":"ThanksKilling 3","y":2012,"a":"grown-ups","k":["food","scary"],"n":""},
+{"t":"That Darn Cat","y":1997,"a":"everybody","k":["cats"],"n":"","r":"PG"},
+{"t":"That Darn Cat!","y":1965,"a":"everybody","k":["cats"],"n":"","r":"G"},
+{"t":"There’s Something in the Barn","y":2023,"a":"grown-ups","k":["xmas","scary"],"n":"Norwegian barn elf"},
+{"t":"They Call Me Trinity","y":1970,"a":"teens","k":["beans","western"],"n":"Terence Hill eats beans from pan, whole scene"},
+{"t":"They Live","y":1988,"a":"grown-ups","k":["hungry"],"n":"“OBEY,” eat trash, power hates him","r":"R"},
+{"t":"The Three Burials of Melquiades Estrada","y":2005,"a":"grown-ups","k":["beans","western"],"n":"","r":"R"},
+{"t":"Thumbelina","y":1994,"a":"everybody","k":["cartoon","musical"],"n":"","r":"G"},
+{"t":"Time After Time","y":1979,"a":"teens","k":["frozen"],"n":""},
+{"t":"The Time Machine","y":1960,"a":"kids","k":["frozen"],"n":""},
+{"t":"The Time Machine","y":2002,"a":"teens","k":["frozen"],"n":"","r":"PG-13"},
+{"t":"Titan A.E.","y":2000,"a":"kids","k":["cartoon"],"n":"","r":"PG"},
+{"t":"To All a Goodnight","y":1980,"a":"grown-ups","k":["xmas","scary"],"n":"Killer Santa, boarding school","r":"R"},
+{"t":"Togo","y":2019,"a":"kids","k":["dogs"],"n":"Sled dog","r":"PG"},
+{"t":"Tortilla Soup","y":2001,"a":"teens","k":["beans","food"],"n":"","r":"PG-13"},
+{"t":"The Toxic Avenger","y":1984,"a":"grown-ups","k":["parts","scary"],"n":"From Troma"},
+{"t":"The Toxic Avenger","y":2023,"a":"grown-ups","k":["parts","scary"],"n":"The remake"},
+{"t":"The Toxic Avenger Part II","y":1989,"a":"grown-ups","k":["parts","scary"],"n":"From Troma","r":"R"},
+{"t":"The Toxic Avenger Part III: The Last Temptation of Toxie","y":1989,"a":"grown-ups","k":["parts","scary"],"n":"From Troma","r":"R"},
+{"t":"Trading Places","y":1983,"a":"grown-ups","k":["xmas"],"n":"Christmas, Santa suit, salmon in beard. * Flag: blackface. It’s Dan Aykroyd, on the train","r":"R"},
+{"t":"Trancers","y":1984,"a":"grown-ups","k":["parts","scary"],"n":"Full Moon, Jack Deth"},
+{"t":"Triangle of Sadness","y":2022,"a":"grown-ups","k":["hungry"],"n":"Rich people, vomiting, hierarchy flips","r":"R"},
+{"t":"Trick ’r Treat","y":2007,"a":"grown-ups","k":["food","scary"],"n":"Halloween rules, candy","r":"R"},
+{"t":"Trinity Is Still My Name","y":1971,"a":"teens","k":["beans","western"],"n":""},
+{"t":"The Trip","y":2010,"a":"grown-ups","k":["food"],"n":""},
+{"t":"Troll","y":1986,"a":"teens","k":["scary"],"n":"","r":"PG-13"},
+{"t":"Troll 2","y":1990,"a":"teens","k":["food","eaten","scary"],"n":"“they’re eating her, and then they’re going to eat me”","r":"PG-13"},
+{"t":"Tromeo and Juliet","y":1996,"a":"grown-ups","k":["parts","scary"],"n":"From Troma","r":"R"},
+{"t":"Truly Madly Deeply","y":1990,"a":"teens","k":["up"],"n":"","r":"PG"},
+{"t":"The Trust","y":2016,"a":"grown-ups","k":["food"],"n":"There’s a bank vault in the back of the grocery store, behind the freezer","b":"Labcoat","r":"R"},
+{"t":"Turner & Hooch","y":1989,"a":"kids","k":["dogs"],"n":"The dog dies","r":"PG"},
+{"t":"’Twas the Night Before Christmas","y":1974,"a":"everybody","k":["xmas","cartoon","short"],"n":"Rankin/Bass mice","r":"TV-G"},
+{"t":"Two Thousand Maniacs!","y":1964,"a":"grown-ups","k":["eaten","parts","scary"],"n":""},
+{"t":"Ultraman","y":1966,"a":"kids","k":["up","fish","food"],"n":"Look at his face. He ran into a guy by accident and killed him, so he split his life with him. He only gets three minutes. Also, there’s a spoon","b":"Pixie"},
+{"t":"Ultraman Mebius & Ultra Brothers","y":2006,"a":"kids","k":["fish"],"n":"The old guys come back for this one","b":"Pixie"},
+{"t":"Ultraman: Rising","y":2024,"a":"kids","k":["cartoon","fish","food"],"n":"His name’s Ken. The baby wants all the fish. Then she goes in a cocoon and comes out with wings","b":"Pixie","r":"PG"},
+{"t":"Ultraman Story","y":1984,"a":"kids","k":["fish"],"n":"Everybody’s got to train sometime","b":"Pixie"},
+{"t":"Uncle Sam","y":1996,"a":"grown-ups","k":["scary"],"n":"Killer in Uncle Sam suit, July 4","r":"R"},
+{"t":"Universal Soldier","y":1992,"a":"grown-ups","k":["zombies","up","frozen"],"n":"Dead soldiers reanimated","r":"R"},
+{"t":"Up","y":2009,"a":"kids","k":["dogs","cartoon"],"n":"There’s a big bird in it","b":"Labcoat","r":"PG"},
+{"t":"V for Vendetta","y":2005,"a":"grown-ups","k":["hungry"],"n":"","r":"R"},
+{"t":"A Very Flattened Christmas","y":2025,"a":"grown-ups","k":["xmas","parts","scary"],"n":"Full Moon/Troma, goat Santa with cleaver"},
+{"t":"Victor Frankenstein","y":2015,"a":"teens","k":["up","scary"],"n":"","r":"PG-13"},
+{"t":"Videodrome","y":1983,"a":"grown-ups","k":["parts","scary"],"n":"","r":"R"},
+{"t":"Violent Night","y":2022,"a":"grown-ups","k":["xmas"],"n":"Santa as action hero, David Harbour","r":"R"},
+{"t":"Waitress","y":2007,"a":"teens","k":["food"],"n":"Pies named for feelings","r":"PG-13"},
+{"t":"Warm Bodies","y":2013,"a":"teens","k":["zombies","up","eaten"],"n":"A zombie gets better","b":"Labcoat","r":"PG-13"},
+{"t":"Watership Down","y":1978,"a":"teens","k":["cartoon"],"n":"It’s a cartoon about rabbits, and it isn’t for little kids. Rabbits die","b":"Labcoat","r":"PG"},
+{"t":"Weekend at Bernie’s","y":1989,"a":"teens","k":["up"],"n":"Does not stay down, attends the party, nobody checks","b":"Labcoat","r":"PG-13"},
+{"t":"What Dreams May Come","y":1998,"a":"teens","k":["up"],"n":"","r":"PG-13"},
+{"t":"Where the Red Fern Grows","y":1974,"a":"kids","k":["dogs"],"n":"The dogs die"},
+{"t":"White Christmas","y":1954,"a":"everybody","k":["xmas","musical"],"n":"","r":"TV-G"},
+{"t":"White Fang","y":1991,"a":"kids","k":["dogs","bears"],"n":"","r":"PG"},
+{"t":"Who Is Killing the Great Chefs of Europe?","y":1978,"a":"teens","k":["food"],"n":"Each chef gets cooked the way he cooks","b":"Labcoat","r":"PG"},
+{"t":"Willy Wonka & the Chocolate Factory","y":1971,"a":"kids","k":["food","musical"],"n":"","b":"Labcoat","r":"G"},
+{"t":"The Wind Rises","y":2013,"a":"teens","k":["cartoon","fish","food"],"n":"He gets very excited about a mackerel bone","b":"Labcoat","r":"PG-13"},
+{"t":"Winnie the Pooh","y":2011,"a":"everybody","k":["bears","cartoon"],"n":"Honey, hundred acre wood","r":"G"},
+{"t":"The Witches","y":1990,"a":"kids","k":["scary"],"n":"","r":"PG"},
+{"t":"The Wiz","y":1978,"a":"kids","k":["musical","disco"],"n":"Diana Ross and Michael Jackson go to Oz, and it’s New York","b":"Labcoat","r":"G"},
+{"t":"The Wizard of Gore","y":1970,"a":"grown-ups","k":["parts","scary"],"n":""},
+{"t":"Xanadu","y":1980,"a":"kids","k":["musical","disco"],"n":"A Greek muse helps a man open a roller disco","b":"Labcoat","r":"PG"},
+{"t":"The Year Without a Santa Claus","y":1974,"a":"everybody","k":["xmas","cartoon","musical"],"n":"Heat Miser / Snow Miser","r":"TV-G"},
+{"t":"Young Frankenstein","y":1974,"a":"teens","k":["up"],"n":"","r":"PG"},
+{"t":"The Young Messiah","y":2016,"a":"teens","k":["religious"],"n":"","r":"PG-13"},
+{"t":"Zombieland","y":2009,"a":"grown-ups","k":["zombies","up","food","eaten","scary"],"n":"One man wants a Twinkie","b":"Labcoat","r":"R"},
+{"t":"Harvest of Shame","y":1960,"a":"teens","k":["hunger-home"],"n":"Edward R. Murrow and the people who picked the food for Thanksgiving. It aired the day after. CBS has the whole thing online.","b":"Labcoat","l":"https://www.cbsnews.com/video/1960-harvest-of-shame"},
+{"t":"Hunger in America","y":1968,"a":"teens","k":["hunger-home"],"n":"CBS went and looked, and it shocked the country","b":"Labcoat"},
+{"t":"Hollings, hunger and poverty in South Carolina","y":1969,"a":"teens","k":["hunger-home"],"n":"Not a finished documentary. It’s 16 minutes of WIS-TV news footage from Beaufort County, when Senator Hollings went to see for himself. People talk about food, welfare and food stamps.","b":"Labcoat","l":"https://crdl.usg.edu/record/suc_localtvnews_447"},
+{"t":"Food Stamped","y":2010,"a":"kids","k":["hunger-home"],"n":"A couple tries to eat right for a week on a food stamp budget","b":"Labcoat"},
+{"t":"Lunch Line","y":2010,"a":"kids","k":["hunger-home"],"n":"Where school lunch came from, and six kids from Chicago who set out to fix it","b":"Labcoat"},
+{"t":"A Place at the Table","y":2012,"a":"kids","k":["hunger-home"],"n":"Three people in America who don’t have enough to eat, and why. If you only watch one, start here.","b":"Labcoat"},
+{"t":"Food Chains","y":2014,"a":"teens","k":["hunger-home"],"n":"The farmworkers in Immokalee, Florida, who pick the tomatoes","b":"Labcoat"},
+{"t":"Hungry to Learn","y":2019,"a":"teens","k":["hunger-home"],"n":"Four college students who can pay for school or eat","b":"Labcoat"},
+{"t":"Gather","y":2020,"a":"teens","k":["hunger-home"],"n":"Native Americans getting their own food back","b":"Labcoat"},
+{"t":"The Unknown Famine","y":1973,"a":"grown-ups","k":["hunger-famine"],"n":"Ethiopia, 1973. It’s 23 minutes, and it’s how a lot of the world found out.","b":"Labcoat"},
+{"t":"Harvest of Despair","y":1984,"a":"grown-ups","k":["hunger-famine"],"n":"Ukraine, 1932 and 1933, when Stalin’s government took the food. The famine is real. Some of the pictures in the film turned out to be from an earlier one.","b":"Labcoat"},
+{"t":"The Great Famine","y":2011,"a":"teens","k":["hunger-famine"],"n":"Russia, 1921. Rasputin had been dead less than five years. At the peak, Americans were feeding nearly eleven million people a day.","b":"Labcoat","l":"https://www.pbs.org/wgbh/americanexperience/films/famine"},
+{"t":"Mao’s Great Famine","y":2012,"a":"grown-ups","k":["hunger-famine"],"n":"China, 1958 to 1962. Tens of millions of people died.","b":"Labcoat"},
+{"t":"Bengal Shadows","y":2017,"a":"teens","k":["hunger-famine"],"n":"Bengal, 1943. Millions of people starved, and historians still argue over how much of that was Churchill.","b":"Labcoat"},
+{"t":"The Hunger: The Story of the Irish Famine","y":2020,"a":"teens","k":["hunger-famine"],"n":"Ireland in the 1840s. Liam Neeson tells it.","b":"Labcoat"},
+{"t":"Hunger Ward","y":2020,"a":"grown-ups","k":["hunger-famine"],"n":"Yemen. A doctor and a nurse try to keep children alive, and you see children die. Know that before you put it on.","b":"Labcoat"},
+{"t":"Starving Gaza","y":2024,"a":"grown-ups","k":["hunger-famine"],"n":"Al Jazeera’s investigation into hunger in Gaza during the war","b":"Labcoat"},
+{"t":"The Gleaners and I","y":2000,"a":"teens","k":["hunger-waste"],"n":"Agnès Varda follows people in France who live on what gets left behind","b":"Labcoat"},
+{"t":"Dive!","y":2010,"a":"teens","k":["hunger-waste"],"n":"A man and his friends eat out of the dumpsters behind the grocery stores in Los Angeles","b":"Labcoat"},
+{"t":"Just Eat It","y":2014,"a":"kids","k":["hunger-waste"],"n":"A couple eats nothing but thrown-out food for six months, and there’s plenty","b":"Labcoat"},
+{"t":"Wasted! The Story of Food Waste","y":2017,"a":"teens","k":["hunger-waste"],"n":"Anthony Bourdain on how much food gets thrown out, and what else you could do with it","b":"Labcoat"}
+]</script>
+<script>
+const PAGE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const $ = id => document.getElementById(id);
+/* Add a kind here and it shows up everywhere. [key, button, emoji, course on the picnic table] */
+const KINDS = [
+ ['raspu','Rasputin & Romanovs','🧔','main'],['xmas','Christmas','🎄','main'],['religious','Religious','🕯️','main'],['zombies','Zombies','🧟','main'],['up','Gets back up','🐓','main'],['hungry','Power hates him','🥖','main'],
+ ['beans','Beans','🫘','side'],['food','Food','🥧','side'],['eaten','Somebody gets eaten','🍖','side'],['parts','Body parts won’t behave','🖐️','side'],['frozen','Frozen, thawed, still good','🧊','side'],
+ ['cats','Cats','🐈','under'],['dogs','Dogs','🐕','under'],['bears','Bears','🐻','under'],['fish','Fish','🐟','under'],
+ ['cartoon','Cartoons','🖍️','dessert'],['musical','There’s singing','🎵','dessert'],['disco','Disco','🕺','dessert'],['scary','Scary','👻','dessert'],['western','Westerns','🤠','dessert'],['documentary','Documentaries','🎥','dessert'],['silent','Silent','🤫','dessert'],['short','Short','🧦','dessert']];
+/* The separate table. Documentaries about real hunger get one of these and nothing else. movies() leaves them out, so the game never sees them. */
+const HUNGER = [['hunger-home','Here in America'],['hunger-famine','Famines'],['hunger-waste','Where all the food goes']];
+const AGES = [['everybody','Little ones','🧸'],['kids','8 and up','🛝'],['teens','13 and up','🎧'],['grown-ups','Grown-ups','☕']];
+const TAGS = {everybody:'Everybody',kids:'8 and up',teens:'13 and up','grown-ups':'Grown-ups'};
+/* what each holiday shows. Beans and zombies get into all of them. */
+const DAYS = [
+ ['rasp','Rasputane & Christmas',['raspu','xmas','disco'],'December 24 to February 2. Rasputin, Christmas, and Santa having a hard time.'],
+ ['bear','The Bear Looks Out',['bears','frozen'],'February 2. Bears, and people who were in the freezer.'],
+ ['zomb','Zombie Day & Easter',['religious','zombies','up'],'Easter Sunday. Jesus, Lazarus, zombies, and anybody else who got back up.'],
+ ['just','Justin Uff’s Day',['hungry','food'],'The second Saturday in May. Food, and people who didn’t have enough.'],
+ ['hall','Halloween',['scary','parts'],'That’s somebody else’s holiday. We brought movies.']];
+const ALWAYS = ['beans','zombies'];
+const ERAS = [['a','Before 1950','🥛',0,1949],['b','1950s to 70s','☕',1950,1979],['c','80s and 90s','🥤',1980,1999],['d','2000 and after','🧃',2000,9999]];
+const COURSES = {who:['Who’s sitting down?','The youngest one decides.',AGES],main:['Main dish',''],side:['Side',''],under:['Under the table','Somebody’s begging.'],dessert:['Dessert',''],drink:['Drink','How old is it?',ERAS],extra:['For the kids','',[['kidmovie','Kids’ movies','🛝']]]};
+/* the tables. [key, name, what it is, emoji] */
+const TABLES = [['plate','Fix a plate','One scoop of each thing','🍽️'],['carte','À la carte','Tap as many as you want','👆'],['kids','The kids’ table','Nothing over PG-13','🧃'],['disc','The 1978 Plate','It’s always 1978','💿'],['docs','Documentaries','It all really happened','🎥'],['apart','The separate table','Real hunger. It’s not in the game','🥄'],['theirs','Some plates','They’re just here','🥡']];
+/* the kids' table. A movie needs a real rating at or under the one picked, and we can't have marked it for grown-ups. */
+const CAPS = [['g','G only','The gentlest ones',['G','TV-Y','TV-G'],2],['pg','Up to PG','Most family movies',['G','TV-Y','TV-G','PG','TV-PG'],2],['pg13','Up to PG-13','Some of these are scary',['G','TV-Y','TV-G','PG','TV-PG','PG-13'],3]];
+const LAB = Object.fromEntries([...KINDS,...HUNGER].map(k=>[k[0],k[1]]));
+const KEY = 'picture-show-added';
+const BASE = JSON.parse($('movies').textContent);
+let mine = []; try { mine = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+const same = (a,b)=>a.t.toLowerCase()===b.t.toLowerCase()&&String(a.y)===String(b.y);
+const everything = () => BASE.concat(mine.filter(m=>!BASE.some(b=>same(b,m))));
+const apart = m => m.k.some(k=>k.startsWith('hunger-'));
+const movies = () => everything().filter(m=>!apart(m));
+const ageN = a => AGES.findIndex(x=>x[0]===a);
+const okAge = (m,a) => !a || ageN(m.a) <= ageN(a);
+const el = (t,c,x) => { const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; };
+const plural = n => n.toLocaleString('en-US')+(n===1?' movie':' movies');
+const sk = m => m.t.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/^(the|a|an) /,'');
+function item(m, top, after, kid) {
+  const li=el('li'); if(top) li.append(el('span','for',top));
+  li.append(el('span','t',m.t)); if(m.y) li.append(el('span','y',' ('+m.y+')'));
+  if(m.n){ const [n,f]=m.n.split(/\s*(?=\* Flag:)/).length>1?m.n.split(/\s*(?=\* Flag:)/):m.n.startsWith('* Flag:')?['',m.n]:[m.n]; if(n) li.append(el('span','note',n)); if(f) li.append(el('span','note flag',f)); }
+  const d=el('div','meta'); if(!kid) d.append(el('span','age '+m.a,TAGS[m.a])); if(m.r) d.append(el('b','','Rated '+m.r)); if(!apart(m)) d.append(el('span','',m.k.map(k=>LAB[k]).filter(Boolean).join(', ')));
+  if(m.b) d.append(el('span','','Brought by '+m.b));
+  if(!kid){ const a=el('a','','Look it up'); a.href=/^https:\/\//.test(m.l||'')?m.l:'https://www.imdb.com/find/?q='+encodeURIComponent(m.t+' '+(m.y||'')); a.target='_blank'; a.rel='noopener'; a.setAttribute('aria-label','Look up '+m.t); d.append(a); }
+  li.append(d); if(after) li.append(after); return li;
+}
+const byName=(a,b)=>sk(a).localeCompare(sk(b))||(a.y||0)-(b.y||0);
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+/* one thing somebody can tap: its name, and which movies count */
+const era=v=>ERAS.find(e=>e[0]===v);
+const want=(c,v)=>c==='drink'?[era(v)[1],m=>m.y>=era(v)[3]&&m.y<=era(v)[4]]:c==='extra'?['Kids’ movies',m=>m.a==='kids'||m.a==='everybody']:[LAB[v],m=>m.k.includes(v)];
+let downs=0;
+/* rows of dishes. on = the set of things tapped, as 'course|key' */
+function rows(root,list,on,many,after,ok){ root.replaceChildren(...list.flatMap(c=>{ const [name,sub,opts]=COURSES[c], these=(opts||KINDS.filter(k=>k[3]===c)).filter(o=>!ok||ok(c,o[0])); if(!these.length) return [];
+  const s=el('div','course'), l=el('div','sign'); l.append(el('h3','',name)); if(sub) l.append(el('p','sm',sub)); s.append(l);
+  const g=el('div','dishes'); for(const [v,x,e] of these){ const id=c+'|'+v, b=el('button','dish'); b.type='button'; b.dataset.c=c; b.dataset.x=v; b.setAttribute('aria-pressed',on.has(id)); const i=el('i','',e); i.setAttribute('aria-hidden','true'); b.append(i,el('span','',x));
+    b.onclick=()=>{ if(v==='raspu'&&!document.body.classList.contains('kid')&&++downs===5){ downs=0; location.href='https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/registry/'; } const had=on.has(id); if(!many||c==='who') for(const o of [...on]) if(o.startsWith(c+'|')) on.delete(o); had?on.delete(id):on.add(id); lit(root,on); after(); }; g.append(b); }
+  s.append(g); return [s]; })); }
+const lit=(root,on)=>{ for(const b of root.querySelectorAll('.dish')) b.setAttribute('aria-pressed',on.has(b.dataset.c+'|'+b.dataset.x)); };
+/* a table where every tap gets you one movie. Fix a plate and the kids' table both work this way. */
+function servingTable(host,list,o){ const on=new Set(), cs=el('div','courses'), sign=el('div','sign'), pl=el('p','gap'), bar=el('div','row gap nop'), fix=el('button','big',o.button), clr=el('button','plain','Start over'), out=el('div'), nl=el('ul','list'), ah=el('h3'), ap=el('p','sm'), al=el('ul','list'); let night=[];
+  sign.style.marginTop='20px'; pl.setAttribute('aria-live','polite'); bar.append(fix,clr); out.hidden=true; out.append(el('h3','',o.head),el('p','sm',o.sub),nl,ah,ap,al); sign.append(el('h2','',o.title),pl,bar,out); host.append(cs,sign);
+  const got=()=>[...on].map(x=>x.split('|')).filter(x=>x[0]!=='who').sort((a,b)=>list.indexOf(a[0])-list.indexOf(b[0])).map(x=>want(...x)), who=()=>([...on].find(x=>x.startsWith('who|'))||'').slice(4), pool=()=>o.pool(who());
+  function say(){ const t=got().map(x=>x[0]), w=who()&&AGES.find(a=>a[0]===who())[1]; out.hidden=true; pl.textContent=t.length?t.join(', ')+(w?'. Safe for: '+w+'.':'.'):w?'Safe for: '+w+'. Now get some food.':o.empty; fix.disabled=!t.length; fix.style.opacity=t.length?1:.5; }
+  function serve(i){ const p=pool().filter(m=>got()[i][1](m)&&!night.some(n=>n&&same(n,m))); night[i]=p.length?p[Math.floor(Math.random()*p.length)]:(night[i]||null); }
+  function show(){ const t=got(); nl.replaceChildren(...t.map(([x],i)=>{ if(!night[i]){ const li=el('li'); li.append(el('span','for',x),el('span','','Nobody brought one for this table.')); return li; } const b=el('button','swap','Something else'); b.type='button'; b.setAttribute('aria-label','Something else for '+x); b.onclick=()=>{ serve(i); show(); nl.children[i].querySelector('.swap').focus({preventScroll:true}); }; return item(night[i],x,b,o.kid); }));
+    const every=pool().filter(m=>t.every(x=>x[1](m))).sort(byName); ah.hidden=ap.hidden=al.hidden=t.length<2; ah.textContent='All of it in one movie'; ap.textContent=every.length?plural(every.length)+(every.length===1?' has':' have')+' everything you tapped.':'Nobody’s made that one yet. Somebody should.'; al.replaceChildren(...every.map(m=>item(m,'',null,o.kid))); }
+  fix.onclick=()=>{ night=[]; got().forEach((_,i)=>serve(i)); out.hidden=false; show(); out.scrollIntoView({block:'start',behavior:calm()}); };
+  clr.onclick=()=>{ on.clear(); lit(cs,on); say(); };
+  const set=()=>{ on.clear(); rows(cs,list,on,o.many,say,(c,v)=>c==='who'||pool().some(want(c,v)[1])); say(); }; set(); return set; }
+/* ---- fix a plate ---- */
+servingTable($('plate'),['who','main','side','under','dessert','drink'],{button:'Fix my plate',title:'Your plate',head:'Make a night of it',sub:'One movie for each scoop.',empty:'It’s empty. Get some food.',pool:w=>movies().filter(m=>okAge(m,w))});
+/* ---- the kids' table ---- */
+let cap=null;
+const kidOk=m=>{ const c=CAPS.find(x=>x[0]===cap); return !!c&&!!m.r&&c[3].includes(m.r)&&ageN(m.a)>=0&&ageN(m.a)<c[4]; };
+const kidSet=servingTable($('kidplay'),['main','side','under','dessert'],{button:'What do I get?',title:'Your plate',head:'Your movies!',sub:'One for each thing you tapped.',empty:'It’s empty. Tap some pictures.',many:true,kid:true,pool:()=>movies().filter(kidOk)});
+{ const w=el('div','sign'); w.style.marginTop='20px'; const b=el('button','plain','Grown-ups, go back'), y=el('button','plain','Yes'), n=el('button','plain','No'), q=el('p','gap'), r=el('div','row gap'); q.setAttribute('aria-live','polite'); r.hidden=true; r.append(y,n); w.append(b,q,r); $('kidplay').append(w);
+  b.onclick=()=>{ q.textContent='Are you really a grown-up?'; r.hidden=false; }; n.onclick=()=>{ q.textContent='Then stay here. It’s the good table.'; r.hidden=true; }; y.onclick=()=>{ q.textContent=''; r.hidden=true; go('kids'); }; }
+for(const [v,x,s] of CAPS){ const b=el('button','',x); b.type='button'; b.dataset.x=v; b.append(el('small','',s)); b.onclick=()=>{ cap=v; kidSet(); document.body.classList.add('kid'); $('gate').hidden=true; $('kidplay').hidden=false; $$top(); }; $('caps').append(b); }
+/* ---- à la carte ---- */
+const HIS=[['Collective Invention',2015],['Poultrygeist: Night of the Chicken Dead',2006],['Piranha',1978],['Piranha 3DD',2012],['Home Alone',1990],['Home Alone 2: Lost in New York',1992],['Up',2009],['Sin City',2005],['Ultraman',1966],['Shin Ultraman',2022],['Ultraman: Rising',2024]];
+const order=new Set(); let young=''; let shown=[]; const luck=new Map();
+for(const [v,x] of [['','Anybody'],...AGES]){ const b=el('button','',x); b.type='button'; b.dataset.x=v; b.onclick=()=>{ young=v; draw(); }; $('ca').append(b); }
+const foods=d=>[...d[2],...ALWAYS].map(k=>KINDS.find(x=>x[0]===k)[3]+'|'+k);
+for(const d of DAYS){ const b=el('button','',d[1]); b.type='button'; b.dataset.x=d[0]; b.onclick=()=>{ const s=foods(d), had=s.every(x=>order.has(x)); order.clear(); if(!had) s.forEach(x=>order.add(x)); draw(); }; $('cd').append(b); }
+rows($('cc'),['extra','main','side','under','dessert','drink'],order,true,()=>draw());
+const clean=s=>s.toLowerCase().replace(/’/g,"'");
+const text=m=>clean(m.t+' '+m.y+' '+m.n+' '+(m.b||'')+' '+m.k.map(k=>LAB[k]).join(' '));
+const said=()=>[...[...order].map(x=>want(...x.split('|'))[0]),young&&'youngest: '+AGES.find(x=>x[0]===young)[1],$('q').value.trim()&&'“'+$('q').value.trim()+'”'].filter(Boolean).join(', ');
+function draw(){ const w=clean($('q').value.trim()), t=[...order].map(x=>want(...x.split('|'))), s=$('so').value; lit($('cc'),order); $('cpick').replaceChildren(); const his=order.size===2&&order.has('main|up')&&order.has('under|fish'); $('st').hidden=!his; if(his){ const u=el('ul','list pick'); u.append(...HIS.map(([a,b])=>movies().find(m=>m.t===a&&m.y===b)).filter(Boolean).map(m=>item(m))); $('cpick').replaceChildren(el('h3','','This one’s somebody’s plate. Don’t eat off it.'),u); }
+  for(const b of $('ca').children) b.setAttribute('aria-pressed',b.dataset.x===young);
+  for(const b of $('cd').children){ const d=foods(DAYS.find(x=>x[0]===b.dataset.x)); b.setAttribute('aria-pressed',order.size===new Set(d).size&&d.every(x=>order.has(x))); }
+  const o=w?everything().filter(m=>apart(m)&&text(m).includes(w)).length:0; $('else').hidden=!o; $('ebtn').textContent=o+' about that on the separate table';
+  if(s==='mix') movies().forEach(m=>{ const i=m.t+m.y; if(!luck.has(i)) luck.set(i,Math.random()); });
+  const srt=(a,b)=>s==='mix'?luck.get(a.t+a.y)-luck.get(b.t+b.y):s==='old'?(a.y||9999)-(b.y||9999):s==='new'?(b.y||0)-(a.y||0):byName(a,b);
+  const pool=movies().filter(m=>okAge(m,young)&&(!w||text(m).includes(w))).map(m=>[m,t.filter(x=>x[1](m)).length]);
+  const every=pool.filter(x=>x[1]===t.length).map(x=>x[0]).sort(srt), some=t.length>1?pool.filter(x=>x[1]&&x[1]<t.length).sort((a,b)=>b[1]-a[1]||srt(a[0],b[0])).map(x=>x[0]):[]; shown=[...every,...some]; draw.every=every;
+  $('cs').textContent=t.length?t.map(x=>x[0]).join(', ')+'.':'You haven’t tapped anything, so here’s the whole menu.';
+  $('n').textContent=t.length>1?(every.length?plural(every.length)+(every.length===1?' has':' have')+' all of it':'Nobody’s made one with all of it. Somebody should.'):shown.length?plural(shown.length):'Nobody brought one of those.';
+  $('n2').hidden=$('l2').hidden=!some.length; $('n2').textContent=plural(some.length)+' with some of it';
+  $('l').replaceChildren(...every.map(m=>item(m))); $('l2').replaceChildren(...some.map(m=>item(m))); const q=said(); $('ph').textContent=q; $('tl').textContent='This is your order from à la carte. Right now that’s '+(q?q+': ':'everything: ')+plural(shown.length)+'.'; }
+$('cp1').onclick=()=>{ const p=draw.every.length&&order.size>1?draw.every:shown; const u=el('ul','list pick'); if(p.length) u.append(item(p[Math.floor(Math.random()*p.length)],'Watch this one')); else { const li=el('li','','There’s nothing to pick from. Tap something else.'); u.append(li); } $('cpick').replaceChildren(u); };
+$('cx').onclick=()=>{ order.clear(); young=''; $('q').value=''; draw(); };
+$('q').oninput=draw; $('so').onchange=()=>{ luck.clear(); draw(); };
+/* ---- the 1978 plate. Anything on the list from 1978 gets on it by itself. Dinner's on side one. ---- */
+let side=1; const dinner=m=>m.k.some(k=>['raspu','beans','food','zombies','up','eaten','fish'].includes(k));
+function disc(){ const first=m=>m.k.includes('raspu')?0:m.k.includes('beans')?1:m.k.includes('disco')?0:2; const r=movies().filter(m=>m.y===1978&&dinner(m)===(side===1)).sort((a,b)=>first(a)-first(b)||byName(a,b)); $('sd').textContent=side===1?'Side one: dinner':'Side two: dancing, and whoever else came'; $('sl').replaceChildren(...r.map(m=>item(m))); }
+$('flip').onclick=()=>{ $('flip').disabled=true; $('sl').hidden=true; $('sd').hidden=true; $('wait').hidden=false; $('disc').scrollIntoView({block:'end',behavior:calm()}); setTimeout(()=>{ side=3-side; disc(); $('wait').hidden=true; $('sl').hidden=$('sd').hidden=false; $('flip').disabled=false; $('sd').parentElement.scrollIntoView({block:'start',behavior:calm()}); },1978); };
+/* ---- some plates. [name, what the plate looks like, whose movies] ---- */
+const DISH='<ellipse cx="80" cy="104" rx="74" ry="20" fill="#0002"/><ellipse cx="80" cy="96" rx="74" ry="22" fill="#fff"/><ellipse cx="80" cy="94" rx="52" ry="14" fill="#ece7dc"/>';
+const FOIL='<path d="M26 92Q30 40 80 38Q130 40 134 92Q80 112 26 92Z" fill="#b9c0c8"/><path d="M40 86L56 52L70 90L84 44L98 92L112 56L124 86" fill="none" stroke="#e3e7eb" stroke-width="5" stroke-linejoin="round"/><path d="M48 90L62 62M90 90L104 66" stroke="#8f98a3" stroke-width="3"/>';
+const CAKE=(y,c)=>`<ellipse cx="80" cy="${y+8}" rx="58" ry="15" fill="#fff" stroke="#d9d2c4" stroke-width="2"/><path d="M58 ${y+4}L58 ${y-14}L104 ${y-20}L104 ${y+2}Z" fill="${c}"/><path d="M58 ${y-14}L104 ${y-20}L92 ${y-26}Z" fill="#cfc9c0"/><path d="M58 ${y-5}L104 ${y-10}" stroke="#8d877e" stroke-width="3"/>`;
+const PLATES=[
+ ['Kevin',DISH+FOIL,HIS],
+ ['Justin',DISH+'<ellipse cx="80" cy="86" rx="26" ry="9" fill="#8a4a26"/><ellipse cx="72" cy="83" rx="5" ry="3" fill="#5e2f16"/><ellipse cx="86" cy="86" rx="5" ry="3" fill="#5e2f16"/><ellipse cx="82" cy="80" rx="5" ry="3" fill="#5e2f16"/>',[['In Time',2011],['The Postman',1997],['The Big Chill',1983],['Barbie',2023],['Ultraman',1966]]],
+ ['Brayden',DISH+CAKE(84,'#a59d92')+CAKE(58,'#b3aa9d')+CAKE(32,'#998f84'),[['The Refrigerator',1991],['Butter',2011],['The Platform',2019],['A Christmas Carol',1951],['Scrooge',1970],['Scrooged',1988],['The Muppet Christmas Carol',1992],['A Christmas Carol',2009],['Groundhog Day',1993],['The Menu',2022],['Babette’s Feast',1987],['Big Night',1996],['The Cook, the Thief, His Wife & Her Lover',1989],['The Greasy Strangler',2016]]],
+ ['Charles',DISH+'<path d="M50 92Q64 86 78 92T106 92" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>',[['All Dogs Go to Heaven',1989],['A Charlie Brown Christmas',1965],['Willy Wonka & the Chocolate Factory',1971],['Charlie and the Chocolate Factory',2005],['Charlie, the Lonesome Cougar',1967]]]];
+let whose='';
+for(const [name,art,list] of PLATES){ const b=el('button'); b.type='button'; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-label',name); b.innerHTML='<svg viewBox="0 0 160 126" aria-hidden="true">'+art+'</svg>'; b.append(el('span','',name));
+  b.onclick=()=>{ whose=whose===name?'':name; for(const o of $('tp').children) o.setAttribute('aria-expanded',o===b&&!!whose); $('tl2').hidden=!whose; $('st').hidden=whose!==PLATES[0][0]; if(!whose) return; $('tn').textContent=name; $('tm').replaceChildren(...list.map(([t,y])=>movies().find(m=>m.t===t&&m.y===y)).filter(Boolean).map(m=>item(m))); $('tl2').scrollIntoView({block:'nearest',behavior:calm()}); $('tn').focus({preventScroll:true}); }; $('tp').append(b); }
+/* ---- documentaries ---- */
+function docs(){ const r=movies().filter(m=>m.k.includes('documentary')).sort(byName); $('dn').textContent=r.length+' of them.'; $('dl').replaceChildren(...r.map(m=>item(m)));
+  $('hl').replaceChildren(...HUNGER.flatMap(([k,name])=>{ const h=everything().filter(m=>m.k.includes(k)).sort((a,b)=>(a.y||9999)-(b.y||9999)); if(!h.length) return []; const u=el('ul','list'); u.append(...h.map(m=>item(m))); return [el('h3','',name),u]; })); }
+$('over').onclick=$('ebtn').onclick=()=>go('apart'); $('hp').onclick=()=>print();
+/* ---- add ---- */
+for(const [v] of AGES) { const o=el('option','',TAGS[v]); o.value=v; $('aa').append(o); } $('aa').value='grown-ups';
+for(const [v,x] of KINDS){ const l=el('label'), i=el('input'); i.type='checkbox'; i.value=v; l.append(i,document.createTextNode(x)); $('ak').append(l); }
+for(const [v,x] of HUNGER){ const l=el('label'), i=el('input'); i.type='checkbox'; i.value=v; i.onchange=()=>{ if(i.checked) for(const o of document.querySelectorAll('#ak input,#hk input')) if(o!==i) o.checked=false; }; l.append(i,document.createTextNode(x)); $('hk').append(l); }
+$('ak').onchange=()=>{ for(const o of document.querySelectorAll('#hk input')) o.checked=false; };
+const refresh=()=>{ draw(); docs(); disc(); };
+const cell=x=>{x=String(x??''); if(/^[=+\-@]/.test(x)) x="'"+x; return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+const line=m=>{ const c=[m.t,m.y,m.a,m.k.join(' '),m.n,m.b||'',m.l||'',m.r||''].map(cell); while(c.length>6&&!c[c.length-1]) c.pop(); return c.join(','); };
+const keep=()=>{ try{localStorage.setItem(KEY,JSON.stringify(mine));return true}catch(e){return false} };
+function added(){ $('mine').hidden=!mine.length; $('ml').replaceChildren(...mine.map((m,i)=>{ const b=el('button','swap','Take it back off'); b.type='button'; b.setAttribute('aria-label','Take '+m.t+' back off'); b.onclick=()=>{mine.splice(i,1);keep();added();refresh();$('msg').textContent='Okay, it’s off.'}; return item(m,'',b); })); }
+$('af').onsubmit=e=>{ e.preventDefault(); const m={t:$('at').value.trim(),y:+$('ay').value||'',a:$('aa').value,k:[...document.querySelectorAll('#ak input:checked,#hk input:checked')].map(i=>i.value),n:$('an').value.trim(),b:$('ab').value.trim()}; if($('ar').value) m.r=$('ar').value; if(['R','NC-17','TV-MA'].includes(m.r)) m.a='grown-ups';
+  if(!m.t) return; if(everything().some(x=>same(x,m))){ $('msg').textContent='Somebody already brought that one.'; return; }
+  mine.push(m); const ok=keep(), who=$('ab').value; $('af').reset(); $('aa').value='grown-ups'; $('ab').value=who; $('msg').textContent=m.t+(apart(m)?' is on the separate table.':' is on the list.')+(ok?'':' This browser won’t remember it, though, so save the page before you go.'); added(); refresh(); };
+$('cp').onclick=async()=>{ const s=mine.map(line).join('\n'); try{ await navigator.clipboard.writeText(s); $('msg').textContent='Copied. Now send it to us.'; }catch(e){ const t=el('textarea'); t.value=s; document.body.append(t); t.select(); const ok=document.execCommand('copy'); t.remove(); $('msg').textContent=ok?'Copied. Now send it to us.':'It wouldn’t copy. Here it is: '+s; } };
+/* ---- take ---- */
+const save=(name,type,text)=>{ const a=el('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),9000); };
+$('dh').onclick=()=>{ const data=JSON.stringify(everything()).replace(/</g,'\\u003c'); save('the-picture-show.html','text/html;charset=utf-8',PAGE.replace(/(<script type="application\/json" id="movies">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+data+b)); };
+$('dc').onclick=()=>save('the-picture-show.csv','text/csv;charset=utf-8','\ufefftitle,year,ages,rated,kinds,note,brought by\n'+shown.map(m=>[m.t,m.y,TAGS[m.a],m.r||'',m.k.map(k=>LAB[k]).join('; '),m.n,m.b||''].map(cell).join(',')).join('\n'));
+$('dp').onclick=()=>{ go('carte'); print(); };
+const main=document.querySelector('main'), $$top=()=>{ main.scrollTop=0; };
+const PLACES=[...TABLES.map(t=>t[0]),'add','take'];
+for(const [v,x,s,e] of TABLES){ const b=el('button'); b.type='button'; b.dataset.v=v; const i=el('i','',e); i.setAttribute('aria-hidden','true'); b.append(i,el('span','',x),el('small','',s)); $('tables').append(b); }
+const tabs=[...$('tables').children,...$('tabs').children];
+function go(v){ document.body.classList.remove('kid'); cap=null; $('gate').hidden=false; $('kidplay').hidden=true; for(const b of tabs) b.setAttribute('aria-pressed',b.dataset.v===v); for(const s of PLACES) $(s).hidden=s!==v; $('ph').hidden=v!=='carte'; $('st').hidden=v==='carte'?!$('cpick').querySelector('h3'):v!=='theirs'||whose!==PLATES[0][0]; try{ history.replaceState(null,'','#'+v); }catch(e){} $$top(); }
+for(const b of tabs) b.onclick=()=>{ go(b.dataset.v); const s=$(b.dataset.v); s.scrollIntoView({block:'start',behavior:calm()}); };
+addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(PLACES.includes(h)&&!document.body.classList.contains('kid')) go(h); });
+added(); refresh(); go(PLACES.includes(location.hash.slice(1))?location.hash.slice(1):'plate');
+{ let n=1; try{ for(const k of Object.keys(localStorage)) if(k.startsWith('rmmb-')) n+=Object.keys((JSON.parse(localStorage[k])||{}).found||{}).length }catch(e){} $('num').textContent=n; }
+</script>
+</body></html>
