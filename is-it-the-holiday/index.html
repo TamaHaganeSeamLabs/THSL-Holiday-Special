@@ -59,6 +59,7 @@ li a{color:#8f1622;font-weight:800;text-underline-offset:3px}
 <main><div class="w">
 <h1>Is It the Holiday?</h1>
 <p style="margin-top:8px">See if it’s the holiday in your area.</p>
+<a style="margin-top:16px" href="../founding-document.html#the-celebration-calendar" data-almanac hidden></a>
 <div id="yard" role="img" aria-label="A dark front porch at night. The porch light is off.">
 <svg viewBox="0 0 520 270" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
 <defs><radialGradient id="r"><stop offset="0" stop-color="#ffdf8a" stop-opacity=".85"/><stop offset=".45" stop-color="#ffc55a" stop-opacity=".32"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
@@ -84,7 +85,7 @@ li a{color:#8f1622;font-weight:800;text-underline-offset:3px}
 <li>USDA National Hunger Hotline: <a href="tel:18663486479">1-866-348-6479</a><br>En español: <a href="tel:18778426273">1-877-842-6273</a><br>Monday through Friday, 8 a.m. to 8 p.m. Eastern.</li>
 <li><a href="https://mapping.littlefreepantry.org/">Little Free Pantries</a> and <a href="https://www.freedge.org/locations">community fridges</a><br>A box or a fridge outside with food in it. Take what you need. Nobody’s checking.</li>
 <li>Kids 18 and under: <a href="https://www.fna.usda.gov/sfsp/sitefinder">free summer meals</a><br>Parks, schools and libraries, when school’s out. You don’t have to sign up. The map fills in when summer gets close.</li>
-<li>Got something with an old date on it?<br>If the can or box is in good shape, it’s usually fine. The date’s about how good it tastes. Baby formula’s the exception, so don’t use that past the date.<span class="off"><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating">USDA: what the dates mean</a> <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food">USDA: canned food</a></span></li>
+<li>Got something with an old date on it?<br>If the can or box is in good shape, it’s usually fine. The date’s about how good it tastes. Baby formula’s the exception, so don’t use that past the date.<span class="off"><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating">USDA: what the dates mean</a> <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food">USDA: canned food</a> <a href="../is-this-still-good/">Is this still good? All the rest of it</a></span></li>
 <li>Not in the United States? <a href="#else">There’s a list for you, too</a>.</li>
 </ul></section>
 <section class="card sec" id="give"><h2>If you’ve got a plate</h2><ul>
@@ -122,6 +123,7 @@ li a{color:#8f1622;font-weight:800;text-underline-offset:3px}
 <p class="foot">This page doesn’t ask where you are. It didn’t need to.<br>Holiday and joke by SD Pixie Rapp. Page, porch and crowd by Labcoat. TamaHagane Seam Labs, 2026.<br><a href="../">Back to the holiday</a></p>
 </div></main>
 <div id="knit" aria-hidden="true"><span id="num">1</span></div>
+<script src="../almanac.js"></script>
 <script>
 let n = 1;
 try {
@@ -159,7 +161,7 @@ function reset() {
   document.querySelectorAll('.g').forEach(e => e.classList.remove('in'));
 }
 function holiday(how) {
-  const today = HOLY[0][0] - t0 === 0;
+  const a = almanac();
   $('btns').hidden = true; $('out').hidden = $('when').hidden = false;
   $('yard').classList.add('lit'); $('yard').setAttribute('aria-label', 'The porch light is on.');
   if (how === 'me') {
@@ -170,7 +172,7 @@ function holiday(how) {
   } else {
     $('n').textContent = how === 'dunno' ? 'Not sure' : 'Thank you. That’s all we needed.';
     say(how === 'dunno' ? 'Yes. Yes, they are.' : 'It’s the holiday in your area.');
-    $('when').innerHTML = `${how === 'dunno' ? 'So it’s the holiday in your area. ' : ''}It started already, and it goes until nobody’s hungry. ` + (today ? `<b>Today’s also ${HOLY[0][1]}.</b>` : `The next one with its own name is <b>${HOLY[0][1]}, ${day(HOLY[0][0])}</b>.`);
+    $('when').innerHTML = `${how === 'dunno' ? 'So it’s the holiday in your area. ' : ''}It started already, and it goes until nobody’s hungry. ` + (a.now.day ? `<b>Today’s also ${a.now.name.replace(/^That/, 'that').replace(/^The /, 'the ')}.</b>` : `The next one with its own name is <b>${a.next.name}, ${day(a.next.date)}</b>.`);
   }
   $('give').hidden = false; $('src').hidden = how === 'me';
   $('ask').focus({preventScroll: true});
