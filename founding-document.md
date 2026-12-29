@@ -88,7 +88,7 @@ The holiday season is just, while people are hungry.
 | --- | --- | --- |
 | December 24 | Sock Deadline | Put on something new before the Cat checks. |
 | December 25 | That other Rasputin’s birthday | Celebrate as usual, or don’t. |
-| December 29 | Coat Night | Build the Tree, coat it and freeze it. |
+| December 29 | Coat Night | Build the Tree, coat it and freeze it. Or flip him over. |
 | December 30 | **Rasputane** | Thaw the Tree. Sing the hymn. Set out pastries and wine at bedtime. |
 | December 31 | The Checking of the Plate | See whether he lived. Accept that you cannot tell. |
 | January 1 to February 2 | Rasputintide continues | For those still celebrating. Rolls may be served at any time. |
@@ -125,6 +125,18 @@ The coat has been there the whole time.
 3. When it happens, maintain eye contact with the Tree.
 4. Say, “He’s early this year.”
 5. Serve him.
+
+### The Flip
+
+*By SD Rapp and Kham*
+
+This is the Tree for anyone who can’t get cream puffs. Use a Christmas tree cake, the white kind that comes in a box. If somebody gave you the box, that counts extra.
+
+1. Keep him right side up through Christmas. From the front, he is a tree.
+2. On Coat Night, flip him over. The decorations are only on the front. The back is solid white.
+3. That is the coat. He has had it on the whole time.
+4. This coat does not fall off at room temperature. It does not fall off in the cold, or in your mouth. He is shy.
+5. Read the box, in case somebody at the table can’t have him. Then serve him.
 
 ## Official foods
 
