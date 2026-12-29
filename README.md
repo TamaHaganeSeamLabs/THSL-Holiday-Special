@@ -58,6 +58,7 @@ The game suite. Yard games for December 30. Some are still on the grill.
 | Exquisite Corpse | `exquisite-corpse/` |
 | The Cook-Off | `cook-off/` |
 | It's On Me | `its-on-me/` |
+| Get Wasted | `get-wasted/` |
 | Let Them Eat Cake & Other Food | `let-them-eat-cake/` |
 
 Each game is one HTML file. Nothing to install. Open `index.html` and pick one.
