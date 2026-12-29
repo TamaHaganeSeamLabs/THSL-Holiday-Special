@@ -175,6 +175,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:800;padding:0}
 {"t":"Bad Santa 2","y":2016,"a":"grown-ups","k":["xmas"],"n":"","r":"R"},
 {"t":"Balto","y":1995,"a":"everybody","k":["dogs","bears","cartoon"],"n":"","r":"G"},
 {"t":"Barabbas","y":1961,"a":"teens","k":["religious"],"n":"The man released instead; cannot die properly afterward"},
+{"t":"Barbie","y":2023,"a":"teens","k":["musical"],"n":"Ken finds out he’s Kenough. It’s on the hoodie","b":"Pixie","r":"PG-13"},
 {"t":"Barry Lyndon","y":1975,"a":"teens","k":["raspu"],"n":"","r":"PG"},
 {"t":"Bartok the Magnificent","y":1999,"a":"everybody","k":["raspu","cartoon","musical"],"n":"Direct-to-video spinoff"},
 {"t":"Basket Case","y":1982,"a":"grown-ups","k":["parts","scary"],"n":"Henenlotter, brother in basket","r":"R"},
@@ -861,7 +862,7 @@ const FOIL='<path d="M26 92Q30 40 80 38Q130 40 134 92Q80 112 26 92Z" fill="#b9c0
 const CAKE=(y,c)=>`<ellipse cx="80" cy="${y+8}" rx="58" ry="15" fill="#fff" stroke="#d9d2c4" stroke-width="2"/><path d="M58 ${y+4}L58 ${y-14}L104 ${y-20}L104 ${y+2}Z" fill="${c}"/><path d="M58 ${y-14}L104 ${y-20}L92 ${y-26}Z" fill="#cfc9c0"/><path d="M58 ${y-5}L104 ${y-10}" stroke="#8d877e" stroke-width="3"/>`;
 const PLATES=[
  ['Kevin',DISH+FOIL,HIS],
- ['Justin',DISH+'<ellipse cx="80" cy="86" rx="26" ry="9" fill="#8a4a26"/><ellipse cx="72" cy="83" rx="5" ry="3" fill="#5e2f16"/><ellipse cx="86" cy="86" rx="5" ry="3" fill="#5e2f16"/><ellipse cx="82" cy="80" rx="5" ry="3" fill="#5e2f16"/>',[['In Time',2011],['The Postman',1997],['The Big Chill',1983]]],
+ ['Justin',DISH+'<ellipse cx="80" cy="86" rx="26" ry="9" fill="#8a4a26"/><ellipse cx="72" cy="83" rx="5" ry="3" fill="#5e2f16"/><ellipse cx="86" cy="86" rx="5" ry="3" fill="#5e2f16"/><ellipse cx="82" cy="80" rx="5" ry="3" fill="#5e2f16"/>',[['In Time',2011],['The Postman',1997],['The Big Chill',1983],['Barbie',2023]]],
  ['Brayden',DISH+CAKE(84,'#a59d92')+CAKE(58,'#b3aa9d')+CAKE(32,'#998f84'),[['The Refrigerator',1991],['Butter',2011],['The Platform',2019],['A Christmas Carol',1951],['Scrooge',1970],['Scrooged',1988],['The Muppet Christmas Carol',1992],['A Christmas Carol',2009],['Groundhog Day',1993],['The Menu',2022],['Babette’s Feast',1987],['Big Night',1996],['The Cook, the Thief, His Wife & Her Lover',1989]]],
  ['Charles',DISH+'<path d="M50 92Q64 86 78 92T106 92" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>',[['All Dogs Go to Heaven',1989],['A Charlie Brown Christmas',1965],['Willy Wonka & the Chocolate Factory',1971],['Charlie and the Chocolate Factory',2005],['Charlie, the Lonesome Cougar',1967]]]];
 let whose='';
