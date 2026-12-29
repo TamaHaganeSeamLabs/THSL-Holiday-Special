@@ -261,6 +261,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:800;padding:0}
 {"t":"Cloudy with a Chance of Meatballs 2","y":2013,"a":"everybody","k":["food","cartoon"],"n":"","r":"PG"},
 {"t":"Cocaine Bear","y":2023,"a":"grown-ups","k":["up","eaten","bears"],"n":"Bear eats cocaine, won’t stay down","r":"R"},
 {"t":"Coco","y":2017,"a":"kids","k":["up","cartoon","musical"],"n":"Dead who are remembered vs forgotten","r":"PG"},
+{"t":"Collective Invention","y":2015,"a":"grown-ups","k":["fish","hungry","parts"],"n":"Korean. A man with no money does a drug trial, and it gives him a fish’s head","b":"Pixie"},
 {"t":"Color Me Blood Red","y":1965,"a":"grown-ups","k":["parts","scary"],"n":""},
 {"t":"The Company of Wolves","y":1984,"a":"grown-ups","k":["eaten","scary"],"n":"","r":"R"},
 {"t":"The Cook, the Thief, His Wife & Her Lover","y":1989,"a":"grown-ups","k":["food","eaten","hungry"],"n":"","r":"X"},
@@ -811,6 +812,7 @@ const kidSet=servingTable($('kidplay'),['main','side','under','dessert'],{button
   b.onclick=()=>{ q.textContent='Are you really a grown-up?'; r.hidden=false; }; n.onclick=()=>{ q.textContent='Then stay here. It’s the good table.'; r.hidden=true; }; y.onclick=()=>{ q.textContent=''; r.hidden=true; go('kids'); }; }
 for(const [v,x,s] of CAPS){ const b=el('button','',x); b.type='button'; b.dataset.x=v; b.append(el('small','',s)); b.onclick=()=>{ cap=v; kidSet(); document.body.classList.add('kid'); $('gate').hidden=true; $('kidplay').hidden=false; $$top(); }; $('caps').append(b); }
 /* ---- à la carte ---- */
+const HIS=[['Collective Invention',2015],['Poultrygeist: Night of the Chicken Dead',2006],['Piranha',1978],['Piranha 3DD',2012],['Home Alone',1990],['Home Alone 2: Lost in New York',1992],['Up',2009]];
 const order=new Set(); let young=''; let shown=[]; const luck=new Map();
 for(const [v,x] of [['','Anybody'],...AGES]){ const b=el('button','',x); b.type='button'; b.dataset.x=v; b.onclick=()=>{ young=v; draw(); }; $('ca').append(b); }
 const foods=d=>[...d[2],...ALWAYS].map(k=>KINDS.find(x=>x[0]===k)[3]+'|'+k);
@@ -819,7 +821,7 @@ rows($('cc'),['extra','main','side','under','dessert','drink'],order,true,()=>dr
 const clean=s=>s.toLowerCase().replace(/’/g,"'");
 const text=m=>clean(m.t+' '+m.y+' '+m.n+' '+(m.b||'')+' '+m.k.map(k=>LAB[k]).join(' '));
 const said=()=>[...[...order].map(x=>want(...x.split('|'))[0]),young&&'youngest: '+AGES.find(x=>x[0]===young)[1],$('q').value.trim()&&'“'+$('q').value.trim()+'”'].filter(Boolean).join(', ');
-function draw(){ const w=clean($('q').value.trim()), t=[...order].map(x=>want(...x.split('|'))), s=$('so').value; lit($('cc'),order); $('cpick').replaceChildren(); $('st').hidden=!(order.size===2&&order.has('main|up')&&order.has('under|fish'));
+function draw(){ const w=clean($('q').value.trim()), t=[...order].map(x=>want(...x.split('|'))), s=$('so').value; lit($('cc'),order); $('cpick').replaceChildren(); $('st').hidden=!(order.size===2&&order.has('main|up')&&order.has('under|fish')); if(!$('st').hidden){ const u=el('ul','list pick'); u.append(...HIS.map(([a,b])=>movies().find(m=>m.t===a&&m.y===b)).filter(Boolean).map(m=>item(m))); $('cpick').replaceChildren(el('h3','','This one’s somebody’s plate. Don’t eat off it.'),u); }
   for(const b of $('ca').children) b.setAttribute('aria-pressed',b.dataset.x===young);
   for(const b of $('cd').children){ const d=foods(DAYS.find(x=>x[0]===b.dataset.x)); b.setAttribute('aria-pressed',order.size===new Set(d).size&&d.every(x=>order.has(x))); }
   const o=w?everything().filter(m=>apart(m)&&text(m).includes(w)).length:0; $('else').hidden=!o; $('ebtn').textContent=o+' about that on the separate table';
