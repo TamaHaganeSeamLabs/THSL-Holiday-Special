@@ -86,7 +86,7 @@ The holiday season is just, while people are hungry.
 
 | Date | Observance | What to do |
 | --- | --- | --- |
-| December 22 | King Kham’s Day | [The CNSW PI’s birthday. Confirmed “Capricorn,” is a man, dresses as a bird, gets back up for beans.](https://suno.com/s/LDaWaBe8caObHYol) |
+| December 22 | King Kham’s Day | Donate unopened packages of brand new socks to whoever is collecting. [The CNSW PI’s birthday. Confirmed “Capricorn,” is a man, dresses as a bird, gets back up for beans.](https://suno.com/s/LDaWaBe8caObHYol) |
 | December 24 | Sock Deadline | Put on something new before the Cat checks. |
 | December 25 | That other Rasputin’s birthday | Celebrate as usual, or don’t. |
 | December 29 | Coat Night | Build the Tree, coat it and freeze it. Or flip him over. |
