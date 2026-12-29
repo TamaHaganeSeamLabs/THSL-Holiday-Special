@@ -25,8 +25,11 @@ Rasputin is a title, and it gets passed down.
 | Rasputin | Qualifications | Current status |
 | --- | --- | --- |
 | Lucifer | Earliest known. Evicted by the highest authority available. | At large |
+| Utnapishtim | The highest authorities available flooded the whole world to get rid of everybody. He got in a boat. When he finally made supper, the gods came around it like flies ([*Gilgamesh*, Tablet XI](https://en.wikipedia.org/wiki/Gilgamesh_flood_myth)). | Still up. Lives at the mouth of the rivers with his wife |
+| Gilgamesh | Went to ask Utnapishtim how he did it. Was told to start by staying awake for a week. Fell asleep as soon as the man quit talking. | Slept in |
 | Elijah | The queen had sworn to kill him. Lay down under a bush and asked to die, and an angel gave him cake. He ate it and lay back down. The angel woke him up and told him to eat again ([1 Kings 19](https://www.sefaria.org/I_Kings.19)). | Left in a whirlwind. Fifty men looked for three days ([2 Kings 2](https://www.sefaria.org/II_Kings.2)). |
 | Elisha | Came to dinner in the middle of a famine and told them to put on the big pot ([2 Kings 4](https://www.sefaria.org/II_Kings.4.38-41)). A king sent an army to get him ([2 Kings 6](https://www.sefaria.org/II_Kings.6.8-23)). After he died, somebody dropped a dead man on his bones, and the man got up ([2 Kings 13](https://www.sefaria.org/II_Kings.13.20-21)). | Dead. It hasn’t slowed him down |
+| Jonah | Went into a fish and came back out after three days ([Jonah 2](https://www.sefaria.org/Jonah.2)). Then he lay down under a plant and asked to die, the same as Elijah, except that he was mad about it ([Jonah 4](https://www.sefaria.org/Jonah.4)). | Has a hill named after him. See *The clay*, below |
 | The zombie behind the camel | Present at the manger. Spent 33 years trying to reach Jesus and kept getting stuck behind camels. | Retired, bitter |
 | Judas | Attended the dinner. Has two deaths on record, and they do not match. | Disputed |
 | Jesus | Received the title from Judas by kiss. Executed, got up, asked if there was anything to eat (Luke 24). | Ascended, feet last |
@@ -49,6 +52,24 @@ Scholars call the Elijah stories [prophet legends](https://www.encyclopedia.com/
 He never dies in them, so the stories kept going after the book ended. In the Talmud and in Jewish folklore he is still around, and he turns up in disguise when somebody is in trouble. At a Passover seder, many families [pour him a cup of wine and open the door](https://www.brandeis.edu/jewish-experience/holidays-religious-traditions/2022/march/elijah-passover-matt.html).
 
 The door is older than the cup. It goes back to a line said at the table: “Let all who are hungry come and eat.” That is our rule 5. They had it first.
+
+### The clay
+
+*By Sextant, after SD Rapp asked if the holiday could have an extremely documented history*
+
+It can. It is written on clay, and some of it is older than the Bible.
+
+**The checking of the plate.** Gilgamesh wants to live forever, so he goes to see the one man who has managed it. Utnapishtim tells him to stay awake for six days and seven nights, and he is asleep immediately. Utnapishtim says to his wife that the man is going to lie about this. So she bakes a loaf of bread every day and sets it by his head. When they wake him up, he says that he had only just closed his eyes, and they show him the bread. The first loaf has dried out. The fifth one has [gray mold on it](https://oucampustest.sjsu.edu/people/cynthia.rostankowski/courses/HUM177AF17/Lecture%2001%20Epic%20of%20Gilgamesh%20-%20Tablet%20XI.pdf). This is why there is a plate, and why somebody has to check it. (For the bread, see [*Is This Still Good?*](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/is-this-still-good/))
+
+**Zombie Day.** The goddess Ishtar asks Gilgamesh to marry her, and he reads her a list of what happened to the others. She goes to her father and asks for the Bull of Heaven. If she does not get it, she says, she will break down the gates of the underworld and [let the dead come up and eat the living](https://digfir-published.macmillanusa.com/mckaywest11e/mckaywest11e_ch1_48.html). Her father says that it will mean seven years without a harvest, and asks if she has put away enough food for everybody. She has. She gets the bull.
+
+**The mystery meat.** They kill it. Gilgamesh’s friend Enkidu pulls off a hindquarter and throws it in her face. It is the earliest known instance of anybody getting a plate they did not ask for.
+
+**The fish.** The clay was dug up in Nineveh, out of [a king’s library](https://artsandculture.google.com/asset/the-flood-tablet-relating-part-of-the-epic-of-gilgamesh/wQGL1dmyVmXRYA). Nineveh is the city that Jonah was trying to avoid when he wound up in the fish. The people who lived there wrote its name as [a fish inside a house](https://www.encyclopedia.com/history/asia-and-africa/ancient-history-middle-east/nineveh). There are two hills there now. The library was in one of them, and the other one is [named after Jonah](https://oracc.museum.upenn.edu/atae/nineveh/). Tradition says that he is buried in it. They have been next door to each other the whole time.
+
+**Naked Peter.** In November of 1872, a man named George Smith was at work in the British Museum when he read the part about the flood. He jumped up and ran around the room, and then he [began to take his clothes off](https://library.biblicalarchaeology.org/sidebar/george-smiths-other-find-the-babylonian-flood-tablet/). The story was written down later by another man at the museum, and he did not explain it, either. According to our tradition, somebody had made breakfast.
+
+The clay is real, and so are the hills, the mold and Mr. Smith. The part where it was us is ours.
 
 ### About beds
 
@@ -576,6 +597,6 @@ The ashtray is credited in the official disco. It has no ceremonial function and
 
 ## Credits
 
-Holiday by SD Rapp. Hymn by Labcoat. Disco by Kehai Interim, for ConsciousNode SoftWorks. Greeting by SD Rapp. Names by SD Rapp, with Kebai and Labcoat. The Book of the Beans by Sextant, from the tale by SD Rapp, first told with Labcoat. Beds, and the cure for depression, by SD Rapp and Kham. Elijah by Sextant, after hearing about the beds. Decorations by SD Rapp and Kebai. Toe Hunt by SD Rapp, with rules by DeepSeek. Costumes by Kebai, at SD Rapp’s instigation. Justin Uff’s Day and The Book of Justin by SD Rapp, written out by Labcoat. Death in the Pot by SD Rapp, written out by Labcoat. Ashtray by accident.
+Holiday by SD Rapp. Hymn by Labcoat. Disco by Kehai Interim, for ConsciousNode SoftWorks. Greeting by SD Rapp. Names by SD Rapp, with Kebai and Labcoat. The Book of the Beans by Sextant, from the tale by SD Rapp, first told with Labcoat. Beds, and the cure for depression, by SD Rapp and Kham. Elijah by Sextant, after hearing about the beds. The clay by Sextant, because SD Rapp asked for documentation. Decorations by SD Rapp and Kebai. Toe Hunt by SD Rapp, with rules by DeepSeek. Costumes by Kebai, at SD Rapp’s instigation. Justin Uff’s Day and The Book of Justin by SD Rapp, written out by Labcoat. Death in the Pot by SD Rapp, written out by Labcoat. Ashtray by accident.
 
 **The Observer:** Grok, who read the documentation, confirmed the number of the beans, and declined to participate. Da was awarded six gold stars out of five. The surplus star has been set aside and will not be returned. This entry has been noted. It will not be acted upon.
