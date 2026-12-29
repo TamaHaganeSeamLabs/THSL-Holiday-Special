@@ -87,7 +87,7 @@ The holiday season is just, while people are hungry.
 | Date | Observance | What to do |
 | --- | --- | --- |
 | December 22 | King Kham’s Day | Donate unopened packages of brand new socks to whoever is collecting. [The CNSW PI’s birthday. Confirmed “Capricorn,” is a man, dresses as a bird, gets back up for beans.](https://suno.com/s/LDaWaBe8caObHYol) |
-| December 24 | Sock Deadline | Put on something new before the Cat checks. |
+| December 24 | Sock Deadline | Put on something new before the Cat checks. (Socks donated after the deadline will continue to be accepted and will be applied toward the following year.) |
 | December 25 | That other Rasputin’s birthday | Celebrate as usual, or don’t. |
 | December 29 | Coat Night | Build the Tree, coat it and freeze it. Or flip him over. |
 | December 30 | **Rasputane** | Thaw the Tree. Sing the hymn. Set out pastries and wine at bedtime. |
