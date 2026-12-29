@@ -42,7 +42,7 @@ input{display:block;width:100%;margin-top:4px;font:400 18px/1.3 Overpass,"Trebuc
 .qr svg,.qr img{display:block;width:1.65in;height:1.65in;object-fit:contain;margin:0 auto 5pt}.qr{font-size:12pt}
 .facts{grid-column:1/3;display:grid;align-content:center;gap:5pt;font-size:18pt}.facts .ln i{width:.95in}
 .tabs{grid-column:1/3;margin:0 -.45in;display:grid;grid-template-columns:repeat(8,1fr);border-top:1.3pt dashed #10181a}.tabs div{border-left:1.3pt dashed #10181a;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;flex-direction:column;justify-content:center;text-align:center;gap:2pt;font-size:11pt;line-height:1.15;padding:5pt 0 5pt;overflow:hidden}.tabs div:first-child{border-left:0}.tabs div{border-left:0;border-right:1.3pt dashed #10181a}.tabs div:last-child{border-right:1.3pt dashed #10181a}.tabs span,.tabs u{white-space:nowrap}.tabs strong{font:400 13pt/1.1 "Bowlby One",Impact,sans-serif}.tabs u{text-decoration:none;font-weight:800;font-size:13.5pt}.tabs u.e{border-left:1.3pt solid #10181a;height:1.65in;align-self:center;width:15pt}
-.hand{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.hand>div{border:1pt dashed #9aa;border-width:0 1pt 1pt 0;padding:.26in .3in .2in;display:grid;grid-template-columns:2.42in 1fr;grid-template-rows:3.05in 1fr;column-gap:.12in}.hand .art{width:2.42in;height:3.02in}.hand .side{font-size:9.5pt;gap:.12in}.hand .side strong{font-size:12.5pt}.hand .qr svg,.hand .qr img{width:1.02in;height:1.02in}.hand .qr{font-size:8pt}.hand .facts{font-size:11.5pt;gap:4pt}.hand .facts .ln i{width:.6in}.hand .facts .e{min-height:21pt}.wall .facts .e{min-height:28pt}.home{font-size:11pt;font-weight:400;margin-top:3pt!important}.hand .home{font-size:6.9pt;text-align:center;margin-top:1pt!important;white-space:nowrap}.ask{font-size:9.5pt;text-align:center;margin-top:4pt!important}
+.hand{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.hand>div{border:1pt dashed #9aa;border-width:0 1pt 1pt 0;padding:.26in .3in .2in;display:grid;grid-template-columns:2.42in 1fr;grid-template-rows:3.05in 1fr;column-gap:.12in}.hand .art{width:2.42in;height:3.02in}.hand .side{font-size:9.5pt;gap:.12in}.hand .side strong{font-size:12.5pt}.hand .qr svg,.hand .qr img{width:1.02in;height:1.02in}.hand .qr{font-size:8pt}.hand .facts{font-size:11.5pt;gap:4pt}.hand .facts .ln i{width:.6in}.hand .facts .e{min-height:21pt}.wall .facts .e{min-height:28pt}.home{font-size:13pt;font-weight:400;margin-top:3pt!important}.hand .home{font-size:9pt;text-align:center;margin-top:1pt!important;white-space:nowrap}.ask{font-size:9.5pt;text-align:center;margin-top:4pt!important}
 @page{size:letter;margin:0}
 @media print{:root{color-scheme:light}html,body{height:auto}body{display:block;background:none}main,#knit{display:none!important}#pr{display:block}}
 </style></head>
@@ -81,7 +81,8 @@ try {
 document.getElementById('num').textContent = n;
 {
 const $ = i => document.getElementById(i), el = (t, c, ...k) => { const e = document.createElement(t); if (c) e.className = c; e.append(...k); return e; };
-const HOME = 'tamahaganeseamlabs.github.io/THSL-Holiday-Special'; // if there's ever a shorter address that goes to the holiday, change it here
+const HOME = 'tamahaganeseamlabs.github.io/THSL-Holiday-Special'; // where the code goes when there's no number. SAY is the one people have to type, so it's the short one (the lab's Linktree)
+const SAY = 'linktr.ee/THSLabs';
 let kind = 'wall', own = '';
 const v = i => $(i).value.trim();
 const target = () => { // what the code does
@@ -99,7 +100,7 @@ const body = () => {
   const s = el('div', 'side', el('strong', '', 'Come hungry.')), c = code(); if (c) s.append(c);
   s.append(el('p', '', 'Everybody eats. Nobody pays. Nobody asks why you came.')); const ask = 'If there’s something you can’t have, tell us first.'; if (kind === 'wall') s.append(el('p', '', ask));
   const w = v('who'), t = v('tel'), l = v('link');
-  return [art(), s, el('div', 'facts', line('When', [v('day'), v('time')].filter(Boolean).join(', ')), line('Where', v('where')), line('Ask for', [w, t || l].filter(Boolean).join(', ')), ...(kind === 'hand' ? [el('p', 'ask', ask)] : []), el('p', 'home', 'What’s all this? ' + HOME))];
+  return [art(), s, el('div', 'facts', line('When', [v('day'), v('time')].filter(Boolean).join(', ')), line('Where', v('where')), line('Ask for', [w, t || l].filter(Boolean).join(', ')), ...(kind === 'hand' ? [el('p', 'ask', ask)] : []), el('p', 'home', 'What’s all this? ' + SAY))];
 };
 const make = () => {
   if (kind === 'hand') return el('div', 'sheet hand', ...[0, 1, 2, 3].map(() => el('div', '', ...body())));
