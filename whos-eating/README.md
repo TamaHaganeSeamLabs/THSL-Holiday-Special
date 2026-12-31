@@ -27,19 +27,19 @@ If somebody finds a bag on their door and doesn't know what it's for, it goes in
 <!-- map -->
 | | United States | Everywhere else |
 | --- | --- | --- |
-| All year | **Langar**, **Food pantries**, **Little Free Pantries and community fridges**, **Food pharmacies (doctors)**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger) | **Langar**, **Little Free Pantries and community fridges**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger) |
+| All year | **Langar**, **Food pantries**, **Little Free Pantries and community fridges**, **Food pharmacies (doctors)**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), **Pet food pantries (animal shelters and vets)**, **Pay-what-you-can cafés (chefs)**, Truckers (Food Drop), Fishermen (SeaShare), Farmers (Harvest for All), Home bakers (Community Loaves), Gamers | **Langar**, **Little Free Pantries and community fridges**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), Gamers |
 | Jan | Soup joumou, Scouting for Food, Three Kings Day (lead), Martin Luther King Jr. Day of Service (lead), **Swipe Out Hunger (only for college students)** | Soup joumou, **Laba Festival**, Three Kings Day (lead), Nanakusa (lead), Pongal (lead) |
 | Feb | Souper Bowl of Caring, Ramadan, 40 Cans for Lent, Scouting for Food, Candelaria (lead), Friday fish fries (lead), **Swipe Out Hunger (only for college students)** | Ramadan, Candelaria (lead) |
 | Mar | Ramadan, 40 Cans for Lent, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money), Scouting for Food, Friday fish fries (lead), **Swipe Out Hunger (only for college students)** | Ramadan, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money) |
 | Apr | Maot chitim (wheat money), Scouting for Food, **Swipe Out Hunger (only for college students)**, Legal Food Frenzy (lawyers), Plant for Hunger and Harvest for Hunger (gardeners) | Maot chitim (wheat money) |
 | May | Eid al-Adha, Stamp Out Hunger, **Swipe Out Hunger (only for college students)**, Legal Food Frenzy (lawyers) | Eid al-Adha, World Hunger Day |
-| Jun | **SUN Meals (free summer meals for kids)**, St. Anthony’s bread (lead) | St. Anthony’s bread (lead), Ashure (lead) |
-| Jul | **SUN Meals (free summer meals for kids)** | — |
-| Aug | **SUN Meals (free summer meals for kids)**, Hunters for the Hungry (South Carolina), Plant for Hunger and Harvest for Hunger (gardeners) | — |
+| Jun | **SUN Meals (free summer meals for kids)**, St. Anthony’s bread (lead), Feds Feed Families (government workers and the military) | St. Anthony’s bread (lead), Ashure (lead) |
+| Jul | **SUN Meals (free summer meals for kids)**, Feds Feed Families (government workers and the military) | — |
+| Aug | **SUN Meals (free summer meals for kids)**, Hunters for the Hungry (South Carolina), Plant for Hunger and Harvest for Hunger (gardeners), Feds Feed Families (government workers and the military) | — |
 | Sep | Hunger Action Month, Gleaning, **Swipe Out Hunger (only for college students)**, Hunters for the Hungry (South Carolina) | Harvest Festival |
 | Oct | Gleaning, **Swipe Out Hunger (only for college students)**, Hunters for the Hungry (South Carolina) | Harvest Festival, World Food Day, Sukkot (lead) |
-| Nov | Gleaning, Scouting for Food, The Devil’s Pantry, **Holiday plates and food boxes**, **Swipe Out Hunger (only for college students)**, Hunters for the Hungry (South Carolina), Canstruction (architects and engineers), Cranksgiving (bicyclists) | Supermarket collections, **Annakut** (lead), Soul cakes (lead), Martinmas (lead), Canstruction (architects and engineers) |
-| Dec | Scouting for Food, The Devil’s Pantry, **Holiday plates and food boxes**, Kwanzaa Karamu (lead), **Swipe Out Hunger (only for college students)**, Hunters for the Hungry (South Carolina) | **Daikodaki**, Toji (winter solstice), St. Stephen’s Day and Boxing Day (lead) |
+| Nov | Gleaning, Scouting for Food, The Devil’s Pantry, **Holiday plates and food boxes**, **Swipe Out Hunger (only for college students)**, Hunters for the Hungry (South Carolina), Canstruction (architects and engineers), Cranksgiving (bicyclists), **Lodges and clubs (Elks, Lions, Moose, Eagles, Shriners, Rotary)**, Motorcycle clubs, Police and firefighters (Fill the Cruiser, Fill the Fire Truck), Musicians (Hungerthon) | Supermarket collections, **Annakut** (lead), Soul cakes (lead), Martinmas (lead), Canstruction (architects and engineers), Police and firefighters (Fill the Cruiser, Fill the Fire Truck) |
+| Dec | Scouting for Food, The Devil’s Pantry, **Holiday plates and food boxes**, Kwanzaa Karamu (lead), **Swipe Out Hunger (only for college students)**, Hunters for the Hungry (South Carolina), **Lodges and clubs (Elks, Lions, Moose, Eagles, Shriners, Rotary)**, Police and firefighters (Fill the Cruiser, Fill the Fire Truck), Musicians (Hungerthon) | **Daikodaki**, Toji (winter solstice), St. Stephen’s Day and Boxing Day (lead), Police and firefighters (Fill the Cruiser, Fill the Fire Truck) |
 <!-- /map -->
 
 Things that go on all year get their own row at the top, so they don't cover up the holes in the rest of it. If you're hungry today, start with that row, or go to [Find food any day](#find-food-any-day).
@@ -68,9 +68,9 @@ Anything that goes by the moon gets its date looked up again every year.
 
 ## Look by job, too
 
-We started with religions and months. Then Pixie asked about doctors, and it turned out that a lot of people do this with the people they work with, or the people they ride bikes with. So far we've got doctors, lawyers, movers, mail carriers, architects, hunters, gardeners, librarians, bicyclists and college students.
+We started with religions and months. Then Pixie asked about doctors, and it turned out that a lot of people do this with the people they work with, or the people they ride bikes with. So far we've got doctors, lawyers, movers, mail carriers, architects, hunters, gardeners, librarians, bicyclists, college students, animal shelters and vets, chefs, truckers, fishermen, farmers, bakers, gamers, motorcycle clubs, police and firefighters, musicians, unions, government workers, the military, and the lodges.
 
-Nobody's looked up these yet: vets and pet food, truckers, chefs, fishermen, farmers, bakers, bikers with motorcycles, gamers, musicians, police and firefighters, the military, unions, and the lodges (Elks, Lions, Shriners, Rotary).
+If your job's not in there, tell us what you do.
 
 ## Find food any day
 
@@ -83,6 +83,21 @@ These aren't holidays. They're open all year. This part's for the United States.
 | [Pantries, state by state](https://www.homelessshelterdirectory.org/foodbanks/) | Pick your state and it lists pantries and soup kitchens. It isn't official and it misses some, so call before you drive |
 | [Little Free Pantry map](https://mapping.littlefreepantry.org/) | Boxes outside with food in them. Take what you need. People add their own, so there are probably more than it shows |
 | [Community fridge map](https://www.freedge.org/locations) | Same idea, with a refrigerator |
+| [Pay-what-you-can cafés](https://www.oneworldeverybodyeats.org/current-member-cafes) | Restaurants where you pay what you can |
+| 1-800-548-6479 | WhyHunger's phone line. Call it, or text it your ZIP code, and it finds free food near you |
+
+### If you've got a little money and a phone
+
+There are apps where restaurants, bakeries, delis and grocery stores sell what they didn't sell that day. It's marked way down, usually right before they close. You pay on your phone, and then you go pick it up. We're not naming any, because they change, and they're not in every town. Search for "surplus food app" and see which ones have stores near you.
+
+Know this before you pay:
+
+- **It isn't free.** It's just cheap. Some apps also have neighbors giving food away, and that part's free.
+- **You need a phone, a way to get online, and usually a card.** The Wi-Fi at the library works.
+- **A lot of it is a surprise bag.** You don't get to pick what's in it. If you've got a food allergy, ask the store before you buy it.
+- **There's a pickup time.** If you miss it, you might not get your money back.
+
+No phone? Walk in and ask what time they mark things down. A lot of bakeries and grocery stores do it every day, and they'll tell you.
 
 ## Put one up
 
