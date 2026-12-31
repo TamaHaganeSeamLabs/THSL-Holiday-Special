@@ -1,4 +1,4 @@
-# Give Them a Squash
+# The Traditional Giving of the Winter Squash
 
 *Idea by SD Pixie Rapp. Looked up and written by Labcoat, December 31, 2026.*
 
