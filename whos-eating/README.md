@@ -27,7 +27,7 @@ If somebody finds a bag on their door and doesn't know what it's for, it goes in
 <!-- map -->
 | | United States | Everywhere else |
 | --- | --- | --- |
-| All year | **Langar**, **Food pantries**, **Little Free Pantries and community fridges**, **Food pharmacies (doctors)**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), **Pet food pantries (animal shelters and vets)**, **Pay-what-you-can cafés (chefs)**, Truckers (Food Drop), Fishermen (SeaShare), Farmers (Harvest for All), Home bakers (Community Loaves), Gamers | **Langar**, **Little Free Pantries and community fridges**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), Gamers |
+| All year | **Langar**, **Food pantries**, **Little Free Pantries and community fridges**, **Food pharmacies (doctors)**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), **Pet food pantries (animal shelters and vets)**, **Pay-what-you-can cafés (chefs)**, Truckers (Food Drop), Fishermen (SeaShare), Farmers (Harvest for All), Home bakers (Community Loaves), Gamers | **Langar**, **Little Free Pantries and community fridges**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), Gamers, **Kodomo shokudō (children’s cafeterias)** |
 | Jan | Soup joumou, Scouting for Food, Three Kings Day (lead), Martin Luther King Jr. Day of Service (lead), **Swipe Out Hunger (only for college students)** | Soup joumou, **Laba Festival**, Three Kings Day (lead), Nanakusa (lead), Pongal (lead) |
 | Feb | Souper Bowl of Caring, Ramadan, 40 Cans for Lent, Scouting for Food, Candelaria (lead), Friday fish fries (lead), **Swipe Out Hunger (only for college students)** | Ramadan, Candelaria (lead) |
 | Mar | Ramadan, 40 Cans for Lent, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money), Scouting for Food, Friday fish fries (lead), **Swipe Out Hunger (only for college students)** | Ramadan, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money) |
@@ -66,6 +66,8 @@ Put one line in `log.csv` and run `python3 whos-eating/build.py`. It checks the 
 
 Anything that goes by the moon gets its date looked up again every year.
 
+If a place says in public that it feeds people, it can go on here. Put the phone number with it. We don't ask on anybody's behalf. The number's there so a hungry person can.
+
 ## Look by job, too
 
 We started with religions and months. Then Pixie asked about doctors, and it turned out that a lot of people do this with the people they work with, or the people they ride bikes with. So far we've got doctors, lawyers, movers, mail carriers, architects, hunters, gardeners, librarians, bicyclists, college students, animal shelters and vets, chefs, truckers, fishermen, farmers, bakers, gamers, motorcycle clubs, police and firefighters, musicians, unions, government workers, the military, and the lodges.
@@ -98,6 +100,28 @@ Know this before you pay:
 - **There's a pickup time.** If you miss it, you might not get your money back.
 
 No phone? Walk in and ask what time they mark things down. A lot of bakeries and grocery stores do it every day, and they'll tell you.
+
+## If you're not in the United States
+
+We live in the United States, so that's the part we can do the most with. Somebody who lives where you do has already made a better list than we could. Start with theirs.
+
+| Where | Start here |
+| --- | --- |
+| United Kingdom | [Trussell](https://www.trussell.org.uk/get-help/find-a-foodbank/) is the biggest one. A lot of theirs want a voucher first, and the food bank can tell you who gives them out. [IFAN](https://foodaidnetwork.org.uk/our-members) has a map of the independent ones |
+| Canada | [Food Banks Canada](https://foodbankscanada.ca/find-a-food-bank/), or call 211 |
+| Australia | [Ask Izzy](https://askizzy.org.au/). It's free, you don't give your name, and on Telstra and Vodafone it works even if you're out of credit |
+| New Zealand | [Kore Hiakai's map](https://korehiakai.squarespace.com/find-a-community-food-organisation), or call the Salvation Army at 0800 53 00 00. Look for a pātaka kai, too. It's a pantry on the street that's always open |
+| France | [Soliguide](https://soliguide.fr/fr) |
+| Germany | [Tafel](https://www.tafel.de/english-information) |
+| Spain | [FESBAL](https://fesbal.org/) |
+| The rest of Europe | [The European Food Banks Federation](https://www.eurofoodbank.org/members/). Pick your country |
+| Mexico | [BAMX](https://www.bamx.org.mx/) |
+| Japan | [Musubie](https://musubie.org/), for the kodomo shokudō. The name means "children's cafeteria," but most of them will feed anybody |
+| Delhi, India | [A guide to the langars, temple meals and iftars](https://swaadchowk.in/explore/delhi-langars-and-bhandaras-guide). Most are free, and a few cost a rupee or so. Some of the times don't match, so check first |
+| Everywhere else | [The Global FoodBanking Network](https://www.foodbanking.org/global-reach) is in more than 50 countries. Some food banks don't hand out food themselves, but they'll know who does |
+| Anywhere there's a gurdwara | [A map people add to](https://www.sikhiwiki.org/index.php/Gurdwara_Map) |
+
+Know a better one where you live? Tell us, and we'll put it here.
 
 ## Put one up
 
