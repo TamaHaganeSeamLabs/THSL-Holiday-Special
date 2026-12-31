@@ -18,8 +18,10 @@ if len({r['name'] for r in rows}) != len(rows): bad.append('same name twice')
 if bad: sys.exit('\n'.join(bad))
 out = ['| | United States | Everywhere else |', '| --- | --- | --- |']
 tag = lambda r: ('**' + r['name'] + '**' if r['kind'] == 'plate' else r['name']) + (' (lead)' if r['status'] == 'lead' else '')
+yr = [r for r in rows if len(r['months'].split()) == 12]
+out.append(f"| All year | {', '.join(tag(r) for r in yr if 'United States' in r['where'])} | {', '.join(tag(r) for r in yr if r['where'] != 'United States')} |")
 for m in M:
-    here_m = [r for r in rows if m in r['months'].split()]
+    here_m = [r for r in rows if m in r['months'].split() and r not in yr]
     us = [tag(r) for r in here_m if 'United States' in r['where']]
     el = [tag(r) for r in here_m if r['where'] != 'United States']
     out.append(f"| {m} | {', '.join(us) or '—'} | {', '.join(el) or '—'} |")
