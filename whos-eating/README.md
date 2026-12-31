@@ -27,7 +27,7 @@ If somebody finds a bag on their door and doesn't know what it's for, it goes in
 <!-- map -->
 | | United States | Everywhere else |
 | --- | --- | --- |
-| All year | **Langar**, **Food pantries**, **Little Free Pantries and community fridges**, **Food pharmacies (doctors)**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), **Pet food pantries (animal shelters and vets)**, **Pay-what-you-can cafés (chefs)**, Truckers (Food Drop), Fishermen (SeaShare), Farmers (Harvest for All), Home bakers (Community Loaves), Gamers | **Langar**, **Little Free Pantries and community fridges**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), Gamers, **Kodomo shokudō (children’s cafeterias)** |
+| All year | **Langar**, **Food pantries**, **Little Free Pantries and community fridges**, **Food pharmacies (doctors)**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), **Pet food pantries (animal shelters and vets)**, **Pay-what-you-can cafés (chefs)**, Truckers (Food Drop), Fishermen (SeaShare), Farmers (Harvest for All), Home bakers (Community Loaves), Gamers | **Langar**, **Little Free Pantries and community fridges**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), Gamers, **Kodomo shokudō (children’s cafeterias)**, **Annadanam (temple meals)**, **Public canteens (Amma, Indira, Samridhi and others)**, **School lunch (PM POSHAN)** |
 | Jan | Soup joumou, Scouting for Food, Three Kings Day (lead), Martin Luther King Jr. Day of Service (lead), **Swipe Out Hunger (only for college students)** | Soup joumou, **Laba Festival**, Three Kings Day (lead), Nanakusa (lead), Pongal (lead) |
 | Feb | Souper Bowl of Caring, Ramadan, 40 Cans for Lent, Scouting for Food, Candelaria (lead), Friday fish fries (lead), **Swipe Out Hunger (only for college students)** | Ramadan, Candelaria (lead) |
 | Mar | Ramadan, 40 Cans for Lent, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money), Scouting for Food, Friday fish fries (lead), **Swipe Out Hunger (only for college students)** | Ramadan, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money) |
@@ -117,6 +117,7 @@ We live in the United States, so that's the part we can do the most with. Somebo
 | The rest of Europe | [The European Food Banks Federation](https://www.eurofoodbank.org/members/). Pick your country |
 | Mexico | [BAMX](https://www.bamx.org.mx/) |
 | Japan | [Musubie](https://musubie.org/), for the kodomo shokudō. The name means "children's cafeteria," but most of them will feed anybody |
+| India | Ask at a gurdwara or a big temple, or ask what the city canteen's called where you are. In Kochi it's [Samridhi](https://www.samridhiatkochi.com/), and the site says what's open right now |
 | Delhi, India | [A guide to the langars, temple meals and iftars](https://swaadchowk.in/explore/delhi-langars-and-bhandaras-guide). Most are free, and a few cost a rupee or so. Some of the times don't match, so check first |
 | Everywhere else | [The Global FoodBanking Network](https://www.foodbanking.org/global-reach) is in more than 50 countries. Some food banks don't hand out food themselves, but they'll know who does |
 | Anywhere there's a gurdwara | [A map people add to](https://www.sikhiwiki.org/index.php/Gurdwara_Map) |
