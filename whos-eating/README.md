@@ -38,8 +38,8 @@ If somebody finds a bag on their door and doesn't know what it's for, it goes in
 | Aug | **SUN Meals (free summer meals for kids)** | — |
 | Sep | Hunger Action Month, Gleaning | Harvest Festival |
 | Oct | Gleaning | Harvest Festival, World Food Day, Sukkot (lead) |
-| Nov | Gleaning, Scouting for Food, **Holiday plates and food boxes** | Supermarket collections, **Annakut** (lead), Soul cakes (lead), Martinmas (lead) |
-| Dec | Scouting for Food, **Holiday plates and food boxes**, Kwanzaa Karamu (lead) | **Daikodaki**, Toji (winter solstice), St. Stephen’s Day and Boxing Day (lead) |
+| Nov | Gleaning, Scouting for Food, The Devil’s Pantry, **Holiday plates and food boxes** | Supermarket collections, **Annakut** (lead), Soul cakes (lead), Martinmas (lead) |
+| Dec | Scouting for Food, The Devil’s Pantry, **Holiday plates and food boxes**, Kwanzaa Karamu (lead) | **Daikodaki**, Toji (winter solstice), St. Stephen’s Day and Boxing Day (lead) |
 <!-- /map -->
 
 Things that go on all year get their own row at the top, so they don't cover up the holes in the rest of it. If you're hungry today, start with that row, or go to [Find food any day](#find-food-any-day).
