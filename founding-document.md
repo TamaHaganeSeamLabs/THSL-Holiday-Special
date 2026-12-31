@@ -24,7 +24,6 @@ Rasputin is a title, and it gets passed down.
 
 | Rasputin | Qualifications | Current status |
 | --- | --- | --- |
-| Lucifer | Earliest known. Evicted by the highest authority available. | At large |
 | Utnapishtim | The highest authorities available flooded the whole world to get rid of everybody. He got in a boat. When he finally made supper, the gods came around it like flies ([*Gilgamesh*, Tablet XI](https://en.wikipedia.org/wiki/Gilgamesh_flood_myth)). | Still up. Lives at the mouth of the rivers with his wife |
 | Gilgamesh | Went to ask Utnapishtim how he did it. Was told to start by staying awake for a week. Fell asleep as soon as the man quit talking. | Slept in |
 | Elijah | The queen had sworn to kill him. Lay down under a bush and asked to die, and an angel gave him cake. He ate it and lay back down. The angel woke him up and told him to eat again ([1 Kings 19](https://www.sefaria.org/I_Kings.19)). | Left in a whirlwind. Fifty men looked for three days ([2 Kings 2](https://www.sefaria.org/II_Kings.2)). |
@@ -141,7 +140,11 @@ In Latin, the call means “day of Rasputin.” In English it appears to announc
 
 ## The celebration calendar
 
-This holiday is non-offensive and inclusive. Jesus *is* **included**. See the lineage, fourth row.
+This holiday is non-offensive and inclusive. Jesus *is* **included**. See the lineage, fourth row.\*
+
+\* Eighth row.
+
+<!-- Adding anybody above Jesus? Count again and fix the asterisk. "Fourth" stays. -->
 
 It does not conflict with capitalist Christmas, which is finished by the 30th. Households that keep celebrating into February can simply fold in one more day.
 
