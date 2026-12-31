@@ -22,9 +22,11 @@ If somebody finds a bag on their door and doesn't know what it's for, it goes in
 
 ## The door has to be open
 
-This is for food that most people can walk up and get. If you have to be a certain age, or sick, or on a certain kind of insurance, it isn't on here, even if it's good. Somebody who's hungry shouldn't have to read ten things they can't have to get to one they can.
+This is for food that most people can walk up and get.
 
-A few are close enough to keep, like the one for college students. Those say *(only some people)*, and they're never in bold.
+If it's for one kind of person, like college students or people over 60, it can go on here, as long as that's all they ask. Those say *(only some people)*, and they're never in bold.
+
+If you have to be on Medicaid, Medicare or some other government program to get it, it isn't on here. If you're on one of those, you're already getting the mail, and there's somebody you can call. This is for the people nobody's writing to.
 
 ## The map so far
 
@@ -33,7 +35,7 @@ A few are close enough to keep, like the one for college students. Those say *(o
 <!-- map -->
 | | United States | Everywhere else |
 | --- | --- | --- |
-| All year | **Langar**, **Food pantries**, **Little Free Pantries and community fridges**, **Food pharmacies (doctors)**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), **Pet food pantries (animal shelters and vets)**, **Pay-what-you-can cafés (chefs)**, Truckers (Food Drop), Fishermen (SeaShare), Farmers (Harvest for All), Home bakers (Community Loaves), Gamers | **Langar**, **Little Free Pantries and community fridges**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), Gamers, **Kodomo shokudō (children’s cafeterias)**, **Annadanam (temple meals)**, **Public canteens (Amma, Indira, Samridhi and others)**, School lunch (PM POSHAN) (only some people) |
+| All year | **Langar**, **Food pantries**, **Little Free Pantries and community fridges**, **Food pharmacies (doctors)**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), **Pet food pantries (animal shelters and vets)**, **Pay-what-you-can cafés (chefs)**, Truckers (Food Drop), Fishermen (SeaShare), Farmers (Harvest for All), Home bakers (Community Loaves), Gamers, Lunch at the senior center (only some people) | **Langar**, **Little Free Pantries and community fridges**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger), Gamers, **Kodomo shokudō (children’s cafeterias)**, **Annadanam (temple meals)**, **Public canteens (Amma, Indira, Samridhi and others)**, School lunch (PM POSHAN) (only some people) |
 | Jan | Soup joumou, Scouting for Food, Three Kings Day (lead), Martin Luther King Jr. Day of Service (lead), Swipe Out Hunger (college students) (only some people) | Soup joumou, **Laba Festival**, Three Kings Day (lead), Nanakusa (lead), Pongal (lead) |
 | Feb | Souper Bowl of Caring, Ramadan, 40 Cans for Lent, Scouting for Food, Candelaria (lead), Friday fish fries (lead), Swipe Out Hunger (college students) (only some people) | Ramadan, Candelaria (lead) |
 | Mar | Ramadan, 40 Cans for Lent, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money), Scouting for Food, Friday fish fries (lead), Swipe Out Hunger (college students) (only some people) | Ramadan, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money) |
@@ -167,3 +169,5 @@ It'll be empty a lot. That means it's working.
 ## Did we leave you out?
 
 Probably. Tell us, and we'll put it in.
+
+If you're over 60, or pregnant, or you've got little kids, or you can't leave the house, call [211](tel:211) and ask what else you can get.
