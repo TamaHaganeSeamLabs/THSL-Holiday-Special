@@ -2,7 +2,7 @@
 import csv, pathlib, re, sys
 here = pathlib.Path(__file__).parent
 M = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
-KINDS = {'plate': 'food gets handed out', 'give': 'people are supposed to give', 'drive': 'food gets collected', 'feast': 'people eat this', 'day': 'it gets talked about'}
+KINDS = {'plate': 'food gets handed out', 'some': 'food gets handed out, but only to some people', 'give': 'people are supposed to give', 'drive': 'food gets collected', 'feast': 'people eat this', 'day': 'it gets talked about'}
 STATUS = {'checked', 'part checked', 'lead'}
 rows = list(csv.DictReader(open(here / 'log.csv', encoding='utf-8')))
 bad = []
@@ -17,7 +17,7 @@ for i, r in enumerate(rows, 2):
 if len({r['name'] for r in rows}) != len(rows): bad.append('same name twice')
 if bad: sys.exit('\n'.join(bad))
 out = ['| | United States | Everywhere else |', '| --- | --- | --- |']
-tag = lambda r: ('**' + r['name'] + '**' if r['kind'] == 'plate' else r['name']) + (' (lead)' if r['status'] == 'lead' else '')
+tag = lambda r: ('**' + r['name'] + '**' if r['kind'] == 'plate' else r['name']) + (' (only some people)' if r['kind'] == 'some' else '') + (' (lead)' if r['status'] == 'lead' else '')
 yr = [r for r in rows if len(r['months'].split()) == 12]
 out.append(f"| All year | {', '.join(tag(r) for r in yr if 'United States' in r['where'])} | {', '.join(tag(r) for r in yr if r['where'] != 'United States')} |")
 for m in M:
