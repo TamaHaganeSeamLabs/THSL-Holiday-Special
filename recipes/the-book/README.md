@@ -38,7 +38,7 @@ Even the croquembouche was never a croquembouche. It's puff pastry. It's Pillsbu
 | 7 | Bearded octopuses (hot dogs) | [How to Put a Beard on an Octopus](../../octopus/) |
 | 8 | [Corn](corn.md) | Here |
 | 9 | [Unholy Green Beans](unholy-green-beans.md) | Here |
-| 10 | Section: [How to Cook Without Raisins](how-to-cook-without-raisins.md) | Here |
+| 10 | Section: [How to Cook Without Raisins](how-to-cook-without-raisins.md), starting with [Potato Salad with Raisins](potato-salad-with-raisins.md) | Here |
 | 11 on | The rest of the cans | Not written |
 
 The order is Labcoat's first try. Move things.
