@@ -27,6 +27,7 @@ If somebody finds a bag on their door and doesn't know what it's for, it goes in
 <!-- map -->
 | | United States | Everywhere else |
 | --- | --- | --- |
+| All year | **Langar**, **Food pantries**, **Little Free Pantries and community fridges** | **Langar**, **Little Free Pantries and community fridges** |
 | Jan | Soup joumou, Scouting for Food, Three Kings Day (lead), Martin Luther King Jr. Day of Service (lead) | Soup joumou, **Laba Festival**, Three Kings Day (lead), Nanakusa (lead), Pongal (lead) |
 | Feb | Souper Bowl of Caring, Ramadan, 40 Cans for Lent, Scouting for Food, Candelaria (lead), Friday fish fries (lead) | Ramadan, Candelaria (lead) |
 | Mar | Ramadan, 40 Cans for Lent, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money), Scouting for Food, Friday fish fries (lead) | Ramadan, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money) |
@@ -40,6 +41,8 @@ If somebody finds a bag on their door and doesn't know what it's for, it goes in
 | Nov | Gleaning, Scouting for Food, **Holiday plates and food boxes** | Supermarket collections, **Annakut** (lead), Soul cakes (lead), Martinmas (lead) |
 | Dec | Scouting for Food, **Holiday plates and food boxes**, Kwanzaa Karamu (lead) | **Daikodaki**, Toji (winter solstice), St. Stephen’s Day and Boxing Day (lead) |
 <!-- /map -->
+
+Things that go on all year get their own row at the top, so they don't cover up the holes in the rest of it. If you're hungry today, start with that row.
 
 An empty spot means we haven't found it. It doesn't mean nobody's doing it. This started in the United States, in English, in one afternoon, so that's how it leans.
 
