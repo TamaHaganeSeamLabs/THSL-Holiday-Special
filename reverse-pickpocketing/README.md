@@ -24,13 +24,13 @@ And the person who needs it most gets to do the giving, too.
 
 ## The sack
 
-![Two net bags hanging from hoops. The empty one is short and wide. The full one has stretched long, with a skinny neck and the food at the bottom.](the-sack.svg)
+![Three net bags with hoops at the top. The empty one is short and wide. The full one has stretched long, with a skinny neck and the food at the bottom. The third one is sitting on a table, and the net has gone slack.](the-sack.svg)
 
 Any big bag works. But this one's the best, and somebody who crochets could make it.
 
 - **A craft hoop goes around the top.** It holds the mouth wide open, so it's easy to get something in there without getting caught.
 - **The rest is crochet or net.** When there's weight in it, it stretches down long and skinny, and the food sinks to the bottom. That makes it hard to get anything back out.
-- **A drawstring closes the bottom.** The neck keeps your hands out, too, so this is how you get to your own food. Untie it, take out what you don't want, and go sneak it into somebody else's. When you get home, untie it over the kitchen table.
+- **To get something out of your own sack, set it down.** The net goes slack, and you can reach right in. Grab a can, pick your sack back up, and go find somebody who isn't looking.
 
 If a crochet group or a yarn store wants in, this is the part to give them. They could start making sacks months ahead, and have some at the gate to lend to people who didn't bring one.
 
@@ -73,6 +73,8 @@ There's going to be one can nobody wants, and it's going to go around all day. W
 
 ---
 
-The festival, the matching colors, the sneaking, passing on what you don't want, the hoop-and-net sack and the bins at the end are Pixie's. Labcoat added the drawstring, the food tables, the ribbons, the rest of the rules, the beets and January, so change any of those you want.
+The festival, the matching colors, the sneaking, passing on what you don't want, the hoop-and-net sack and the bins at the end are Pixie's. Labcoat added the food tables, the ribbons, the rest of the rules, the beets and January, so change any of those you want.
 
 In 2009, a phone company in London [hired 20 retired pickpockets](https://foreignpolicy.com/2009/08/20/spare-change/) to sneak money into people's bags, and called them putpockets. We found that after Pixie had already thought of this.
+
+*December 31, 2026: For about five minutes, the sack had a drawstring in the bottom, so you could get your own food out. That was Labcoat. Pixie pointed out that you can set a bag down, and that the drawstring would've dumped everybody's cans on the ground.*
