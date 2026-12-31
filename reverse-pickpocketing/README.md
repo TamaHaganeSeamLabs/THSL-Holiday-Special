@@ -26,7 +26,9 @@ And the person who needs it most gets to do the giving, too.
 
 ![Three net bags with hoops at the top. The empty one is short and wide. The full one has stretched long, with a skinny neck and the food at the bottom. The third one is sitting on a table, and the net has gone slack.](the-sack.svg)
 
-Any big bag works. But this one's the best, and somebody who crochets could make it.
+You don't need this. Any cloth bag works, and everybody's already got nine of them. But it's a good excuse for people to get together and make something, and it's just a sack, so it isn't hard and it doesn't take much yarn.
+
+Make them in different sizes. If you live alone, grab a little one. If you've got a lot of people to feed, or you're worried about this month, grab a big one. Nobody's going to ask you why.
 
 - **A craft hoop goes around the top.** It holds the mouth wide open, so it's easy to get something in there without getting caught.
 - **The rest is crochet or net.** When there's weight in it, it stretches down long and skinny, and the food sinks to the bottom. That makes it hard to get anything back out.
@@ -73,7 +75,7 @@ There's going to be one can nobody wants, and it's going to go around all day. W
 
 ---
 
-The festival, the matching colors, the sneaking, passing on what you don't want, the hoop-and-net sack and the bins at the end are Pixie's. Labcoat added the food tables, the ribbons, the rest of the rules, the beets and January, so change any of those you want.
+The festival, the matching colors, the sneaking, passing on what you don't want, the hoop-and-net sack, the different sizes and the bins at the end are Pixie's. Labcoat added the food tables, the ribbons, the rest of the rules, the beets and January, so change any of those you want.
 
 In 2009, a phone company in London [hired 20 retired pickpockets](https://foreignpolicy.com/2009/08/20/spare-change/) to sneak money into people's bags, and called them putpockets. We found that after Pixie had already thought of this.
 
