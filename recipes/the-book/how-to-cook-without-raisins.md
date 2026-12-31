@@ -9,7 +9,7 @@
 
 ## Dishes that can be made this way
 
-**Potato salad.** Make potato salad. Look at it. If you feel like it needs something, that's paprika.
+**Potato salad.** See [Potato Salad with Raisins](potato-salad-with-raisins.md). Read it all the way to the end.
 
 **Chicken salad.** Same.
 
