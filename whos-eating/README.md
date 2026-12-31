@@ -27,19 +27,19 @@ If somebody finds a bag on their door and doesn't know what it's for, it goes in
 <!-- map -->
 | | United States | Everywhere else |
 | --- | --- | --- |
-| All year | **Langar**, **Food pantries**, **Little Free Pantries and community fridges** | **Langar**, **Little Free Pantries and community fridges** |
-| Jan | Soup joumou, Scouting for Food, Three Kings Day (lead), Martin Luther King Jr. Day of Service (lead) | Soup joumou, **Laba Festival**, Three Kings Day (lead), Nanakusa (lead), Pongal (lead) |
-| Feb | Souper Bowl of Caring, Ramadan, 40 Cans for Lent, Scouting for Food, Candelaria (lead), Friday fish fries (lead) | Ramadan, Candelaria (lead) |
-| Mar | Ramadan, 40 Cans for Lent, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money), Scouting for Food, Friday fish fries (lead) | Ramadan, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money) |
-| Apr | Maot chitim (wheat money), Scouting for Food | Maot chitim (wheat money) |
-| May | Eid al-Adha, Stamp Out Hunger | Eid al-Adha, World Hunger Day |
+| All year | **Langar**, **Food pantries**, **Little Free Pantries and community fridges**, **Food pharmacies (doctors)**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger) | **Langar**, **Little Free Pantries and community fridges**, **Lasagna Love (home cooks)**, **Food Not Bombs**, Movers (Move For Hunger) |
+| Jan | Soup joumou, Scouting for Food, Three Kings Day (lead), Martin Luther King Jr. Day of Service (lead), **Swipe Out Hunger (only for college students)** | Soup joumou, **Laba Festival**, Three Kings Day (lead), Nanakusa (lead), Pongal (lead) |
+| Feb | Souper Bowl of Caring, Ramadan, 40 Cans for Lent, Scouting for Food, Candelaria (lead), Friday fish fries (lead), **Swipe Out Hunger (only for college students)** | Ramadan, Candelaria (lead) |
+| Mar | Ramadan, 40 Cans for Lent, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money), Scouting for Food, Friday fish fries (lead), **Swipe Out Hunger (only for college students)** | Ramadan, **St. Joseph’s Table**, Purim gifts to the poor, Maot chitim (wheat money) |
+| Apr | Maot chitim (wheat money), Scouting for Food, **Swipe Out Hunger (only for college students)**, Legal Food Frenzy (lawyers), Plant for Hunger and Harvest for Hunger (gardeners) | Maot chitim (wheat money) |
+| May | Eid al-Adha, Stamp Out Hunger, **Swipe Out Hunger (only for college students)**, Legal Food Frenzy (lawyers) | Eid al-Adha, World Hunger Day |
 | Jun | **SUN Meals (free summer meals for kids)**, St. Anthony’s bread (lead) | St. Anthony’s bread (lead), Ashure (lead) |
 | Jul | **SUN Meals (free summer meals for kids)** | — |
-| Aug | **SUN Meals (free summer meals for kids)** | — |
-| Sep | Hunger Action Month, Gleaning | Harvest Festival |
-| Oct | Gleaning | Harvest Festival, World Food Day, Sukkot (lead) |
-| Nov | Gleaning, Scouting for Food, The Devil’s Pantry, **Holiday plates and food boxes** | Supermarket collections, **Annakut** (lead), Soul cakes (lead), Martinmas (lead) |
-| Dec | Scouting for Food, The Devil’s Pantry, **Holiday plates and food boxes**, Kwanzaa Karamu (lead) | **Daikodaki**, Toji (winter solstice), St. Stephen’s Day and Boxing Day (lead) |
+| Aug | **SUN Meals (free summer meals for kids)**, Hunters for the Hungry (South Carolina), Plant for Hunger and Harvest for Hunger (gardeners) | — |
+| Sep | Hunger Action Month, Gleaning, **Swipe Out Hunger (only for college students)**, Hunters for the Hungry (South Carolina) | Harvest Festival |
+| Oct | Gleaning, **Swipe Out Hunger (only for college students)**, Hunters for the Hungry (South Carolina) | Harvest Festival, World Food Day, Sukkot (lead) |
+| Nov | Gleaning, Scouting for Food, The Devil’s Pantry, **Holiday plates and food boxes**, **Swipe Out Hunger (only for college students)**, Hunters for the Hungry (South Carolina), Canstruction (architects and engineers), Cranksgiving (bicyclists) | Supermarket collections, **Annakut** (lead), Soul cakes (lead), Martinmas (lead), Canstruction (architects and engineers) |
+| Dec | Scouting for Food, The Devil’s Pantry, **Holiday plates and food boxes**, Kwanzaa Karamu (lead), **Swipe Out Hunger (only for college students)**, Hunters for the Hungry (South Carolina) | **Daikodaki**, Toji (winter solstice), St. Stephen’s Day and Boxing Day (lead) |
 <!-- /map -->
 
 Things that go on all year get their own row at the top, so they don't cover up the holes in the rest of it. If you're hungry today, start with that row, or go to [Find food any day](#find-food-any-day).
@@ -65,6 +65,12 @@ Put one line in `log.csv` and run `python3 whos-eating/build.py`. It checks the 
 | `status` | `checked`, `part checked` (some of it's still a guess, so look before you print it), or `lead` |
 
 Anything that goes by the moon gets its date looked up again every year.
+
+## Look by job, too
+
+We started with religions and months. Then Pixie asked about doctors, and it turned out that a lot of people do this with the people they work with, or the people they ride bikes with. So far we've got doctors, lawyers, movers, mail carriers, architects, hunters, gardeners, librarians, bicyclists and college students.
+
+Nobody's looked up these yet: vets and pet food, truckers, chefs, fishermen, farmers, bakers, bikers with motorcycles, gamers, musicians, police and firefighters, the military, unions, and the lodges (Elks, Lions, Shriners, Rotary).
 
 ## Find food any day
 
