@@ -43,7 +43,7 @@ Even the croquembouche was never a croquembouche. It's puff pastry. It's Pillsbu
 
 The order is Labcoat's first try. Move things.
 
-Also on the shelf, and not placed yet: Rasputin Gingerbread ([PDF](../rasputin-gingerbread.pdf)), zombie cakes, rambutans, taiyaki, RazPoutine and the Reverse Jonah (there are no known examples of it being eaten).
+Also on the shelf, and not placed yet: [Give Them a Squash](give-them-a-squash.md) (what to give at the holidays that will still be there in January), Rasputin Gingerbread ([PDF](../rasputin-gingerbread.pdf)), zombie cakes, rambutans, taiyaki, RazPoutine and the Reverse Jonah (there are no known examples of it being eaten).
 
 ## Open
 
