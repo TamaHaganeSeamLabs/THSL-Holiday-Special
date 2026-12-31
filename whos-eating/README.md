@@ -42,7 +42,7 @@ If somebody finds a bag on their door and doesn't know what it's for, it goes in
 | Dec | Scouting for Food, **Holiday plates and food boxes**, Kwanzaa Karamu (lead) | **Daikodaki**, Toji (winter solstice), St. Stephen’s Day and Boxing Day (lead) |
 <!-- /map -->
 
-Things that go on all year get their own row at the top, so they don't cover up the holes in the rest of it. If you're hungry today, start with that row.
+Things that go on all year get their own row at the top, so they don't cover up the holes in the rest of it. If you're hungry today, start with that row, or go to [Find food any day](#find-food-any-day).
 
 An empty spot means we haven't found it. It doesn't mean nobody's doing it. This started in the United States, in English, in one afternoon, so that's how it leans.
 
@@ -65,6 +65,52 @@ Put one line in `log.csv` and run `python3 whos-eating/build.py`. It checks the 
 | `status` | `checked`, `part checked` (some of it's still a guess, so look before you print it), or `lead` |
 
 Anything that goes by the moon gets its date looked up again every year.
+
+## Find food any day
+
+These aren't holidays. They're open all year. This part's for the United States.
+
+| Where to look | What it is |
+| --- | --- |
+| [Call 211](tel:211) | A person who can look up food near you, and help with other things too |
+| [Feeding America](https://www.feedingamerica.org/find-your-local-foodbank) | Search by ZIP code or by state. It gives you the big food bank for your area, and they know which pantries are near you |
+| [Pantries, state by state](https://www.homelessshelterdirectory.org/foodbanks/) | Pick your state and it lists pantries and soup kitchens. It isn't official and it misses some, so call before you drive |
+| [Little Free Pantry map](https://mapping.littlefreepantry.org/) | Boxes outside with food in them. Take what you need. People add their own, so there are probably more than it shows |
+| [Community fridge map](https://www.freedge.org/locations) | Same idea, with a refrigerator |
+
+## Put one up
+
+A little free pantry is a box outside with a door on it. Neighbors put food in, and neighbors take food out. Some people call it a blessing box. You don't have to be a church or a charity to put one up. The people who started it say to [copy it freely](https://littlefreepantry.org/what-we-do).
+
+**Check first**
+
+1. **Whoever owns the land.** On private property, the owner saying yes is [usually enough](https://www.littlefreepantry.org/do-i-need-a-permit).
+2. **The HOA**, if there is one. They can have their own rules.
+3. **The city or county.** Ask about zoning and permits. The rules are different everywhere. If it's public land, you need their okay. Stay off the strip between the sidewalk and the street.
+4. **811, before you dig a hole for the post.** It's free. [Call or go online](https://811beforeyoudig.com/) a few business days ahead, and they'll mark the buried lines so you don't hit one.
+5. **Your insurance**, if it's on your property. Ask if it covers the box.
+
+**Plans, with the measurements**
+
+| Plan | What you get |
+| --- | --- |
+| [Ana White's pantry box](https://www.ana-white.com/woodworking-projects/little-library-or-community-pantry-box-free-plans) | Free, and meant for beginners. About 18½ inches wide, 14 inches deep and 20 inches tall, with one shelf. It takes one 4 x 4 foot sheet of ¾ inch outdoor plywood and a 4x4 post, set 2 feet in the ground. It can also stand in a big planter full of dirt, if you can't dig |
+| [The original Little Free Pantry](https://www.LittleFreePantry.org/s/LFP-Pilot-Plans-Construction-and-Cutting-Guide.pdf) | The materials and cutting list for the first one. They say it's [a small challenge to build](https://www.LittleFreePantry.org/s/Little-Free-Pantry-Construction.pdf) |
+| [The Mission Continues](https://images.missioncontinues.org/wp-content/uploads/Little-Free-Pantry-1.pdf) | Their estimate is 2 to 3 hours, one or two people, and about $125. Prices may have gone up |
+
+You don't have to build one. An old cabinet or a newspaper box works, if it keeps the rain out.
+
+**What goes in it**
+
+Canned meat and vegetables go fast. So do soap, toilet paper and diapers. Leave out razors, chemicals, alcohol, and anything that has to stay cold. Look in it every day if you can. Throw out any can that's bulging or leaking, especially after a freeze or a heat wave.
+
+It'll be empty a lot. That means it's working.
+
+**Then put it on the map.** [Add it here](https://mapping.littlefreepantry.org/), or nobody will know it's there.
+
+**A refrigerator is harder.** It needs power, a roof over it, and somebody watching it, and the health department may have rules. Call them before you plug it in. [Freedge](https://freedge.org/freedge-yourself/) has the guides.
+
+**If you're worried about getting sued:** there's a federal law, the Bill Emerson Good Samaritan Food Donation Act, that protects people who give food in good faith in most situations. Little Free Pantry [won't promise it covers every box](https://littlefreepantry.org/frequently-asked-questions), and neither can we. If it matters where you are, ask a lawyer.
 
 ## Did we leave you out?
 
