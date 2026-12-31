@@ -37,7 +37,8 @@ Even the croquembouche was never a croquembouche. It's puff pastry. It's Pillsbu
 | 6 | The Flip (a Christmas tree cake, upside down) | [Founding document](../../founding-document.md#the-flip) |
 | 7 | Bearded octopuses (hot dogs) | [How to Put a Beard on an Octopus](../../octopus/) |
 | 8 | [Corn](corn.md) | Here |
-| 9 on | The rest of the cans | Not written |
+| 9 | [Unholy Green Beans](unholy-green-beans.md) | Here |
+| 10 on | The rest of the cans | Not written |
 
 The order is Labcoat's first try. Move things.
 
@@ -46,5 +47,5 @@ Also on the shelf, and not placed yet: Rasputin Gingerbread ([PDF](../rasputin-g
 ## Open
 
 - What it's called.
-- Which cans come after corn.
+- Which cans come after the green beans.
 - Whether the pages get plainer as the food does (Labcoat's idea): gold edges and French at the front, and by the corn it's one sentence in big letters, on the back of a label.
