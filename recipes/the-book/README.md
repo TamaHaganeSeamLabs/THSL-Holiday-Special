@@ -31,14 +31,15 @@ Even the croquembouche was never a croquembouche. It's puff pastry. It's Pillsbu
 | --- | --- | --- |
 | 1 | Croquembouche | Not written |
 | 2 | It isn't a croquembouche: dual ghosted mallow rolls | [Founding document](../../founding-document.md#dual-ghosted-mallow-rolls-rasputane). Marked untested there |
-| 3 | [Faux Roe](faux-roe.md) | Here. Made once, December 31, 2026 |
+| 3 | [Faux Roe](faux-roe.md) | Here. Made once, December 31, 2026. It pops |
 | 4 | The Man and Man Dinner | [PDF](../man-and-man-dinner.pdf), by Uncharted and SD Rapp |
 | 5 | The Man, roasted | [Founding document](../../founding-document.md#the-man-the-traditional-roast-chicken) |
 | 6 | The Flip (a Christmas tree cake, upside down) | [Founding document](../../founding-document.md#the-flip) |
 | 7 | Bearded octopuses (hot dogs) | [How to Put a Beard on an Octopus](../../octopus/) |
 | 8 | [Corn](corn.md) | Here |
 | 9 | [Unholy Green Beans](unholy-green-beans.md) | Here |
-| 10 on | The rest of the cans | Not written |
+| 10 | Section: [How to Cook Without Raisins](how-to-cook-without-raisins.md) | Here |
+| 11 on | The rest of the cans | Not written |
 
 The order is Labcoat's first try. Move things.
 

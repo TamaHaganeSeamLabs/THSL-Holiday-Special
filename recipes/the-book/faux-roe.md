@@ -8,7 +8,7 @@
 - Chia seeds
 - Tamari
 - Ponzu
-- Garlic, mashed
+- Garlic, mashed, under the fish
 - Pepper, and the green herb in the picture
 
 No amounts, because there weren't any. It was cooked by feel.
@@ -17,7 +17,7 @@ No amounts, because there weren't any. It was cooked by feel.
 
 1. Put the chia in a little bowl and cover it with tamari. Leave it until it plumps up and gets thick.
 2. Splash in ponzu to break it up. Not water. When it has soaked that up and still stirs, it's ready.
-3. Lay out the fish and season it. Fold the thin end under, so it's all about the same thickness.
+3. Put the mashed garlic on the pan, lay the fish on top of it, and season it. Fold the thin end under, so it's all about the same thickness.
 4. Spread the chia down the middle. It goes on like apple butter.
 5. Bake at 420°F. Look at it after 15 minutes. It's done when the thickest part flakes (145°F, if you have a thermometer).
 
@@ -33,8 +33,12 @@ Voice-to-text will only write it as “Faux Row.” For the faux row, see the fo
 
 \* Eighth.
 
+## The verdict
+
+It tastes incredible. It pops. (4:08 p.m., the cook.)
+
+Serve with [corn](corn.md).
+
 ## To check with the cook
 
-- Was the garlic under the fish, as planned?
 - Which herb is it?
-- How does it taste? (As of 3:41 p.m. nobody had been allowed to find out.)
