@@ -43,7 +43,7 @@ Even the croquembouche was never a croquembouche. It's puff pastry. It's Pillsbu
 
 The order is Labcoat's first try. Move things.
 
-Also on the shelf, and not placed yet: [The Traditional Giving of the Winter Squash](give-them-a-squash.md), with [a card to print](squash-card.pdf) (what to give at the holidays that will still be there in January), Rasputin Gingerbread ([PDF](../rasputin-gingerbread.pdf)), zombie cakes, rambutans, taiyaki, RazPoutine and the Reverse Jonah (there are no known examples of it being eaten).
+Also on the shelf, and not placed yet: [The Traditional Giving of the Winter Squash](give-them-a-squash.md), with [a card to print](squash-card.pdf) (what to give at the holidays that will still be there in January), [The Traditional Growing of Things in Pots](growing-things-in-pots.md) (for somebody with a balcony and no yard, in two sizes, and you can color it in), Rasputin Gingerbread ([PDF](../rasputin-gingerbread.pdf)), zombie cakes, rambutans, taiyaki, RazPoutine and the Reverse Jonah (there are no known examples of it being eaten).
 
 ## Open
 
